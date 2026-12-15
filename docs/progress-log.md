@@ -5,6 +5,14 @@ The bring-up's dated log, newest first, moved here from the README on
 in [`status.md`](status.md); the detailed evidence is in the dated notes in
 this directory.
 
+**2026-12-15, later: pstore, `grub-install` and fwupd back to Ubuntu's defaults.** The owner allowed `grub-install` and fwupd ahead of a regular Fedora install, and EFI pstore because upstream and Ubuntu enable it by default (`EFI_VARS_PSTORE_DEFAULT_DISABLE` defaults to `n`; Ubuntu's 7.0 kernel builds `efi_pstore` as a module, and `systemd-pstore` archives each crash log and deletes its variable at the next boot). The `-28` kit's `install-from-usb.sh` makes four changes; nothing is installed or flashed:
+- turns EFI pstore on with a modprobe option, since `-28` still builds it default-off; from `-29` the kernel builds it default-on;
+- removes the `grub-install` diversion;
+- releases the hold on the grub and shim packages;
+- unmasks fwupd.
+
+Ubuntu's grub and shim packages run `grub-install` only if GRUB was installed before (`/boot/grub/arm64-efi/core.efi`), so upgrades still leave the SSD's EFI partition alone. `install-ssd-root.sh` no longer sets these blocks on a new install. One open question: whether a write at crash time works through the TrustZone variable service. `uefisecapp` has no non-blocking `SetVariable`, so `efi_pstore` falls back to the blocking call. Runbook `-28` section D tests it.
+
 **2026-12-15, late: kernel `-28`, the clock read as Windows reads it** (`7.4.0-rc5-glymur-28`, package sha256 `480695b1…`, built on the cross-build host). The owner asked for a real clock fix. Windows' `_GRT` (`\_SB.PRTC`) reads 16 bytes at address `0x30200` through the ACPI Bridge Device. Qualcomm's Windows PMIC GLink driver carries that read to the ADSP as owner `0x800e`, opcode `0x101`, payload `{address, length}`. The reply holds the ACPI time buffer (`docs/rtc-2026-12-15.md`). `glymur-bringup/0007` teaches `rtc-qcom-glink` that request: alarms not yet supported. At the owner's request ("drop all safety nets") Linux may also set this clock (`allow-set-time`), in local time as Windows keeps it; the installer runs `timedatectl set-local-rtc 1`. A udev rule and a oneshot service set the system clock from it at boot; Windows keeps the clock in local time, so the runbook sets `timedatectl set-local-rtc 1`.
 
 Also in `-28`:

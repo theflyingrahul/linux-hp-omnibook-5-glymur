@@ -39,6 +39,23 @@ Windows keeps the hardware clock in local time, so the installer runs
 local`. Check that line before rebooting: from `-28` Linux also sets this
 clock, and with `UTC` it would move Windows' time by 5.5 hours.
 
+It also lifts three blocks you dropped on 2026-12-15, back to Ubuntu's
+defaults:
+- EFI pstore is on (an `/etc/modprobe.d` option; `-28` still builds it
+  default-off). After a kernel crash the log lands in a UEFI variable.
+  At the next boot `systemd-pstore` moves it to `/var/lib/systemd/pstore/`
+  and deletes the variable.
+- The `grub-install` diversion is removed and the grub and shim packages
+  are no longer held. Ubuntu's packages run `grub-install` only where GRUB
+  was installed before, so upgrades still leave the EFI partition alone.
+- fwupd is unmasked; it only checks for updates. Nothing is flashed until
+  you run `fwupdmgr update`.
+
+Have the BitLocker recovery key at hand before running `grub-install`, a
+firmware update or Fedora's installer. A new boot entry, a firmware update
+or Windows started from GRUB can make BitLocker ask for the key. Starting
+Windows from the firmware's own boot menu (F9) avoids the last of these.
+
 **If the screen stays dark** or nothing responds after 2 minutes, hold the
 power button and boot "Ubuntu on SSD: previous kernel" (`-27`). Then save
 `journalctl -b -1 -k > ~/k28-dark.txt`.
@@ -93,7 +110,15 @@ power button and boot "Ubuntu on SSD: previous kernel" (`-27`). Then save
 
    The first should print nothing. The second should show no "timed out"
    (this entry keeps the polling workaround), and the third should list
-   one `policy*` directory per CPU cluster.
+   one `policy*` directory per CPU cluster. Then the lifted blocks:
+
+       cat /sys/module/efi_pstore/parameters/pstore_disable /sys/module/pstore/parameters/backend
+       systemctl is-enabled fwupd.service fwupd-refresh.timer; fwupdmgr get-devices | head -30
+       dpkg-divert --list /usr/sbin/grub-install; apt-mark showhold
+
+   Expect `N` and `efi_pstore`, then no `masked`, then fwupd's device
+   list (note whether it lists the system firmware as updatable). The
+   diversion and hold lines should print nothing.
 2. **The device tree audit:**
 
        bash ~/check-dt-audit.sh
@@ -172,6 +197,24 @@ Only the external display is new here (`-27` ran the rest):
 `sudo bash ~/check-display.sh`, with a monitor on one USB-C port, then the
 other. If it hangs, hold the power button. If GNOME's camera app finds no
 camera, run `systemctl --user restart wireplumber`.
+
+## D. EFI pstore crash test (optional, last)
+
+This checks that a crash log reaches the UEFI variables through
+Qualcomm's TrustZone variable service, and that it is cleaned up
+afterwards. It crashes the kernel on purpose; save your work first.
+
+    sudo sync; echo c | sudo tee /proc/sysrq-trigger
+
+The screen freezes. Hold the power button and boot "Ubuntu on SSD" again.
+Then:
+
+    sudo ls -l /var/lib/systemd/pstore/*/
+    ls /sys/firmware/efi/efivars | grep -c dump-type
+
+**Pass:** a directory holding `dmesg.txt` (or `dmesg-efi_pstore-*`
+files) that ends with the `sysrq` crash, and `0` (the variables were deleted). If there is no
+directory, the write at crash time failed. That loses nothing; note it.
 
 ## Hand back
 

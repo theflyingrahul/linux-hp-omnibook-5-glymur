@@ -71,14 +71,36 @@ if [ -f "$K/lscpu-oryon2.tar.gz" ]; then
 fi
 
 # EFI variables: read-only from -17, read-write from -20 (the owner allowed
-# writes on 2026-11-09; docs/kernel-20-plan-2026-11-09.md). The EFI pstore
-# backend stays off in the kernel, and grub-install and fwupd stay disabled.
+# writes on 2026-11-09; docs/kernel-20-plan-2026-11-09.md).
 EFI_LINE='efivarfs /sys/firmware/efi/efivars efivarfs rw,nosuid,nodev,noexec 0 0'
 if ! grep -qxF "$EFI_LINE" /etc/fstab; then
     echo "== mounting efivarfs read-write from the next boot on"
     sudo cp -n /etc/fstab /etc/fstab.before-glymur-20
     sudo sed -i '/^efivarfs /d' /etc/fstab
     echo "$EFI_LINE" | sudo tee -a /etc/fstab
+fi
+
+# From -28 (owner, 2026-12-15): Ubuntu's defaults for EFI pstore,
+# grub-install and fwupd. Nothing is installed or flashed here.
+PSTORE_CONF=/etc/modprobe.d/glymur-efi-pstore.conf
+if [ ! -f "$PSTORE_CONF" ]; then
+    echo "== EFI pstore on (kernels up to -28 build it default-off)"
+    echo 'options efi_pstore pstore_disable=0' | sudo tee "$PSTORE_CONF" >/dev/null
+fi
+if dpkg-divert --list /usr/sbin/grub-install | grep -q local; then
+    echo "== grub-install: removing the no-op diversion"
+    sudo rm -f /usr/sbin/grub-install
+    sudo dpkg-divert --local --rename --remove /usr/sbin/grub-install
+fi
+HELD=$(apt-mark showhold | grep -E '^(grub|shim)' || true)
+if [ -n "$HELD" ]; then
+    echo "== releasing the hold on: $(echo $HELD)"
+    echo "$HELD" | xargs sudo apt-mark unhold >/dev/null
+fi
+if [ "$(systemctl is-enabled fwupd.service 2>/dev/null)" = masked ]; then
+    echo "== fwupd: unmasked (updates still need fwupdmgr update)"
+    sudo systemctl unmask fwupd.service fwupd-refresh.service fwupd-refresh.timer
+    sudo systemctl preset fwupd-refresh.timer
 fi
 
 # s2idle only (from -21): on -20 every "deep" attempt failed in the firmware

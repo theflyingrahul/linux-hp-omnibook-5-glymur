@@ -22,8 +22,10 @@ Safety:
       `glymur-root`, with `--reuse`);
     - the operator types `INSTALL`.
 - It never mounts or writes the SSD's EFI partition and never installs a
-  boot loader. It diverts `grub-install` in the target, so package upgrades
-  cannot touch the EFI partition either.
+  boot loader. Until 2026-12-15 it also diverted `grub-install` in the
+  target; Ubuntu's grub and shim packages only run `grub-install` when GRUB
+  was installed before (`/boot/grub/arm64-efi/core.efi`), so package
+  upgrades leave the EFI partition alone without it.
 - Windows (BitLocker C:) and Recovery are untouched.
 
 How it builds the target:
@@ -40,7 +42,8 @@ Configuration:
 - the live session's locale, keyboard and time zone;
 - NetworkManager for everything;
 - a persistent journal;
-- `fwupd` masked and the boot-loader packages held, per the owner's rules;
+- `fwupd` unmasked and the boot-loader packages not held (both were
+  blocked until 2026-12-15, when the owner allowed them);
 - `e2fsck` accepts superblock times "in the future". There is no RTC under
   ACPI (`\_SB.PRTC` reads through PMIC GLink, which isn't up), so the clock
   is wrong until chrony syncs.
@@ -215,8 +218,8 @@ IDs (CHIDs) that systemd-stub, Ubuntu's stubble and Omarchy use to pick this
 laptop's device tree. It saves `systemd-analyze chid` to
 `/var/log/glymur/chid.txt`, the output of stubble's own `hwids.py` (the
 format of stubble's `hwids/txt`, with the EDID CHIDs of the panel) to
-`stubble-hwids-*.txt`, `fwupdtool hwids` (read-only, the one fwupd command
-allowed, owner 2026-11-10; the service stays masked) to
+`stubble-hwids-*.txt`, `fwupdtool hwids` (read-only; the script runs no other fwupd
+command) to
 `fwupd-hwids-*.txt`, and the SMBIOS strings without serials, the panels
 with an EDID and the device tree's compatible to `chid-*.txt`. The kit
 carries `hwids.py` as `stubble-hwids.py`, pinned to ubuntu/stubble
@@ -526,8 +529,11 @@ here (`RTCInfo`, `SmartAmpCalibrationData`, `BootOrder`, `SecureBoot`).
 The copy holds machine-specific data; keep it in `.work/`, never commit it.
 `install-from-usb.sh` mounted `efivarfs` read-only (an `/etc/fstab` line)
 from `-17`; from `-20` the line is read-write (the owner allowed writes on
-2026-11-09). The EFI pstore backend stays off in the kernel configuration,
-and `grub-install` and fwupd stay disabled.
+2026-11-09). From the `-28` kit (owner, 2026-12-15) it also turns the EFI
+pstore backend on (`/etc/modprobe.d/glymur-efi-pstore.conf`; kernels from
+`-29` build it default-on, as upstream and Ubuntu do), removes the
+`grub-install` diversion, releases the hold on the grub and shim packages
+and unmasks fwupd. It installs no boot loader and flashes nothing.
 
 ### `check-efivars-write.sh`
 

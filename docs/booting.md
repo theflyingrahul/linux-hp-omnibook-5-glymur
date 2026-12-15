@@ -141,8 +141,8 @@ The GPU also needs Mesa newer than Ubuntu 26.04's:
    It refuses any partition that is not an empty 150–300 GB Linux-type
    partition on the internal NVMe, asks you to type `INSTALL`, then asks
    for a user name and password. It never touches the EFI partition,
-   Windows or Recovery, and it disables `grub-install` and firmware updates
-   inside the new system.
+   Windows or Recovery, and it installs no boot loader. `grub-install` and
+   fwupd are left as Ubuntu ships them (until 2026-12-15 it disabled both).
 
 ### 5. First boot: ACPI
 

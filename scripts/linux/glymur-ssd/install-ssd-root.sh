@@ -122,15 +122,6 @@ mkdir -p "$TARGET/var/log/journal"
 # No RTC: allow superblock times in the future (see README.md).
 printf '[options]\n\tbroken_system_clock = 1\n' >"$TARGET/etc/e2fsck.conf"
 
-say 'Guarding the SSD EFI partition from package scripts'
-chroot "$TARGET" dpkg-divert --local --rename --add /usr/sbin/grub-install >/dev/null 2>&1 || true
-cat >"$TARGET/usr/sbin/grub-install" <<'EOF'
-#!/bin/sh
-echo "grub-install is disabled on this Glymur install: the boot loader lives on the USB stick." >&2
-exit 0
-EOF
-chmod 755 "$TARGET/usr/sbin/grub-install"
-
 say "Installing the kernel modules and Wi-Fi firmware"
 # Merged /usr: unpack aside and copy into usr/lib.
 LIBDIR="$TARGET/usr/lib"
@@ -156,13 +147,6 @@ cp "$FW_SRC" "$BOARD_SRC" "$LIBDIR/firmware/updates/ath12k/QCC2072/hw1.0/"
 say 'Masking suspend and hibernate (untested on this kernel)'
 chroot "$TARGET" systemctl mask sleep.target suspend.target hibernate.target \
     hybrid-sleep.target suspend-then-hibernate.target >/dev/null
-
-# No firmware updates, no boot-loader upgrades.
-say 'Disabling fwupd and holding boot-loader packages'
-chroot "$TARGET" systemctl mask fwupd.service fwupd-refresh.timer \
-    fwupd-refresh.service >/dev/null 2>&1 || true
-chroot "$TARGET" dpkg-query -W -f '${Package}\n' 'grub*' 'shim*' 2>/dev/null |
-    xargs -r chroot "$TARGET" apt-mark hold >>"$LOG" 2>&1 || true
 
 say 'Installing the per-boot bring-up report (/var/log/glymur)'
 install -m 755 "$HERE/glymur-boot-report.sh" "$TARGET/usr/local/sbin/glymur-boot-report"

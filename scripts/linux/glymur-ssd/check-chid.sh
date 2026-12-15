@@ -52,8 +52,8 @@ else
     echo "no $P"
 fi
 
-# Read-only SMBIOS query, as stubble's README asks. The fwupd service stays
-# masked; never run any other fwupdtool or fwupdmgr command here.
+# Read-only SMBIOS query, as stubble's README asks. Run no other fwupdtool
+# or fwupdmgr command here.
 sect "fwupdtool hwids"
 if command -v fwupdtool >/dev/null; then
     fwupdtool --version 2>&1 | grep -iE 'fwupd|runtime' | head -2

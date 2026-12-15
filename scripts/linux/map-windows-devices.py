@@ -57,7 +57,7 @@ R = [
  (r"IOMMU|QCOM0FF9|System Cache|VEN_QCOM&DEV_0F83|Shared Memory|QCOM0F84|Data IPC|QCOM0F0D|Inter Processor|QCOM1046|SOC Partition|QCOM0FFD|Subsystem Dependency|QCOM0F20|System Manager|QCOM0F85|QCOM103E|QCOM0F2F|Protection Domain|Peripheral Image|DCF Device|SenD|QCOM1047|QcSocService|QCOM103B|DEV_0FFA|DEV_0FFB|TFTP|QCOM0FFE", "SoC plumbing", "visible", "smmu, llcc, smem, ipcc, glink, pd-mapper, remoteproc loaders bound"),
  (r"PCI Express|PCIe Platform|PNP0A08|QCOM0F96", "PCIe", "working", "pcie4 (Wi-Fi) and pcie5 (NVMe) up"),
  (r"Generic Bus|PNP0A05|ACPI Devices driver|ACPI0013|Processor Aggregator|Processor Container|Wake Alarm|ACPI000E|Management Interface for ACPI|PNP0C14|ACPI-Compliant System|UEFI-Compliant|ACPI ARM64", "Platform", "n/a", "ACPI plumbing (this is a device-tree boot)"),
- (r"Device Firmware|System Firmware", "Firmware", "n/a", "UEFI capsule resources; fwupd is masked on purpose"),
+ (r"Device Firmware|System Firmware", "Firmware", "n/a", "UEFI capsule resources; fwupd allowed from -28, untested"),
 ]
 NA = r"Hyper-V|Hypervisor|VMBus|VMS_|RRAS|WAN Miniport|Print|Volume|VOLMGR|Storage Spaces|Kernel Debug|NDIS|UMBus|RDP|Remote Desktop|Composite Bus|Plug and Play|Root Print|Windows Hello|Wavetable|Streaming Service|Device Association|SMBIOS|Virtual Drive|Generic software|COMPUTER|Generic volume|ROOT\|SYSTEM|HTREE|Microsoft Windows Trusted"
 
