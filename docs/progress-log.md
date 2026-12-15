@@ -5,6 +5,15 @@ The bring-up's dated log, newest first, moved here from the README on
 in [`status.md`](status.md); the detailed evidence is in the dated notes in
 this directory.
 
+**2026-12-15, night: `-27` booted (test and A/V trees).** Results in `docs/runbook-results-27-2026-12-15.md`. Passes:
+- **GPU:** holds 1.7 GHz under load (glmark2 15548; 14338 at the 1.35 GHz cap), with no faults and no corruption, so the cap can go.
+- **USB-A:** with HP's PHY values, both applied and read back, 20 of 20 SuperSpeed cycles.
+- **Temperature alarm:** the PMH0110 alarm binds with the new ADC driver.
+- **Keys:** EC keys and the power key work.
+- **Camera shutter:** reported over UVC `privacy` while streaming.
+
+**SCMI without polling fails:** the performance protocol times out on instance 0 and no cpufreq policy exists, so the workaround stays for now. The base protocol on the same instance answered at 1.1 s. The performance query failed at 7.6 s, when the `scmi_perf_domain`/`scmi-cpufreq` modules loaded. Upstream's defconfig builds `scmi-cpufreq` in, which puts that query right after the mailbox probes. `check-scmi-raw.sh` (new) tests this on the next boot without a new kernel. `check-dt-audit.sh`'s USB-C idle step never idled the controllers (dwc3 keeps runtime PM forbidden by default); it now allows it for the step. The runbook gains section D for both, plus a power-key event check.
+
 **2026-12-15, evening: device tree audit.** Every value in the board device tree was checked again against HP's firmware. The live DSDT is byte-identical to the September dump. All pins, interrupts, I2C addresses, HID descriptors, PCIe reset/wake pins, USB controller mapping, panel lanes and thermal trips match HP. Fixed:
 - **Rails.** The common Glymur grid would let Linux switch rails off under running devices that HP's tables say need them (the display, NVMe, USB-A). Every rail with more than one HP user now stays on, per the project's rule for shared rails.
 - **Touchscreen bus** at HP's 4 mA.

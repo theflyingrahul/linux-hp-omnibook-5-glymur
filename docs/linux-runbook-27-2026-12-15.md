@@ -165,6 +165,42 @@ command line.
    monitor on one USB-C port, then the other. If it hangs, hold the power
    button.
 
+## D. Follow-up after the first `-27` boots (added 2026-12-15)
+
+The first boots (`docs/runbook-results-27-2026-12-15.md`) left two
+questions; both need no new kernel. Get the scripts with `git pull` in the
+checkout, then run them from there.
+
+1. **Why SCMI times out (test tree).** On the test entry, before anything
+   else loads the CPUs:
+
+       bash scripts/linux/glymur-ssd/check-scmi-raw.sh
+
+   It sends single read-only SCMI commands through the kernel's raw mode,
+   each with the mailbox interrupt and polled. It counts the CPUCP mailbox
+   interrupts, retries with the interrupt pinned to CPU 0, then reloads
+   `scmi_perf_domain` and `scmi_cpufreq`. A reply that arrives polled but
+   not with the interrupt means the completion interrupt is lost. If the
+   reload brings up cpufreq, the 7.6 s boot-time timeouts are the problem,
+   not the protocol. Upstream builds `scmi-cpufreq` in, so it talks to the
+   firmware right after the mailbox probes; ours is a module that loads
+   6.5 s later. Then run it once on the daily entry too, for comparison.
+2. **USB-C idle, for the rails (daily entry).** `check-dt-audit.sh`'s
+   USB-C step now allows runtime PM on both controllers for the 60 s, which
+   the first run did not: dwc3 keeps them awake by default, so they never
+   idled. Run `bash scripts/linux/glymur-ssd/check-dt-audit.sh`. It puts
+   the old setting back, then asks you to plug a device into each USB-C
+   port, if you have one.
+3. **Power key, one press logged for two.** On any entry:
+
+       ev=$(grep -A5 'pmic_pwrkey' /proc/bus/input/devices | grep -o 'event[0-9]*' | head -1)
+       sudo libinput debug-events --device /dev/input/$ev
+
+   (or `sudo evtest` and pick `pmic_pwrkey`). Press briefly, wait, then
+   hold 2 s; note each `KEY_POWER` pressed/released line. Close GNOME's
+   dialog between presses. Install `libinput-tools` or `evtest` first if
+   missing.
+
 ## Hand back
 
 - Which steps you ran, and what A2, B1 and B2 showed. The

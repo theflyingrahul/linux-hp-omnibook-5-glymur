@@ -33,9 +33,19 @@ done
 
 step "USB-C idle: NVMe and panel"
 ask "Unplug everything from BOTH USB-C ports (the USB-A stick stays), then press"
-echo "waiting 60 s for the USB-C controllers to go idle"
+# dwc3 forbids runtime PM by default (power/control=on), so the controllers
+# never idle unless allowed; allow it for this step, restore it afterwards.
+usbc=$(ls -d /sys/bus/platform/devices/a600000.usb /sys/bus/platform/devices/a800000.usb \
+    /sys/bus/platform/devices/a600000.usb/xhci-hcd.*.auto /sys/bus/platform/devices/a800000.usb/xhci-hcd.*.auto 2>/dev/null)
+declare -A ctl
+for u in $usbc; do
+    ctl[$u]=$(cat "$u/power/control")
+    printf '%s control=%s runtime=%s\n' "${u##*/}" "${ctl[$u]}" "$(cat "$u/power/runtime_status" 2>/dev/null)"
+    echo auto | sudo tee "$u/power/control" >/dev/null
+done
+echo "waiting 60 s for the USB-C controllers to go idle (runtime PM allowed)"
 sleep 60
-for u in /sys/bus/platform/devices/a600000.usb /sys/bus/platform/devices/a800000.usb; do
+for u in $usbc; do
     printf '%s runtime=%s\n' "${u##*/}" "$(cat "$u/power/runtime_status" 2>/dev/null)"
 done
 m=$(klog_mark)
@@ -46,6 +56,9 @@ for c in /sys/class/drm/card*-eDP-*; do printf '%s status=%s enabled=%s\n' "${c#
 ask "Is the panel still showing a normal picture? Note it, then press"
 klog_since "$m" | grep -iE 'nvme|pcie|qcom-pcie|edp|msm_dp|dpu|regulator|error|fail' | head -30
 echo "(no lines above = no errors while idle)"
+for u in $usbc; do echo "${ctl[$u]}" | sudo tee "$u/power/control" >/dev/null; done
+ask "Plug a USB device into each USB-C port in turn: does it still work? Note it, then press"
+klog_since "$m" | grep -iE 'dwc3|xhci|usb [0-9]|ucsi|error' | tail -15
 
 step "GPU clock range"
 d=$(ls -d /sys/class/devfreq/*.gpu 2>/dev/null | head -1)
