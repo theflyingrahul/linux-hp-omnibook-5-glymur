@@ -14,13 +14,13 @@ carries the pre-NTP name `boot-20261002T230655-f32c3291.txt`.
 | --- | --- |
 | A1 basics on 7.4-rc5 (on the test tree) | pass for the kernel log: no UBSAN, unbalanced, oops, BUG or WARNING; no deferred probe; no failed unit. The PMH0110 temperature alarm binds now. Audio not checked |
 | A2 DT audit (on the test tree) | pass: all rails kept on are enabled, `vreg_l2f0` at 936000 µV, NVMe read OK, no NVMe, PCIe or eDP lines. The USB-C controllers did not runtime-suspend in the 60 s, so the idle case the rail fix targets was not reached |
-| **B1 GPU at 1.7 GHz** | **pass**: 1.55 and 1.7 GHz offered, 1.85 GHz not; the GPU held 1.7 GHz under glmark2, which scored 15548 (`-26`: 14338 at 1.35 GHz). No GPU fault, hang or recovery |
+| **B1 GPU at 1.7 GHz** | **pass**: 1.55 and 1.7 GHz offered, 1.85 GHz not; the GPU held 1.7 GHz under glmark2, which scored 15548 and 15121 (`-26`: 14338 at 1.35 GHz). No GPU fault, hang or recovery, no corruption, the deck normal |
 | **B2 SCMI without the workaround** | **fail**: instance 0 times out on the performance protocol and **no cpufreq policy exists**. The workaround stays |
 | **B3 USB-A with HP's values** | **pass**: both overrides applied and read back; 20 of 20 cycles back at SuperSpeed, no link errors |
 | B4 headset | not run (audio) |
 | B5 suspend | not run: the laptop was on battery, and the step wants the charger in |
 | C A/V tree | not run |
-| A3 EC events (on the test tree) | pass: no failed event read or clear. The owner pressed F5 (also held), F6, F9, brightness and Left Shift+Fn |
+| A3 EC events (on the test tree) | pass: no failed event read or clear, and every key worked at the end. The owner pressed F5 (also held), F6, F9, brightness and Left Shift+Fn |
 | A4 power key (on the test tree) | the key reaches Linux (`Power key pressed short`) and GNOME opened its power dialog; one press logged for two made (below) |
 | A5 USB-C, A6 charging | not run: no USB device or charger at hand |
 
@@ -38,8 +38,8 @@ carries the pre-NTP name `boot-20261002T230655-f32c3291.txt`.
 - No `adreno|gmu|hang|fault|recover` lines after either run.
 - The owner watched a second windowed run (`mesa-test-20261215T152334.txt`):
   glmark2 **15121**, 1.7 GHz in 98 of 100 samples, `vkcube` 1000 frames,
-  no GPU lines in the kernel log. The owner's verdict on the picture and
-  the deck is still to be recorded. About
+  no GPU lines in the kernel log. The owner saw no corruption, and the
+  keyboard deck felt normal. About
   two minutes later the EC's thermistors read 42/44/40/33 °C with the fan
   stopped (0 rpm); after the audit's off-screen run they had read
   42/44/43/33 °C at 2566 rpm.
@@ -48,8 +48,8 @@ carries the pre-NTP name `boot-20261002T230655-f32c3291.txt`.
   (`journal-kernel-soundwire-glmark2.txt`). Both were seen on `-26` too; no
   sound was playing.
 
-If the owner saw no corruption and the deck was no hotter than usual, the
-1.35 GHz cap can leave the daily tree and the upstream form.
+B1 passes in full: no corruption, a normal deck, no faults. By the
+runbook, the 1.35 GHz cap leaves the daily tree and the upstream form.
 
 ## B2. SCMI without `arm,no-completion-irq`
 
@@ -104,7 +104,7 @@ same as on the daily entry.
 
 - **A3:** after F5 (pressed, then held 3 s), F6, F9, F3/F4 and Left
   Shift+Fn, each a few times quickly, `cannot (read|clear) EC event`
-  printed nothing.
+  printed nothing, and the owner found every key still working.
 - **A4:** the owner pressed the power key once briefly, then held it 1–2 s.
   logind logged one press, at 15:26:28 (`Power key pressed short.`), and
   gnome-shell opened its end-session dialog at the same second
