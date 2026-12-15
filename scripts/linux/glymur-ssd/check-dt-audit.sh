@@ -51,10 +51,11 @@ step "GPU clock range"
 d=$(ls -d /sys/class/devfreq/*.gpu 2>/dev/null | head -1)
 echo "available: $(cat "$d/available_frequencies")"
 echo "max_freq:  $(cat "$d/max_freq")"
-if command -v glmark2 >/dev/null; then
+gl=$(command -v glmark2 glmark2-es2-wayland glmark2-wayland | head -1)
+if [ -n "$gl" ]; then
     m=$(klog_mark)
     peak=0
-    glmark2 --off-screen >"$HOME/glmark2-dt-audit.txt" 2>&1 &
+    "$gl" --off-screen >"$HOME/glmark2-dt-audit.txt" 2>&1 &
     g=$!
     while kill -0 "$g" 2>/dev/null; do
         f=$(cat "$d/cur_freq"); [ "$f" -gt "$peak" ] && peak=$f
