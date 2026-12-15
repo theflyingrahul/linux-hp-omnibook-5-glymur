@@ -1,0 +1,26 @@
+[    0.822551] glymur kernel: scmi_core: SCMI protocol bus registered
+[    1.142124] glymur kernel: arm-scmi arm-scmi.0.auto: Using scmi_mailbox_transport
+[    1.142517] glymur kernel: arm-scmi arm-scmi.0.auto: SCMI max-rx-timeout: 30ms / max-msg-size: 104bytes / max-msg: 20
+[    1.142643] glymur kernel: arm-scmi arm-scmi.0.auto: SCMI RAW Mode initialized for instance 0
+[    1.142734] glymur kernel: arm-scmi arm-scmi.0.auto: SCMI RAW Mode COEX enabled !
+[    1.142826] glymur kernel: arm-scmi arm-scmi.0.auto: SCMI Notifications - Core Enabled.
+[    1.143467] glymur kernel: arm-scmi arm-scmi.0.auto: SCMI Protocol v2.0 'Qualcomm:PDP0' Firmware version 0x0
+[    1.143578] glymur kernel: arm-scmi arm-scmi.0.auto: Enabling SCMI Quirk [quirk_clock_rates_triplet_out_of_spec]
+[    1.143690] glymur kernel: arm-scmi arm-scmi.1.auto: Using scmi_mailbox_transport
+[    1.143784] glymur kernel: arm-scmi arm-scmi.1.auto: SCMI max-rx-timeout: 30ms / max-msg-size: 104bytes / max-msg: 20
+[    1.143893] glymur kernel: arm-scmi arm-scmi.1.auto: SCMI RAW Mode initialized for instance 1
+[    1.144020] glymur kernel: arm-scmi arm-scmi.1.auto: SCMI RAW Mode COEX enabled !
+[    1.144176] glymur kernel: arm-scmi arm-scmi.1.auto: SCMI Notifications - Core Enabled.
+[    1.144400] glymur kernel: arm-scmi arm-scmi.1.auto: SCMI Protocol v2.0 'Qualcomm:' Firmware version 0x20000
+[    1.144567] glymur kernel: arm-scmi arm-scmi.1.auto: Enabling SCMI Quirk [quirk_perf_level_get_fc_force]
+[    1.144745] glymur kernel: scmi_module: Loaded SCMI Vendor Protocol 0x80 - Qualcomm  0
+[    7.616184] glymur kernel: arm-scmi arm-scmi.0.auto: timed out in resp(caller: do_xfer+0x158/0x780)
+[    7.616395] glymur kernel: arm-scmi arm-scmi.0.auto: Failed to query supported version for protocol 0x13.
+[    7.616481] glymur kernel: arm-scmi arm-scmi.0.auto: Trying version 0x40000. Backward compatibility is NOT assured.
+[    7.647017] glymur kernel: arm-scmi arm-scmi.0.auto: timed out in resp(caller: do_xfer+0x158/0x780)
+[    7.647777] glymur kernel: scmi-perf-domain scmi_dev.3: probe with driver scmi-perf-domain failed with error -110
+[    7.678006] glymur kernel: arm-scmi arm-scmi.0.auto: timed out in resp(caller: do_xfer+0x158/0x780)
+[    7.679747] glymur kernel: arm-scmi arm-scmi.0.auto: Failed to query supported version for protocol 0x13.
+[    7.680574] glymur kernel: arm-scmi arm-scmi.0.auto: Trying version 0x40000. Backward compatibility is NOT assured.
+[    7.710008] glymur kernel: arm-scmi arm-scmi.0.auto: timed out in resp(caller: do_xfer+0x158/0x780)
+[    7.710426] glymur kernel: scmi-cpufreq scmi_dev.4: probe with driver scmi-cpufreq failed with error -110

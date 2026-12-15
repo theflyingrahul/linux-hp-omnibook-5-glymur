@@ -1,0 +1,112 @@
+
+=== kernel and device tree
+7.4.0-rc5-glymur-27
+HP OmniBook 5 Laptop 16-bf1xxx (test)
+
+=== RPMh rails (regulator_summary)
+ regulator                      use open bypass  opmode voltage current     min     max
+ regulator-dummy                 25   33      0 unknown     0mV     0mA     0mV     0mV 
+    vreg_l1b0                     0    1      0    fast  1800mV     0mA  1800mV  1800mV 
+    vreg_l1h0                     1    1      0    fast   936mV     0mA   936mV   936mV 
+    vreg_l1f1                    12   27      0    fast   904mV     0mA   904mV   904mV 
+    vreg_l1c1                     2    1      0    fast   912mV     0mA   912mV   912mV 
+    vreg_l2f0                     4    3      0 standby   936mV     0mA   936mV   936mV 
+    vreg_l2f1                    12   19      0    fast   880mV     0mA   880mV   880mV 
+    vreg_l2h0                     4   16      0    fast   880mV     0mA   880mV   880mV 
+    vreg_l3f0                     4    3      0 standby   912mV     0mA   912mV   912mV 
+    vreg_l2c1                     0    0      0    fast  1216mV     0mA  1216mV  1216mV 
+    vreg_l3h0                     0    0      0    fast  1800mV     0mA  1800mV  1800mV 
+    vreg_l4f1                    11   16      0 standby  1200mV     0mA  1200mV  1200mV 
+    vreg_l3c1                     0    0      0    fast   952mV     0mA   952mV   952mV 
+    vreg_l7b_e0_3p07              3    2      0 standby  3072mV     0mA  3072mV  3072mV 
+    vreg_s9f0                     0    0      0    fast  1904mV     0mA  1904mV  1904mV 
+    vreg_l4c1                     3    2      0    fast   912mV     0mA   912mV   912mV 
+    vreg_l10b0                    0    0      0    fast  1800mV     0mA  1800mV  1800mV 
+    vreg_l4h0                     7    6      0    fast  1200mV     0mA  1200mV  1200mV 
+    vreg_l11b0                    0    0      0    fast  1200mV     0mA  1200mV  1200mV 
+    vreg_l15b_e0_1p8              7    6      0    fast  1800mV     0mA  1800mV  1800mV 
+    vreg_l18b_e0_1p2              4    3      0    fast  1200mV     0mA  1200mV  1200mV 
+vreg_l3f0            state=enabled  uV=912000   users=4
+vreg_l4f1            state=enabled  uV=1200000  users=11
+vreg_l3h0            state=unknown  uV=1800000  users=0
+vreg_l2c1            state=unknown  uV=1216000  users=0
+vreg_s9f0            state=unknown  uV=1904000  users=0
+vreg_l3c1            state=unknown  uV=952000   users=0
+vreg_l4h0            state=enabled  uV=1200000  users=7
+vreg_l4c1            state=enabled  uV=912000   users=3
+vreg_l10b0           state=unknown  uV=1800000  users=0
+vreg_l11b0           state=unknown  uV=1200000  users=0
+vreg_l1b0            state=disabled uV=1800000  users=0
+vreg_l15b_e0_1p8     state=enabled  uV=1800000  users=7
+vreg_l18b_e0_1p2     state=enabled  uV=1200000  users=4
+vreg_l1c1            state=enabled  uV=912000   users=2
+vreg_l1f1            state=enabled  uV=904000   users=12
+vreg_l2f0            state=enabled  uV=936000   users=4
+vreg_l1h0            state=enabled  uV=936000   users=1
+vreg_l7b_e0_3p07     state=enabled  uV=3072000  users=3
+vreg_l2f1            state=enabled  uV=880000   users=12
+vreg_l2h0            state=enabled  uV=880000   users=4
+
+=== USB-C idle: NVMe and panel
+waiting 60 s for the USB-C controllers to go idle
+a600000.usb runtime=active
+a800000.usb runtime=active
+reading 1 GiB from /dev/nvme0n1 (O_DIRECT)
+NVMe read OK
+card1-eDP-1 status=connected enabled=enabled
+(no lines above = no errors while idle)
+
+=== GPU clock range
+available: 310000000 410000000 572000000 760000000 820000000 915000000 1070000000 1185000000 1350000000 1550000000 1700000000
+max_freq:  1700000000
+glmark2:                                   glmark2 Score: 13442 
+highest GPU clock seen: 1700000000
+(no lines above = no GPU faults)
+hp_omnibook_ec-i2c-9-76
+Adapter: Geni-I2C
+fan1:            2566 RPM
+EC thermistor 1:  +42.0°C  
+EC thermistor 2:  +44.0°C  
+EC thermistor 3:  +43.0°C  
+EC thermistor 4:  +33.0°C  
+
+qmx_1_0_thermal-virtual-0
+Adapter: Virtual device
+temp1:        +43.6°C  
+
+
+=== SCMI CPU frequency
+arm,no-completion-irq: absent
+Oct 02 23:05:38 glymur kernel: arm-scmi arm-scmi.0.auto: Using scmi_mailbox_transport
+Oct 02 23:05:38 glymur kernel: arm-scmi arm-scmi.0.auto: SCMI max-rx-timeout: 30ms / max-msg-size: 104bytes / max-msg: 20
+Oct 02 23:05:38 glymur kernel: arm-scmi arm-scmi.0.auto: SCMI RAW Mode initialized for instance 0
+Oct 02 23:05:38 glymur kernel: arm-scmi arm-scmi.0.auto: SCMI RAW Mode COEX enabled !
+Oct 02 23:05:38 glymur kernel: arm-scmi arm-scmi.0.auto: SCMI Notifications - Core Enabled.
+Oct 02 23:05:38 glymur kernel: arm-scmi arm-scmi.0.auto: SCMI Protocol v2.0 'Qualcomm:PDP0' Firmware version 0x0
+Oct 02 23:05:38 glymur kernel: arm-scmi arm-scmi.0.auto: Enabling SCMI Quirk [quirk_clock_rates_triplet_out_of_spec]
+Oct 02 23:05:38 glymur kernel: arm-scmi arm-scmi.1.auto: Using scmi_mailbox_transport
+Oct 02 23:05:38 glymur kernel: arm-scmi arm-scmi.1.auto: SCMI max-rx-timeout: 30ms / max-msg-size: 104bytes / max-msg: 20
+Oct 02 23:05:38 glymur kernel: arm-scmi arm-scmi.1.auto: SCMI RAW Mode initialized for instance 1
+Oct 02 23:05:38 glymur kernel: arm-scmi arm-scmi.1.auto: SCMI RAW Mode COEX enabled !
+Oct 02 23:05:38 glymur kernel: arm-scmi arm-scmi.1.auto: SCMI Notifications - Core Enabled.
+Oct 02 23:05:38 glymur kernel: arm-scmi arm-scmi.1.auto: SCMI Protocol v2.0 'Qualcomm:' Firmware version 0x20000
+Oct 02 23:05:38 glymur kernel: arm-scmi arm-scmi.1.auto: Enabling SCMI Quirk [quirk_perf_level_get_fc_force]
+Oct 02 23:05:45 glymur kernel: arm-scmi arm-scmi.0.auto: timed out in resp(caller: do_xfer+0x158/0x780)
+Oct 02 23:05:45 glymur kernel: arm-scmi arm-scmi.0.auto: Failed to query supported version for protocol 0x13.
+Oct 02 23:05:45 glymur kernel: arm-scmi arm-scmi.0.auto: Trying version 0x40000. Backward compatibility is NOT assured.
+Oct 02 23:05:45 glymur kernel: arm-scmi arm-scmi.0.auto: timed out in resp(caller: do_xfer+0x158/0x780)
+Oct 02 23:05:45 glymur kernel: arm-scmi arm-scmi.0.auto: timed out in resp(caller: do_xfer+0x158/0x780)
+Oct 02 23:05:45 glymur kernel: arm-scmi arm-scmi.0.auto: Failed to query supported version for protocol 0x13.
+cat: '/sys/devices/system/cpu/cpufreq/policy*/scaling_driver': No such file or directory
+cat: '/sys/devices/system/cpu/cpufreq/policy*/cpuinfo_min_freq': No such file or directory
+cat: '/sys/devices/system/cpu/cpufreq/policy*/cpuinfo_max_freq': No such file or directory
+policy* driver= min= max=
+idle:
+cat: '/sys/devices/system/cpu/cpufreq/policy*/scaling_cur_freq': No such file or directory
+  policy* cur=
+busy:
+cat: '/sys/devices/system/cpu/cpufreq/policy*/scaling_cur_freq': No such file or directory
+  policy* cur=
+
+=== done
+saved /home/user/dt-audit-20261215T151018.txt
