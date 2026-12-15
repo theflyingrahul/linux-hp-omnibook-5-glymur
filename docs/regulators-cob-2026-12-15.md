@@ -15,8 +15,11 @@ alarms and three PCIe `vdda-refgen` supplies) and `mahua.dtsi` includes it
 from `c6989d230fe6` (kernel `-25`) on. **So the device trees of `-25`, `-26`
 and `-27` have Linux-controlled RPMh rails for the PHYs, which no earlier
 kernel had.** Our daily tree's own `regulators-0` node (LDO7, LDO15, LDO18
-of `B_E0`) merges into the common one. `-25` was never booted; `-26` is
-staged but not booted. The `-25` notes did not mention the change.
+of `B_E0`) merges into the common one. `-25` was never booted. `-26` was, four times on 2026-11-22, on its test
+and A/V trees (`docs/runbook-results-26-2026-11-22.md`). Input, display,
+GPU, USB and charging worked with these rails, and suspend reached CX,
+AOSS and DDR sleep for the first time. The `-25` notes did not mention the
+change.
 
 ## Against HP's votes
 

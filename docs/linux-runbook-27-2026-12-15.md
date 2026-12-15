@@ -1,26 +1,30 @@
 # Linux runbook for kernel -27, December 15, 2026
 
 `-27` moves to qcom-next on Linux 7.4-rc5 (`65efa5be073d`), with 20 more
-accepted fixes (`patches/README.md`, "Base move for `-27`"). `-25` and `-26`
-were never booted, so this is also the first boot of everything they
-brought. That includes the PMIC rails Linux now controls through
-`glymur-cob.dtsi` (`docs/regulators-cob-2026-12-15.md`), checked in the
-device tree audit (`docs/dt-audit-2026-12-15.md`). Package sha256
-`39715d34…`, staged on the USB stick on 2026-12-15.
+accepted fixes (`patches/README.md`, "Base move for `-27`"). The device tree
+was audited against HP's firmware (`docs/dt-audit-2026-12-15.md`). That
+added the shared-rail fix, the touchscreen drive strength and the panel
+name. It also took the GPU cap and the SCMI workaround into the test tree.
+`-26`'s boots of 2026-11-22 (`docs/runbook-results-26-2026-11-22.md`)
+settled the clock and the `i2c5` scan, so those steps are gone. They also
+asked for two things, both in `-27`: the PMK8850 ADC driver and HP's USB-A
+PHY values in the test tree. The daily entry was not run on `-26`; it comes
+first here.
 
 | Change | For | Tested by |
 | --- | --- | --- |
 | Linux 7.4-rc5 base, 54 carried patches | staying in step with Qualcomm | A1, everything |
-| PMIC rails from `glymur-cob.dtsi`; shared rails kept on; LDO2_F at HP's 0.936 V | correct rails, and the upstream board series | A1, A2 |
+| Shared PMIC rails kept on; LDO2_F at HP's 0.936 V | correct rails, and the upstream board series | A1, A2 |
 | Panel as `samsung,atna60kj02`; touchscreen bus at HP's 4 mA | matching HP's hardware | A1 |
-| From `-25`: eDP v8 power-on fix ported to 7.4's PHY code; daily tree with the PMK8850 power key and the USB-C repeaters' supplies | the panel, the power key, USB-C full speed | A1, A5 |
+| `CONFIG_QCOM_SPMI_ADC5_GEN3` | the PMH0110 temperature alarm, deferred on `-26` | A1 |
+| Daily tree since `-25`: PMK8850 power key, USB-C repeaters' supplies (never run) | the power key, USB-C full speed | A4, A5 |
 | Test tree: GPU OPPs at 1.55 and 1.7 GHz | lifting the 1.35 GHz bring-up cap | B1 |
 | Test tree: SCMI without `arm,no-completion-irq` | dropping the polling workaround | B2 |
-| Test tree, from `-24`/`-26`: PMK8850 RTC as `rtc1`, headset node for 7.4, `i2c5` scan, HP's USB-A PHY values | the clock, the headset, the USB-A repeater | B3–B6 |
-| A/V tree, from `-24`: Qualcomm's Mahua Iris | video | C |
+| Test tree: HP's USB-A PHY values, restored | the A/B comparison `-23` started | A5, B3 |
+| Qualcomm's newer WCD9378 jack detection (qcom-next) | the headset | B4 |
 
-"Ubuntu on SSD: previous kernel" boots the kernel installed before `-27`.
-That is `-23` or older, unless `-26` was installed and never booted.
+"Ubuntu on SSD: previous kernel" boots the kernel installed before `-27`,
+which is `-26`. Package sha256: see `patches/README.md`.
 
 ## Install (on the installed kernel, now)
 
@@ -41,7 +45,7 @@ SSD"** (the daily device tree).
        journalctl -b -1 -k > ~/k27-dark.txt
 
 3. If the fallback does not boot either, the rails are the first suspect.
-   Boot "Ubuntu on SSD: previous kernel", or the ACPI entry.
+   Boot "Ubuntu on SSD: previous kernel" (`-26`), or the ACPI entry.
 
 ## A. Daily device tree ("Ubuntu on SSD")
 
@@ -58,9 +62,11 @@ SSD"** (the daily device tree).
 
        journalctl -k -b -p warning | grep -vE "dummy regulator|failed to set target rate" | head -60
        journalctl -k -b | grep -E "UBSAN|Unbalanced|Oops|BUG:|WARNING:" | head
+       journalctl -k -b | grep -E "temp-alarm|deferred probe pending"
 
-   The second command should print nothing. Note anything from the first
-   that looks new.
+   The second command should print nothing. The third should no longer
+   show `pmic@7:temp-alarm@a00: deferred probe pending`. Note anything from
+   the first that looks new.
 2. **The device tree audit:**
 
        bash ~/check-dt-audit.sh
@@ -95,16 +101,23 @@ SSD"** (the daily device tree).
 5. **USB:**
     - the USB-C stick and the Dell receiver in each USB-C port, with
       `sudo bash ~/check-usb.sh` after each (full speed on USB-C);
-    - `sudo bash ~/check-usb.sh --ss-stress` for the boot stick on USB-A.
+    - the Dell receiver plugged straight into each USB-C port, not through
+      a hub (on `-26` it went through a hub, which hides the port's own
+      full speed);
+    - `sudo bash ~/check-usb.sh --ss-stress` for the boot stick on USB-A
+      (Linux's PHY values; B3 repeats it with HP's).
 6. **Charging:** `sudo bash ~/charging-watch.sh` (unplug and replug).
 
 ## B. Test device tree ("Ubuntu on SSD: test device tree")
 
 1. **GPU at 1.7 GHz:** `bash ~/check-dt-audit.sh` again. This time the GPU
-   should reach 1700000000 during glmark2. 1850000000 must not be in the
-   available list. There must be no GPU fault, hang or recovery lines.
-   Watch the picture during glmark2 for corruption, and touch the keyboard
-   deck afterwards: it should be no hotter than on the daily entry.
+   should reach 1700000000 during glmark2, and 1850000000 must not be in
+   the available list. Check for these:
+    - no GPU fault, hang or recovery lines;
+    - no corruption in the picture during glmark2;
+    - the keyboard deck afterwards no hotter than on the daily entry.
+
+   For comparison, `-26` scored 14338 at 1.35 GHz.
 2. **SCMI without the workaround:** in the same report:
     - `arm,no-completion-irq: absent`;
     - no "timed out" lines;
@@ -112,23 +125,27 @@ SSD"** (the daily device tree).
 
    If the boot hangs before the desktop, hold the power button and note
    where it stopped; the daily entry keeps the workaround.
-3. **The clock measurement:** with Wi-Fi connected, run
-   `sudo bash ~/check-rtc.sh`, and note your phone's time when it runs. It
-   only reads; answer `n` if it offers `set-local-rtc`.
-4. **Headset:** first check that the SDCA driver bound:
+3. **USB-A with HP's values:** `sudo bash ~/check-usb.sh --ss-stress`. The
+   report's first lines must now list HP's two values (`0x158`/`0xa0` and
+   `0x178`/`0x90`) after "HP PHYC overrides in this device tree", not
+   `none`. Compare with A5 (Linux's values).
+4. **Headset:** `-26` showed the swap happens before SoundWire, and an alert
+   storm when the headset was plugged in. `-27`'s codec driver carries
+   Qualcomm's newer jack detection. Check the driver bound:
 
        journalctl -k -b | grep -iE "wcd9378|sdca" | head -20
 
    Then run `sudo bash ~/check-headset.sh` with the headphones worn the
-   right way round. It plays the left tone in six streams; answer left or
-   right after each. Note whether the jack state changes when you plug and
-   unplug: `-27`'s codec driver carries Qualcomm's newer jack detection.
-5. **The USB-A repeater scan:** `sudo bash ~/check-usb.sh --repeater`
-   (read-only, about a second).
-6. **Suspend, last:** the `-23` runbook's A7, from a text console
-   (Ctrl+Alt+F3), with the 10-minute drain cycle on battery. If it freezes,
-   save `journalctl -b -1 -k | tail -200 > ~/suspend-freeze-k27.txt` after
-   the reboot.
+   right way round, and plug and unplug once. Note whether the jack state
+   changes. Then check for the storm:
+
+       journalctl -k -b | grep -c "MAX_RETRY on alert read"
+
+5. **Suspend, last:** `-26`'s next step. From a text console (Ctrl+Alt+F3),
+   run the `-23` runbook's A7 10-minute cycle **with the charger in**. If
+   that comes back, repeat it on battery once more. If it freezes, save
+   `journalctl -b -1 -k | tail -200 > ~/suspend-freeze-k27.txt` after the
+   reboot.
 
 ## C. A/V test device tree (optional, after B)
 
@@ -136,13 +153,14 @@ Reboot and choose **"Ubuntu on SSD: A/V test device tree"**. It boots the
 `-test-av` tree, which includes the test tree's changes, without the board
 command line.
 1. A quick check: keyboard, touchpad, Wi-Fi, a sound, the camera, the
-   brightness keys.
-2. Iris with Qualcomm's Mahua data (v4 node):
+   brightness keys. If GNOME's camera app finds no camera, run
+   `systemctl --user restart wireplumber` (as on `-26`).
+2. Iris, plain test only (no `--mahua` trials on this base; one deadlocked
+   the SMMU on `-26`):
 
        journalctl -k -b | grep -iE "iris|video-codec|mvs0" | tail -20
        sudo bash ~/check-video.sh
 
-   Only if that fails, run `sudo bash ~/check-video.sh --mahua`.
 3. The external display last: `sudo bash ~/check-display.sh`, with a
    monitor on one USB-C port, then the other. If it hangs, hold the power
    button.
@@ -151,7 +169,6 @@ command line.
 
 - Which steps you ran, and what A2, B1 and B2 showed. The
   `~/dt-audit-*.txt` files hold most of it.
-- The phone time from B3.
 - Any photographs.
 - `~/k27-dark.txt` or `~/suspend-freeze-k27.txt`, if either happened.
 

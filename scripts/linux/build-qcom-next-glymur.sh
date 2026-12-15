@@ -76,6 +76,9 @@ CONFIG_RTC_DRV_QCOM_GLINK=m
 # IPQ PCIe PHY: qcom-next 7.4-rc3's (-25) does not compile (PHY_TYPE_PCIE
 # from dt-bindings/phy/phy.h clashes with its own enum). Not on this SoC.
 # CONFIG_PHY_QCOM_UNIPHY_PCIE_28LP is not set
+# PMK8850 ADC (adc5-gen4, read-only), from -27: the PMH0110 temperature
+# alarm's io-channels need it; it stayed deferred on -26.
+CONFIG_QCOM_SPMI_ADC5_GEN3=m
 CFG
 
 cp "$UBUNTU_CONFIG" "$OUT/.config"

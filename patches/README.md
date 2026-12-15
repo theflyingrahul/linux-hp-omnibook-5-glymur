@@ -211,8 +211,14 @@ to the September dump) and PEP tables. Changes in all trees:
 - the panel as `samsung,atna60kj02` (with the `atna33xc20` fallback).
 
 The test tree restores the GPU's 1.55/1.7 GHz OPPs and drops
-`arm,no-completion-irq`; neither cap nor property has HP evidence. The
-rebuilt package's sha256 is `39715d34…`. Tests:
+`arm,no-completion-irq`; neither cap nor property has HP evidence.
+
+From `-26`'s results (`docs/runbook-results-26-2026-11-22.md`):
+- the config builds the PMK8850 ADC driver (`CONFIG_QCOM_SPMI_ADC5_GEN3=m`),
+  which the PMH0110 temperature alarm needs;
+- the test tree has HP's USB-A PHY values again, which `-25` dropped by
+  accident. The
+rebuilt package's sha256 is `d8c53c05…` (with `-26`'s follow-ups). Tests:
 `docs/linux-runbook-27-2026-12-15.md`.
 
 Not taken: the battery manager's `qcom_battmgr_enable_worker()` locking fix
@@ -240,8 +246,8 @@ New in the base and worth watching on the next boot:
 A fresh `prepare` reproduces the rebased tree (54 patches). The series
 builds on the cross-build host as `7.4.0-rc5-glymur-27` with no new
 warnings in the drivers we patch. The package sha256 is `af517624…`, and
-`39715d34…` after the audit below; the latter is the one staged on the USB
-stick. The config check passed, and all four board DTBs pass the GPIO
+`d8c53c05…` after the audit and `-26`'s follow-ups below; the latter is
+the one staged on the USB stick. The config check passed, and all four board DTBs pass the GPIO
 allow-list. With the `0090` v4 node the board DTBs compile byte-for-byte
 the same as with v1.
 
