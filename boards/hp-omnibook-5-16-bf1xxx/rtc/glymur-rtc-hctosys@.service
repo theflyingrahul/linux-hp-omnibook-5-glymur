@@ -1,0 +1,9 @@
+[Unit]
+Description=Set the system clock from the ADSP's RTC (%I)
+DefaultDependencies=no
+Before=time-set.target
+Wants=time-set.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/glymur-rtc-hctosys %I

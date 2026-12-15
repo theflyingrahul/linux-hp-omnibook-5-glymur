@@ -1,0 +1,31 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Rahul Pon <theflyingrahul@gmail.com>
+Date: Tue, 15 Dec 2026 03:46:01 -0800
+Subject: [PATCH] tee: export tee_platform_device_register()
+
+The OP-TEE driver calls tee_platform_device_register() from smc_abi.c and
+ffa_abi.c, but tee_core.c does not export it. With TEE and OPTEE built as
+modules (as in Ubuntu's arm64 config), modpost fails:
+
+  ERROR: modpost: drivers/tee/optee/optee.ko: symbol 'tee_platform_device_register' undefined!
+
+Export it like the other registration helpers in tee_core.c.
+
+This fixes qcom-next's "BACKPORT: FROMLIST: tee: optee: Register TEE
+devices on the platform bus", in qcom-next-7.4-rc5-20261215.
+---
+ drivers/tee/tee_core.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/tee/tee_core.c b/drivers/tee/tee_core.c
+index 4c0bd9636780..b65ca857e902 100644
+--- a/drivers/tee/tee_core.c
++++ b/drivers/tee/tee_core.c
+@@ -1247,6 +1247,7 @@ int tee_platform_device_register(struct tee_device *teedev, const char *teename)
+ 	devm_add_action_or_reset(&teedev->dev, plat_tee_free, plat_dev);
+ 	return 0;
+ }
++EXPORT_SYMBOL_GPL(tee_platform_device_register);
+ 
+ void tee_device_put(struct tee_device *teedev)
+ {

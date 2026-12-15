@@ -5,6 +5,16 @@ The bring-up's dated log, newest first, moved here from the README on
 in [`status.md`](status.md); the detailed evidence is in the dated notes in
 this directory.
 
+**2026-12-15, late: kernel `-28`, the clock read as Windows reads it** (`7.4.0-rc5-glymur-28`, package sha256 `bbb978a8…`, built on the cross-build host). The owner asked for a real clock fix. Windows' `_GRT` (`\_SB.PRTC`) reads 16 bytes at address `0x30200` through the ACPI Bridge Device. Qualcomm's Windows PMIC GLink driver carries that read to the ADSP as owner `0x800e`, opcode `0x101`, payload `{address, length}`. The reply holds the ACPI time buffer (`docs/rtc-2026-12-15.md`). `glymur-bringup/0007` teaches `rtc-qcom-glink` that request: read-only here, alarms not yet supported. A udev rule and a oneshot service set the system clock from it at boot; Windows keeps the clock in local time, so the runbook sets `timedatectl set-local-rtc 1`.
+
+Also in `-28`:
+- **Base:** qcom-next's snapshot `0abb9e44ed4a` (`qcom-next-7.4-rc5-20261215`). All 54 patches carry over; two are reworked (the Mahua Iris node, the UCSI alt-mode fix).
+- **Build fixes:** three small patches fix build errors in the snapshot's ICE and TEE code. ICE and the TEE are built in, as in arm64's defconfig, because the ICE driver and its TEE back-end depend on each other as modules.
+- **Daily tree:** drops the GPU cap.
+- **Test tree:** retests SCMI without polling, with `scmi-cpufreq` built in.
+
+All four DTBs build and pass the GPIO allow-list; against `-27` they differ only in the GPU table and unused camera pin states. The upstream board DTS dropped the cap too (dtbs_check W=1 clean). Tests: `docs/linux-runbook-28-2026-12-15.md`.
+
 **2026-12-15, night: `-27` booted (test and A/V trees).** Results in `docs/runbook-results-27-2026-12-15.md`. Passes:
 - **GPU:** holds 1.7 GHz under load (glmark2 15548; 14338 at the 1.35 GHz cap), with no faults and no corruption, so the cap can go.
 - **USB-A:** with HP's PHY values, both applied and read back, 20 of 20 SuperSpeed cycles.

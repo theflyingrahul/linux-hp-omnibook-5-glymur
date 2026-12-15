@@ -3,11 +3,11 @@ set -euo pipefail
 
 # Install everything staged on the USB. See README.md.
 #   bash install-from-usb.sh [--keep-ubuntu-mesa] [kernel release]
-# Default kernel: 7.4.0-rc5-glymur-27.
+# Default kernel: 7.4.0-rc5-glymur-28.
 
 SYSTEM_MESA=1
 if [ "${1:-}" = --keep-ubuntu-mesa ]; then SYSTEM_MESA=0; shift; fi
-KREL="${1:-7.4.0-rc5-glymur-27}"
+KREL="${1:-7.4.0-rc5-glymur-28}"
 K="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 [ "$(id -u)" -ne 0 ] || { echo 'run as your normal user, not with sudo' >&2; exit 1; }
 [ "$(findmnt -n -o LABEL /)" = glymur-root ] || { echo 'not booted from the SSD install (glymur-root); refusing' >&2; exit 1; }
@@ -115,6 +115,19 @@ for f in /sys/class/nvme/nvme*/speed/enable; do
     [ -w "$f" ] || [ -e "$f" ] || continue
     echo 0 | sudo tee "$f" >/dev/null && echo "$f: $(cat "$f")"
 done
+
+# The ADSP's RTC (rtc-qcom-glink, from -28 through the ACPI bridge) appears
+# after the kernel's boot-time hctosys: set the clock from it when it
+# appears. Read-only; /etc/adjtime decides UTC or local time.
+if [ -d "$K/rtc" ]; then
+    echo "== RTC: set the system clock from the ADSP's RTC at boot"
+    sudo install -m 0644 "$K/rtc/85-glymur-rtc.rules" /etc/udev/rules.d/
+    sudo install -m 0644 "$K/rtc/glymur-rtc-hctosys@.service" /etc/systemd/system/
+    sudo install -m 0755 "$K/rtc/glymur-rtc-hctosys" /usr/local/sbin/
+    sudo systemctl daemon-reload
+    sudo udevadm control --reload
+    echo "RTC time is read as: $(grep -qx LOCAL /etc/adjtime 2>/dev/null && echo local || echo UTC) (timedatectl set-local-rtc 1 for Windows' local time)"
+fi
 
 # GNOME shows the backlight level itself; the timeout (hold F5) needs this
 # extension. A new extension loads at the next login on Wayland.

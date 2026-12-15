@@ -29,13 +29,16 @@ Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 Link: https://patch.msgid.link/20261103135046.1654-1-26rote@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
-[Backport: mainline commit 776fae6cb4 (v7.4-rc7), unchanged.]
+[Backport: mainline commit 776fae6cb4 (v7.4-rc7). qcom-next 20261215's
+FROMLIST "usb: typec: ucsi: Do not override an active alternate mode with
+USB mode" changed the call to typec_set_mode_unless_altmode(); the
+condition is narrowed around that call.]
 ---
  drivers/usb/typec/ucsi/ucsi.c | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-index 9e453d216c..c605501aac 100644
+index 07508332624b..218aeb69dfb1 100644
 --- a/drivers/usb/typec/ucsi/ucsi.c
 +++ b/drivers/usb/typec/ucsi/ucsi.c
 @@ -1356,7 +1356,8 @@ static void ucsi_partner_change(struct ucsi_connector *con)
@@ -45,6 +48,6 @@ index 9e453d216c..c605501aac 100644
 -			if (UCSI_CONSTAT(con, PARTNER_FLAG_USB))
 +			if (UCSI_CONSTAT(con, PARTNER_FLAG_USB) &&
 +			    !UCSI_CONSTAT(con, PARTNER_FLAG_ALT_MODE))
- 				typec_set_mode(con->port, TYPEC_STATE_USB);
+ 				typec_set_mode_unless_altmode(con->port,
+ 							      TYPEC_STATE_USB);
  		}
- 

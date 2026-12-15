@@ -79,6 +79,20 @@ CONFIG_RTC_DRV_QCOM_GLINK=m
 # PMK8850 ADC (adc5-gen4, read-only), from -27: the PMH0110 temperature
 # alarm's io-channels need it; it stayed deferred on -26.
 CONFIG_QCOM_SPMI_ADC5_GEN3=m
+# SCMI CPU frequency built in, as arm64's defconfig has it, from -28: as
+# modules (Ubuntu) they loaded 6.5 s after the CPUCP mailbox, and without
+# polling the performance protocol then timed out (-27's test tree).
+CONFIG_ARM_SCMI_CPUFREQ=y
+CONFIG_ARM_SCMI_PERF_DOMAIN=y
+# ICE and its TEE back-end built in, as arm64's defconfig has them, from -28:
+# qcom-next 20261215's ICE series links qcom_ice and qcom_ice_tee both ways,
+# a module dependency cycle that depmod refuses (patches/README.md).
+CONFIG_TEE=y
+CONFIG_MMC_SDHCI=y
+CONFIG_MMC_SDHCI_PLTFM=y
+CONFIG_MMC_SDHCI_MSM=y
+CONFIG_QCOM_INLINE_CRYPTO_ENGINE=y
+CONFIG_QCOM_ICE_TEE=y
 CFG
 
 cp "$UBUNTU_CONFIG" "$OUT/.config"

@@ -1,0 +1,397 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Rahul Pon <theflyingrahul@gmail.com>
+Date: Tue, 15 Dec 2026 04:23:15 -0800
+Subject: [PATCH] rtc: qcom-glink: bring-up: read the time through the ADSP's
+ ACPI bridge
+
+On the HP OmniBook 5 16 (Mahua), the ADSP firmware does not answer the
+RTC service's real-time requests: GET_REAL_TIME (0x68) times out,
+GET_RTC_TICKS (0x67) gets no reply, and GET_PROPERTY (0x65) for the time
+acks with 0xffffffff. Every boot starts at the same wrong time.
+
+Windows takes the time from the ACPI Time and Alarm Device (\_SB.PRTC,
+ACPI000E). Its _GRT reads 16 bytes at offset 0x30200 of the ACPI Bridge
+Device's GenericSerialBus region (\_SB.ABD, QCOM1045; field
+\_SB.PMGK.XRTD), and _SRT writes them back. Qualcomm's PMIC GLink driver
+for Windows (qcpmicglink8480.sys 685.13804.20.0) carries these region
+accesses to the ADSP under owner 0x800e:
+- read:  opcode 0x101, payload { address, length };
+- write: opcode 0x102, payload { address, data[256], length };
+- reply: the same owner and opcode, { address, data[256], length }.
+The data is the ACPI _GRT/_SRT buffer. The ADSP also sends owner 0x800e
+notifications that carry bridge addresses (0x1xxxx for the battery).
+
+Ask the bridge for the time first. If it answers, use it for reading and,
+with allow-set-time, for setting the time; if not, keep the RTC service
+as before. Alarms are left unsupported in bridge mode: the bridge's wake
+timers (0x30210 on) are not implemented here. The time zone in the buffer
+is ignored, as in rtc-efi: Windows keeps this clock in local time unless
+RealTimeIsUniversal is set, and userspace's local-RTC setting applies.
+
+The protocol is inferred from the Windows driver and HP's DSDT, not from
+documentation, so this stays in the bring-up layer until it is confirmed
+on hardware.
+---
+ drivers/rtc/rtc-qcom-glink.c | 261 ++++++++++++++++++++++++++++++++++-
+ 1 file changed, 258 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/rtc/rtc-qcom-glink.c b/drivers/rtc/rtc-qcom-glink.c
+index 611f06a3cc5c..1fa1e88d6186 100644
+--- a/drivers/rtc/rtc-qcom-glink.c
++++ b/drivers/rtc/rtc-qcom-glink.c
+@@ -24,6 +24,19 @@
+ #define RTC_GLINK_SET_REAL_TIME		0x69
+ #define RTC_GLINK_ALARM_EXPIRED		0x6A
+ 
++/*
++ * The ADSP's ACPI bridge service: Windows reaches it through the ACPI
++ * Bridge Device (QCOM1045), whose GenericSerialBus region offsets are
++ * passed through as addresses. The Time and Alarm Device's _GRT/_SRT
++ * use the 16-byte buffer at 0x30200 (\_SB.PMGK.XRTD).
++ */
++#define PMIC_GLINK_OWNER_ABD		0x800e
++#define ABD_GLINK_READ			0x101
++#define ABD_GLINK_WRITE			0x102
++#define ABD_GLINK_DATA_SIZE		256
++#define ABD_TAD_REAL_TIME		0x30200
++#define ACPI_TAD_TZ_UNSPECIFIED		2047
++
+ enum qcom_rtc_glink_properties {
+ 	QCOM_RTC_GLINK_TIME = 0,
+ 	QCOM_RTC_GLINK_ALARM_TIME,
+@@ -62,9 +75,47 @@ struct qcom_rtc_glink_set_real_time_req {
+ 	__le32			real_time_data[4];
+ };
+ 
++/* ABD read request */
++struct qcom_abd_read_req {
++	struct pmic_glink_hdr	hdr;
++	__le32			address;
++	__le32			length;
++};
++
++/* ABD write request, and the reply to reads and writes */
++struct qcom_abd_msg {
++	struct pmic_glink_hdr	hdr;
++	__le32			address;
++	u8			data[ABD_GLINK_DATA_SIZE];
++	__le32			length;
++};
++
++/* The ACPI Time and Alarm Device's real-time buffer (_GRT/_SRT) */
++struct qcom_abd_tad_time {
++	__le16			year;
++	u8			month;
++	u8			day;
++	u8			hour;
++	u8			minute;
++	u8			second;
++	u8			valid;
++	__le16			msec;
++	__le16			tz;
++	u8			daylight;
++	u8			pad[3];
++} __packed;
++
++enum qcom_rtc_glink_mode {
++	QCOM_RTC_GLINK_MODE_UNKNOWN,
++	QCOM_RTC_GLINK_MODE_RTC,
++	QCOM_RTC_GLINK_MODE_ABD,
++};
++
+ struct qcom_rtc_glink {
+ 	struct device		*dev;
+ 	struct pmic_glink_client *client;
++	struct pmic_glink_client *abd_client;
++	enum qcom_rtc_glink_mode mode;
+ 	struct rtc_device	*rtc;
+ 
+ 	/* Serializes requests: only one may be in flight at a time */
+@@ -81,12 +132,14 @@ struct qcom_rtc_glink {
+ 	u32			resp_value;
+ 	u32			offset;
+ 	struct rtc_time		resp_tm;
++	u8			resp_data[sizeof(struct qcom_abd_tad_time)];
+ 	bool			resp_valid;
+ 	bool			allow_set_time;
+ };
+ 
+-static int qcom_rtc_glink_request(struct qcom_rtc_glink *rtc_glink,
+-				  void *data, size_t len)
++static int qcom_rtc_glink_request_on(struct qcom_rtc_glink *rtc_glink,
++				     struct pmic_glink_client *client,
++				     void *data, size_t len)
+ {
+ 	unsigned long flags;
+ 	unsigned long left;
+@@ -110,7 +163,7 @@ static int qcom_rtc_glink_request(struct qcom_rtc_glink *rtc_glink,
+ 	rtc_glink->request_pending = true;
+ 	spin_unlock_irqrestore(&rtc_glink->state_lock, flags);
+ 
+-	ret = pmic_glink_send(rtc_glink->client, data, len);
++	ret = pmic_glink_send(client, data, len);
+ 	if (ret < 0) {
+ 		spin_lock_irqsave(&rtc_glink->state_lock, flags);
+ 		rtc_glink->request_pending = false;
+@@ -128,6 +181,123 @@ static int qcom_rtc_glink_request(struct qcom_rtc_glink *rtc_glink,
+ 	return rtc_glink->error;
+ }
+ 
++static int qcom_rtc_glink_request(struct qcom_rtc_glink *rtc_glink,
++				  void *data, size_t len)
++{
++	return qcom_rtc_glink_request_on(rtc_glink, rtc_glink->client,
++					 data, len);
++}
++
++static int qcom_rtc_glink_abd_read_time(struct qcom_rtc_glink *rtc_glink,
++					struct rtc_time *tm)
++{
++	struct qcom_abd_read_req msg = {
++		.hdr.owner = cpu_to_le32(PMIC_GLINK_OWNER_ABD),
++		.hdr.type = cpu_to_le32(PMIC_GLINK_REQ_RESP),
++		.hdr.opcode = cpu_to_le32(ABD_GLINK_READ),
++		.address = cpu_to_le32(ABD_TAD_REAL_TIME),
++		.length = cpu_to_le32(sizeof(struct qcom_abd_tad_time)),
++	};
++	struct qcom_abd_tad_time t;
++	int ret;
++
++	mutex_lock(&rtc_glink->lock);
++	ret = qcom_rtc_glink_request_on(rtc_glink, rtc_glink->abd_client,
++					&msg, sizeof(msg));
++	if (!ret && !rtc_glink->resp_valid)
++		ret = -EIO;
++	if (!ret)
++		memcpy(&t, rtc_glink->resp_data, sizeof(t));
++	mutex_unlock(&rtc_glink->lock);
++	if (ret)
++		return ret;
++
++	dev_dbg(rtc_glink->dev,
++		"ABD time %04u-%02u-%02u %02u:%02u:%02u valid=%u tz=%d dst=%u\n",
++		le16_to_cpu(t.year), t.month, t.day, t.hour, t.minute,
++		t.second, t.valid, (s16)le16_to_cpu(t.tz), t.daylight);
++
++	/*
++	 * Like rtc-efi, ignore the time zone: Windows keeps this clock in
++	 * local time unless RealTimeIsUniversal is set, and userspace's
++	 * local-RTC setting decides how to read it.
++	 */
++	tm->tm_year = le16_to_cpu(t.year) - 1900;
++	tm->tm_mon = t.month - 1;
++	tm->tm_mday = t.day;
++	tm->tm_hour = t.hour;
++	tm->tm_min = t.minute;
++	tm->tm_sec = t.second;
++
++	return rtc_valid_tm(tm);
++}
++
++static int qcom_rtc_glink_abd_set_time(struct qcom_rtc_glink *rtc_glink,
++				       struct rtc_time *tm)
++{
++	struct qcom_abd_tad_time t = {
++		.year = cpu_to_le16(tm->tm_year + 1900),
++		.month = tm->tm_mon + 1,
++		.day = tm->tm_mday,
++		.hour = tm->tm_hour,
++		.minute = tm->tm_min,
++		.second = tm->tm_sec,
++		.tz = cpu_to_le16(ACPI_TAD_TZ_UNSPECIFIED),
++	};
++	struct qcom_abd_msg *msg;
++	int ret;
++
++	msg = kzalloc_obj(*msg);
++	if (!msg)
++		return -ENOMEM;
++
++	msg->hdr.owner = cpu_to_le32(PMIC_GLINK_OWNER_ABD);
++	msg->hdr.type = cpu_to_le32(PMIC_GLINK_REQ_RESP);
++	msg->hdr.opcode = cpu_to_le32(ABD_GLINK_WRITE);
++	msg->address = cpu_to_le32(ABD_TAD_REAL_TIME);
++	msg->length = cpu_to_le32(sizeof(t));
++	memcpy(msg->data, &t, sizeof(t));
++
++	mutex_lock(&rtc_glink->lock);
++	ret = qcom_rtc_glink_request_on(rtc_glink, rtc_glink->abd_client,
++					msg, sizeof(*msg));
++	mutex_unlock(&rtc_glink->lock);
++	kfree(msg);
++
++	return ret;
++}
++
++/*
++ * Firmware made for Windows answers the time through the ACPI bridge
++ * service and not through the RTC service's real-time requests. Ask the
++ * bridge once and remember which one answered.
++ */
++static int qcom_rtc_glink_detect(struct qcom_rtc_glink *rtc_glink)
++{
++	struct rtc_time tm;
++	int ret;
++
++	if (rtc_glink->mode != QCOM_RTC_GLINK_MODE_UNKNOWN)
++		return 0;
++
++	ret = qcom_rtc_glink_abd_read_time(rtc_glink, &tm);
++	if (ret == -ECONNRESET)
++		return ret;
++
++	if (!ret) {
++		rtc_glink->mode = QCOM_RTC_GLINK_MODE_ABD;
++		dev_info(rtc_glink->dev,
++			 "time from the ADSP's ACPI bridge service\n");
++	} else {
++		rtc_glink->mode = QCOM_RTC_GLINK_MODE_RTC;
++		dev_info(rtc_glink->dev,
++			 "no ACPI bridge time (%d), using the RTC service\n",
++			 ret);
++	}
++
++	return 0;
++}
++
+ static int qcom_rtc_glink_set_property(struct qcom_rtc_glink *rtc_glink,
+ 				       u32 property, u32 value)
+ {
+@@ -257,6 +427,12 @@ static int qcom_rtc_glink_get_time(struct qcom_rtc_glink *rtc_glink,
+ 	u32 ticks;
+ 	int ret;
+ 
++	ret = qcom_rtc_glink_detect(rtc_glink);
++	if (ret)
++		return ret;
++	if (rtc_glink->mode == QCOM_RTC_GLINK_MODE_ABD)
++		return qcom_rtc_glink_abd_read_time(rtc_glink, time);
++
+ 	ret = qcom_rtc_glink_get_real_time(rtc_glink, time);
+ 	if (!ret)
+ 		return 0;
+@@ -289,6 +465,12 @@ static int qcom_rtc_glink_set_time(struct qcom_rtc_glink *rtc_glink,
+ 	if (!rtc_glink->allow_set_time)
+ 		return -EOPNOTSUPP;
+ 
++	ret = qcom_rtc_glink_detect(rtc_glink);
++	if (ret)
++		return ret;
++	if (rtc_glink->mode == QCOM_RTC_GLINK_MODE_ABD)
++		return qcom_rtc_glink_abd_set_time(rtc_glink, time);
++
+ 	ret = qcom_rtc_glink_set_real_time(rtc_glink, time);
+ 	if (ret)
+ 		dev_warn(rtc_glink->dev, "0x69 failed (%d)\n", ret);
+@@ -308,9 +490,23 @@ static int qcom_rtc_glink_set_time(struct qcom_rtc_glink *rtc_glink,
+ 	return 0;
+ }
+ 
++static int qcom_rtc_glink_alarm_supported(struct qcom_rtc_glink *rtc_glink)
++{
++	int ret = qcom_rtc_glink_detect(rtc_glink);
++
++	if (ret)
++		return ret;
++	/* The bridge's wake timers (0x30210 on) are not supported here. */
++	return rtc_glink->mode == QCOM_RTC_GLINK_MODE_ABD ? -EOPNOTSUPP : 0;
++}
++
+ static int qcom_rtc_glink_set_alarm_en(struct qcom_rtc_glink *rtc_glink,
+ 				       int enabled)
+ {
++	int ret = qcom_rtc_glink_alarm_supported(rtc_glink);
++
++	if (ret)
++		return ret;
+ 	return qcom_rtc_glink_set_property(rtc_glink,
+ 					   QCOM_RTC_GLINK_ALARM_ENABLE,
+ 					   enabled);
+@@ -325,6 +521,10 @@ static int qcom_rtc_glink_set_alarm(struct qcom_rtc_glink *rtc_glink,
+ 	u32 fw_current, fw_alarm;
+ 	int ret;
+ 
++	ret = qcom_rtc_glink_alarm_supported(rtc_glink);
++	if (ret)
++		return ret;
++
+ 	ret = qcom_rtc_glink_get_time(rtc_glink, &now_tm);
+ 	if (ret)
+ 		return ret;
+@@ -369,6 +569,10 @@ static int qcom_rtc_glink_get_alarm(struct qcom_rtc_glink *rtc_glink,
+ 	time64_t now_real, secs_until_alarm, alarm_real;
+ 	int ret;
+ 
++	ret = qcom_rtc_glink_alarm_supported(rtc_glink);
++	if (ret)
++		return ret;
++
+ 	ret = qcom_rtc_glink_get_property(rtc_glink,
+ 					  QCOM_RTC_GLINK_ALARM_TIME,
+ 					  &fw_alarm_time);
+@@ -554,6 +758,47 @@ static void qcom_rtc_glink_callback(const void *data, size_t len, void *priv)
+ 	complete(&rtc_glink->ack);
+ }
+ 
++static void qcom_rtc_glink_abd_callback(const void *data, size_t len,
++					void *priv)
++{
++	struct qcom_rtc_glink *rtc_glink = priv;
++	const struct qcom_abd_msg *msg = data;
++	unsigned long flags;
++	u32 opcode;
++
++	if (len < sizeof(struct pmic_glink_hdr))
++		return;
++
++	opcode = le32_to_cpu(msg->hdr.opcode);
++	/* Notifications for the bridge's other clients (battery, USB-C) */
++	if (le32_to_cpu(msg->hdr.type) != PMIC_GLINK_REQ_RESP ||
++	    (opcode != ABD_GLINK_READ && opcode != ABD_GLINK_WRITE))
++		return;
++
++	spin_lock_irqsave(&rtc_glink->state_lock, flags);
++	if (!rtc_glink->request_pending) {
++		spin_unlock_irqrestore(&rtc_glink->state_lock, flags);
++		return;
++	}
++
++	/* A read reply carries the data; a write reply needs only the address */
++	if (len < (opcode == ABD_GLINK_READ ? sizeof(*msg) :
++		   offsetofend(struct qcom_abd_msg, address)) ||
++	    le32_to_cpu(msg->address) != ABD_TAD_REAL_TIME) {
++		rtc_glink->error = -EIO;
++	} else {
++		if (opcode == ABD_GLINK_READ)
++			memcpy(rtc_glink->resp_data, msg->data,
++			       sizeof(rtc_glink->resp_data));
++		rtc_glink->resp_valid = true;
++		rtc_glink->error = 0;
++	}
++	dev_dbg(rtc_glink->dev, "ABD RX opcode=0x%x len=%zu error=%d\n",
++		opcode, len, rtc_glink->error);
++	spin_unlock_irqrestore(&rtc_glink->state_lock, flags);
++	complete(&rtc_glink->ack);
++}
++
+ static void qcom_rtc_glink_pdr_notify(void *priv, int state)
+ {
+ 	struct qcom_rtc_glink *rtc_glink = priv;
+@@ -643,7 +888,17 @@ static int qcom_rtc_glink_probe(struct auxiliary_device *adev,
+ 		return dev_err_probe(dev, PTR_ERR(rtc_glink->client),
+ 				     "failed to allocate glink client\n");
+ 
++	rtc_glink->abd_client = devm_pmic_glink_client_alloc(dev,
++							     PMIC_GLINK_OWNER_ABD,
++							     qcom_rtc_glink_abd_callback,
++							     qcom_rtc_glink_pdr_notify,
++							     rtc_glink);
++	if (IS_ERR(rtc_glink->abd_client))
++		return dev_err_probe(dev, PTR_ERR(rtc_glink->abd_client),
++				     "failed to allocate ABD glink client\n");
++
+ 	pmic_glink_client_register(rtc_glink->client);
++	pmic_glink_client_register(rtc_glink->abd_client);
+ 
+ 	device_init_wakeup(dev, true);
+ 

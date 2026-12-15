@@ -1,0 +1,17 @@
+#!/bin/sh
+# Read-only: sets the system clock from /dev/$1 once the ADSP answers,
+# unless NTP has already set it. hwclock follows /etc/adjtime (UTC or
+# LOCAL, see timedatectl set-local-rtc). Never writes the RTC.
+dev=${1:-rtc0}
+i=0
+while [ $i -lt 30 ]; do
+    [ "$(timedatectl show -p NTPSynchronized --value 2>/dev/null)" = yes ] && exit 0
+    if hwclock --hctosys --rtc="/dev/$dev" 2>/dev/null; then
+        echo "system clock set from /dev/$dev: $(date)"
+        exit 0
+    fi
+    i=$((i + 1))
+    sleep 1
+done
+echo "no time from /dev/$dev after 30 s" >&2
+exit 1

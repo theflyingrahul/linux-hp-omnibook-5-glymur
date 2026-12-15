@@ -122,7 +122,88 @@ tree. `0005` reads the EC's pending event from register `0x00`, where HP's
 value left a fan notice unacknowledged and the event line firing about nine
 times a second (`docs/audit-2026-10-22.md`).
 
-Base move for `-27` (2026-12-15, built and staged, not booted). qcom-next's
+Base move for `-28` (2026-12-15, built; package sha256 `bbb978a81e59b053a1bac007e942b568bc4e28b1387f44de0bbefe75fd067f6b`). qcom-next's branch moved to `0abb9e44ed4a`, tag
+`qcom-next-7.4-rc5-20261215`, again rebuilt rather than advanced
+(`65efa5be073d` is not an ancestor). Against `-27`'s base it adds 67
+patches and drops 7. Four of the seven are drm/msm a6xx fixes that are
+still there, now carried as accepted patches without the `FROMLIST:` prefix.
+The other three are two CoreSight TNOC platform-bus patches and
+qcom-next's own log-file commit. No mainline tag or
+linux-next tag is newer than `-27`'s check.
+
+**All 54 carried, two reworked** (58 patches in all, with the four added below):
+- `backports/0090`: the new base adds v1 of the Mahua Iris node (FROMLIST,
+  at the end of `mahua.dtsi`, with `status = "okay"` and without deleting
+  Glymur's OPP table). Both copies together define `iris_opp_table`
+  twice, so `0090` now removes v1's node as it adds v4's. The compiled
+  DTBs have one Iris node, disabled except in `-test-av`, as on `-27`.
+- `backports/0094`: the base's FROMLIST "usb: typec: ucsi: Do not override
+  an active alternate mode with USB mode" changed the same call to
+  `typec_set_mode_unless_altmode()`. The mainline fix (`776fae6cb4`) now
+  narrows the condition around that call; the two fixes combine.
+
+**Base changes that reach our DTBs:** only the camera MCLK pin states
+(GPIO 96–100, 2 → 6 mA, from the new "glymur: Add camera MCLK pinctrl").
+Nothing on this board uses them, and the pins stay reserved.
+
+**Added (3), for build errors in the new base's ICE and TEE patches:**
+`upstream/qcom-next/0011`: qcom-next's FROMLIST "soc: qcom: ice: Add TZ agnostic re-direction
+functions" guards the declarations in `include/soc/qcom/ice.h` with
+`#ifdef CONFIG_QCOM_INLINE_CRYPTO_ENGINE`. With the driver built as a module
+(Ubuntu's config: `=m`), the header then supplies inline stubs and `ice.c`
+redefines them. The patch tests the option with `IS_REACHABLE()`
+(`IS_ENABLED()` would make the built-in SCM driver link against the
+module), so with ICE as a module SCM does not register its ICE back-end;
+the TEE back-end still can. arm64's defconfig builds the driver in, which
+hides the bug.
+
+`0012`: qcom-next's FROMLIST "firmware: qcom: Add a TEE bus based ICE
+back-end" registers two drivers with `module_tee_client_driver()` and
+`module_platform_driver()`, two `module_init()`s, which a module cannot
+have. `QCOM_ICE_TEE` has no prompt: it defaults to `m` and is selected
+by the ICE driver, so with ICE or TEE as modules (Ubuntu's config) it is a
+module and does not compile. `0012` registers both drivers from one init. Neither
+patch is signed off or sent; both are worth a reply on the series
+(v2, 2026-11-11). This laptop has no ICE user (NVMe, no UFS or SD card).
+
+`0013`: qcom-next's "BACKPORT: FROMLIST: tee: optee: Register TEE devices
+on the platform bus" calls `tee_platform_device_register()` from the
+OP-TEE driver, but `tee_core.c` does not export it; with TEE and OP-TEE
+as modules, modpost fails. `0013` exports it. Also unsigned and unsent.
+
+Even with all three, `qcom_ice` and `qcom_ice_tee` call each other
+(`qcom_ice_tee_is_available()` one way, `qcom_ice_tz_ops_register()` the
+other), a module dependency cycle that depmod refuses. The series works only
+built in, as arm64's defconfig builds it (`MMC_SDHCI_MSM=y` selects ICE,
+`TEE=y`). From `-28` the build config does the same: `TEE`, `MMC_SDHCI`,
+`MMC_SDHCI_PLTFM` and `MMC_SDHCI_MSM` built in, so ICE and its TEE back-end
+are too. `0011` and `0012` stay, harmless then. `0013` is still needed,
+because OP-TEE remains a module.
+
+**The clock, `glymur-bringup/0007`:** `rtc-qcom-glink` also registers a
+PMIC GLink client for owner `0x800e`, the ADSP's ACPI bridge service. On
+first use it reads the ACPI Time and Alarm Device's buffer (address
+`0x30200`, 16 bytes, opcode `0x101`), as Windows' `_GRT` does through
+`\_SB.ABD`. If that answers, the bridge serves reads, and writes too if
+`allow-set-time` is set (this board's device tree does not set it). If
+not, the driver keeps its RTC-service requests. The protocol was read from
+Qualcomm's Windows PMIC GLink driver (`docs/rtc-2026-12-15.md`), so the
+patch stays in the bring-up layer until a boot confirms it. A udev rule and
+a oneshot service (`boards/hp-omnibook-5-16-bf1xxx/rtc/`) set the system
+clock from it, because the RTC registers after the kernel's `hctosys`.
+
+**Config:** `CONFIG_ARM_SCMI_CPUFREQ=y` and `CONFIG_ARM_SCMI_PERF_DOMAIN=y`,
+as in arm64's defconfig (Ubuntu builds them as modules). See below.
+
+**Device trees:**
+- The daily tree drops the GPU's 1.35 GHz cap: `-27`'s test tree held
+  1.7 GHz under glmark2 with no faults (`docs/runbook-results-27-2026-12-15.md`).
+- The test tree keeps SCMI without `arm,no-completion-irq`, now with
+  `scmi-cpufreq` built in. On `-27` the performance protocol timed out
+  when it loaded as a module 6.5 s after the mailbox.
+
+Base move for `-27` (2026-12-15, built and staged; booted the same day, results in
+`docs/runbook-results-27-2026-12-15.md`). qcom-next's
 branch is at `65efa5be073d`, tag `qcom-next-7.4-rc5-20261209`: Linux 7.4-rc5,
 rebuilt again, so `c6989d230fe6` is not an ancestor. Newer tags exist
 (`qcom-next-7.4-rc5-20261211`, which descends from it, and

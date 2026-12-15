@@ -1,0 +1,51 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Rahul Pon <theflyingrahul@gmail.com>
+Date: Tue, 15 Dec 2026 03:49:57 -0800
+Subject: [PATCH] soc: qcom: ice: use IS_REACHABLE() for the TZ ops stubs
+
+include/soc/qcom/ice.h declares qcom_ice_tz_ops_register() and
+qcom_ice_tz_ops_unregister() under #ifdef CONFIG_QCOM_INLINE_CRYPTO_ENGINE
+and provides inline stubs otherwise. With the ICE driver built as a
+module (CONFIG_QCOM_INLINE_CRYPTO_ENGINE=m, as Ubuntu's arm64 config
+selects it through SCSI_UFS_QCOM=m), only ..._MODULE is defined, so
+ice.c sees the stubs and then defines the real functions:
+
+  drivers/soc/qcom/ice.c:234:5: error: redefinition of 'qcom_ice_tz_ops_register'
+  drivers/soc/qcom/ice.c:246:6: error: redefinition of 'qcom_ice_tz_ops_unregister'
+
+IS_ENABLED() is not enough either: the built-in SCM driver then links
+against the module's symbols and the vmlinux link fails. Use
+IS_REACHABLE(), so ice.c and modular callers get the declarations and
+built-in callers get the stubs when the ICE driver is a module. In that
+configuration SCM does not register its TZ ops; the TEE back-end still
+can.
+
+This fixes qcom-next's FROMLIST "soc: qcom: ice: Add TZ agnostic
+re-direction functions" (v2,
+https://lore.kernel.org/lkml/20261111-ice-migrate-tee-svc-v2-1-29d19f6c92ab@oss.qualcomm.com/),
+in qcom-next-7.4-rc5-20261215.
+---
+ include/soc/qcom/ice.h | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/include/soc/qcom/ice.h b/include/soc/qcom/ice.h
+index cc25e5e37907..575ed3f5fbd3 100644
+--- a/include/soc/qcom/ice.h
++++ b/include/soc/qcom/ice.h
+@@ -74,7 +74,7 @@ struct qcom_ice *devm_of_qcom_ice_get(struct device *dev);
+ int qcom_ice_scale_clk(struct qcom_ice *ice, unsigned long target_freq,
+ 		       bool round_ceil);
+ 
+-#ifdef CONFIG_QCOM_INLINE_CRYPTO_ENGINE
++#if IS_REACHABLE(CONFIG_QCOM_INLINE_CRYPTO_ENGINE)
+ int qcom_ice_tz_ops_register(struct qcom_ice_tz_ops *ops);
+ void qcom_ice_tz_ops_unregister(struct qcom_ice_tz_ops *ops);
+ #else
+@@ -87,6 +87,6 @@ static inline
+ void qcom_ice_tz_ops_unregister(struct qcom_ice_tz_ops *__unused)
+ {
+ }
+-#endif /* CONFIG_QCOM_INLINE_CRYPTO_ENGINE */
++#endif /* IS_REACHABLE(CONFIG_QCOM_INLINE_CRYPTO_ENGINE) */
+ 
+ #endif /* __QCOM_ICE_H__ */

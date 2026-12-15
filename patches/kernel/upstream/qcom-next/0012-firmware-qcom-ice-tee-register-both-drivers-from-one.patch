@@ -1,0 +1,67 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Rahul Pon <theflyingrahul@gmail.com>
+Date: Tue, 15 Dec 2026 03:43:15 -0800
+Subject: [PATCH] firmware: qcom: ice-tee: register both drivers from one
+ module init
+
+qcom_ice_tee.c registers a TEE client driver and a platform driver with
+module_tee_client_driver() and module_platform_driver(). Each expands to
+module_init()/module_exit(), which a module may have only once.
+QCOM_ICE_TEE has no prompt and defaults to m on ARCH_QCOM (TEE is a
+module in most distribution configs), so the file does not compile:
+
+  include/linux/module.h:132:49: error: redefinition of '__inittest'
+  include/linux/module.h:134:13: error: redefinition of 'init_module'
+
+Register both drivers, in the same order, from one init function, and
+unregister them in reverse order on exit.
+
+This fixes qcom-next's FROMLIST "firmware: qcom: Add a TEE bus based ICE
+back-end", in qcom-next-7.4-rc5-20261215.
+---
+ drivers/firmware/qcom/qcom_ice_tee.c | 25 ++++++++++++++++++++++---
+ 1 file changed, 22 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/firmware/qcom/qcom_ice_tee.c b/drivers/firmware/qcom/qcom_ice_tee.c
+index 39f7094439d9..162f05dce600 100644
+--- a/drivers/firmware/qcom/qcom_ice_tee.c
++++ b/drivers/firmware/qcom/qcom_ice_tee.c
+@@ -412,8 +412,6 @@ static struct tee_client_driver qcom_ice_tee_driver = {
+ 	},
+ };
+ 
+-module_tee_client_driver(qcom_ice_tee_driver);
+-
+ static int qcom_ice_plat_probe(struct platform_device *pdev)
+ {
+ 	/* Paired with smp_load_acquire() in qcom_ice_tee_is_available() */
+@@ -437,7 +435,28 @@ static struct platform_driver qcom_ice_plat_driver = {
+ 	},
+ };
+ 
+-module_platform_driver(qcom_ice_plat_driver);
++static int __init qcom_ice_tee_init(void)
++{
++	int ret;
++
++	ret = tee_client_driver_register(&qcom_ice_tee_driver);
++	if (ret)
++		return ret;
++
++	ret = platform_driver_register(&qcom_ice_plat_driver);
++	if (ret)
++		tee_client_driver_unregister(&qcom_ice_tee_driver);
++
++	return ret;
++}
++module_init(qcom_ice_tee_init);
++
++static void __exit qcom_ice_tee_exit(void)
++{
++	platform_driver_unregister(&qcom_ice_plat_driver);
++	tee_client_driver_unregister(&qcom_ice_tee_driver);
++}
++module_exit(qcom_ice_tee_exit);
+ 
+ MODULE_LICENSE("GPL");
+ MODULE_DESCRIPTION("Qualcomm ICE TEE driver");

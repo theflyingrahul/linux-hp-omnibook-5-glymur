@@ -80,14 +80,14 @@
  *   through the default-off glymur-bringup/0006 property.
  *
  * In test from kernel -27 (docs/dt-audit-2026-12-15.md):
- * - the GPU's 1.55 and 1.7 GHz OPPs. The daily device tree caps the GPU at
- *   1.35 GHz, a bring-up choice without HP evidence; Qualcomm's table
- *   allows this chip's speed bin (fuse 357, bin 2) up to 1.7 GHz (1.85 GHz
- *   stays excluded by opp-supported-hw);
- * - SCMI without arm,no-completion-irq: the CPUCP mailbox now reads its
- *   64-bit status with readq() (74f1cf02d9), the likely cause of the
- *   missed completions the property works around;
+ * - SCMI without arm,no-completion-irq;
  * - HP's USB-A PHY values again, which -25 dropped by accident.
+ *
+ * Changed for kernel -28 (docs/runbook-results-27-2026-12-15.md):
+ * - the GPU's 1.55 and 1.7 GHz OPPs passed and moved to the daily tree;
+ * - SCMI without polling timed out on -27, when scmi-cpufreq loaded as a
+ *   module 6.5 s after the mailbox. -28 builds scmi-cpufreq and the SCMI
+ *   performance domain in, as arm64's defconfig does, and tests again.
  */
 /dts-v1/;
 
@@ -330,37 +330,7 @@
 	qcom,usb3-lane-a-overrides = <0x158 0xa0>, <0x178 0x90>;
 };
 
-/* Kernel -27: test without the SCMI polling workaround */
+/* Kernel -27, -28: test without the SCMI polling workaround */
 &{/firmware/scmi} {
 	/delete-property/ arm,no-completion-irq;
-};
-
-/*
- * Kernel -27: the three OPPs the daily device tree deletes, as glymur.dtsi
- * has them; opp-supported-hw leaves 1.85 GHz out for this speed bin.
- */
-&gpu_opp_table {
-	opp-1550000000 {
-		opp-hz = /bits/ 64 <1550000000>;
-		opp-level = <RPMH_REGULATOR_LEVEL_TURBO_L3>;
-		opp-peak-kBps = <18597657>;
-		opp-supported-hw = <0x7>;
-		qcom,opp-acd-level = <0xa8295ffd>;
-	};
-
-	opp-1700000000 {
-		opp-hz = /bits/ 64 <1700000000>;
-		opp-level = <RPMH_REGULATOR_LEVEL_TURBO_L4>;
-		opp-peak-kBps = <18597657>;
-		opp-supported-hw = <0x7>;
-		qcom,opp-acd-level = <0x88295ffd>;
-	};
-
-	opp-1850000000 {
-		opp-hz = /bits/ 64 <1850000000>;
-		opp-level = <RPMH_REGULATOR_LEVEL_TURBO_L5>;
-		opp-peak-kBps = <18597657>;
-		opp-supported-hw = <0x3>;
-		qcom,opp-acd-level = <0x88285ffd>;
-	};
 };

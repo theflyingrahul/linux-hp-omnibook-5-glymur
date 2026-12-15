@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
-Date: Tue, 08 Dec 2026 17:05:28 -0800
+Date: Tue, 8 Dec 2026 17:05:28 -0800
 Subject: [PATCH] arm64: dts: qcom: mahua: add iris video codec node
 
 Add the iris video codec device node for the mahua SoC, overrriding the
@@ -9,13 +9,17 @@ fields clocks, power-domains, resets and opp-table reflecting single core.
 Signed-off-by: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
 Link: https://patch.msgid.link/20261208-mahua_iris_enable-v4-3-5ad2ebd6d2a8@oss.qualcomm.com
 
-[Backport: v4 of the posted series, patch 3/3. The binding and the driver data are in qcom-next as v1 (FROMLIST), and v4 leaves them unchanged. v4's node drops status = "okay" and deletes Glymur's OPP table before redefining it.]
+[Backport: v4 of the posted series, patch 3/3. qcom-next 20261215 carries
+v1's node (FROMLIST, at the end of mahua.dtsi, with status = "okay" and
+without deleting Glymur's OPP table); this patch replaces it with v4's.
+The binding and the driver data are in qcom-next as v1, and v4 leaves
+them unchanged.]
 ---
- arch/arm64/boot/dts/qcom/mahua.dtsi | 77 +++++++++++++++++++++++++++++
- 1 file changed, 77 insertions(+)
+ arch/arm64/boot/dts/qcom/mahua.dtsi | 144 +++++++++++++++-------------
+ 1 file changed, 77 insertions(+), 67 deletions(-)
 
 diff --git a/arch/arm64/boot/dts/qcom/mahua.dtsi b/arch/arm64/boot/dts/qcom/mahua.dtsi
-index c23e960897c7..3e4bcb8a730d 100644
+index 9ce9c64815a9..3e4bcb8a730d 100644
 --- a/arch/arm64/boot/dts/qcom/mahua.dtsi
 +++ b/arch/arm64/boot/dts/qcom/mahua.dtsi
 @@ -166,6 +166,83 @@ &hsc_noc {
@@ -102,3 +106,74 @@ index c23e960897c7..3e4bcb8a730d 100644
  &lpass_ag_noc {
  	compatible = "qcom,mahua-lpass-ag-noc", "qcom,glymur-lpass-ag-noc";
  };
+@@ -455,70 +532,3 @@ &tsens4 {
+ &tsens5 {
+ 	#qcom,sensors = <15>;
+ };
+-
+-&iris {
+-	compatible = "qcom,mahua-iris";
+-	status = "okay";
+-
+-	clocks = <&gcc GCC_VIDEO_AXI0C_CLK>,
+-		 <&videocc VIDEO_CC_MVS0C_CLK>,
+-		 <&videocc VIDEO_CC_MVS0_CLK>,
+-		 <&gcc GCC_VIDEO_AXI0_CLK>,
+-		 <&videocc VIDEO_CC_MVS0C_FREERUN_CLK>,
+-		 <&videocc VIDEO_CC_MVS0_FREERUN_CLK>;
+-	clock-names = "core_iface", "core", "vcodec0_core",
+-		      "vcodec0_iface", "core_freerun",
+-		      "vcodec0_core_freerun";
+-
+-	power-domains = <&videocc VIDEO_CC_MVS0C_GDSC>,
+-			<&videocc VIDEO_CC_MVS0_GDSC>,
+-			<&rpmhpd RPMHPD_MXC>,
+-			<&rpmhpd RPMHPD_MMCX>;
+-	power-domain-names = "venus", "vcodec0", "mxc", "mmcx";
+-
+-	resets = <&gcc GCC_VIDEO_AXI0C_CLK_ARES>,
+-		 <&gcc GCC_VIDEO_AXI0_CLK_ARES>,
+-		 <&videocc VIDEO_CC_MVS0C_FREERUN_CLK_ARES>,
+-		 <&videocc VIDEO_CC_MVS0_FREERUN_CLK_ARES>;
+-	reset-names = "core_bus", "vcodec0_bus", "core", "vcodec0_core";
+-
+-	iris_opp_table: opp-table {
+-		compatible = "operating-points-v2";
+-
+-		opp-240000000 {
+-			opp-hz = /bits/ 64 <240000000 360000000>;
+-			required-opps = <&rpmhpd_opp_svs>,
+-					<&rpmhpd_opp_low_svs>;
+-		};
+-
+-		opp-338000000 {
+-			opp-hz = /bits/ 64 <338000000 507000000>;
+-			required-opps = <&rpmhpd_opp_svs>,
+-					<&rpmhpd_opp_svs>;
+-		};
+-
+-		opp-366000000 {
+-			opp-hz = /bits/ 64 <366000000 549000000>;
+-			required-opps = <&rpmhpd_opp_svs_l1>,
+-					<&rpmhpd_opp_svs_l1>;
+-		};
+-
+-		opp-444000000 {
+-			opp-hz = /bits/ 64 <444000000 666000000>;
+-			required-opps = <&rpmhpd_opp_svs_l1>,
+-					<&rpmhpd_opp_nom>;
+-		};
+-
+-		opp-533333334 {
+-			opp-hz = /bits/ 64 <533333334 800000000>;
+-			required-opps = <&rpmhpd_opp_svs_l1>,
+-					<&rpmhpd_opp_turbo>;
+-		};
+-
+-		opp-655000000 {
+-			opp-hz = /bits/ 64 <655000000 982000000>;
+-			required-opps = <&rpmhpd_opp_nom>,
+-					<&rpmhpd_opp_turbo_l1>;
+-		};
+-	};
+-};
