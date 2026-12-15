@@ -19,6 +19,13 @@
 		#address-cells = <1>;
 		#size-cells = <0>;
 
+		/*
+		 * Linux may set the ADSP's clock, as Windows' _SRT does. The
+		 * clock is shared with Windows, which keeps it in local time:
+		 * Linux follows /etc/adjtime (timedatectl set-local-rtc 1).
+		 */
+		allow-set-time;
+
 		/* Left side, next to the hinge */
 		connector@0 {
 			compatible = "usb-c-connector";

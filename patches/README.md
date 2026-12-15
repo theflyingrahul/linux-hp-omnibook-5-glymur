@@ -122,7 +122,7 @@ tree. `0005` reads the EC's pending event from register `0x00`, where HP's
 value left a fan notice unacknowledged and the event line firing about nine
 times a second (`docs/audit-2026-10-22.md`).
 
-Base move for `-28` (2026-12-15, built; package sha256 `bbb978a81e59b053a1bac007e942b568bc4e28b1387f44de0bbefe75fd067f6b`). qcom-next's branch moved to `0abb9e44ed4a`, tag
+Base move for `-28` (2026-12-15, built; package sha256 `480695b1faeb5d63c7aad1fd8020896a80f395ecf4f810bb009ba96ede0fc120`). qcom-next's branch moved to `0abb9e44ed4a`, tag
 `qcom-next-7.4-rc5-20261215`, again rebuilt rather than advanced
 (`65efa5be073d` is not an ancestor). Against `-27`'s base it adds 67
 patches and drops 7. Four of the seven are drm/msm a6xx fixes that are

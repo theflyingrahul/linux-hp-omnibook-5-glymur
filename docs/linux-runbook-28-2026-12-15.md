@@ -14,7 +14,7 @@ clock now reads the time the way Windows does (`docs/rtc-2026-12-15.md`).
 | `scmi-cpufreq` and the SCMI performance domain built in, as in arm64's defconfig | CPU frequency scaling without the polling workaround | B1 |
 | Test tree: SCMI still without `arm,no-completion-irq` | dropping the workaround | B1 |
 | `check-dt-audit.sh`: the USB-C controllers may now idle during its USB-C step | the shared rails | A2 |
-| The clock: `rtc-qcom-glink` asks the ADSP's ACPI bridge for the time, as Windows' `_GRT` does (`glymur-bringup/0007`), and a boot service sets the system clock from it | the right time from power-on | A0 |
+| The clock: `rtc-qcom-glink` asks the ADSP's ACPI bridge for the time, as Windows' `_GRT` does (`glymur-bringup/0007`), and a boot service sets the system clock from it. Linux may also set it (`allow-set-time`), as Windows' `_SRT` does | the right time from power-on, kept in step | A0 |
 | ICE and the TEE built in, as in arm64's defconfig (the new base's ICE code does not build as modules) | building at all; nothing here uses ICE | A1 |
 
 The daily entry has still never run on 7.4-rc5, so it comes first.
@@ -34,13 +34,10 @@ SSD"** (the daily device tree).
 
 It also installs the clock service (a udev rule,
 `glymur-rtc-hctosys@.service` and `/usr/local/sbin/glymur-rtc-hctosys`).
-Windows keeps the hardware clock in local time, so tell Linux the same,
-once, before rebooting:
-
-    timedatectl set-local-rtc 1
-
-(`timedatectl` warns that local time in the RTC is not recommended. That
-warning is about the system writing the RTC, which this setup never does.)
+Windows keeps the hardware clock in local time, so the installer runs
+`timedatectl set-local-rtc 1` and prints `RTC time is read and written as:
+local`. Check that line before rebooting: from `-28` Linux also sets this
+clock, and with `UTC` it would move Windows' time by 5.5 hours.
 
 **If the screen stays dark** or nothing responds after 2 minutes, hold the
 power button and boot "Ubuntu on SSD: previous kernel" (`-27`). Then save
@@ -67,6 +64,17 @@ power button and boot "Ubuntu on SSD: previous kernel" (`-27`). Then save
 
    If the log says `no ACPI bridge time (...)`, note the number in the
    brackets; the clock is then as wrong as before.
+
+   **Setting the clock** (from `-28` the device tree has `allow-set-time`):
+   once `timedatectl` shows `System clock synchronized: yes`, run
+
+       sudo hwclock --systohc && sudo hwclock --show; date
+
+   Both lines should show the same local time, with no error. From then
+   on the kernel also keeps the RTC in step every 11 minutes while NTP is
+   synchronised, in local time because of `set-local-rtc 1`. At the next
+   Windows boot, check that Windows' clock is right before it reaches a
+   time server (for example with Wi-Fi off).
 1. **The basics:**
     - the newest boot report reads `7.4.0-rc5-glymur-28`:
 

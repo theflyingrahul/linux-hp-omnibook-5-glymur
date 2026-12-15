@@ -126,7 +126,12 @@ if [ -d "$K/rtc" ]; then
     sudo install -m 0755 "$K/rtc/glymur-rtc-hctosys" /usr/local/sbin/
     sudo systemctl daemon-reload
     sudo udevadm control --reload
-    echo "RTC time is read as: $(grep -qx LOCAL /etc/adjtime 2>/dev/null && echo local || echo UTC) (timedatectl set-local-rtc 1 for Windows' local time)"
+    # Windows keeps this clock in local time (RealTimeIsUniversal unset), and
+    # from -28 Linux may set it too: read and write it as local time.
+    if ! grep -qx LOCAL /etc/adjtime 2>/dev/null; then
+        sudo timedatectl set-local-rtc 1 2>/dev/null || true
+    fi
+    echo "RTC time is read and written as: $(grep -qx LOCAL /etc/adjtime 2>/dev/null && echo local || echo UTC)"
 fi
 
 # GNOME shows the backlight level itself; the timeout (hold F5) needs this

@@ -9,8 +9,8 @@ set -u
 # keeps local time unless RealTimeIsUniversal is set; this laptop's Windows
 # has it unset, India Standard Time), logs the raw words the service
 # returns, and fires one alarm 20 s ahead without suspending. Writes
-# nothing to the RTC: the driver refuses to set the time without
-# allow-set-time, which the device tree does not set.
+# nothing to the RTC itself (from -28 the device tree allows setting the
+# time; the runbook's A0 tests that).
 
 [ "$(id -u)" -eq 0 ] || { echo 'run with sudo' >&2; exit 1; }
 OUT="/var/log/glymur/rtc-test-$(date +%Y%m%dT%H%M%S).txt"
