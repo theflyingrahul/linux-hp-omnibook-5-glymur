@@ -20,7 +20,9 @@ carries the pre-NTP name `boot-20261002T230655-f32c3291.txt`.
 | B4 headset | not run (audio) |
 | B5 suspend | not run: the laptop was on battery, and the step wants the charger in |
 | C A/V tree | not run |
-| A3–A6 on the daily tree | not run yet |
+| A3 EC events (on the test tree) | pass: no failed event read or clear. The owner pressed F5 (also held), F6, F9, brightness and Left Shift+Fn |
+| A4 power key (on the test tree) | the key reaches Linux (`Power key pressed short`) and GNOME opened its power dialog; one press logged for two made (below) |
+| A5 USB-C, A6 charging | not run: no USB device or charger at hand |
 
 ## B1. GPU at 1.7 GHz
 
@@ -34,12 +36,20 @@ carries the pre-NTP name `boot-20261002T230655-f32c3291.txt`.
 - `check-dt-audit.sh`'s off-screen glmark2 run scored 13442 and also peaked
   at 1700000000. Off-screen and windowed scores are not comparable.
 - No `adreno|gmu|hang|fault|recover` lines after either run.
-- Not checked yet, and up to the owner: the picture during glmark2, and the
-  keyboard deck's temperature against the daily entry. The EC's
-  thermistors read 42/44/43/33 °C after the run, with the fan at 2566 rpm.
+- The owner watched a second windowed run (`mesa-test-20261215T152334.txt`):
+  glmark2 **15121**, 1.7 GHz in 98 of 100 samples, `vkcube` 1000 frames,
+  no GPU lines in the kernel log. The owner's verdict on the picture and
+  the deck is still to be recorded. About
+  two minutes later the EC's thermistors read 42/44/40/33 °C with the fan
+  stopped (0 rpm); after the audit's off-screen run they had read
+  42/44/43/33 °C at 2566 rpm.
+- As glmark2 started, the speaker bus logged two WSA884x `Parity error
+  detected` lines, and 42 s later a `SWR bus clsh detected`
+  (`journal-kernel-soundwire-glmark2.txt`). Both were seen on `-26` too; no
+  sound was playing.
 
-If the owner sees no corruption, the 1.35 GHz cap can leave the daily tree
-and the upstream form.
+If the owner saw no corruption and the deck was no hotter than usual, the
+1.35 GHz cap can leave the daily tree and the upstream form.
 
 ## B2. SCMI without `arm,no-completion-irq`
 
@@ -87,6 +97,21 @@ The stick's four mounted partitions were unmounted with `udisksctl` first,
 because the test stops on mounted partitions and was run without a
 terminal.
 
+## A3 and A4 on the test tree
+
+The test tree includes the daily tree, so the EC and PMK8850 nodes are the
+same as on the daily entry.
+
+- **A3:** after F5 (pressed, then held 3 s), F6, F9, F3/F4 and Left
+  Shift+Fn, each a few times quickly, `cannot (read|clear) EC event`
+  printed nothing.
+- **A4:** the owner pressed the power key once briefly, then held it 1–2 s.
+  logind logged one press, at 15:26:28 (`Power key pressed short.`), and
+  gnome-shell opened its end-session dialog at the same second
+  (`journal-power-key.txt`). The PMK8850 key reaches Linux as
+  `pmic_pwrkey`. Only one of the two presses was logged; which one is
+  open.
+
 ## A1 and A2 on the test tree
 
 - `UBSAN|Unbalanced|Oops|BUG:|WARNING:`: nothing.
@@ -117,7 +142,7 @@ GPU step. It now takes the first of `glmark2`, `glmark2-es2-wayland` and
 
 - On the daily entry ("Ubuntu on SSD"): A1 (with the speakers and
   microphones, when sound is allowed), A2 (expect 1350000000 and
-  `arm,no-completion-irq: set`), A3 EC events, A4 power key, A5 USB on
-  both USB-C ports (the Dell receiver straight into each port) and the
-  USB-A stress with Linux's values, and A6 charging.
+  `arm,no-completion-irq: set`) and the USB-A stress with Linux's values.
+- With the accessories: A5 on both USB-C ports (the Dell receiver straight
+  into each port) and A6 charging.
 - B4 headset, B5 suspend with the charger in, and section C.
