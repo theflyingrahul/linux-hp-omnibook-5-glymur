@@ -1,6 +1,6 @@
 # Project Status
 
-## Current state (2026-11-22)
+## Current state (2026-12-15)
 
 Ubuntu 26.10 on the internal SSD (upgraded from 26.04 on 2026-10-21), booted
 from the USB stick's GRUB with the daily device tree
@@ -10,7 +10,7 @@ on Linux 7.4 (results in `docs/runbook-results-26-2026-11-22.md`). Kernel `-25` 
 moves the base to Qualcomm's qcom-next on Linux 7.4-rc3 (`c6989d230fe6`), with
 `patches/kernel/` rebased; it supersedes `-24`, which was never booted. From
 `-25` the daily tree also carries the PMK8850 (power key) and the USB-C
-repeaters' supplies. `-26` adds two test-tree changes (the headset codec node for 7.4, an `i2c5` scan). Tests: `docs/linux-runbook-26-2026-11-21.md`.
+repeaters' supplies. `-26` adds two test-tree changes (the headset codec node for 7.4, an `i2c5` scan). Tests: `docs/linux-runbook-26-2026-11-21.md`. Kernel `-27` (`7.4.0-rc5-glymur-27`, 2026-12-15, staged, not booted) moves the base to qcom-next on 7.4-rc5 (`65efa5be073d`) with 20 accepted fixes added (`docs/upstream-check-2026-12-15.md`). From `-25` on, the device trees inherit Linux-controlled RPMh rails from the common Glymur grid; none of those kernels has booted yet (`docs/regulators-cob-2026-12-15.md`). The device tree was audited against HP's firmware the same day (`docs/dt-audit-2026-12-15.md`); tests: `docs/linux-runbook-27-2026-12-15.md`.
 Evidence for each line is in the linked notes; the sections after this one
 are the history. Open work is tracked as GitHub issues: issue #28 maps
 every device Windows enumerates to its Linux state and its issue.

@@ -145,6 +145,18 @@ redact() {
         journalctl -k -b --no-pager | grep -iE 'bluetooth|hci_uart|qca' | head -30
         section 'device tree: power domains (genpd)'
         head -n 120 /sys/kernel/debug/pm_genpd/pm_genpd_summary 2>&1
+        # From -27: the RPMh rails Linux now controls (glymur-cob.dtsi),
+        # the GPU's clock range and SCMI (docs/dt-audit-2026-12-15.md).
+        section 'device tree: RPMh rails'
+        grep -E '^ *(regulator|vreg_)' /sys/kernel/debug/regulator/regulator_summary 2>&1 | head -40
+        section 'device tree: GPU clock and SCMI'
+        for d in /sys/class/devfreq/*.gpu; do
+            [ -d "$d" ] && printf '%s cur=%s max=%s available=%s\n' "$(basename "$d")" \
+                "$(cat "$d/cur_freq" 2>/dev/null)" "$(cat "$d/max_freq" 2>/dev/null)" \
+                "$(cat "$d/available_frequencies" 2>/dev/null)"
+        done
+        printf 'scmi arm,no-completion-irq: %s\n' "$( [ -e /proc/device-tree/firmware/scmi/arm,no-completion-irq ] && echo set || echo absent)"
+        journalctl -k -b --no-pager | grep -iE 'arm-scmi|scmi_protocol|timed out' | head -20
         section 'device tree: QUP serial-engine clocks (DFS level in use)'
         for c in /sys/kernel/debug/clk/gcc_qupv3_wrap*_s*_clk; do
             [ -r "$c/clk_enable_count" ] || continue

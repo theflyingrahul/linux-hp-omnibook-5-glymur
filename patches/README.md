@@ -19,8 +19,9 @@ Wi-Fi board data, firmware) are not kernel code. They live in
 
 ## Boot series (built by `scripts/linux/build-qcom-next-glymur.sh`)
 
-Apply to qcom-next `c6989d230fe6` (tag `qcom-next-7.4-rc3-20261120`, 7.4-rc3,
-from kernel `-25`; it was `17bbb4b37bbc` (`qcom-next-7.3-20261031`) for
+Apply to qcom-next `65efa5be073d` (tag `qcom-next-7.4-rc5-20261209`, 7.4-rc5,
+from kernel `-27`; it was `c6989d230fe6` (`qcom-next-7.4-rc3-20261120`) for
+`-25` and `-26`, `17bbb4b37bbc` (`qcom-next-7.3-20261031`) for
 `-19` to `-24`, `c7896917e523` (`qcom-next-7.3-rc6-20261023`) for
 `-18`, `1a0586064ee1` (`qcom-next-7.3-rc4-20261014`) for `-13`
 to `-17`, `6b4daa845239` for
@@ -28,8 +29,8 @@ to `-17`, `6b4daa845239` for
 in order:
 `upstream/qcom-next-acpi/0001–0003`, `upstream/qcom-next/0001` and
 `0003–0006`, `0009` and `0010`, `glymur-bringup/0001–0006`, then `backports/`
-(`0001`, `0023–0025`, `0056`, `0065`, `0072–0082`, `0084`, `0086`,
-`0088–0091`) (`scripts/linux/prepare-qcom-next-glymur.sh`). Kernel `-4` carried
+(`0001`, `0023–0025`, `0072–0079`, `0081`, `0082`, `0084`, `0086`,
+`0088`, `0090`, `0092–0111`) (`scripts/linux/prepare-qcom-next-glymur.sh`). Kernel `-4` carried
 backports 0001–0002; `-5` carries all twelve; `-6` adds
 `upstream/qcom-next/0001`; `-7` adds `upstream/qcom-next/0002`; `-8` moves
 to the new base and adds `upstream/qcom-next/0003`; `-9` adds `0004`–`0005`
@@ -120,6 +121,129 @@ tree. `0005` reads the EC's pending event from register `0x00`, where HP's
 `IC10.INTR` reads it (field `CMD5`, no offset), instead of `0x05`; the old
 value left a fan notice unacknowledged and the event line firing about nine
 times a second (`docs/audit-2026-10-22.md`).
+
+Base move for `-27` (2026-12-15, built and staged, not booted). qcom-next's
+branch is at `65efa5be073d`, tag `qcom-next-7.4-rc5-20261209`: Linux 7.4-rc5,
+rebuilt again, so `c6989d230fe6` is not an ancestor. Newer tags exist
+(`qcom-next-7.4-rc5-20261211`, which descends from it, and
+`qcom-next-7.4-rc4-20261213` on `qcom-next-staging`), but the branch has not
+moved to them. Also checked: mainline `v7.4-rc7`, linux-next
+`next-20261214`, the laptops tree (`topic/glymur-laptops` is deleted;
+`qcom-laptops` was force-pushed to a new head, not fetched in full), and
+Patchwork (linux-arm-msm, linux-phy, linux-usb, linux-sound,
+platform-driver-x86) since 2026-11-20.
+
+**In the new base, dropped (5):** `backports/0056` (SoundWire interrupt
+before clock gating) and `0065` (UCSI connector before notifications), both
+now in 7.4-rc5; `0080` (M31 SE0 recovery), `0089` and `0091` (the Mahua
+Iris binding and driver data), now in qcom-next as FROMLIST.
+
+**Carried (34):** all apply unchanged except `backports/0084` (the Glymur
+xHCI reset on resume). Its probe hunk now sits after qcom-next's new
+`dwc3_qcom_mux_register()` call; the change itself is the same.
+`backports/0086` still reverts the GENI I2C early-resume FROMLIST, which is
+still in the base. `backports/0081` is now in mainline (`60521e4ff9`,
+v7.4-rc7) with identical code; it stays until the base has it.
+`backports/0090` is replaced by v4 of Deepa Guthyappa Madivalara's Mahua
+Iris node (posted 2026-12-08). Its driver data matches qcom-next's v1 copy
+line for line. The node no longer sets `status = "okay"` (the board
+`.dtsi` already turns it off, and only `-test-av` turns it on) and deletes
+Glymur's OPP table before redefining it.
+
+**Added (10), all accepted upstream (first pass):**
+- from mainline v7.4-rc7: `0092` GENI I2C clears `dma_buf` after
+  releasing it (`fbfde1cf74`); `0093` AudioReach shared-memory media format
+  payload size (`394e1d6c5e`); `0094` UCSI leaves the mux to the alt-mode
+  driver for alt-mode partners (`776fae6cb4`); `0095` drm/msm checks
+  `drm_sched_entity_init()` (`91de241e22`); `0096` Glymur CDSP FastRPC
+  context-bank `reg` values (`59cfafdd42`);
+- from linux-next `next-20261214`: `0097` uefisecapp
+  `GetNextVariableName` overflow (`d3d7131e06`); `0098` and `0099`
+  battery-manager negative temperatures and ack on payload errors
+  (`1deea85dbb`, `cfbb37e603`); `0100` Glymur dispcc keeps the MDP and AHB
+  clock sources from being parked, which kept the EFI framebuffer
+  alive on the EliteBook X G2q (`5d382732bd`); `0101` Iris runtime-PM
+  reference on a failed resume (`bb4e2b75d5`).
+
+**Added later the same day (10 more), accepted in linux-next
+`next-20261214` and applying unchanged:** `0102` SoundWire port-config
+overflow (`d9ea256ee8`); `0103` SoundWire `bus_lock` on slave lookup
+(`1cba791c9a`); `0104` and `0105` SDCA control-range types and FDL runtime
+PM (`584b499bfa`, `1a21ae098d`); `0106` APR flushes its RX workqueue on
+removal (`d585740aaf`); `0107` GENI serial `UPSTAT_AUTOCTS` for hardware
+flow control, which Bluetooth on `uart14` uses (`a3f7d42467`); `0108`
+`hci_qca` cancels memdump work on close (`691e6bfc2e`); `0109` SMP2P resets
+its last values only after a remote restart (`954c2b1bbd`); `0110` AOSS
+cooling-device use-after-free (`94281d663d`); `0111` PDR stops on an empty
+domain page (`8ea745991f`). Nine more accepted fixes do not apply. Seven
+of them hit qcom-next's PENDING audio and SoundWire rework: SoundWire stream
+cleanup and `m_rt_count`, SDCA DAI channels, the APR GPR callback order,
+two q6apm-dai playback fixes and the AudioReach PCM payload size. The other
+two are the `hci_qca` sleep-state reset and `cmd-db` bounds. Each would
+need a hand port, and qcom-next replaces that code when it moves to the
+accepted form.
+
+**The headset stays on qcom-next's SoundWire stack.** Linux-next accepted
+Srinivas Kandagatla's multi-master binding and driver (`7cbbfda565`,
+`55207a5b69`, `b6d625cb2a`) and the Glymur LPASS nodes (`3625c55003`).
+qcom-next instead carries Qualcomm's PENDING "multi-lane, multi-port and
+SDCA enablement" (`41b09d798c94`) and, in `wcd9378-sdca.c`, PENDING jack
+detection (MBHC arming and a `set_jack` path) that mainline and linux-next
+leave off. Moving to the accepted form now would mean replacing
+`drivers/soundwire/qcom.c` and `stream.c` (about 600 lines of difference
+from mainline), and it would drop the jack detection the headset still
+lacks. The speakers use the same driver. The test tree keeps qcom-next's
+`qcom,secondary-lanes` form until qcom-next moves.
+
+**Rails:** from `-25` on, `mahua.dtsi` includes `glymur-cob.dtsi`, which
+makes 20 RPMh rails Linux-controlled. `-27`'s daily tree sets LDO2_F to
+HP's 0.936 V instead of the common 0.944 V
+(`docs/regulators-cob-2026-12-15.md`).
+
+**Device tree audit (same day, `docs/dt-audit-2026-12-15.md`).** Every pin,
+address, interrupt and rail was checked against HP's live DSDT (identical
+to the September dump) and PEP tables. Changes in all trees:
+- every rail with more than one HP user stays on (LDO1_C, LDO1_F,
+  LDO2_F_E0, LDO2_F_E1, LDO3_F, LDO4_C, LDO4_F, LDO4_H). The common grid
+  let Linux switch them off under the display, NVMe and USB-A, which HP's
+  tables say need them;
+- the touchscreen bus at HP's 4 mA;
+- the panel as `samsung,atna60kj02` (with the `atna33xc20` fallback).
+
+The test tree restores the GPU's 1.55/1.7 GHz OPPs and drops
+`arm,no-completion-irq`; neither cap nor property has HP evidence. The
+rebuilt package's sha256 is `39715d34…`. Tests:
+`docs/linux-runbook-27-2026-12-15.md`.
+
+Not taken: the battery manager's `qcom_battmgr_enable_worker()` locking fix
+(`82d5c85ec2`; the base has no such worker) and the Iris PAS ID fix
+(`0c2909489d`; the base already passes `IRIS_PAS_ID`). The Iris OPP release
+fix (`e405aaeb03`) also stays out: it depends on Iris resource code the
+base lacks.
+
+New in the base and worth watching on the next boot:
+- the CLX request through the secure world for A6xx/A8xx (`16fb97d6dfe8`
+  FROMLIST and `1c3ce33b3d34`), with a fallback when the SCM call is
+  missing (`f88b4f052386`). On 2026-10-23 the CLX change was left out
+  because it wedged the GMU on other Glymur laptops;
+- PCIe PHY recalibration on temperature drift (`17d52e7a9912`), with
+  Mahua's recalibration thermal zones dropped (`988ee39283b5`, PENDING);
+- `mode-switch` on the Glymur USB controllers (`225691d6d837`), TBT/USB4
+  negotiation disabled in `pmic_glink_altmode` (`5a071873752d`), and dwc3-qcom
+  using the UTMI clock as the PIPE clock in DisplayPort-only modes
+  (`e2ff0926364c`, `d063dbde0ff8`);
+- a dwc3-qcom `no_wakeup` port flag for unpopulated ports (`badbadc2be98`,
+  WORKAROUND);
+- `qcom_battmgr` no longer fakes battery presence on Glymur (`32b50e1d34a9`,
+  FROMLIST); this laptop has a battery.
+
+A fresh `prepare` reproduces the rebased tree (54 patches). The series
+builds on the cross-build host as `7.4.0-rc5-glymur-27` with no new
+warnings in the drivers we patch. The package sha256 is `af517624…`, and
+`39715d34…` after the audit below; the latter is the one staged on the USB
+stick. The config check passed, and all four board DTBs pass the GPIO
+allow-list. With the `0090` v4 node the board DTBs compile byte-for-byte
+the same as with v1.
 
 Kernel `-26` (2026-11-21, `docs/linux-runbook-26-2026-11-21.md`, package sha256
 `568bc434…`): the `-25`

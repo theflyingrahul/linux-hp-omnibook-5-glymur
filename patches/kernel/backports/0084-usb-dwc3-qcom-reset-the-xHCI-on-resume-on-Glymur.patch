@@ -38,7 +38,7 @@ Link: https://github.com/EmbeddedAndroid/linux/commit/12b940c257d0f94bf656240c95
  5 files changed, 22 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
-index cf48748cb233..0f3c7c6c2455 100644
+index c1f377e6cdea..5f30e5ca4e69 100644
 --- a/drivers/usb/dwc3/core.c
 +++ b/drivers/usb/dwc3/core.c
 @@ -1697,6 +1697,9 @@ static void dwc3_get_software_properties(struct dwc3 *dwc,
@@ -52,10 +52,10 @@ index cf48748cb233..0f3c7c6c2455 100644
  
  	if (properties->gsbuscfg0_reqinfo !=
 diff --git a/drivers/usb/dwc3/core.h b/drivers/usb/dwc3/core.h
-index 1c8d441ea9f8..ae8b6548615e 100644
+index 584df62c3e0c..10a91490a33d 100644
 --- a/drivers/usb/dwc3/core.h
 +++ b/drivers/usb/dwc3/core.h
-@@ -1403,6 +1403,7 @@ struct dwc3 {
+@@ -1404,6 +1404,7 @@ struct dwc3 {
  	unsigned		usb2_lpm_disable:1;
  	unsigned		usb2_gadget_lpm_disable:1;
  	unsigned		needs_full_reinit:1;
@@ -64,18 +64,18 @@ index 1c8d441ea9f8..ae8b6548615e 100644
  	unsigned		disable_scramble_quirk:1;
  	unsigned		u2exit_lfps_quirk:1;
 diff --git a/drivers/usb/dwc3/dwc3-qcom.c b/drivers/usb/dwc3/dwc3-qcom.c
-index 170f6e4fc242..e484494150f4 100644
+index 77ef7a4a1d94..d627290e87ab 100644
 --- a/drivers/usb/dwc3/dwc3-qcom.c
 +++ b/drivers/usb/dwc3/dwc3-qcom.c
-@@ -671,6 +671,7 @@ static int dwc3_qcom_probe(struct platform_device *pdev)
- 	bool			ignore_pipe_clk;
+@@ -830,6 +830,7 @@ static int dwc3_qcom_probe(struct platform_device *pdev)
+ 	int			ret;
  	bool			wakeup_source;
  	struct phy		*phy;
 +	bool			glymur;
  
  	qcom = devm_kzalloc_obj(&pdev->dev, *qcom);
  	if (!qcom)
-@@ -775,6 +776,13 @@ static int dwc3_qcom_probe(struct platform_device *pdev)
+@@ -938,6 +939,13 @@ static int dwc3_qcom_probe(struct platform_device *pdev)
  	probe_data.ignore_clocks_and_resets = true;
  	probe_data.properties = DWC3_DEFAULT_PROPERTIES;
  	probe_data.properties.skip_phy_init = true;
@@ -89,9 +89,9 @@ index 170f6e4fc242..e484494150f4 100644
  	ret = dwc3_core_probe(&probe_data);
  	if (ret)  {
  		ret = dev_err_probe(dev, ret, "failed to register DWC3 Core\n");
-@@ -785,7 +793,9 @@ static int dwc3_qcom_probe(struct platform_device *pdev)
+@@ -952,7 +960,9 @@ static int dwc3_qcom_probe(struct platform_device *pdev)
  	if (ret)
- 		goto remove_core;
+ 		goto interconnect_exit;
  
 -	wakeup_source = of_property_read_bool(dev->of_node, "wakeup-source");
 +	/* A controller that loses power in s2idle cannot wake the system. */
@@ -120,7 +120,7 @@ index 72c5593e657a..0c38d8d03fa3 100644
  
  #define DWC3_DEFAULT_PROPERTIES ((struct dwc3_properties){		\
 diff --git a/drivers/usb/dwc3/host.c b/drivers/usb/dwc3/host.c
-index 3fb8be8be590..512cc187c420 100644
+index a3f138806e28..a27e2c2b3a18 100644
 --- a/drivers/usb/dwc3/host.c
 +++ b/drivers/usb/dwc3/host.c
 @@ -130,7 +130,7 @@ static int dwc3_host_get_irq(struct dwc3 *dwc)

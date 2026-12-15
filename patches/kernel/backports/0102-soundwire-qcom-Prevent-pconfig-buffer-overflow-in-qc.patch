@@ -1,0 +1,56 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Lee Jones <lee@kernel.org>
+Date: Mon, 23 Nov 2026 07:54:27 +0000
+Subject: [PATCH] soundwire: qcom: Prevent pconfig buffer overflow in
+ qcom_swrm_stream_alloc_ports()
+
+qcom_swrm_stream_alloc_ports() allocates the pconfig array with
+ctrl->nports elements, but only checks that the assigned port number pn
+is below maxport.  When multiple slave ports map to the same master port
+via m_port_map or the stream requests more slave ports than
+ctrl->nports, nports increments past ctrl->nports and writes out of
+bounds of pconfig.
+
+Verify that nports is less than maxport before writing to
+pconfig[nports], and clear only the port_mask bits newly allocated
+during the loop before returning -EBUSY.
+
+Closes: https://sashiko.dev/#/bug/linux-543ea0c0-a6e5-4b03-a041-ea0a760802c1
+Signed-off-by: Lee Jones <lee@kernel.org>
+Link: https://patch.msgid.link/20261123075522.405347-7-lee@kernel.org
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
+
+[Backport: linux-next commit d9ea256ee8 (next-20261214), unchanged.]
+---
+ drivers/soundwire/qcom.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
+index 258f7f9e54..65add9a74f 100644
+--- a/drivers/soundwire/qcom.c
++++ b/drivers/soundwire/qcom.c
+@@ -1419,7 +1419,7 @@ static int qcom_swrm_stream_alloc_ports(struct qcom_swrm_ctrl *ctrl,
+ 	struct sdw_slave_runtime *s_rt;
+ 	struct sdw_port_runtime *p_rt;
+ 	struct sdw_slave *slave;
+-	unsigned long *port_mask;
++	unsigned long *port_mask, allocated = 0;
+ 	int maxport, pn, nports = 0;
+ 	unsigned int m_port;
+ 	struct sdw_port_config *pconfig __free(kfree) = kzalloc_objs(*pconfig,
+@@ -1463,11 +1463,13 @@ static int qcom_swrm_stream_alloc_ports(struct qcom_swrm_ctrl *ctrl,
+ 				else
+ 					pn = find_first_zero_bit(port_mask, maxport);
+ 
+-				if (pn >= maxport) {
++				if (pn >= maxport || nports >= maxport) {
+ 					dev_err(ctrl->dev, "All ports busy\n");
++					*port_mask &= ~allocated;
+ 					return -EBUSY;
+ 				}
+-				set_bit(pn, port_mask);
++				if (!test_and_set_bit(pn, port_mask))
++					__set_bit(pn, &allocated);
+ 				pconfig[nports].num = pn;
+ 				pconfig[nports].ch_mask = p_rt->ch_mask;
+ 				nports++;

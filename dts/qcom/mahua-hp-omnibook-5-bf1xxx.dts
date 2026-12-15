@@ -385,7 +385,7 @@
 
 	aux-bus {
 		panel {
-			compatible = "samsung,atna33xc20";
+			compatible = "samsung,atna60kj02", "samsung,atna33xc20";
 			enable-gpios = <&tlmm 18 GPIO_ACTIVE_HIGH>;
 			power-supply = <&vreg_edp>;
 
@@ -410,6 +410,11 @@
 
 &mdss_dp3_phy {
 	status = "okay";
+};
+
+/* HP drives the touchscreen bus at 4 mA (PEP, \_SB.I2C9) */
+&qup_i2c8_data_clk {
+	drive-strength = <4>;
 };
 
 &remoteproc_adsp {
@@ -602,4 +607,47 @@
 
 &usb_hs_phy {
 	status = "okay";
+};
+
+/*
+ * PMIC rails. glymur-cob.dtsi (through mahua.dtsi) declares them and gives
+ * each only the consumers Linux describes, so a rail goes off when those
+ * idle. HP's ACPI power tables vote these for devices whose nodes do not
+ * claim them: the display (LDO1_C, LDO4_C, LDO2_F_E0, LDO3_F), NVMe
+ * (LDO3_F) and the USB-A port, whose repeater is not described (LDO7_B).
+ * They stay on while the laptop runs, as HP's firmware keeps them, and
+ * LDO2_F runs at the 0.936 V HP votes, not the common grid's 0.944 V.
+ */
+&vreg_l1c1 {
+	regulator-always-on;
+};
+
+&vreg_l1f1 {
+	regulator-always-on;
+};
+
+&vreg_l2f0 {
+	regulator-min-microvolt = <936000>;
+	regulator-max-microvolt = <936000>;
+	regulator-always-on;
+};
+
+&vreg_l2f1 {
+	regulator-always-on;
+};
+
+&vreg_l3f0 {
+	regulator-always-on;
+};
+
+&vreg_l4c1 {
+	regulator-always-on;
+};
+
+&vreg_l4f1 {
+	regulator-always-on;
+};
+
+&vreg_l4h0 {
+	regulator-always-on;
 };
