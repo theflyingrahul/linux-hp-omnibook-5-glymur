@@ -60,8 +60,22 @@ chrony synchronised:
 
 By `docs/rtc-2026-11-21.md`'s decision table that is "neither": the ADSP
 keeps the offset where Linux cannot read it, so the next step is the ABD
-time request (offset `0x30200`). The offset itself is recorded here so a
-later boot (or one after Windows) can show whether it changes.
+time request (offset `0x30200`).
+
+**The counter is a stable time base.** Read again on the second A/V boot,
+1.5 hours and three reboots later (one of them a forced power-off after the
+suspend freeze), it gave the same offset: 1786159739 s on whole-second
+reads, and 1786159738.675 s at a counter tick against chrony-synchronised
+time (12:12 IST). The script's 1786159741 used an HTTP `Date` header as its
+reference and is 2 s off. So the counter keeps counting through reboots
+and power-offs, and wall time = counter + a constant that Linux can learn
+from NTP once. That allows a clock without the ABD request and without
+writing to the PMIC: a boot service that sets the system time from `rtc1`
+plus a stored offset when the time is unsynchronised, and refreshes the
+offset whenever NTP is synchronised. Still to measure: the counter's drift
+(another tick sample a day or more later), and whether a Windows boot,
+which sets its own clock, leaves the counter alone (the same offset after
+Windows). Samples: `.work/k26-2026-11-22/rtc1-offset-samples.txt`.
 
 ## A3. EC events
 
