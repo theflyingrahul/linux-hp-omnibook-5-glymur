@@ -23,7 +23,10 @@ charging, USB-A, USB-C at high speed and SuperSpeed, CPU frequency scaling,
 thermal sensors, and the embedded controller (fan, temperatures, mute LEDs).
 
 Not yet: audio, the NPU, suspend, full- and low-speed USB-C devices (mice,
-receivers), the embedded controller's hotkeys, external displays, the TPM.
+receivers), the embedded controller's hotkeys, the TPM. External displays
+over USB-C work on the A/V test tree from kernel `-28`, not yet on the
+daily tree. On `-28` the battery reads as not present, so GNOME shows no
+battery.
 
 Per-subsystem detail: [`docs/status.md`](docs/status.md). Newest results:
 [`docs/progress-log.md`](docs/progress-log.md).

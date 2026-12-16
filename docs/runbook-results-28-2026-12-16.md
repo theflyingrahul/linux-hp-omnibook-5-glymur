@@ -27,7 +27,7 @@ Setup on this boot:
 | B2 headset | `-27`'s newer jack detection, first run: **jack detection, the button and the alert storm unchanged from `-26`**; playback works, with the per-stream left/right swap; the microphone picks up taps through heavy noise (below) |
 | USB-C hub | works: the hub enumerates at high speed on `a600000.usb` (connector 0, the laptop sources VBUS); the stick, the card reader and the receiver (full speed, behind the hub) all work |
 | Charging | works on connector 1: the UCSI supply is online with PD and the battery charges at about 48 W. `qcom-battmgr-ac` and `qcom-battmgr-usb` read `online=0` while charging |
-| External monitor (HDMI on the hub) | expected to fail on this tree: DisplayPort is enabled only in the A/V tree. UCSI lists no partner alternate mode for the hub (`number_of_alternate_modes` 0), but both ports register the DisplayPort mode (`ff01`), and on Qualcomm the DP state arrives through `pmic_glink_altmode`, not UCSI's partner list. So the hub's HDMI may still work on the A/V tree |
+| External monitor (HDMI on the hub) | expected to fail on this tree, which has DisplayPort off. **On the A/V tree it works** (section C) |
 
 ## B2. Headset
 
@@ -58,6 +58,32 @@ second. As on `-26`, once it starts it lasts until reboot.
 - **Button:** play/pause pressed, no event.
 - **Underflows** during the test on both buses (`6c80000` speakers,
   `7630000` headset: `trf on Slave 1 failed:-5`), as on `-26`.
+
+## C. External display on the A/V tree: works
+
+A third boot, on "Ubuntu on SSD: A/V test device tree" (model
+`(test, A/V)`), at 23:03. The monitor stayed on the hub's HDMI output, and
+the hub went into each USB-C port in turn, with `check-display.sh` after
+each (`display-test-20261216T230326.txt`, `…230355.txt`):
+
+| Port | DRM connector | State | Modes (first three) | GNOME |
+| --- | --- | --- | --- | --- |
+| left, connector 0 (`mdss_dp0`) | `DP-1` | connected, enabled | 1600x900, 1440x900, 1440x900 | lists `DP-1`, monitor `HMCD500346`, beside `eDP-1` |
+| right, connector 1 (`mdss_dp1`) | `DP-2` | connected, enabled | the same | lists `DP-2`, the same monitor |
+
+This is the first time an external display has worked on this laptop
+under Linux. The EDID read over AUX works on both ports, and each port's
+DisplayPort mode (`ff01`) is active. The kernel log has no DisplayPort,
+AUX or link-training error and no warning, and the laptop did not hang
+(October's `-15` test tree failed the EDID read and then hung). As
+expected, UCSI still lists no partner alternate mode for the hub: the DP
+state comes through `pmic_glink_altmode`. Not yet checked: whether the
+picture is right at the monitor's native mode, hot-unplug while the
+desktop is extended, and DisplayPort audio (no sound-card route yet).
+
+The battery reads `present=0` on this tree too (77 %, discharging), so
+the battery regression does not depend on the device tree. With nothing in
+the jack at boot, the headset storm did not start (0 lines).
 
 ## The battery
 
@@ -128,6 +154,5 @@ this count from `-29` on.
 
 The daily tree ("Ubuntu on SSD") with `rtc_qcom_glink` blocked through
 `/etc/modprobe.d`, so one boot gives section A and the battery test above.
-Afterwards: remove the block. Section C (the A/V tree) can try the
-monitor through the hub's HDMI and, if that fails, straight into a USB-C
-port with a USB-C to DisplayPort/HDMI cable.
+Afterwards: remove the block. B3 (suspend) and D (the pstore crash) were
+not run on the test-tree boot, which shut down normally.
