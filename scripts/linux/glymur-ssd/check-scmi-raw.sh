@@ -57,7 +57,7 @@ PY
 test_msg() {
     local n=$1 label=$2 proto=$3 msg=$4 tok=$5 mode before after
     for mode in message message_poll; do
-        [ -e "$D/$n/raw/$mode" ] || { echo "$label $mode: no such file"; continue; }
+        sudo test -e "$D/$n/raw/$mode" || { echo "$label $mode: no such file"; continue; }
         before=$(irqs)
         printf '%-28s %-13s ' "$label" "$mode"
         send "$D/$n/raw/$mode" $(( (tok << 18) | (proto << 10) | msg ))

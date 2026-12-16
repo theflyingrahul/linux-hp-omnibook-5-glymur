@@ -1,0 +1,133 @@
+# Kernel -28 results, December 16, 2026
+
+`7.4.0-rc5-glymur-28` booted on the **test device tree** (model
+`HP OmniBook 5 Laptop 16-bf1xxx (test)`), its second boot (the first, on
+2026-12-15 at 23:15, ran 2 minutes). The runbook is
+`docs/linux-runbook-28-2026-12-15.md`. Section A (the daily tree) still
+needs its own boot. The owner reports that this kernel looks worse: no
+battery in GNOME, and an external monitor that does not work. Unsanitized logs
+are in `.work/k28-2026-12-16/`.
+
+Setup on this boot:
+- **For the first time, the boot stick sat behind a USB hub** on the left
+  USB-C port (connector 0) instead of the right USB-A port. The firmware
+  and GRUB booted from it there (`(hd2,gpt5)`).
+- The hub (Super Top 4-port, USB 2.0 only, with an HDMI output) also
+  carries a microSD reader and the Dell receiver. The monitor is on the
+  hub's HDMI.
+- The charger was on the right USB-C port (connector 1) and a headset was
+  in the combo jack.
+
+| Step | Result |
+| --- | --- |
+| A0 clock | **fail**: `no ACPI bridge time (-5), using the RTC service`, then the RTC service's `0x68 failed (-110)` as before. `glymur-rtc-hctosys@rtc0` gave up after 30 s; `timedatectl` gets `Failed to read RTC: Input/output error` |
+| **Battery** | **regression**: `qcom-battmgr-bat` reads capacity, energy, power, cycles and status, but `present` is **0**. UPower marks the battery not present and GNOME shows none (below) |
+| A1 lifted blocks | pass: `pstore_disable` N, backend `efi_pstore`; fwupd `static` and its timer `enabled`; no `grub-install` diversion. grub and shim are no longer held; `apt-mark showhold` lists `flash-kernel`, `linux-generic`, `linux-headers-generic` and `linux-image-generic`, holds the installer does not touch |
+| **B1 SCMI, `scmi-cpufreq` built in** | **fail**: four timeouts on instance 0's performance protocol, `scmi-cpufreq` fails with -110, no cpufreq policy. `check-scmi-raw.sh` (fixed, below) shows why |
+| B2 headset | `-27`'s newer jack detection, first run: **jack detection, the button and the alert storm unchanged from `-26`**; playback works, with the per-stream left/right swap; the microphone picks up taps through heavy noise (below) |
+| USB-C hub | works: the hub enumerates at high speed on `a600000.usb` (connector 0, the laptop sources VBUS); the stick, the card reader and the receiver (full speed, behind the hub) all work |
+| Charging | works on connector 1: the UCSI supply is online with PD and the battery charges at about 48 W. `qcom-battmgr-ac` and `qcom-battmgr-usb` read `online=0` while charging |
+| External monitor (HDMI on the hub) | expected to fail on this tree: DisplayPort is enabled only in the A/V tree. UCSI lists no partner alternate mode for the hub (`number_of_alternate_modes` 0), but both ports register the DisplayPort mode (`ff01`), and on Qualcomm the DP state arrives through `pmic_glink_altmode`, not UCSI's partner list. So the hub's HDMI may still work on the A/V tree |
+
+## B2. Headset
+
+`headset-test-20261216T225326.txt` (two earlier starts were cut short).
+The headset is a combo with one button. It was in the jack from boot, and
+the storm began at 4.2 s, just after the codec probed, with no failed
+transfer before it. Unplugged at the end, the storm went on at about 58 a
+second. As on `-26`, once it starts it lasts until reboot.
+
+- **Jack detection:** still fails. `GE 35 Detected Mode` reads **3**
+  (`-23`: 0) whether the headset is in or out. Writing `GE 35 Selected
+  Mode` fails with `Device or resource busy`, and `Headphone Jack` and
+  `Mic Jack` stay `off`. The newer PENDING code changes the value read,
+  not the outcome. The failing alert reads (`MAX_RETRY`) are still the
+  likely reason no detection event arrives.
+- **Playback:** the first left and right tones came out on the right
+  sides. In the volume test the −40 dB "left" tone came out on the right,
+  and the owner found the first tone already loud. In the six-stream test
+  four of six left tones came out on the right. The codec registers were
+  identical for every stream, so the swap is before SoundWire (codec DMA
+  or RX macro), unchanged from `-26`. Snapshots are in
+  `.work/k28-2026-12-16/headset-swap-20261216T225410/`.
+- **Microphone:** `SWR_MIC0` again, at full scale (peak 32767). Played
+  back, it was heavy white noise with the taps audible, so the microphone
+  records but far too hot or unbiased. The kernel says `supply
+  vdd-mic-bias not found, using dummy regulator`. The other eleven inputs
+  fail with `-EIO`, as before.
+- **Button:** play/pause pressed, no event.
+- **Underflows** during the test on both buses (`6c80000` speakers,
+  `7630000` headset: `trf on Slave 1 failed:-5`), as on `-26`.
+
+## The battery
+
+`/sys/class/power_supply/qcom-battmgr-bat/present` is 0 on this boot,
+before and after reloading `qcom_battmgr`. All other properties are live
+(37 % discharging at 6.8 W, then charging at 48 W). The ADSP's battery
+manager answers `BATT_PRESENT` with 0.
+
+UPower's history shows the change. On `-27`'s test tree (2026-12-15,
+15:01) it logged the battery under its serial (`history-charge-GD03059XL-…`,
+91 %, discharging). On `-28` it files the supply under `generic_id`, as
+`unknown` at 0 %.
+
+`qcom_battmgr.c`, `pmic_glink.c`, `pmic_glink_altmode.c`, `ucsi_glink.c`
+and `rtc-qcom-glink.c` are byte-identical in `-27`'s base (`65efa5be073d`)
+and `-28`'s (`0abb9e44ed4a`). The only new PMIC GLink traffic in `-28` is
+`glymur-bringup/0007`: a read under owner `0x800e`, the ADSP's ACPI bridge.
+Windows also reads the battery (`_BST`, `_PSR`) through that bridge. The ADSP answered it
+with something other than the time (`-5`: a reply with the wrong address or
+length). The leading hypothesis is that this first bridge request switches
+the ADSP's battery manager to its ACPI-bridge mode, where the GLink
+`BATT_PRESENT` property reads 0. The other `-28` change on this path is
+`allow-set-time` in the device tree, which only permits writes. Since the bridge read failed, any write
+(the kernel's NTP sync) took the old RTC-service path, not the bridge.
+
+`rtc_qcom_glink` cannot be unloaded on a running system (it is held, most
+likely by the alarm timer), so the test needs a boot with the module
+blocked:
+1. Block `rtc_qcom_glink` for one boot; check `present` (expect 1).
+2. Then `modprobe rtc_qcom_glink dyndbg=+p` and read the clock once: the
+   debug lines give the bridge reply's opcode and length, and `present`
+   shows whether it drops to 0 at that moment.
+
+If it drops, `0007` must not send the bridge request until the reply is
+understood, and the clock stays broken until then.
+
+## B1. SCMI: the firmware does not ring for the performance protocol
+
+`check-scmi-raw.sh` tested the debugfs message files without `sudo`, so its
+first run sent nothing. The check now runs under `sudo`. Second run,
+`scmi-raw-20261216T222955.txt`:
+
+| Instance | Command | With the interrupt | Polled |
+| --- | --- | --- | --- |
+| 0 (`Qualcomm:PDP0`, `pdp0_mbox`) | base `PROTOCOL_VERSION` | reply in 0.0 ms, IRQ 167 +1 | reply |
+| 0 | perf `PROTOCOL_VERSION` | **no reply within 1000 ms**, IRQ 167 +0 | reply in 0.1 ms (status -4) |
+| 0 | perf `PROTOCOL_ATTRIBUTES` | **no reply within 1000 ms**, IRQ 167 +0 | reply in 0.0 ms, status 0 |
+| 1 (`cpucp_mbox`) | base and perf | replies | replies |
+
+Both protocols share instance 0's one `tx` channel (`pdp0_mbox 0`, the
+same shared memory). The CPUCP writes the performance reply at once, but
+raises the doorbell only for the base protocol. Pinning the interrupt to
+CPU 0 changes nothing. So this is not the CPUCP mailbox's register access
+(`74f1cf02d9`) and not module load order (`-28` builds the drivers in). The
+firmware does not signal performance-protocol completions, and
+`arm,no-completion-irq` stays in the daily tree and the upstream DTS. The
+test tree should get it back in `-29`.
+
+Also seen: the second CPUCP mailbox's interrupt (`mailbox@17620000`,
+IRQ 168, SCMI instance 1) fires about **3000 times a second**
+continuously, all on CPU 0 (1.39 million by 8 minutes). The handler
+acknowledges only channels 0–2 (`num_chans = 3` for the X1E80100 data
+Glymur uses). Whether a channel above 2 is signalling, and whether the
+daily tree shows the same rate, is open. The boot report should record
+this count from `-29` on.
+
+## Next boot
+
+The daily tree ("Ubuntu on SSD") with `rtc_qcom_glink` blocked through
+`/etc/modprobe.d`, so one boot gives section A and the battery test above.
+Afterwards: remove the block. Section C (the A/V tree) can try the
+monitor through the hub's HDMI and, if that fails, straight into a USB-C
+port with a USB-C to DisplayPort/HDMI cable.

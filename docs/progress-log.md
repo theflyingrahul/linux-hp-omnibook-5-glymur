@@ -5,6 +5,8 @@ The bring-up's dated log, newest first, moved here from the README on
 in [`status.md`](status.md); the detailed evidence is in the dated notes in
 this directory.
 
+**2026-12-16: kernel `-28` on the test tree, worse than `-27` in two ways.** The battery manager now answers `present`=0, so GNOME shows no battery. Its drivers are unchanged from `-27`, which points to `-28`'s new ACPI-bridge clock request. That request got a reply, but not the time (`-5`), so the clock is still wrong. SCMI without polling fails again even with `scmi-cpufreq` built in. The fixed `check-scmi-raw.sh` shows the CPUCP never rings the doorbell for performance-protocol replies, so polling stays. The boot stick booted from behind a USB-C hub for the first time. The HDMI monitor on that hub can't work on this tree, and the headset storm came from a plugged headset. Next: the daily tree with `rtc_qcom_glink` blocked for one boot. Results: `docs/runbook-results-28-2026-12-16.md`.
+
 **2026-12-15, later: pstore, `grub-install` and fwupd back to Ubuntu's defaults.** The owner allowed `grub-install` and fwupd ahead of a regular Fedora install, and EFI pstore because upstream and Ubuntu enable it by default (`EFI_VARS_PSTORE_DEFAULT_DISABLE` defaults to `n`; Ubuntu's 7.0 kernel builds `efi_pstore` as a module, and `systemd-pstore` archives each crash log and deletes its variable at the next boot). The `-28` kit's `install-from-usb.sh` makes four changes; nothing is installed or flashed:
 - turns EFI pstore on with a modprobe option, since `-28` still builds it default-off; from `-29` the kernel builds it default-on;
 - removes the `grub-install` diversion;
