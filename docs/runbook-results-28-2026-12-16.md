@@ -81,6 +81,38 @@ state comes through `pmic_glink_altmode`. Not yet checked: whether the
 picture is right at the monitor's native mode, hot-unplug while the
 desktop is extended, and DisplayPort audio (no sound-card route yet).
 
+**Refresh rate.** The monitor is a Samsung S20C300 (EDID 1.3). Its only
+1600x900 timing is 60 Hz (108 MHz). Its range limits allow 56–75 Hz, but it
+lists 75 Hz only at 1440x900, 1152x864, 1024x768 and below, and its EDID
+does not allow GTF-derived modes (feature bit 0 clear). GNOME offers
+exactly these modes, so 1600x900 at 75 Hz is the monitor's limit, not
+Linux's. Switched to 1440x900 at 74.98 Hz through Mutter, the CRTC ran
+`"1440x900": 75 136750`, and `dp_debug` reported the link as 2 lanes at
+5.4 Gb/s (HBR2), 24 bpp, refresh 75, with no kernel error.
+
+**The rest of the A/V boot:**
+- **GPU** with the monitor attached: `check-mesa.sh` glmark2 15435 at
+  1.7 GHz, vkcube 1000 frames, no kernel error
+  (`mesa-test-20261216T230745.txt`).
+- **`check-dt-audit.sh`** (`dt-audit-20261216T230903.txt`, prompts not
+  answered): the rails as on `-27` (`vreg_l2f0` 936000 µV; `vreg_l1b0`
+  disabled with no users, also as on `-27`); glmark2 13716; SCMI timeouts
+  and no cpufreq policy (this tree inherits the test tree's SCMI). **USB-C
+  idle reached for the first time on one port**: with the hub on the right
+  port, `a600000.usb` (left, empty) runtime-suspended. The 1 GiB NVMe read
+  passed and the panel stayed connected, with no error while idle.
+- **CPUCP mailbox storm** on this tree too. The interrupt numbers moved
+  (GIC hwirq 60 is IRQ 171 here): 750,000 in about 6 minutes.
+- **Audio:** WirePlumber again started before the session's device ACLs
+  and offered only "Dummy Output" until `systemctl --user restart
+  wireplumber`. The internal microphones then recorded room noise (RMS
+  about 71 on both channels). **The speakers failed on this boot.** At
+  22.5 s the speaker bus (`6c80000`) logged an unknown interrupt (2048) and
+  write-FIFO overflows, and `wsa884x` failed `pm_runtime_get` with -61.
+  Both amplifiers stayed `UNATTACHED`, and test tones played into
+  nothing, each with an `SWR bus clsh`. On the test-tree boot an hour
+  earlier they were attached.
+
 The battery reads `present=0` on this tree too (77 %, discharging), so
 the battery regression does not depend on the device tree. With nothing in
 the jack at boot, the headset storm did not start (0 lines).
