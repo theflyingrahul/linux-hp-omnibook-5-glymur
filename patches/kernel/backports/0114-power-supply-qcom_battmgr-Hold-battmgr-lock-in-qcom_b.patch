@@ -1,0 +1,54 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Lee Jones <lee@kernel.org>
+Date: Wed, 16 Dec 2026 13:02:33 -0800
+Subject: [PATCH] power: supply: qcom_battmgr: Hold battmgr->lock in
+ qcom_battmgr_enable_worker()
+
+qcom_battmgr_enable_worker() calls qcom_battmgr_request() without
+acquiring battmgr->lock, racing with concurrent sysfs property queries
+that also use battmgr->ack and battmgr->error and sending overlapping
+requests to PMIC GLINK firmware.
+
+Acquire battmgr->lock around qcom_battmgr_request() in
+qcom_battmgr_enable_worker() and assert the lock in
+qcom_battmgr_request().
+
+Fixes: 29e8142b5623 ("power: supply: Introduce Qualcomm PMIC GLINK power supply")
+Closes: https://sashiko.dev/#/bug/linux-35b68138-5485-48e9-a9ab-df314c5c19ec
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+Link: https://patch.msgid.link/20261203161316.319090-10-lee@kernel.org
+Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+(cherry picked from commit 82d5c85ec2 in linux-next next-20261216; the
+enable worker here also reads USB_NUM_PORTS under the lock, so the hunk
+was applied by hand)
+---
+ drivers/power/supply/qcom_battmgr.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/drivers/power/supply/qcom_battmgr.c b/drivers/power/supply/qcom_battmgr.c
+index ba0770f67e50..a01cbdce911f 100644
+--- a/drivers/power/supply/qcom_battmgr.c
++++ b/drivers/power/supply/qcom_battmgr.c
+@@ -374,6 +374,8 @@ static int qcom_battmgr_request(struct qcom_battmgr *battmgr, void *data, size_t
+ 	unsigned long left;
+ 	int ret;
+ 
++	lockdep_assert_held(&battmgr->lock);
++
+ 	reinit_completion(&battmgr->ack);
+ 
+ 	battmgr->error = 0;
+@@ -2052,7 +2054,9 @@ static void qcom_battmgr_enable_worker(struct work_struct *work)
+ 	int ret;
+ 	int num_ports_fw = 0;
+ 
++	mutex_lock(&battmgr->lock);
+ 	ret = qcom_battmgr_request(battmgr, &req, sizeof(req));
++	mutex_unlock(&battmgr->lock);
+ 	if (ret)
+ 		dev_err(battmgr->dev, "failed to request power notifications\n");
+ 
+-- 
+2.53.0
+

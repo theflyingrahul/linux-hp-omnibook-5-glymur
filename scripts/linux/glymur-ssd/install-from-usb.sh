@@ -7,7 +7,7 @@ set -euo pipefail
 
 SYSTEM_MESA=1
 if [ "${1:-}" = --keep-ubuntu-mesa ]; then SYSTEM_MESA=0; shift; fi
-KREL="${1:-7.4.0-rc5-glymur-30}"
+KREL="${1:-7.4.0-rc5-glymur-31}"
 K="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 [ "$(id -u)" -ne 0 ] || { echo 'run as your normal user, not with sudo' >&2; exit 1; }
 [ "$(findmnt -n -o LABEL /)" = glymur-root ] || { echo 'not booted from the SSD install (glymur-root); refusing' >&2; exit 1; }
@@ -194,7 +194,7 @@ sudo apt-get install -y mesa-utils mesa-utils-bin vulkan-tools glmark2-es2-wayla
 for f in check-gpu-test.sh check-mesa.sh charging-watch.sh check-usb.sh check-ec.sh gpu-corruption-test.sh \
          check-audio.sh check-headset.sh watch-audio.sh check-battmgr-notify.sh check-video.sh \
          check-display.sh check-hotkeys.sh ec-event-capture.sh dump-efivars.sh          check-suspend.sh check-rtc.sh check-efivars-write.sh check-npu.sh setup-npu.sh npu-caps.c \
-         check-chid.sh stubble-hwids.py check-dt-audit.sh check-scmi-raw.sh; do
+         check-chid.sh stubble-hwids.py check-dt-audit.sh check-scmi-raw.sh check-memlat-power.sh; do
     if [ -f "$K/$f" ]; then cp "$K/$f" "$HOME/$f"; fi
 done
 # The WirePlumber rule for a boot with Iris on: kept aside, never installed.

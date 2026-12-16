@@ -122,6 +122,28 @@ tree. `0005` reads the EC's pending event from register `0x00`, where HP's
 value left a fan notice unacknowledged and the event line firing about nine
 times a second (`docs/audit-2026-10-22.md`).
 
+Kernel `-31` (2026-12-17; package sha256
+`172bd5c3f563a13733316221e8f34e1b60df17bededc019e7eb89cb795524248`; the DTBs
+are byte-identical to `-30`'s). Same base, `e5860b907829` (qcom-next fetched
+again before the build, unchanged). 62 patches; a fresh `prepare`
+reproduces the build tree (`aba17d38…`). Changes:
+- New `upstream/qcom-next/0015`, a revert of qcom-next's FROMLIST "power:
+  supply: qcom_battmgr: stop faking battery presence on Glymur &
+  X1E80100" (`32b50e1d34a9`). On `-30` HP's battery firmware answered
+  that query with `value 0 result 0` while the battery was fitted and
+  reporting, and Windows reads it as present through HP's ACPI bridge
+  (`\_SB.PMGK.BPRD`, address `0x10100`). Mainline and linux-next do not
+  query it; they mark the battery present once `BAT_INFO` answers, which
+  the revert restores. `-27` read `present=1` with the same query, so the
+  firmware's answer varies; why is not known. Unsigned; the evidence
+  belongs in a reply to the FROMLIST series.
+- `upstream/qcom-next/0014` and `glymur-bringup/0009` move to `archive/`.
+- New `backports/0114` (linux-next `82d5c85ec2`, `Cc: stable`, "power:
+  supply: qcom_battmgr: Hold battmgr->lock in
+  qcom_battmgr_enable_worker()"). The notification request raced with
+  property queries over the shared `ack` and `error`. qcom-next's worker
+  also reads the USB port count, so the hunk was applied by hand.
+
 Kernel `-30` (2026-12-17; package sha256
 `ed2fb5b53bd2a93374cee21f375ecc41a3329c78d7ea0d458676ef5e9eb9be7e`; the DTBs are byte-identical to `-29`'s). Same base,
 `e5860b907829`: qcom-next had not moved when fetched before the build.
@@ -1156,6 +1178,12 @@ that the board DT does not declare yet.
   does. On `-28` the ADSP answered with something other than the time, and
   the battery read `present=0` from then on. `-29` uses the device-tree
   route HP's EliteBook X G2q uses instead (`docs/rtc-2026-12-16.md`).
+  `-30` showed the battery's `present=0` had another cause.
+- `archive/0014-power-supply-qcom_battmgr-check-the-battery-presence…`
+  and `archive/0009-power-supply-qcom_battmgr-bring-up-log-the-battery-p…`
+  (`-30` only): a check of the `BATT_PRESENT` reply's result, and a debug
+  line for it. `-30`'s reply was `value 0 result 0`, a successful "no
+  battery", so the check never applied; `-31` reverts the query instead.
 
 None of these patches carries a `Signed-off-by`; add it when submitting.
 

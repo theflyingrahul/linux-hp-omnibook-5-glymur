@@ -1,0 +1,69 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Rahul Pon <theflyingrahul@gmail.com>
+Date: Wed, 16 Dec 2026 13:01:20 -0800
+Subject: [PATCH] Revert "power: supply: qcom_battmgr: stop faking
+ battery presence on Glymur & X1E80100"
+
+This reverts commit 32b50e1d34a9a35db1fe7bf6d5889eefb0e7e51d.
+
+On the HP OmniBook 5 16 (Mahua), the battery firmware answers the
+BATT_PRESENT query with value 0 and result 0 while the battery is
+fitted and reporting voltage, power, cycle count and energy through
+BAT_INFO and BAT_STATUS. The power supply then reads present=0, and
+UPower and GNOME show no battery. Windows, on the same firmware, reads
+the battery as present through HP's ACPI interface.
+
+The patch is not in mainline or linux-next, which mark the battery
+present once BAT_INFO is answered. Go back to that.
+---
+ drivers/power/supply/qcom_battmgr.c | 13 +------------
+ 1 file changed, 1 insertion(+), 12 deletions(-)
+
+diff --git a/drivers/power/supply/qcom_battmgr.c b/drivers/power/supply/qcom_battmgr.c
+index 4eca3644f732..80c55ef26167 100644
+--- a/drivers/power/supply/qcom_battmgr.c
++++ b/drivers/power/supply/qcom_battmgr.c
+@@ -494,7 +494,6 @@ static int qcom_battmgr_bat_sc8280xp_update(struct qcom_battmgr *battmgr,
+ 					    enum power_supply_property psp)
+ {
+ 	int ret;
+-	unsigned int prop;
+ 
+ 	mutex_lock(&battmgr->lock);
+ 
+@@ -525,12 +524,6 @@ static int qcom_battmgr_bat_sc8280xp_update(struct qcom_battmgr *battmgr,
+ 		}
+ 	}
+ 
+-	if (battmgr->variant == QCOM_BATTMGR_X1E80100 &&
+-	    psp == POWER_SUPPLY_PROP_PRESENT) {
+-		prop = sm8350_bat_prop_map[POWER_SUPPLY_PROP_PRESENT];
+-		ret = qcom_battmgr_request_property(battmgr, BATTMGR_BAT_PROPERTY_GET, prop, 0);
+-	}
+-
+ out_unlock:
+ 	mutex_unlock(&battmgr->lock);
+ 	return ret;
+@@ -1589,8 +1582,7 @@ static void qcom_battmgr_sc8280xp_callback(struct qcom_battmgr *battmgr,
+ 
+ 		battmgr->unit = le32_to_cpu(resp->info.power_unit);
+ 
+-		if (battmgr->variant != QCOM_BATTMGR_X1E80100)
+-			battmgr->info.present = true;
++		battmgr->info.present = true;
+ 		battmgr->info.design_capacity = le32_to_cpu(resp->info.design_capacity) * 1000;
+ 		battmgr->info.last_full_capacity = le32_to_cpu(resp->info.last_full_capacity) * 1000;
+ 		battmgr->info.voltage_max_design = le32_to_cpu(resp->info.design_voltage) * 1000;
+@@ -1668,9 +1660,6 @@ static void qcom_battmgr_sc8280xp_callback(struct qcom_battmgr *battmgr,
+ 	case BATTMGR_CHG_CTRL_LIMIT_EN:
+ 		battmgr->error = 0;
+ 		break;
+-	case BATTMGR_BAT_PROPERTY_GET:
+-		battmgr->info.present = le32_to_cpu(resp->intval.value);
+-		break;
+ 	case BATTMGR_USB_PROPERTY_GET:
+ 		property = le32_to_cpu(resp->intval.property);
+ 		if (payload_len != sizeof(resp->intval)) {
+-- 
+2.53.0
+

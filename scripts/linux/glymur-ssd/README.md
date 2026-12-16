@@ -560,13 +560,29 @@ offset in Qualcomm's `RTCInfo` UEFI variable, as on HP's EliteBook X G2q
 The script lists the RTC devices and their drivers, the boot service
 `glymur-rtc-hctosys@rtc0`, the variable's bytes and decoded offset, and
 `rtc0` against the system clock. With `--set`, once NTP is synchronised,
-it runs `hwclock --systohc` and shows the variable again. `rtc-pm8xxx`
+it writes the system time to `rtc0` (`hwclock --systohc`, or the
+`RTC_SET_TIME` ioctl when `hwclock` is missing, as on Ubuntu 26.04 without
+`util-linux-extra`) and shows the variable again. The kernel also writes
+`rtc0` every 11 minutes while chrony's `rtcsync` is on. `rtc-pm8xxx`
 never writes the PMIC counter here; it moves the offset in `RTCInfo`, at
 once for a change of 30 s or more, otherwise at shutdown.
 
 Before `-29` (archived): the script measured the PMK8850 counter and the
 SDAM (`-24`, `docs/rtc-2026-11-21.md`) and tested the ADSP's PMIC GLink
 RTC service (`-19` to `-28`), which never answered the time request.
+
+### `check-memlat-power.sh`
+
+    sudo bash check-memlat-power.sh [minutes-per-window] [cycles]
+
+From kernel `-31`'s kit. qcom-next's memory-latency devfreq driver reads
+back the CPUCP's DDR, LLCC and DDR-QoS votes every 2 ms, about 2,500 SCMI
+round trips a second on `apss_cpucp_mbox` (`docs/runbook-results-30-2026-12-17.md`).
+On battery with the desktop idle, the script alternates the default
+interval and 1000 ms (3 minutes each, 3 cycles by default), and logs each
+window's interrupt rate and mean battery power to
+`/var/log/glymur/memlat-power-*.txt`. The CPUCP votes either way; only the
+read-back slows. It restores the original intervals when it ends.
 
 ### `check-npu.sh`
 
