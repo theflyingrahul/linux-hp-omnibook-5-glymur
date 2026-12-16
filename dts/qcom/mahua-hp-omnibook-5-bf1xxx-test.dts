@@ -92,8 +92,11 @@
  * Changed for kernel -29 (docs/runbook-results-28-2026-12-16.md):
  * - SCMI polling is back: the CPUCP answers performance-protocol messages
  *   but never raises their completion interrupt, built in or not.
- * - the PMK8850 RTC, with its RTCInfo offset, and DisplayPort moved to the
- *   daily device tree.
+ * - the PMK8850 RTC, with its RTCInfo offset, DisplayPort and HP's USB-A
+ *   PHY values moved to the daily device tree; the i2c5 scan (it found no
+ *   repeater on -26) is gone.
+ * - the -test-av tree is merged in: this tree now also turns Iris on. What
+ *   stays here: the headset codec and Iris.
  */
 /dts-v1/;
 
@@ -241,43 +244,24 @@
 
 /*
  * Iris video codec (docs/video-iris-2026-10-20.md), with HP's signed video
- * firmware. With Glymur's data the second core's GDSC never came on (-15),
- * and with one core the firmware refused Glymur's core and pipe settings
- * against its fuse word (-16). On -17 this is a test of the alternatives
- * through the diagnostics' module parameters
- * (docs/video-iris-fuse-2026-10-23.md), not a working configuration.
+ * firmware. From -24 it is Qualcomm's own Mahua description and data
+ * (backports/0089-0091): one core, vcodec 0, as Windows uses here. The
+ * firmware boots but still refuses to decode (check-video.sh, -26, -27).
+ * On from -29, when the -test-av tree that carried it merged into this one.
  */
 &iris {
 	firmware-name = "qcom/glymur/HP/omnibook-5-16-bf1xxx/qcvss8480.mbn";
 
-	/* off until the second core powers on (-18 plan) */
-	status = "disabled";
+	status = "okay";
 
 	video-firmware {
 		iommus = <&apps_smmu 0x19e2 0x0>;
 	};
 };
 
-/*
- * i2c5 (HP's I2C6, QUP0 SE5 at 0xb94000, its SDA/SCL on GPIO 20 and 21), from
- * -26, with nothing on it: a read-only scan for the USB-A port's eUSB2
- * repeater (check-usb.sh --repeater; docs/usb-a-repeater-2026-11-21.md).
- * Qualcomm's Glymur CRD and the Mahua ThinkPad T14s put their PTN3222
- * repeaters on this bus. HP's ACPI has its PMIC PML0 (QCOM0FC6) at 0x08
- * here, at 100 kHz, which Windows drives.
- */
-&i2c5 {
-	clock-frequency = <100000>;
-
-	status = "okay";
-};
-
 &tlmm {
-	/*
-	 * The daily allow-list plus the headset codec's reset (GPIO 191)
-	 * and, from -26, i2c5's SDA/SCL (GPIO 20, 21)
-	 */
-	gpio-reserved-ranges = <2 1>, <4 12>, <19 1>, <22 10>, <34 2>, <38 13>,
+	/* The daily allow-list plus the headset codec's reset (GPIO 191) */
+	gpio-reserved-ranges = <2 1>, <4 12>, <19 13>, <34 2>, <38 13>,
 			       <52 4>, <60 6>, <68 2>, <71 21>, <93 23>,
 			       <117 2>, <120 26>, <149 3>, <155 36>,
 			       <192 59>;
@@ -290,16 +274,4 @@
 		bias-disable;
 		output-low;
 	};
-};
-
-/*
- * USB-A: HP's ACPI PHYC method writes 0xa0 to 0x088e5158 and 0x90 to
- * 0x088e5178 after the PHY's init sequence; in lane A (0x088e5000) those
- * are RX_MODE_RATE_0_1_B1 and RX_MODE_RATE2_B1, receiver mode settings
- * (Linux writes 0xa2 and 0x93). The USB-C PHYs have empty PHYC packages.
- * Restored in -27: -25 dropped it by accident
- * (docs/runbook-results-26-2026-11-22.md, A5).
- */
-&usb_2_qmpphy {
-	qcom,usb3-lane-a-overrides = <0x158 0xa0>, <0x178 0x90>;
 };

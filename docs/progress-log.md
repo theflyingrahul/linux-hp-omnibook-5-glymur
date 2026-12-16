@@ -18,7 +18,9 @@ Also in `-29`:
 - **SCMI:** polling is back in the test tree.
 - **CPUCP mailbox:** a debug patch (`glymur-bringup/0008`) and a boot-report count for its interrupt rate.
 
-The DTBs were built and checked locally; the kernel waits for the build host, which was unreachable. Tests: `docs/linux-runbook-29-2026-12-16.md`.
+Built on 2026-12-17 (package sha256 `0c827a95…`) and staged.
+
+Before the build, the device trees changed again. HP's USB-A PHY values (20 of 20 on `-23` and `-27`) moved into the daily tree. The A/V tree merged into the test tree, which now adds only the headset codec and Iris. The `i2c5` scan, which found nothing, is gone, and the stick's A/V GRUB entry is removed. A sensor inventory found nothing else to enable: there are no presence or motion sensors behind Windows' sensor devices, and the shutter already works over UVC. Windows' quick walk-away lock is most likely Dynamic Lock, with Windows Hello face sign-in hiding the lock (`docs/windows-lock-2026-12-17.md`). Tests: `docs/linux-runbook-29-2026-12-16.md`.
 
 **2026-12-16: kernel `-28` on the test tree, worse than `-27` in two ways.** The battery manager now answers `present`=0, so GNOME shows no battery. Its drivers are unchanged from `-27`, which points to `-28`'s new ACPI-bridge clock request. That request got a reply, but not the time (`-5`), so the clock is still wrong. SCMI without polling fails again even with `scmi-cpufreq` built in. The fixed `check-scmi-raw.sh` shows the CPUCP never rings the doorbell for performance-protocol replies, so polling stays. The boot stick booted from behind a USB-C hub for the first time. The HDMI monitor on that hub can't work on this tree, and the headset storm came from a plugged headset. Then **the first working external display**: on the A/V tree, the monitor on the hub's HDMI came up on either USB-C port (`DP-1`, `DP-2`), with no error or hang. The battery reads `present`=0 on that tree too. Next: the daily tree with `rtc_qcom_glink` blocked for one boot. Results: `docs/runbook-results-28-2026-12-16.md`.
 

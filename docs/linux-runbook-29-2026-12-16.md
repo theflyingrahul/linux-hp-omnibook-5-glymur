@@ -14,10 +14,13 @@ G2q does (`docs/rtc-2026-12-16.md`).
 | DisplayPort over both USB-C ports in the daily tree, as `-28`'s A/V tree ran it | external monitors every day | A2 |
 | Test tree: SCMI polling back (`arm,no-completion-irq`) | the CPUCP never rings for performance replies (`-28` B1) | B |
 | CPUCP mailbox: a warning if a channel above 2 signals, and the interrupt status under dynamic debug (`glymur-bringup/0008`); the boot report counts the interrupts | `-28`'s 3000 interrupts a second | A3 |
+| HP's USB-A PHY values in the daily tree (20 of 20 on `-23` and `-27`'s test tree) | USB-A SuperSpeed as Windows sets it up | A4 |
+| One test tree: the A/V tree merged into it (it adds Iris); the `i2c5` scan, which found nothing, is gone. The USB stick's "A/V test device tree" entry is removed | fewer trees | B |
 
 `-28`'s daily entry was never booted, so the daily tree comes first again.
 "Ubuntu on SSD: previous kernel" boots `-28`. Package sha256: see
-`patches/README.md`.
+`patches/README.md` (`0c827a95…`). The kit and the stick's new
+`grub.cfg` are staged and verified.
 
 ## Install (on the installed kernel, now)
 
@@ -104,20 +107,24 @@ power button and boot "Ubuntu on SSD: previous kernel" (`-28`). Then save
     - `bash ~/check-dt-audit.sh`;
     - the power key (`libinput debug-events` on `pmic_pwrkey`);
     - USB on each port with the receiver and the USB-C stick, and
-      `sudo bash ~/check-usb.sh --ss-stress` for USB-A;
+      `sudo bash ~/check-usb.sh --ss-stress` for USB-A, now with HP's PHY
+      values in the daily tree (the script reads them back);
     - `sudo bash ~/charging-watch.sh`.
 
    The steps are in `docs/linux-runbook-28-2026-12-15.md`.
 
 ## B. Test device tree (optional)
 
-The test tree now differs from the daily tree only in the headset codec,
-LDO7_B, `i2c5` and HP's USB-A PHY values. Boot it only for:
+The test tree now differs from the daily tree only in the headset codec
+and Iris (the A/V tree is merged into it). Boot it only for:
 - **suspend, with the charger in:** from a text console (Ctrl+Alt+F3),
   the `-23` runbook's A7 10-minute cycle. If it freezes, save
   `journalctl -b -1 -k | tail -200 > ~/suspend-freeze-k29.txt` after the
   reboot;
-- **`-28`'s section D,** the EFI pstore crash test, if you want it.
+- **`-28`'s section D,** the EFI pstore crash test, if you want it;
+- **Iris**, if you want: `bash ~/check-video.sh` (still expected to fail
+  in the firmware). If GNOME's camera app finds no camera, run
+  `systemctl --user restart wireplumber`.
 
 ## Hand back
 

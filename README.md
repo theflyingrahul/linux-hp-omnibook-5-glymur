@@ -24,9 +24,9 @@ thermal sensors, and the embedded controller (fan, temperatures, mute LEDs).
 
 Not yet: audio, the NPU, suspend, full- and low-speed USB-C devices (mice,
 receivers), the embedded controller's hotkeys, the TPM. External displays
-over USB-C work on the A/V test tree from kernel `-28`, not yet on the
-daily tree. On `-28` the battery reads as not present, so GNOME shows no
-battery.
+over USB-C worked on the A/V test tree on kernel `-28` and are in the
+daily tree from `-29`. On `-28` the battery reads as not present, so GNOME
+shows no battery; `-29` removes the suspected cause.
 
 Per-subsystem detail: [`docs/status.md`](docs/status.md). Newest results:
 [`docs/progress-log.md`](docs/progress-log.md).

@@ -122,8 +122,8 @@ tree. `0005` reads the EC's pending event from register `0x00`, where HP's
 value left a fan notice unacknowledged and the event line firing about nine
 times a second (`docs/audit-2026-10-22.md`).
 
-Base move for `-29` (2026-12-16; package sha256: pending, the build host
-was unreachable). qcom-next's snapshot moved to `e5860b907829`, tag
+Base move for `-29` (2026-12-16, built 2026-12-17; package sha256
+`0c827a9535570927437cb67929289a9647a5f11d09c02de698e7c96d5b6dab33`). qcom-next's snapshot moved to `e5860b907829`, tag
 `qcom-next-7.4-rc5-20261216`, still on Linux 7.4-rc5. Against `-28`'s base,
 the only change is Qualcomm's rework of the RPMh regulator debounce delay:
 four reverts, the generic `regulator-off-on-delay-us` parsing in the

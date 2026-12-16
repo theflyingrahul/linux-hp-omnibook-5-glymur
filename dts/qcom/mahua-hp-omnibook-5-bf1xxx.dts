@@ -625,7 +625,18 @@
 	status = "okay";
 };
 
+/*
+ * USB-A: HP's ACPI PHYC method writes 0xa0 to 0x088e5158 and 0x90 to
+ * 0x088e5178 after the PHY's init sequence; in lane A (0x088e5000) those
+ * are RX_MODE_RATE_0_1_B1 and RX_MODE_RATE2_B1, receiver mode settings
+ * (Linux writes 0xa2 and 0x93). The USB-C PHYs have empty PHYC packages.
+ * Through the default-off glymur-bringup/0006 property; in the test tree
+ * from -23, 20 of 20 SuperSpeed cycles on -23 and -27
+ * (docs/runbook-results-27-2026-12-15.md, B3). Daily from -29.
+ */
 &usb_2_qmpphy {
+	qcom,usb3-lane-a-overrides = <0x158 0xa0>, <0x178 0x90>;
+
 	status = "okay";
 };
 
