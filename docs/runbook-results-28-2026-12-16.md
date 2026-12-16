@@ -77,9 +77,12 @@ DisplayPort mode (`ff01`) is active. The kernel log has no DisplayPort,
 AUX or link-training error and no warning, and the laptop did not hang
 (October's `-15` test tree failed the EDID read and then hung). As
 expected, UCSI still lists no partner alternate mode for the hub: the DP
-state comes through `pmic_glink_altmode`. Not yet checked: whether the
-picture is right at the monitor's native mode, hot-unplug while the
-desktop is extended, and DisplayPort audio (no sound-card route yet).
+state comes through `pmic_glink_altmode`. **Hot-unplug and replug** with the desktop extended (23:18:00, back at
+23:18:08): the owner found both fine. The hub and its devices disconnected
+and re-enumerated cleanly, the monitor came back as `DP-1`, and the
+kernel logged no DisplayPort error. The amplifiers logged parity errors
+during the replug, but stayed `UNATTACHED`. Not yet: DisplayPort audio
+(no sound-card route yet).
 
 **Refresh rate.** The monitor is a Samsung S20C300 (EDID 1.3). Its only
 1600x900 timing is 60 Hz (108 MHz). Its range limits allow 56–75 Hz, but it
