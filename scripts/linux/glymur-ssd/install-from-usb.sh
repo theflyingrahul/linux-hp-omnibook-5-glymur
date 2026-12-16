@@ -3,7 +3,7 @@ set -euo pipefail
 
 # Install everything staged on the USB. See README.md.
 #   bash install-from-usb.sh [--keep-ubuntu-mesa] [kernel release]
-# Default kernel: 7.4.0-rc5-glymur-28.
+# Default kernel: the KREL below.
 
 SYSTEM_MESA=1
 if [ "${1:-}" = --keep-ubuntu-mesa ]; then SYSTEM_MESA=0; shift; fi
@@ -24,6 +24,29 @@ else
     sudo bash "$K/install-kernel.sh" "$K/glymur-kernel-$KREL.tar.gz"
 fi
 
+# A linux-next test kernel with the upstream device tree, in its own slot
+# (/boot/vmlinuz-next, /boot/glymur-dtb-next); the daily kernels stay.
+NX="$(ls "$K"/glymur-kernel-*-next-*-glymur-n*.tar.gz 2>/dev/null | sort -V | tail -1)"
+if [ -n "$NX" ]; then
+    NKREL="$(basename "$NX" .tar.gz)"
+    NKREL="${NKREL#glymur-kernel-}"
+    if [ "$(readlink /boot/vmlinuz-next 2>/dev/null)" = "vmlinuz-$NKREL" ]; then
+        echo "== linux-next test kernel $NKREL already installed; skipped"
+    else
+        echo "== installing the linux-next test kernel $NKREL"
+        sudo bash "$K/install-kernel.sh" --next "$NX"
+    fi
+fi
+
+# HP's firmware moves to the lowercase vendor directory the upstream device
+# tree uses (from -31's kit); HP stays as a link for older kernels.
+G=/usr/lib/firmware/updates/qcom/glymur
+if [ -d "$G/HP" ] && [ ! -L "$G/HP" ] && [ ! -e "$G/hp" ]; then
+    echo "== moving HP's firmware to $G/hp (HP kept as a link)"
+    sudo mv "$G/HP" "$G/hp"
+    sudo ln -s hp "$G/HP"
+fi
+
 echo "== installing the GPU firmware"
 sudo bash "$K/install-gpu-firmware.sh" "$K/gpu-fw"
 
@@ -31,7 +54,7 @@ sudo bash "$K/install-gpu-firmware.sh" "$K/gpu-fw"
 if [ -f "$K/hp-fw/qcvss8480.mbn" ]; then
     echo "== installing HP's video firmware"
     sudo install -D -m 644 "$K/hp-fw/qcvss8480.mbn" \
-        /usr/lib/firmware/updates/qcom/glymur/HP/omnibook-5-16-bf1xxx/qcvss8480.mbn
+        /usr/lib/firmware/updates/qcom/glymur/hp/omnibook-5-16-bf1xxx/qcvss8480.mbn
 fi
 
 # HP's CDSP-side FastRPC files (NPU driver qcnspmcdm8480), from -20.

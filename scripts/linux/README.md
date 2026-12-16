@@ -56,6 +56,18 @@ series in order:
 
 See `patches/README.md`.
 
+### `build-next-glymur.sh`
+
+    GLYMUR_SUFFIX=-nN BASE_CONFIG=<.config> build-next-glymur.sh <linux-next tree> <out> [jobs]
+
+Builds a linux-next kernel with the upstream board series, for a one-boot
+test of the upstream device tree (`docs/linux-runbook-next-2026-12-17.md`).
+The configuration starts from a qcom-next boot kernel's `.config`, so the
+test changes the source and the device tree, not the drivers; symbols
+linux-next lacks drop out. The package holds linux-next's own
+`mahua-hp-omnibook-5-bf1xxx.dtb`, checked against the GPIO allow-list, not
+the repository's `dts/`. Install it with `install-kernel.sh --next`.
+
 ### `build-qcom-next-glymur.sh`
 
     GLYMUR_SUFFIX=-N build-qcom-next-glymur.sh <source> <out> [jobs]

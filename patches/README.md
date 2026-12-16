@@ -122,6 +122,29 @@ tree. `0005` reads the EC's pending event from register `0x00`, where HP's
 value left a fan notice unacknowledged and the event line firing about nine
 times a second (`docs/audit-2026-10-22.md`).
 
+After `-31` (2026-12-17, not built into a qcom-next kernel yet):
+`upstream/qcom-next/0005`, the HP EC driver, now carries the six fixes of
+the EC series' v3 (branch `hp-omnibook5-ec-v3` on next-20261216): an event
+pending at probe or resume is handled (the line is edge-triggered and
+stays asserted until cleared), the mute LEDs are suspended by the LED
+core before the EC enters standby, the read-only backlight LED refuses
+writes (`LED_SYSFS_DISABLE`), `select SND_CTL_LED if SND`, no false
+backlight notice on a failed read, and the display-off and standby flags
+are cleared at probe, unbind and shutdown, as HP's ACPI does on
+disconnect. Our device trees' firmware paths move to `qcom/glymur/hp/`.
+
+linux-next test kernel (2026-12-17, `7.4.0-rc7-next-20261216-glymur-n1`;
+package sha256
+`764bf6826adba6d068a5753338868a8a2f9f0a4c73b99f0042c02c56fc1d44e8`): `next-20261216` with the board series (the
+four patches of 2026-12-15, the DTS with the PMK8850 RTC and DisplayPort
+added as on the EliteBook X G2q), EC v3, and a patch adding the EC node
+and HP's EC thermal zones, which also frees GPIO 36, 37 and 66 in the
+reserved ranges. Built by `scripts/linux/build-next-glymur.sh` from
+`-31`'s `.config`; its in-tree DTB passes `dtbs_check` (W=1) and the GPIO
+allow-list (22 used; the board patch alone 19). Runbook:
+`docs/linux-runbook-next-2026-12-17.md`. WSL worktree
+`~/glymur-build/.work/up-next-1216`, branch `hp-omnibook5-board-1216`.
+
 Kernel `-31` (2026-12-17; package sha256
 `172bd5c3f563a13733316221e8f34e1b60df17bededc019e7eb89cb795524248`; the DTBs
 are byte-identical to `-30`'s). Same base, `e5860b907829` (qcom-next fetched

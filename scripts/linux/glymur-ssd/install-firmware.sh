@@ -12,7 +12,15 @@ DEST=/usr/lib/firmware/updates
 (cd "$FW" && awk -F'\t' '{print $1 "  " $3}' MANIFEST.tsv | sha256sum --quiet -c -) ||
     { echo 'firmware manifest mismatch; refusing' >&2; exit 1; }
 
-soc="$DEST/qcom/glymur/HP/omnibook-5-16-bf1xxx"
+# Lowercase vendor directory, as the in-tree HP boards and the upstream
+# device tree use; HP is kept as a link for older kernels' device trees.
+top="$DEST/qcom/glymur"
+if [ -d "$top/HP" ] && [ ! -L "$top/HP" ] && [ ! -e "$top/hp" ]; then
+    mv "$top/HP" "$top/hp"
+fi
+mkdir -p "$top/hp"
+[ -e "$top/HP" ] || ln -s hp "$top/HP"
+soc="$top/hp/omnibook-5-16-bf1xxx"
 mkdir -p "$soc" "$DEST/qca"
 adsp="$FW/qcsubsys_ext_adsp8480_4500R_HDCP_WHQL"
 cdsp="$FW/qcnspmcdm8480"

@@ -443,15 +443,15 @@
 };
 
 &remoteproc_adsp {
-	firmware-name = "qcom/glymur/HP/omnibook-5-16-bf1xxx/qcadsp8480.mbn",
-			"qcom/glymur/HP/omnibook-5-16-bf1xxx/adsp_dtbs.elf";
+	firmware-name = "qcom/glymur/hp/omnibook-5-16-bf1xxx/qcadsp8480.mbn",
+			"qcom/glymur/hp/omnibook-5-16-bf1xxx/adsp_dtbs.elf";
 
 	status = "okay";
 };
 
 &remoteproc_cdsp {
-	firmware-name = "qcom/glymur/HP/omnibook-5-16-bf1xxx/qccdsp8480.mbn",
-			"qcom/glymur/HP/omnibook-5-16-bf1xxx/cdsp_dtbs.elf";
+	firmware-name = "qcom/glymur/hp/omnibook-5-16-bf1xxx/qccdsp8480.mbn",
+			"qcom/glymur/hp/omnibook-5-16-bf1xxx/cdsp_dtbs.elf";
 
 	status = "okay";
 };

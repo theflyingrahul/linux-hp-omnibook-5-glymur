@@ -9,7 +9,9 @@ I2C at address 0x76 and takes commands through a mailbox: wait for an
 idle status (0xef), write the command and sub-command (0xed), wait for
 completion, then read the 32-byte reply (0xee). Its interrupt line
 signals events, read from register 0x00 and acknowledged by writing 0
-back, as HP's ACPI does.
+back, as HP's ACPI does. The line is edge-triggered and stays asserted
+until the event is acknowledged, so an event already pending at probe or
+at resume is handled then.
 
 Expose:
 - the fan speed and the four thermistors HP's thermal zones use, through
@@ -17,8 +19,9 @@ Expose:
 - the two EC LEDs HP's mute LED WMI methods drive, as the mute and mic
   mute LEDs;
 - the keyboard backlight timeout (30 s, 3 min or always on) as a sysfs
-  attribute, and the backlight level as a read-only kbd_backlight LED:
-  only the backlight key changes the level, inside the EC; its backlight
+  attribute, and the backlight level as a read-only kbd_backlight LED
+  whose brightness writes are refused: only the backlight key changes
+  the level, inside the EC; its backlight
   events, on which HP's ACPI reads both the level and the timeout,
   notify the LED as a hardware brightness change and the timeout
   attribute;
@@ -31,16 +34,20 @@ On suspend and resume, tell the EC what HP's modern standby _DSM tells
 it: display off and standby entry, then standby exit and display on. The
 standby state goes to register 0x23, as on Qualcomm's reference EC. The
 first transfer after wake-up can fail on the EC's I2C bus, so the
-standby exit is retried, as the Huawei Gaokun EC driver does.
+standby exit is retried, as the Huawei Gaokun EC driver does. The LED
+core suspends the mute LEDs first, so no LED command reaches the EC
+after it enters standby. At probe, unbind and shutdown, clear the
+display-off and standby flags, as HP's ACPI does when it disconnects
+from the EC, so a suspend that never resumed leaves nothing behind.
 
 The command codes, event codes and reply formats are the ones HP's ACPI
 methods use on this laptop.
 ---
  .../ABI/testing/sysfs-driver-hp-omnibook-5-ec |  26 +
- drivers/platform/arm64/Kconfig                |  17 +
+ drivers/platform/arm64/Kconfig                |  18 +
  drivers/platform/arm64/Makefile               |   1 +
- drivers/platform/arm64/hp-omnibook-5-ec.c     | 555 ++++++++++++++++++
- 4 files changed, 599 insertions(+)
+ drivers/platform/arm64/hp-omnibook-5-ec.c     | 625 ++++++++++++++++++
+ 4 files changed, 670 insertions(+)
  create mode 100644 Documentation/ABI/testing/sysfs-driver-hp-omnibook-5-ec
  create mode 100644 drivers/platform/arm64/hp-omnibook-5-ec.c
 
@@ -77,10 +84,10 @@ index 000000000000..ca1e2ed34137
 +		is notified on the EC's keyboard backlight events, so a change
 +		made from the keyboard can be shown.
 diff --git a/drivers/platform/arm64/Kconfig b/drivers/platform/arm64/Kconfig
-index 3f879410b311..2b34f5ab1b48 100644
+index 3f879410b311..3b56f6207ede 100644
 --- a/drivers/platform/arm64/Kconfig
 +++ b/drivers/platform/arm64/Kconfig
-@@ -48,6 +48,23 @@ config EC_ASUS_GLYMUR
+@@ -48,6 +48,24 @@ config EC_ASUS_GLYMUR
  	  temperature sensors readout, fan monitoring, keyboard and EC event
  	  reporting.
  
@@ -93,6 +100,7 @@ index 3f879410b311..2b34f5ab1b48 100644
 +	select INPUT_SPARSEKMAP
 +	select LEDS_CLASS
 +	select NEW_LEDS
++	select SND_CTL_LED if SND
 +	help
 +	  Driver for the Embedded Controller in the Snapdragon X2-based HP
 +	  OmniBook 5 16, which reports the fan speed, thermistor
@@ -118,10 +126,10 @@ index 3bc3d4669c27..6c72726eaeb2 100644
  obj-$(CONFIG_EC_LENOVO_THINKPAD_T14S) += lenovo-thinkpad-t14s.o
 diff --git a/drivers/platform/arm64/hp-omnibook-5-ec.c b/drivers/platform/arm64/hp-omnibook-5-ec.c
 new file mode 100644
-index 000000000000..33650266eca9
+index 000000000000..afe77b964fda
 --- /dev/null
 +++ b/drivers/platform/arm64/hp-omnibook-5-ec.c
-@@ -0,0 +1,555 @@
+@@ -0,0 +1,625 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
 + * HP OmniBook 5 16 (Snapdragon X2) embedded controller
@@ -164,6 +172,8 @@ index 000000000000..33650266eca9
 +#define HPEC_POLL_US		5000
 +/* Attempts for transfers that must not be lost */
 +#define HPEC_RETRIES		3
++/* Events handled at most when draining a pending event at probe and resume */
++#define HPEC_DRAIN_MAX		8
 +
 +/* OS state flags: sub-command is the flag, with bit 7 to set it */
 +#define HPEC_OS_FLAG		0x01
@@ -387,22 +397,36 @@ index 000000000000..33650266eca9
 +			    led->index | (value ? HPEC_LED_ON : 0), NULL);
 +}
 +
++static int hpec_kbd_level(struct hpec *ec, unsigned int *level)
++{
++	u8 reply[HPEC_REPLY_LEN];
++	int ret;
++
++	ret = hpec_command(ec, HPEC_KBD, HPEC_KBD_LEVEL_GET, reply);
++	if (ret)
++		return ret;
++
++	*level = min_t(unsigned int, reply[0], ec->kbd_led.max_brightness);
++	return 0;
++}
++
 +/* The backlight level is set only by the backlight key, inside the EC */
 +static enum led_brightness hpec_kbd_led_get(struct led_classdev *cdev)
 +{
 +	struct hpec *ec = container_of(cdev, struct hpec, kbd_led);
-+	u8 reply[HPEC_REPLY_LEN];
++	unsigned int level;
 +
-+	if (hpec_command(ec, HPEC_KBD, HPEC_KBD_LEVEL_GET, reply))
-+		return LED_OFF;
-+
-+	return min_t(u8, reply[0], cdev->max_brightness);
++	return hpec_kbd_level(ec, &level) ? LED_OFF : level;
 +}
 +
-+static irqreturn_t hpec_irq(int irq, void *data)
++/*
++ * Read, clear and handle one EC event. Returns the event, 0 if none was
++ * pending, or a negative error if it could not be read.
++ */
++static int hpec_handle_event(struct hpec *ec)
 +{
-+	struct hpec *ec = data;
 +	struct device *dev = &ec->client->dev;
++	unsigned int level;
 +	int event, ret, i;
 +
 +	/*
@@ -418,7 +442,7 @@ index 000000000000..33650266eca9
 +		}
 +		if (event < 0) {
 +			dev_err_ratelimited(dev, "cannot read EC event: %d\n", event);
-+			return IRQ_HANDLED;
++			return event;
 +		}
 +
 +		for (i = 0; i < HPEC_RETRIES; i++) {
@@ -433,14 +457,14 @@ index 000000000000..33650266eca9
 +	}
 +
 +	if (!event)
-+		return IRQ_HANDLED;
++		return 0;
 +
 +	dev_dbg(dev, "EC event %#x\n", event);
 +
 +	/* HP's ACPI reads both the level and the timeout on these events */
 +	if (event == HPEC_EVENT_KBD || event == HPEC_EVENT_KBD_KEY) {
-+		led_classdev_notify_brightness_hw_changed(&ec->kbd_led,
-+							  hpec_kbd_led_get(&ec->kbd_led));
++		if (!hpec_kbd_level(ec, &level))
++			led_classdev_notify_brightness_hw_changed(&ec->kbd_led, level);
 +		sysfs_notify(&dev->kobj, NULL, "kbd_backlight_timeout");
 +	}
 +
@@ -450,13 +474,46 @@ index 000000000000..33650266eca9
 +
 +	if (event == HPEC_EVENT_HOT) {
 +		dev_crit(dev, "EC reports a critical temperature\n");
-+		return IRQ_HANDLED;
++		return event;
 +	}
 +
 +	if (!sparse_keymap_report_event(ec->input, event, 1, true))
 +		dev_info_ratelimited(dev, "unknown EC event %#x\n", event);
 +
++	return event;
++}
++
++static irqreturn_t hpec_irq(int irq, void *data)
++{
++	hpec_handle_event(data);
++
 +	return IRQ_HANDLED;
++}
++
++/*
++ * The event line is edge-triggered and stays asserted until the event is
++ * cleared, so an event left pending (before probe, or while the interrupt
++ * was disabled for suspend) would block all later ones: handle it.
++ */
++static void hpec_drain_events(struct hpec *ec)
++{
++	int i;
++
++	for (i = 0; i < HPEC_DRAIN_MAX; i++)
++		if (hpec_handle_event(ec) <= 0)
++			break;
++}
++
++/* Clear the OS state flags the driver sets, as HP's ACPI does on disconnect */
++static void hpec_clear_os_flags(struct hpec *ec)
++{
++	hpec_command(ec, HPEC_OS_FLAG, HPEC_OS_FLAG_STANDBY, NULL);
++	hpec_command(ec, HPEC_OS_FLAG, HPEC_OS_FLAG_DISPLAY_OFF, NULL);
++}
++
++static void hpec_clear_os_flags_action(void *data)
++{
++	hpec_clear_os_flags(data);
 +}
 +
 +static ssize_t kbd_backlight_timeout_show(struct device *dev,
@@ -539,6 +596,12 @@ index 000000000000..33650266eca9
 +	if (ret)
 +		return dev_err_probe(dev, ret, "EC does not answer\n");
 +
++	/* Flags left set by a suspend that never resumed */
++	hpec_clear_os_flags(ec);
++	ret = devm_add_action_or_reset(dev, hpec_clear_os_flags_action, ec);
++	if (ret)
++		return ret;
++
 +	ec->input = devm_input_allocate_device(dev);
 +	if (!ec->input)
 +		return -ENOMEM;
@@ -568,6 +631,7 @@ index 000000000000..33650266eca9
 +		led->cdev.name = hpec_leds[i].name;
 +		led->cdev.default_trigger = hpec_leds[i].trigger;
 +		led->cdev.max_brightness = 1;
++		led->cdev.flags = LED_CORE_SUSPENDRESUME;
 +		led->cdev.brightness_get = hpec_led_get;
 +		led->cdev.brightness_set_blocking = hpec_led_set;
 +
@@ -578,7 +642,7 @@ index 000000000000..33650266eca9
 +
 +	ec->kbd_led.name = "platform::kbd_backlight";
 +	ec->kbd_led.max_brightness = 2;
-+	ec->kbd_led.flags = LED_BRIGHT_HW_CHANGED;
++	ec->kbd_led.flags = LED_BRIGHT_HW_CHANGED | LED_SYSFS_DISABLE;
 +	ec->kbd_led.brightness_get = hpec_kbd_led_get;
 +
 +	ret = devm_led_classdev_register(dev, &ec->kbd_led);
@@ -590,6 +654,8 @@ index 000000000000..33650266eca9
 +						IRQF_ONESHOT, "hp-omnibook-5-ec", ec);
 +		if (ret)
 +			return dev_err_probe(dev, ret, "cannot request the EC interrupt\n");
++
++		hpec_drain_events(ec);
 +	}
 +
 +	return 0;
@@ -621,8 +687,10 @@ index 000000000000..33650266eca9
 +	err = hpec_command(ec, HPEC_OS_FLAG, HPEC_OS_FLAG_DISPLAY_OFF, NULL);
 +	ret = ret ?: err;
 +
-+	if (ec->client->irq > 0)
++	if (ec->client->irq > 0) {
 +		enable_irq(ec->client->irq);
++		hpec_drain_events(ec);
++	}
 +
 +	if (ret)
 +		dev_warn(dev, "cannot tell the EC about resume: %d\n", ret);
@@ -657,6 +725,15 @@ index 000000000000..33650266eca9
 +
 +static DEFINE_SIMPLE_DEV_PM_OPS(hpec_pm_ops, hpec_suspend, hpec_resume);
 +
++static void hpec_shutdown(struct i2c_client *client)
++{
++	struct hpec *ec = i2c_get_clientdata(client);
++
++	if (client->irq > 0)
++		disable_irq(client->irq);
++	hpec_clear_os_flags(ec);
++}
++
 +static const struct of_device_id hpec_of_match[] = {
 +	{ .compatible = "hp,omnibook-5-16-bf1xxx-ec" },
 +	{ }
@@ -671,9 +748,13 @@ index 000000000000..33650266eca9
 +		.pm = pm_sleep_ptr(&hpec_pm_ops),
 +	},
 +	.probe = hpec_probe,
++	.shutdown = hpec_shutdown,
 +};
 +module_i2c_driver(hpec_driver);
 +
 +MODULE_AUTHOR("Rahul Pon <theflyingrahul@gmail.com>");
 +MODULE_DESCRIPTION("HP OmniBook 5 16 embedded controller");
 +MODULE_LICENSE("GPL");
+-- 
+2.53.0
+

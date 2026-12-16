@@ -3,8 +3,13 @@ set -euo pipefail
 
 # Install a glymur kernel build and make it the newest. See README.md.
 #   sudo bash install-kernel.sh <glymur-kernel-*.tar.gz | build-output-dir>
+#   sudo bash install-kernel.sh --next <tarball>   linux-next test slot only
+# --next installs beside the others and points only /boot/vmlinuz-next and
+# /boot/glymur-dtb-next at it; the daily and previous kernels stay as they are.
 
-SRC="${1:?usage: install-kernel.sh <kernel tarball | build output dir>}"
+NEXT=0
+if [ "${1:-}" = --next ]; then NEXT=1; shift; fi
+SRC="${1:?usage: install-kernel.sh [--next] <kernel tarball | build output dir>}"
 BOOT=/boot
 MODS=/usr/lib/modules
 
@@ -41,6 +46,16 @@ if [ -d "$stage/dtbs" ]; then
     rm -rf "$BOOT/dtbs/$krel"
     mkdir -p "$BOOT/dtbs/$krel"
     cp -a "$stage/dtbs/." "$BOOT/dtbs/$krel/"
+fi
+
+if [ "$NEXT" = 1 ]; then
+    [ -d "$BOOT/dtbs/$krel/qcom" ] || { echo 'no device tree in the package' >&2; exit 1; }
+    ln -sfn "vmlinuz-$krel" "$BOOT/vmlinuz-next"
+    ln -sfn "dtbs/$krel/qcom" "$BOOT/glymur-dtb-next"
+    sync
+    ls -l "$BOOT/vmlinuz-next" "$BOOT/glymur-dtb-next/"
+    echo "Reboot and choose \"Ubuntu on SSD: linux-next, upstream device tree\" to boot $krel."
+    exit 0
 fi
 
 running="$(uname -r)"

@@ -122,6 +122,15 @@ Build with `GLYMUR_SUFFIX=-N` so every build has its own release. Installing
 the running release is refused, because it would replace the live kernel's
 modules.
 
+    sudo bash install-kernel.sh --next <glymur-kernel-*-next-*.tar.gz>
+
+The linux-next test slot (from 2026-12-17): installs a kernel from
+`build-next-glymur.sh` beside the others and points only
+`/boot/vmlinuz-next` and `/boot/glymur-dtb-next` at it, booted by "Ubuntu
+on SSD: linux-next, upstream device tree (test)". The daily and previous
+kernels are not rotated. `install-from-usb.sh` installs the kit's newest
+`*-next-*` package this way.
+
 ### `install-firmware.sh`
 
     sudo bash install-firmware.sh
@@ -129,8 +138,11 @@ modules.
 Installs HP's firmware from `boards/hp-omnibook-5-16-bf1xxx/firmware`
 (checked against its `MANIFEST.tsv`) into `/usr/lib/firmware/updates`, so no
 packaged file is replaced:
-- **ADSP and CDSP:** `qcom/glymur/HP/omnibook-5-16-bf1xxx/` gets the images,
-  dtbs and `.jsn` files, at the `firmware-name` paths in the DTS.
+- **ADSP and CDSP:** `qcom/glymur/hp/omnibook-5-16-bf1xxx/` gets the images,
+  dtbs and `.jsn` files, at the `firmware-name` paths in the DTS. The vendor
+  directory is lowercase from `-31`'s kit, as in the in-tree HP boards and
+  the upstream device tree; `HP` stays as a link for older kernels' device
+  trees, and `install-from-usb.sh` moves an existing `HP` directory once.
 - **Video (Iris):** `qcvss8480.mbn` into the same directory (from kernel
   `-15`'s test device tree).
 - **Bluetooth (QCC2072):** `qca/ornbtfw11.tlv` and `qca/ornnv11.*` are HP's
@@ -282,7 +294,7 @@ from `boards/hp-omnibook-5-16-bf1xxx/audio/` and the ALSA UCM profile from
 `boards/hp-omnibook-5-16-bf1xxx/audio/ucm2/`. The kernel asks for
 `qcom/glymur/<sound card model>-tplg.bin`; as in linux-firmware, the file
 goes into a board directory
-(`/usr/lib/firmware/updates/qcom/glymur/HP/omnibook-5-16-bf1xxx/`) with a
+(`/usr/lib/firmware/updates/qcom/glymur/hp/omnibook-5-16-bf1xxx/`) with a
 link at that name, under `updates/` like the HP firmware, so no package's
 file is touched. It removes the `-13` test's topology
 (`HP-OmniBook-5-16-bf1xxx-tplg.bin`). The UCM files go to

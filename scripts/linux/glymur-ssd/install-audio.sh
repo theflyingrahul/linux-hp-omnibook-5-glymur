@@ -13,7 +13,7 @@ NAME=MAHUA-HP-OmniBook-5-16-bf1xxx
 SRC=$NAME
 [ "${1:-}" = --speaker-eq ] && SRC=$NAME-speaker-eq
 FW=/usr/lib/firmware/updates/qcom/glymur
-BOARD=HP/omnibook-5-16-bf1xxx
+BOARD=hp/omnibook-5-16-bf1xxx
 [ "$(id -u)" -eq 0 ] || { echo 'run with sudo' >&2; exit 1; }
 [ "$(findmnt -n -o LABEL /)" = glymur-root ] || { echo 'not on the SSD install; refusing' >&2; exit 1; }
 (cd "$K" && sha256sum --quiet -c SHA256SUMS) || { echo 'checksum mismatch; nothing installed' >&2; exit 1; }
@@ -44,5 +44,5 @@ install -D -m 644 "$K/wireplumber/${WP##*/}" "$WP"
 echo "WirePlumber: $WP"
 
 echo "Installed. Boot 'Ubuntu on SSD: test device tree', then run check-audio.sh."
-echo "Undo: sudo rm -r $FW/$NAME-tplg.bin $FW/HP $U/HP/OmniBook-5-16-bf1xxx \\"
+echo "Undo: sudo rm -r $FW/$NAME-tplg.bin $FW/$BOARD/$NAME-tplg.bin $U/HP/OmniBook-5-16-bf1xxx \\"
 echo "  $U/conf.d/glymur/HP-HPOmniBook5Laptop16_bf1xxx-ConfigID-8F47.conf $WP"

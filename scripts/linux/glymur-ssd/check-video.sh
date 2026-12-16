@@ -29,7 +29,7 @@ sect() { printf '\n==== %s\n' "$*"; }
 sect system
 uname -r
 tr -d '\0' < /sys/firmware/devicetree/base/model 2>/dev/null; echo
-FW=/usr/lib/firmware/updates/qcom/glymur/HP/omnibook-5-16-bf1xxx/qcvss8480.mbn
+FW=/usr/lib/firmware/updates/qcom/glymur/hp/omnibook-5-16-bf1xxx/qcvss8480.mbn
 ls -l "$FW" 2>&1 && sha256sum "$FW"
 
 sect "kernel log: iris, videocc"
