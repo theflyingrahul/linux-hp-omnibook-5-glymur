@@ -17,7 +17,8 @@
  *   use two lanes and the combo PHYs lose mode-switch, so a monitor never
  *   takes the USB 3 lanes: Qualcomm's change for Glymur laptops (Saurabh
  *   Anand, "arm64: dts: qcom: glymur: Configure DP endpoints for 2-lane
- *   operation", in the Linux MSM laptops tree).
+ *   operation", in the Linux MSM laptops tree). From -29 it is in the daily
+ *   device tree, so this tree adds only Iris.
  */
 /dts-v1/;
 
@@ -29,30 +30,4 @@
 
 &iris {
 	status = "okay";
-};
-
-&mdss_dp0 {
-	status = "okay";
-};
-
-&mdss_dp0_out {
-	data-lanes = <0 1>;
-	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
-};
-
-&mdss_dp1 {
-	status = "okay";
-};
-
-&mdss_dp1_out {
-	data-lanes = <0 1>;
-	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
-};
-
-&usb_0_qmpphy {
-	/delete-property/ mode-switch;
-};
-
-&usb_1_qmpphy {
-	/delete-property/ mode-switch;
 };

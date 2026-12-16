@@ -85,7 +85,14 @@ redact() {
     ls /sys/class/drm/ 2>&1
     section 'clock'
     run timedatectl show
-    ls /sys/class/rtc/ 2>&1
+    for r in /sys/class/rtc/rtc*; do
+        [ -d "$r" ] && printf '%s name=%s driver=%s hctosys=%s since_epoch=%s\n' "$(basename "$r")" \
+            "$(cat "$r/name" 2>/dev/null)" "$(basename "$(readlink -f "$r/device/driver")" 2>/dev/null)" \
+            "$(cat "$r/hctosys" 2>/dev/null)" "$(cat "$r/since_epoch" 2>/dev/null)"
+    done
+    # From -29: the RTC's offset (docs/rtc-2026-12-16.md)
+    od -An -tx1 /sys/firmware/efi/efivars/RTCInfo-882f8c2b-9646-435f-8de5-f208ff80c1bd 2>&1 | sed 's/^/RTCInfo:/'
+    systemctl status 'glymur-rtc-hctosys@*' --no-pager 2>&1 | tail -3
     if [ -r /proc/device-tree/model ]; then
         section 'device tree: machine'
         printf 'model: %s\n' "$(tr -d '\0' </proc/device-tree/model)"
@@ -157,6 +164,11 @@ redact() {
         done
         printf 'scmi arm,no-completion-irq: %s\n' "$( [ -e /proc/device-tree/firmware/scmi/arm,no-completion-irq ] && echo set || echo absent)"
         journalctl -k -b --no-pager | grep -iE 'arm-scmi|scmi_protocol|timed out' | head -20
+        # From -29: the CPUCP mailboxes' interrupt counts, 60 s after boot
+        # (-28: about 3000 a second on mailbox@17620000; glymur-bringup/0008)
+        printf 'uptime %s s\n' "$(cut -d' ' -f1 /proc/uptime)"
+        grep -E 'apss_cpucp_mbox|cpucp' /proc/interrupts | tr -s ' '
+        journalctl -k -b --no-pager | grep -i 'cpucp' | head -5
         section 'device tree: QUP serial-engine clocks (DFS level in use)'
         for c in /sys/kernel/debug/clk/gcc_qupv3_wrap*_s*_clk; do
             [ -r "$c/clk_enable_count" ] || continue

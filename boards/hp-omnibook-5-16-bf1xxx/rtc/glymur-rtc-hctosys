@@ -1,7 +1,7 @@
 #!/bin/sh
-# Read-only: sets the system clock from /dev/$1 once the ADSP answers,
-# unless NTP has already set it. hwclock follows /etc/adjtime (UTC or
-# LOCAL, see timedatectl set-local-rtc). Never writes the RTC.
+# Read-only: sets the system clock from /dev/$1 (the PMK8850 RTC) once it
+# answers, unless NTP has already set it. hwclock follows /etc/adjtime
+# (UTC from -29). Never writes the RTC.
 dev=${1:-rtc0}
 i=0
 while [ $i -lt 30 ]; do

@@ -1,5 +1,5 @@
 [Unit]
-Description=Set the system clock from the ADSP's RTC (%I)
+Description=Set the system clock from the PMK8850 RTC (%I)
 DefaultDependencies=no
 Before=time-set.target
 Wants=time-set.target

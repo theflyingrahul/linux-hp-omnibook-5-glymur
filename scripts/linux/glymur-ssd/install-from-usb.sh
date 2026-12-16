@@ -7,7 +7,7 @@ set -euo pipefail
 
 SYSTEM_MESA=1
 if [ "${1:-}" = --keep-ubuntu-mesa ]; then SYSTEM_MESA=0; shift; fi
-KREL="${1:-7.4.0-rc5-glymur-28}"
+KREL="${1:-7.4.0-rc5-glymur-29}"
 K="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 [ "$(id -u)" -ne 0 ] || { echo 'run as your normal user, not with sudo' >&2; exit 1; }
 [ "$(findmnt -n -o LABEL /)" = glymur-root ] || { echo 'not booted from the SSD install (glymur-root); refusing' >&2; exit 1; }
@@ -138,20 +138,34 @@ for f in /sys/class/nvme/nvme*/speed/enable; do
     echo 0 | sudo tee "$f" >/dev/null && echo "$f: $(cat "$f")"
 done
 
-# The ADSP's RTC (rtc-qcom-glink, from -28 through the ACPI bridge) appears
-# after the kernel's boot-time hctosys: set the clock from it when it
-# appears. Read-only; /etc/adjtime decides UTC or local time.
+# From -29 the RTC is the PMK8850's (rtc-pm8xxx) plus an offset in
+# Qualcomm's RTCInfo UEFI variable, as on HP's EliteBook X G2q
+# (docs/rtc-2026-12-16.md). HP's firmware never creates RTCInfo: create
+# it once, with the offset measured on -26 (counter + 1786159739 s = UTC),
+# in GPS time as rtc-pm8xxx stores it. The last eight bytes stay zero, so
+# Windows' qcpmicapps8480.sys keeps ignoring the variable. rtc-pm8xxx keeps
+# the offset up to date in UTC; Windows keeps its own clock in the ADSP.
 if [ -d "$K/rtc" ]; then
-    echo "== RTC: set the system clock from the ADSP's RTC at boot"
+    echo "== RTC: the PMK8850 counter with Qualcomm's RTCInfo offset"
+    V=/sys/firmware/efi/efivars/RTCInfo-882f8c2b-9646-435f-8de5-f208ff80c1bd
+    if [ -e "$V" ]; then
+        echo "RTCInfo exists: $(sudo od -An -tx1 "$V" | tr -s ' ')"
+    elif grep -qE '^efivarfs [^ ]+ efivarfs rw' /proc/mounts; then
+        # attributes NV|BS|RT, then offset_gps 1470194939 (le32), 8 zero bytes
+        # one write, as efivarfs needs and check-efivars-write.sh does it
+        sudo sh -c 'printf "\007\000\000\000\373\144\241\127\000\000\000\000\000\000\000\000" > "$1"' sh "$V" &&
+            echo "RTCInfo created: $(sudo od -An -tx1 "$V" | tr -s ' ')"
+    else
+        echo "efivarfs is not read-write: reboot once and run this again for RTCInfo" >&2
+    fi
     sudo install -m 0644 "$K/rtc/85-glymur-rtc.rules" /etc/udev/rules.d/
     sudo install -m 0644 "$K/rtc/glymur-rtc-hctosys@.service" /etc/systemd/system/
     sudo install -m 0755 "$K/rtc/glymur-rtc-hctosys" /usr/local/sbin/
     sudo systemctl daemon-reload
     sudo udevadm control --reload
-    # Windows keeps this clock in local time (RealTimeIsUniversal unset), and
-    # from -28 Linux may set it too: read and write it as local time.
-    if ! grep -qx LOCAL /etc/adjtime 2>/dev/null; then
-        sudo timedatectl set-local-rtc 1 2>/dev/null || true
+    # Linux's offset is its own: keep the RTC in UTC (-28 set local time).
+    if grep -qx LOCAL /etc/adjtime 2>/dev/null; then
+        sudo timedatectl set-local-rtc 0 2>/dev/null || true
     fi
     echo "RTC time is read and written as: $(grep -qx LOCAL /etc/adjtime 2>/dev/null && echo local || echo UTC)"
 fi

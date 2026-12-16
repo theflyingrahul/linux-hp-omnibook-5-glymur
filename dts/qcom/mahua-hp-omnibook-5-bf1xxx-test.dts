@@ -88,6 +88,12 @@
  * - SCMI without polling timed out on -27, when scmi-cpufreq loaded as a
  *   module 6.5 s after the mailbox. -28 builds scmi-cpufreq and the SCMI
  *   performance domain in, as arm64's defconfig does, and tests again.
+ *
+ * Changed for kernel -29 (docs/runbook-results-28-2026-12-16.md):
+ * - SCMI polling is back: the CPUCP answers performance-protocol messages
+ *   but never raises their completion interrupt, built in or not.
+ * - the PMK8850 RTC, with its RTCInfo offset, and DisplayPort moved to the
+ *   daily device tree.
  */
 /dts-v1/;
 
@@ -97,10 +103,6 @@
 
 / {
 	model = "HP OmniBook 5 Laptop 16-bf1xxx (test)";
-
-	aliases {
-		rtc1 = &pmk8850_rtc;
-	};
 
 	/*
 	 * Headset additions to the daily device tree's sound card (from -19):
@@ -238,18 +240,6 @@
 };
 
 /*
- * DisplayPort over USB-C (docs/external-display-2026-10-20.md) is off again
- * after kernel -15: with &mdss_dp0 and &mdss_dp1 enabled, plugging a monitor
- * made the EDID read fail, then the display controller timed out until the
- * machine reset (docs/runbook-results-2026-10-21.md). The two nodes, the
- * USB-C PHY links and the pmic_glink altmode ports stay as glymur.dtsi has
- * them. To test again, enable &mdss_dp0 and &mdss_dp1 with
- * link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000
- * 8100000000> on their out endpoints, and read
- * docs/kernel-16-plan-2026-10-21.md first.
- */
-
-/*
  * Iris video codec (docs/video-iris-2026-10-20.md), with HP's signed video
  * firmware. With Glymur's data the second core's GDSC never came on (-15),
  * and with one core the firmware refused Glymur's core and pipe settings
@@ -303,22 +293,6 @@
 };
 
 /*
- * PMK8850 RTC, read-only, for one measurement (-24,
- * docs/rtc-2026-11-21.md). HP's firmware has no RTCInfo variable, and the
- * ADSP's PMIC GLink RTC service does not answer Linux's requests; Windows
- * reads the time through the ADSP (\_SB.PRTC, ABD offset 0x30200). Whether
- * the ADSP keeps this counter at wall time, or keeps an offset to it in an
- * SDAM, is what check-rtc.sh reads. No offset source, no alarm (its
- * interrupt goes to the ADSP), no set-time. It is rtc1, so it cannot set
- * the system clock until the counter is known.
- */
-&pmk8850_rtc {
-	qcom,no-alarm;
-
-	status = "okay";
-};
-
-/*
  * USB-A: HP's ACPI PHYC method writes 0xa0 to 0x088e5158 and 0x90 to
  * 0x088e5178 after the PHY's init sequence; in lane A (0x088e5000) those
  * are RX_MODE_RATE_0_1_B1 and RX_MODE_RATE2_B1, receiver mode settings
@@ -328,9 +302,4 @@
  */
 &usb_2_qmpphy {
 	qcom,usb3-lane-a-overrides = <0x158 0xa0>, <0x178 0x90>;
-};
-
-/* Kernel -27, -28: test without the SCMI polling workaround */
-&{/firmware/scmi} {
-	/delete-property/ arm,no-completion-irq;
 };

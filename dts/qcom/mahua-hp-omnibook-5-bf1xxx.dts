@@ -13,18 +13,15 @@
 	model = "HP OmniBook 5 Laptop 16-bf1xxx";
 	compatible = "hp,omnibook-5-16-bf1xxx", "qcom,mahua";
 
+	aliases {
+		rtc0 = &pmk8850_rtc;
+	};
+
 	pmic-glink {
 		compatible = "qcom,glymur-pmic-glink",
 			     "qcom,pmic-glink";
 		#address-cells = <1>;
 		#size-cells = <0>;
-
-		/*
-		 * Linux may set the ADSP's clock, as Windows' _SRT does. The
-		 * clock is shared with Windows, which keeps it in local time:
-		 * Linux follows /etc/adjtime (timedatectl set-local-rtc 1).
-		 */
-		allow-set-time;
 
 		/* Left side, next to the hinge */
 		connector@0 {
@@ -376,6 +373,33 @@
 	status = "okay";
 };
 
+/*
+ * DisplayPort over both USB-C ports (DP alt mode), from -29: two lanes, so a
+ * monitor never takes the USB 3 lanes, and the combo PHYs (below) without
+ * mode-switch, as Qualcomm configures its Glymur laptops (Saurabh Anand,
+ * "arm64: dts: qcom: glymur: Configure DP endpoints for 2-lane operation",
+ * in the Linux MSM laptops tree). First worked on -28's A/V tree, on both
+ * ports, with hot-unplug and 75 Hz over HBR2
+ * (docs/runbook-results-28-2026-12-16.md).
+ */
+&mdss_dp0 {
+	status = "okay";
+};
+
+&mdss_dp0_out {
+	data-lanes = <0 1>;
+	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
+};
+
+&mdss_dp1 {
+	status = "okay";
+};
+
+&mdss_dp1_out {
+	data-lanes = <0 1>;
+	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
+};
+
 &mdss_dp3 {
 	/delete-property/ #sound-dai-cells;
 
@@ -433,13 +457,16 @@
 };
 
 /*
- * The PMK8850 (power key, PMIC GPIOs, ADC) is in the daily device tree from
- * -25. Its RTC stays off here: HP's firmware has no RTCInfo variable, and
- * whether its counter holds wall time is measured in the test device tree
- * (docs/rtc-2026-11-21.md).
+ * The RTC as on HP's EliteBook X G2q and Qualcomm's QCB: the PMK8850
+ * counter, which keeps counting through reboots, power-offs and Windows,
+ * plus an offset in Qualcomm's RTCInfo UEFI variable. The alarm belongs to
+ * the firmware. HP's firmware does not create RTCInfo here; Linux creates
+ * it once (install-from-usb.sh, docs/rtc-2026-12-16.md) and rtc-pm8xxx
+ * keeps it up to date in UTC.
  */
 &pmk8850_rtc {
-	status = "disabled";
+	qcom,no-alarm;
+	qcom,uefi-rtc-info;
 };
 
 &spmi_bus2 {
@@ -553,6 +580,8 @@
 };
 
 &usb_0_qmpphy {
+	/delete-property/ mode-switch;
+
 	status = "okay";
 };
 
@@ -575,6 +604,8 @@
 };
 
 &usb_1_qmpphy {
+	/delete-property/ mode-switch;
+
 	status = "okay";
 };
 

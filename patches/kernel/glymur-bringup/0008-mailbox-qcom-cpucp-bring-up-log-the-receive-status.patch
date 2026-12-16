@@ -1,0 +1,38 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Rahul Pon <theflyingrahul@gmail.com>
+Date: Wed, 16 Dec 2026 12:00:00 -0800
+Subject: [PATCH] mailbox: qcom-cpucp: bring-up: log the receive status
+
+On the HP OmniBook 5 16 (Mahua), the CPUCP mailbox at 0x17620000 (SCMI
+instance 1) interrupts about 3000 times a second on kernel -28, all on
+CPU 0. The handler clears only the bits below num_chans (3 for the
+X1E80100 data Glymur uses), so a level interrupt from a higher channel
+would never be cleared, and a busy channel below it would look the same
+from the interrupt count.
+
+Warn once if the status has bits above the channels the driver knows,
+and log every interrupt's status and enable registers with dynamic
+debug (rate-limited), so one boot shows which channel it is.
+---
+ drivers/mailbox/qcom-cpucp-mbox.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/drivers/mailbox/qcom-cpucp-mbox.c b/drivers/mailbox/qcom-cpucp-mbox.c
+index 37228a57af53..5692993eb8b0 100644
+--- a/drivers/mailbox/qcom-cpucp-mbox.c
++++ b/drivers/mailbox/qcom-cpucp-mbox.c
+@@ -60,6 +60,14 @@ static irqreturn_t qcom_cpucp_mbox_irq_fn(int irq, void *data)
+ 
+ 	status = readq(cpucp->rx_base + APSS_CPUCP_RX_MBOX_STAT);
+ 
++	dev_dbg_ratelimited(cpucp->mbox.dev, "irq status %#llx enable %#llx\n",
++			    status,
++			    readq(cpucp->rx_base + APSS_CPUCP_RX_MBOX_EN));
++	if (status & ~GENMASK_ULL(cpucp->mbox.num_chans - 1, 0))
++		dev_warn_once(cpucp->mbox.dev,
++			      "status %#llx has channels above %d, not cleared\n",
++			      status, cpucp->mbox.num_chans - 1);
++
+ 	for_each_set_bit(i, (unsigned long *)&status, cpucp->mbox.num_chans) {
+ 		u64 val = readq(cpucp->rx_base + APSS_CPUCP_RX_MBOX_CMD(i));
+ 		struct mbox_chan *chan = &cpucp->chans[i];

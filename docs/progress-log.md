@@ -5,6 +5,21 @@ The bring-up's dated log, newest first, moved here from the README on
 in [`status.md`](status.md); the detailed evidence is in the dated notes in
 this directory.
 
+**2026-12-16, later: kernel `-29` prepared, the clock as HP's EliteBook X G2q reads it.** The owner asked why the clock took the ACPI route, and pointed at other HP device trees. The EliteBook X G2q (Glymur) and Qualcomm's QCB use the PMK8850 RTC with `qcom,uefi-rtc-info`: the counter plus an offset in Qualcomm's `RTCInfo` UEFI variable. `-17` and `-23` had ruled that out only because HP's firmware never created the variable here, and `rtc-pm8xxx` does not create it. Three facts now make it work:
+- the counter keeps counting through reboots, power-offs and Windows (`-26`);
+- UEFI writes have been allowed since `-20`;
+- Windows' `qcpmicapps8480.sys` computes the time the same way, but ignores `RTCInfo` unless its byte 6 is set.
+
+So `-29`'s installer creates `RTCInfo` once with the offset measured on `-26`, and the daily tree carries the EliteBook's node as `rtc0`. Linux keeps its offset in UTC, and Windows keeps its own in the ADSP, so neither moves the other's clock. The ACPI-bridge request (`glymur-bringup/0007`) is archived and `rtc-qcom-glink` is off, which also tests whether the bridge request broke the battery (`docs/rtc-2026-12-16.md`).
+
+Also in `-29`:
+- **Base:** qcom-next's snapshot of 2026-12-16 (`e5860b907829`). Only the RPMh regulator code changed.
+- **DisplayPort:** in the daily tree, as `-28`'s A/V tree ran it.
+- **SCMI:** polling is back in the test tree.
+- **CPUCP mailbox:** a debug patch (`glymur-bringup/0008`) and a boot-report count for its interrupt rate.
+
+The DTBs were built and checked locally; the kernel waits for the build host, which was unreachable. Tests: `docs/linux-runbook-29-2026-12-16.md`.
+
 **2026-12-16: kernel `-28` on the test tree, worse than `-27` in two ways.** The battery manager now answers `present`=0, so GNOME shows no battery. Its drivers are unchanged from `-27`, which points to `-28`'s new ACPI-bridge clock request. That request got a reply, but not the time (`-5`), so the clock is still wrong. SCMI without polling fails again even with `scmi-cpufreq` built in. The fixed `check-scmi-raw.sh` shows the CPUCP never rings the doorbell for performance-protocol replies, so polling stays. The boot stick booted from behind a USB-C hub for the first time. The HDMI monitor on that hub can't work on this tree, and the headset storm came from a plugged headset. Then **the first working external display**: on the A/V tree, the monitor on the hub's HDMI came up on either USB-C port (`DP-1`, `DP-2`), with no error or hang. The battery reads `present`=0 on that tree too. Next: the daily tree with `rtc_qcom_glink` blocked for one boot. Results: `docs/runbook-results-28-2026-12-16.md`.
 
 **2026-12-15, later: pstore, `grub-install` and fwupd back to Ubuntu's defaults.** The owner allowed `grub-install` and fwupd ahead of a regular Fedora install, and EFI pstore because upstream and Ubuntu enable it by default (`EFI_VARS_PSTORE_DEFAULT_DISABLE` defaults to `n`; Ubuntu's 7.0 kernel builds `efi_pstore` as a module, and `systemd-pstore` archives each crash log and deletes its variable at the next boot). The `-28` kit's `install-from-usb.sh` makes four changes; nothing is installed or flashed:

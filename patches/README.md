@@ -122,6 +122,28 @@ tree. `0005` reads the EC's pending event from register `0x00`, where HP's
 value left a fan notice unacknowledged and the event line firing about nine
 times a second (`docs/audit-2026-10-22.md`).
 
+Base move for `-29` (2026-12-16; package sha256: pending, the build host
+was unreachable). qcom-next's snapshot moved to `e5860b907829`, tag
+`qcom-next-7.4-rc5-20261216`, still on Linux 7.4-rc5. Against `-28`'s base,
+the only change is Qualcomm's rework of the RPMh regulator debounce delay:
+four reverts, the generic `regulator-off-on-delay-us` parsing in the
+regulator core and the reworked `qcom-rpmh-regulator` patch. Only
+`drivers/regulator/` and `include/linux/regulator/machine.h` differ, and
+no device-tree file does.
+
+Changes to the series (57 patches carried, all applying unchanged):
+- `glymur-bringup/0007` (the clock through the ADSP's ACPI bridge) moves
+  to `archive/`. `-28` booted it: the bridge answered something other than
+  the time, and the battery read `present=0` from then on. `-29` reads the
+  clock as HP's EliteBook X G2q does: the PMK8850 RTC with
+  `qcom,uefi-rtc-info` (`docs/rtc-2026-12-16.md`). `rtc-qcom-glink` is off
+  in the configuration.
+- New `glymur-bringup/0008`, `mailbox: qcom-cpucp: bring-up: log the
+  receive status`. It warns once if the status has bits above the
+  driver's three channels, and logs each interrupt's status and enable
+  registers under dynamic debug. It is for `-28`'s 3000 interrupts a
+  second on the second CPUCP mailbox.
+
 Base move for `-28` (2026-12-15, built; package sha256 `480695b1faeb5d63c7aad1fd8020896a80f395ecf4f810bb009ba96ede0fc120`). qcom-next's branch moved to `0abb9e44ed4a`, tag
 `qcom-next-7.4-rc5-20261215`, again rebuilt rather than advanced
 (`65efa5be073d` is not an ancestor). Against `-27`'s base it adds 67
@@ -1094,6 +1116,11 @@ that the board DT does not declare yet.
   translation. They compiled in an isolated worktree but were never booted.
 - `archive/0005`: the default-off `QCOM0F10` register inspection path, which
   the out-of-tree modules have superseded.
+- `archive/0007` (`-28` only): `rtc-qcom-glink` reading the time through the
+  ADSP's ACPI bridge (owner `0x800e`, address `0x30200`), as Windows' `_GRT`
+  does. On `-28` the ADSP answered with something other than the time, and
+  the battery read `present=0` from then on. `-29` uses the device-tree
+  route HP's EliteBook X G2q uses instead (`docs/rtc-2026-12-16.md`).
 
 None of these patches carries a `Signed-off-by`; add it when submitting.
 

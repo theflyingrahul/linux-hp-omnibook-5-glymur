@@ -1,3 +1,3 @@
-# The ADSP's RTC (rtc-qcom-glink) registers after the kernel's boot-time
-# hctosys, so set the system clock from it once it appears.
-ACTION=="add", SUBSYSTEM=="rtc", ATTR{name}=="rtc_qcom_glink*", TAG+="systemd", ENV{SYSTEMD_WANTS}+="glymur-rtc-hctosys@%k.service"
+# The PMK8850 RTC (rtc-pm8xxx, a module) registers after the kernel's
+# boot-time hctosys, so set the system clock from it once it appears.
+ACTION=="add", SUBSYSTEM=="rtc", DRIVERS=="rtc-pm8xxx", TAG+="systemd", ENV{SYSTEMD_WANTS}+="glymur-rtc-hctosys@%k.service"

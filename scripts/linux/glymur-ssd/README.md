@@ -551,22 +551,22 @@ read-only it remounts it for the test and back.
 
 ### `check-rtc.sh`
 
-    sudo bash check-rtc.sh
+    sudo bash check-rtc.sh [--set]
 
-From `-24` it first reads the PMK8850 RTC, which the test device tree enables read-only as `rtc1`. It reads the raw counter and the RTC and alarm registers through the PMIC's debugfs regmap, saves all sixteen SDAM blocks to a private file, takes a reference time (chrony's, or an HTTP `Date` header), and lists any SDAM word that turns the counter into UTC or IST (`docs/rtc-2026-11-21.md`). Nothing is written.
+From kernel `-29` the RTC is the PMK8850's (`rtc-pm8xxx`, `rtc0`) plus an
+offset in Qualcomm's `RTCInfo` UEFI variable, as on HP's EliteBook X G2q
+(`docs/rtc-2026-12-16.md`). HP's firmware does not create `RTCInfo`;
+`install-from-usb.sh` creates it once with the offset measured on `-26`.
+The script lists the RTC devices and their drivers, the boot service
+`glymur-rtc-hctosys@rtc0`, the variable's bytes and decoded offset, and
+`rtc0` against the system clock. With `--set`, once NTP is synchronised,
+it runs `hwclock --systohc` and shows the variable again. `rtc-pm8xxx`
+never writes the PMIC counter here; it moves the offset in `RTCInfo`, at
+once for a change of 30 s or more, otherwise at shutdown.
 
-From kernel `-19` (`CONFIG_RTC_DRV_QCOM_GLINK`): the RTC that the ADSP's
-PMIC GLink service provides, which Windows reads as `\_SB.PRTC`. First, with
-`rtc_qcom_glink` and `pmic_glink` debug logging on, it reads the time once
-and logs each request and reply (on `-20` the service never answered `0x68`).
-Then it reads
-the time and works out whether the RTC holds UTC or local time (Windows
-keeps local time unless `RealTimeIsUniversal` is set, and this laptop's
-Windows does not set it), logs the raw words the service returns through
-dynamic debug, and fires one alarm 20 s ahead without suspending. If the
-RTC holds local time it offers `timedatectl set-local-rtc 1`. It never
-sets the RTC: the driver refuses without `allow-set-time`, which the device
-tree leaves out so that Linux cannot move Windows' clock.
+Before `-29` (archived): the script measured the PMK8850 counter and the
+SDAM (`-24`, `docs/rtc-2026-11-21.md`) and tested the ADSP's PMIC GLink
+RTC service (`-19` to `-28`), which never answered the time request.
 
 ### `check-npu.sh`
 
