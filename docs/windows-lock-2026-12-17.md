@@ -10,10 +10,7 @@ with no password prompt.
 
 - **Windows Hello face sign-in is set up.** The face credential provider
   is registered, and the enrolment app last used the camera on
-  2026-10-16. The Biometrics log shows the face unit created many times
-  a day. A keypress at the lock screen starts the IR camera, and Hello
-  signs in without a prompt. So "no password prompt" does not mean the
-  session was not locked.
+  2026-10-16. With the shutter closed it cannot sign anyone in (below).
 - **No application watches the camera.** In the camera consent store,
   apps last used the camera between 2026-10-13 and 2026-10-27. Windows
   Hello's own use is not listed there. So no HP or other app keeps the
@@ -35,20 +32,33 @@ with no password prompt.
 
 ## Reading
 
-A lock within seconds is neither the idle path (minutes) nor a presence
-sensor (none exists, and nothing uses the camera). Dynamic Lock is the
-only feature left that locks on its own. It acts when the paired phone's
-Bluetooth signal drops, which a sleeping iPhone's link can do while it
-lies next to the laptop. Whether each lock came from it is not proven: the
-lock events (Security 4800/4801) need an elevated session. To check, in
-an elevated PowerShell (read-only):
+The owner added a detail: the camera's privacy shutter was closed. So
+Windows Hello could not have signed them in, and a keypress that goes
+straight to the desktop means the session was never locked. Windows
+showed the lock-screen picture without requiring sign-in. That also rules
+out Dynamic Lock for these cases, since a Dynamic Lock asks for the PIN.
 
-    Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4800,4801; StartTime=(Get-Date).AddDays(-7)} |
-        Select-Object TimeCreated, Id | Format-Table -AutoSize
+What fits is the idle path:
+- after 180 s without input, the screen goes off and the laptop enters
+  Modern Standby. The System log records it as Kernel-Power 506, "Idle
+  Timeout", several times a day, each ended later by "Input Keyboard";
+- on the way back Windows shows the lock-screen picture first;
+- this wake does not require sign-in, so a key goes straight to the
+  desktop.
 
-Then compare the lock times (4800) with when you walked away. To test the
-reading directly, turn Dynamic Lock off for a few days (Settings ›
-Accounts › Sign-in options).
+The power plan stores no value for "require sign-in on wakeup"
+(`CONSOLELOCK`), so Windows' default applies. If the owner had been idle
+at the keyboard for close to three minutes, for example reading, before
+walking away, the screen went off seconds after they left. To confirm:
+- **The trigger:** compare an incident's time with the 506 "Idle
+  Timeout" entries (Event Viewer › System, source Kernel-Power).
+- **The setting:** Settings › Accounts › Sign-in options, "If you've been
+  away, when should Windows require you to sign in again?". It shows the
+  sign-in setting in effect.
+
+No sensor or HP feature is involved: no app has used the camera since
+October, and the presence and motion sensors do not exist on this
+configuration.
 
 ## For Linux
 
