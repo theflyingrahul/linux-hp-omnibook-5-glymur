@@ -5,6 +5,12 @@ The bring-up's dated log, newest first, moved here from the README on
 in [`status.md`](status.md); the detailed evidence is in the dated notes in
 this directory.
 
+**2026-12-17: the three Sensors devices, traced.** The owner asked what Windows' "Human Presence Sensor" and two "All-Ways Aware Sensor Platform" devices are. All three are software endpoints:
+- **Presence sensor** (`QCOM0FF8`): a wrapper that waits for Qualcomm's always-on camera vision service (`QCOM0FEC`). That device depends on the CRD's MIPI camera devices, which HP's DSDT switches off (`_STA` 0); the cameras here are USB.
+- **Platform devices** (`QCOM0693` in the lid, `QCOM0694` in the base): the Windows ends of the ADSP's sensor core. HP installs Qualcomm's `nosensor` registry, which has no physical sensor driver and an empty interrupt table.
+
+Windows' sensor API returns no sensor of any type and no sensor interfaces. Nothing to enable on Linux (`docs/sensors-2026-12-17.md`).
+
 **2026-12-16, later: kernel `-29` prepared, the clock as HP's EliteBook X G2q reads it.** The owner asked why the clock took the ACPI route, and pointed at other HP device trees. The EliteBook X G2q (Glymur) and Qualcomm's QCB use the PMK8850 RTC with `qcom,uefi-rtc-info`: the counter plus an offset in Qualcomm's `RTCInfo` UEFI variable. `-17` and `-23` had ruled that out only because HP's firmware never created the variable here, and `rtc-pm8xxx` does not create it. Three facts now make it work:
 - the counter keeps counting through reboots, power-offs and Windows (`-26`);
 - UEFI writes have been allowed since `-20`;
