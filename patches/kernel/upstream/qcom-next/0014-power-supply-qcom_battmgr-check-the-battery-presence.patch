@@ -1,0 +1,59 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Rahul Pon <theflyingrahul@gmail.com>
+Date: Wed, 16 Dec 2026 11:24:41 -0800
+Subject: [PATCH] power: supply: qcom_battmgr: check the battery presence
+ reply
+
+The X1E80100 path now asks the firmware for BATT_PRESENT with
+BATTMGR_BAT_PROPERTY_GET, but the reply handler takes the value without
+checking the payload length or the result word, unlike every other
+property reply in the driver.
+
+On the HP OmniBook 5 16 (Glymur family, Mahua), two kernels with an
+identical driver read the battery as present on one boot and as absent on
+later ones, while the battery information and status replies were valid
+on all of them. A firmware that does not implement the property may
+answer with an error and an arbitrary value.
+
+Check the payload length, and when the firmware reports an error, keep
+reporting the battery that the BAT_INFO reply described, as the driver
+did before it asked for the property.
+---
+ drivers/power/supply/qcom_battmgr.c | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+diff --git a/drivers/power/supply/qcom_battmgr.c b/drivers/power/supply/qcom_battmgr.c
+index 01b7077d95f8..19483f67ee57 100644
+--- a/drivers/power/supply/qcom_battmgr.c
++++ b/drivers/power/supply/qcom_battmgr.c
+@@ -1678,6 +1678,27 @@ static void qcom_battmgr_sc8280xp_callback(struct qcom_battmgr *battmgr,
+ 		battmgr->error = 0;
+ 		break;
+ 	case BATTMGR_BAT_PROPERTY_GET:
++		if (payload_len != sizeof(resp->intval)) {
++			dev_warn(battmgr->dev,
++				 "invalid payload length for battery property request: %zd\n",
++				 payload_len);
++			battmgr->error = -ENODATA;
++			goto out_complete;
++		}
++
++		/*
++		 * Firmware that does not implement BATT_PRESENT answers with an
++		 * error and no meaningful value. The BAT_INFO reply already
++		 * described a battery, so keep reporting it as present.
++		 */
++		if (le32_to_cpu(resp->intval.result)) {
++			dev_warn_once(battmgr->dev,
++				      "battery presence not reported by firmware (%d)\n",
++				      le32_to_cpu(resp->intval.result));
++			battmgr->info.present = true;
++			break;
++		}
++
+ 		battmgr->info.present = le32_to_cpu(resp->intval.value);
+ 		break;
+ 	case BATTMGR_USB_PROPERTY_GET:
+-- 
+2.53.0
+

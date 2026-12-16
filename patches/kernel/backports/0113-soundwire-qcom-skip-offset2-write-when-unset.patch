@@ -1,0 +1,44 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
+Date: Wed, 25 Nov 2026 10:38:23 +0000
+Subject: [PATCH] soundwire: qcom: skip offset2 write when unset
+
+qcom_swrm_transport_params() writes offset2 into the port control
+register even when the port does not use it. Many DTs mark such ports
+with 0xff (SWR_INVALID_PARAM) in qcom,ports-offset2, which is then
+programmed as an offset of 255.
+
+Skip the field when it is unset, like the other optional fields.
+
+(cherry picked from commit 65aca3ef0d1fb2f6b20892f0d1a3a1ef391ccf7f)
+
+Fixes: 02efb49aa805 ("soundwire: qcom: add support for SoundWire controller")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
+Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Fixes: 128eaf937adb ("soundwire: qcom: add support to missing transport params")
+Link: https://patch.msgid.link/20261125103825.936939-3-srinivas.kandagatla@oss.qualcomm.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
+---
+ drivers/soundwire/qcom.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
+index 95444eee4c..b29e2aec4a 100644
+--- a/drivers/soundwire/qcom.c
++++ b/drivers/soundwire/qcom.c
+@@ -1232,7 +1232,10 @@ static int qcom_swrm_transport_params(struct sdw_bus *bus,
+ 	pcfg = &ctrl->pconfig[params->port_num];
+ 
+ 	value = pcfg->off1 << SWRM_DP_PORT_CTRL_OFFSET1_SHFT;
+-	value |= pcfg->off2 << SWRM_DP_PORT_CTRL_OFFSET2_SHFT;
++
++	if (pcfg->off2 != SWR_INVALID_PARAM)
++		value |= pcfg->off2 << SWRM_DP_PORT_CTRL_OFFSET2_SHFT;
++
+ 	value |= pcfg->si & 0xff;
+ 
+ 	ret = qcom_swrm_port_reg_write(ctrl, params->port_num, reg, value);
+-- 
+2.53.0
+

@@ -122,6 +122,41 @@ tree. `0005` reads the EC's pending event from register `0x00`, where HP's
 value left a fan notice unacknowledged and the event line firing about nine
 times a second (`docs/audit-2026-10-22.md`).
 
+Kernel `-30` (2026-12-17; package sha256
+`ed2fb5b53bd2a93374cee21f375ecc41a3329c78d7ea0d458676ef5e9eb9be7e`; the DTBs are byte-identical to `-29`'s). Same base,
+`e5860b907829`: qcom-next had not moved when fetched before the build.
+linux-next `next-20261216` (2247 commits since `next-20261214`) has two
+stable SoundWire fixes that qcom-next lacks and that apply unchanged.
+Its other Qualcomm SoundWire changes (Lee Jones's locking series,
+multi-master) do not apply alone and are 7.5 material. Changes, 62
+patches in all; a fresh `prepare` reproduces the build tree
+(`9285a396…`):
+- New `upstream/qcom-next/0014`, `power: supply: qcom_battmgr: check the
+  battery presence reply`. qcom-next's FROMLIST "stop faking battery
+  presence on Glymur & X1E80100" (`32b50e1d34a9`, in every base since
+  `-27`) asks the firmware for `BATT_PRESENT` and takes the reply's value
+  without checking its length or result word, unlike every other
+  property reply. `-27` read the battery as present and `-28` and `-29`
+  as absent, with an identical driver. `0014` checks the length, and on a
+  firmware error keeps the battery that `BAT_INFO` described. Unsigned,
+  unsent: a reply to that series once a boot shows the firmware's answer.
+- New `glymur-bringup/0009`, `power: supply: qcom_battmgr: bring-up: log
+  the battery property reply`: property, value and result under dynamic
+  debug.
+- New `backports/0112` (`c447280e4d`, "soundwire: qcom: always set master
+  port_params.num") and `0113` (`03f82dc5f1`, "soundwire: qcom: skip
+  offset2 write when unset"), both `Cc: stable`. Glymur's SoundWire nodes
+  mark most ports' `qcom,ports-offset2` and word length `0xff`, and the
+  driver wrote that 255 into the port control register.
+
+Not a patch: the second CPUCP mailbox's interrupts (2,555 a second on
+`-29`, status `0x1`, channel 0 alone) are SCMI replies to qcom-next's
+FROMLIST memory-latency devfreq driver (`92557c991949`). It polls each
+bus every `cpucp_sample_ms / 2` = 2 ms and reads 10 monitors (4 DDR,
+3 LLCC, 3 DDR QoS), one SCMI transfer each, only to report the CPUCP's
+own votes. `-30`'s runbook A2 measures what that costs through
+`/sys/class/devfreq/*/polling_interval`.
+
 Base move for `-29` (2026-12-16, built 2026-12-17; package sha256
 `0c827a9535570927437cb67929289a9647a5f11d09c02de698e7c96d5b6dab33`). qcom-next's snapshot moved to `e5860b907829`, tag
 `qcom-next-7.4-rc5-20261216`, still on Linux 7.4-rc5. Against `-28`'s base,

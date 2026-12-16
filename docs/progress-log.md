@@ -5,6 +5,12 @@ The bring-up's dated log, newest first, moved here from the README on
 in [`status.md`](status.md); the detailed evidence is in the dated notes in
 this directory.
 
+**2026-12-17, later: `-29` on the test tree, and kernel `-30`.** The clock works from power-on for the first time: `rtc0` read the time 19 s fast after 25 days, and USB-A held SuperSpeed 20 of 20 times with HP's values (`docs/runbook-results-29-2026-12-17.md`). The battery still read `present=0` without the ACPI-bridge request. The likely cause is qcom-next's FROMLIST "stop faking battery presence on Glymur & X1E80100" (`32b50e1d34a9`), in every base since `-27`. It asks the firmware for `BATT_PRESENT` and takes the reply's value without checking its result word, which every other property reply checks: `-27` read 1 and `-28` and `-29` read 0 with identical code. `-30` adds a fix that checks it (`upstream/qcom-next/0014`) and a debug line with the raw reply.
+
+The CPUCP mailbox's 2,555 interrupts a second are not a fault. They are SCMI replies to qcom-next's memory-latency devfreq driver, which reads 10 CPUCP monitors every 2 ms only to report the votes the CPUCP already made. The runbook measures what that costs.
+
+Also in `-30`: two stable SoundWire fixes from linux-next, because Glymur's unset port offsets (`0xff`) were written into the port registers; and `check-rtc.sh --set` without `hwclock`. Built (package sha256 `ed2fb5b5…`) and staged. Tests: `docs/linux-runbook-30-2026-12-17.md`.
+
 **2026-12-17: the three Sensors devices, traced.** The owner asked what Windows' "Human Presence Sensor" and two "All-Ways Aware Sensor Platform" devices are. All three are software endpoints:
 - **Presence sensor** (`QCOM0FF8`): a wrapper that waits for Qualcomm's always-on camera vision service (`QCOM0FEC`). That device depends on the CRD's MIPI camera devices, which HP's DSDT switches off (`_STA` 0); the cameras here are USB.
 - **Platform devices** (`QCOM0693` in the lid, `QCOM0694` in the base): the Windows ends of the ADSP's sensor core. HP installs Qualcomm's `nosensor` registry, which has no physical sensor driver and an empty interrupt table.

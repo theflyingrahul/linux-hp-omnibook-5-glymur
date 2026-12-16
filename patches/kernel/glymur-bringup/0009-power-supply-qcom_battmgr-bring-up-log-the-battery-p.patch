@@ -1,0 +1,33 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Rahul Pon <theflyingrahul@gmail.com>
+Date: Wed, 16 Dec 2026 11:24:49 -0800
+Subject: [PATCH] power: supply: qcom_battmgr: bring-up: log the battery
+ property reply
+
+On the HP OmniBook 5 16 the battery read as present on kernel -27 and as
+absent on -28 and -29, with the same driver. Log the property, value and
+result of each BATTMGR_BAT_PROPERTY_GET reply under dynamic debug, so one
+boot shows what the firmware answers for BATT_PRESENT.
+---
+ drivers/power/supply/qcom_battmgr.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/drivers/power/supply/qcom_battmgr.c b/drivers/power/supply/qcom_battmgr.c
+index 19483f67ee57..f316ccf5bcb9 100644
+--- a/drivers/power/supply/qcom_battmgr.c
++++ b/drivers/power/supply/qcom_battmgr.c
+@@ -1686,6 +1686,11 @@ static void qcom_battmgr_sc8280xp_callback(struct qcom_battmgr *battmgr,
+ 			goto out_complete;
+ 		}
+ 
++		dev_dbg(battmgr->dev, "battery property %u: value %u result %u\n",
++			le32_to_cpu(resp->intval.property),
++			le32_to_cpu(resp->intval.value),
++			le32_to_cpu(resp->intval.result));
++
+ 		/*
+ 		 * Firmware that does not implement BATT_PRESENT answers with an
+ 		 * error and no meaningful value. The BAT_INFO reply already
+-- 
+2.53.0
+

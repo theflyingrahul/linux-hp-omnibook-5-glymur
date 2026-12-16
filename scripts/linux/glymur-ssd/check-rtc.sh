@@ -5,8 +5,11 @@ set -u
 # in Qualcomm's RTCInfo UEFI variable, as on HP's EliteBook X G2q. See
 # README.md and docs/rtc-2026-12-16.md.
 #   sudo bash check-rtc.sh          read-only
-#   sudo bash check-rtc.sh --set    once NTP is synchronised: hwclock
-#                                   --systohc, then RTCInfo again
+#   sudo bash check-rtc.sh --set    once NTP is synchronised: write the
+#                                   system time to rtc0, then RTCInfo again
+# hwclock is in util-linux-extra, which Ubuntu 26.04 does not install, so
+# --set falls back to the RTC_SET_TIME ioctl. The kernel also writes rtc0
+# every 11 minutes while chrony's rtcsync is on (CONFIG_RTC_SYSTOHC).
 # rtc-pm8xxx never writes the PMIC counter here: setting the time changes
 # only the offset in RTCInfo (at once if it moves by 30 s or more, else at
 # shutdown, to spare the flash).
@@ -65,13 +68,32 @@ else
     echo 'rtc0 cannot be read'
 fi
 timedatectl 2>&1 | sed 's/^/  /'
+grep -hs '^rtcsync' /etc/chrony/chrony.conf /etc/chrony/conf.d/*.conf \
+    && echo '  chrony rtcsync on: the kernel writes rtc0 every 11 minutes once synchronised' \
+    || echo '  chrony rtcsync not found'
 
 if [ "$SET" = 1 ]; then
     sect "set the RTC from the system clock"
     if [ "$(timedatectl show -p NTPSynchronized --value)" != yes ]; then
         echo 'NTP is not synchronised: not setting the RTC'
     else
-        hwclock --systohc --utc --rtc=/dev/rtc0 && hwclock --show --utc --rtc=/dev/rtc0
+        if command -v hwclock >/dev/null; then
+            hwclock --systohc --utc --rtc=/dev/rtc0 && hwclock --show --utc --rtc=/dev/rtc0
+        else
+            python3 - <<'PY'
+import fcntl, os, struct, time
+RTC_SET_TIME = 0x4024700a
+t = time.time()
+time.sleep(1 - (t % 1))
+g = time.gmtime(time.time())
+fd = os.open("/dev/rtc0", os.O_RDONLY)
+fcntl.ioctl(fd, RTC_SET_TIME, struct.pack("9i", g.tm_sec, g.tm_min, g.tm_hour,
+            g.tm_mday, g.tm_mon - 1, g.tm_year - 1900, 0, 0, 0))
+os.close(fd)
+print("rtc0 set to %s UTC (RTC_SET_TIME)" % time.strftime("%F %T", g))
+PY
+        fi
+        echo "rtc0 - system = $(( $(cat /sys/class/rtc/rtc0/since_epoch) - $(date +%s) )) s"
         rtcinfo
         echo '(an offset change under 30 s is written at shutdown)'
     fi

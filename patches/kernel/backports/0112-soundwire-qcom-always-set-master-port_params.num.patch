@@ -1,0 +1,74 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Date: Wed, 25 Nov 2026 10:38:22 +0000
+Subject: [PATCH] soundwire: qcom: always set master port_params.num
+
+qcom_swrm_compute_params() populates p_rt->port_params only when the
+DT entry for that master port carries a valid word-length. If the DT
+marks word-length as SWR_INVALID_PARAM, port_params is left
+zero-initialised and the subsequent dpn_set_port_params() callback
+sees port_num == 0, tripping the port_target() sanity check on the
+capture path. The callback then also writes bps - 1 = 0xffffffff to
+DPn_BLOCK_CTRL_1(offset, 0), which is outside the DPn register range.
+
+Split the per-port assignment: always set num/flow_mode/data_mode so
+that the callback receives a semantically correct port identifier,
+and only derive bps from the DT when a word length is given. Guard
+the callback so no register write is issued when bps is unset, and
+bound-check p_rt->num against ctrl->nports before indexing
+ctrl->pconfig[].
+
+Reported-by: Marek Szyprowski <m.szyprowski@samsung.com>
+Closes: https://lore.kernel.org/all/20261125091150.2145177-1-m.szyprowski@samsung.com/
+Fixes: 128eaf937adb ("soundwire: qcom: add support to missing transport params")
+Cc: stable@vger.kernel.org
+Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Tested-by: Marek Szyprowski <m.szyprowski@samsung.com>
+Link: https://patch.msgid.link/20261125103825.936939-2-srinivas.kandagatla@oss.qualcomm.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
+---
+ drivers/soundwire/qcom.c | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
+index 65add9a74f..95444eee4c 100644
+--- a/drivers/soundwire/qcom.c
++++ b/drivers/soundwire/qcom.c
+@@ -1209,6 +1209,9 @@ static int qcom_swrm_port_params(struct sdw_bus *bus,
+ 	struct qcom_swrm_ctrl *ctrl = to_qcom_sdw(bus);
+ 	u32 offset = ctrl->reg_layout[SWRM_OFFSET_DP_BLOCK_CTRL_1];
+ 
++	if (!p_params->bps)
++		return 0;
++
+ 	return qcom_swrm_port_reg_write(ctrl, p_params->num,
+ 					SWRM_DPn_BLOCK_CTRL_1(offset, p_params->num),
+ 					p_params->bps - 1);
+@@ -1341,15 +1344,17 @@ static int qcom_swrm_compute_params(struct sdw_bus *bus, struct sdw_stream_runti
+ 
+ 	list_for_each_entry(m_rt, &bus->m_rt_list, bus_node) {
+ 		list_for_each_entry(p_rt, &m_rt->port_list, port_node) {
++			if (p_rt->num == 0 || p_rt->num > ctrl->nports) {
++				dev_err(ctrl->dev, "master port %d out of range\n", p_rt->num);
++				return -EINVAL;
++			}
+ 			pcfg = &ctrl->pconfig[p_rt->num];
+ 			p_rt->transport_params.port_num = p_rt->num;
+-			if (pcfg->word_length != SWR_INVALID_PARAM) {
+-				sdw_fill_port_params(&p_rt->port_params,
+-					     p_rt->num,  pcfg->word_length + 1,
+-					     SDW_PORT_FLOW_MODE_ISOCH,
+-					     SDW_PORT_DATA_MODE_NORMAL);
+-			}
+-
++			p_rt->port_params.num = p_rt->num;
++			p_rt->port_params.flow_mode = SDW_PORT_FLOW_MODE_ISOCH;
++			p_rt->port_params.data_mode = SDW_PORT_DATA_MODE_NORMAL;
++			if (pcfg->word_length != SWR_INVALID_PARAM)
++				p_rt->port_params.bps = pcfg->word_length + 1;
+ 		}
+ 
+ 		list_for_each_entry(s_rt, &m_rt->slave_rt_list, m_rt_node) {
+-- 
+2.53.0
+
