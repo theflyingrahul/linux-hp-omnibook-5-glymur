@@ -267,13 +267,24 @@ cycle() {
     for s in cxsd aosd ddr; do read -r c0[$s] a0[$s] < <(aop $s); done
     e0=$(energy)
     t0=$(date +%s)
+    local usb0 lidopen=0
+    usb0=$(ls /sys/bus/usb/devices | grep -c -- '-')
+    case "$name" in rtc|button) lidopen=1 ;; esac
+    if [ "$name" = rtc ]; then
+        # Set the alarm before saying what wakes it: rtc-pm8xxx has refused
+        # alarms here (EINVAL) on every run so far.
+        if rtcwake -d rtc0 -m no -s 40 >/dev/null 2>&1; then
+            how="Suspending now; the RTC alarm wakes it in about 40 s. If it is still asleep after 90 s, press a key."
+        else
+            how="Suspending now. The RTC alarm cannot be set (rtc0 refuses it), so wake it yourself after 20 s: press a key."
+        fi
+    fi
     echo "$how"
-    echo "While it sleeps, look at: the fan, the keyboard backlight, the power LED. You are asked afterwards."
+    [ "$lidopen" = 1 ] && echo "While it sleeps, note the power-button LED and the keyboard backlight. You are asked once afterwards."
     sync
     journalctl --sync 2>/dev/null
     mark "cycle $name: suspending now"
     if [ "$name" = rtc ]; then
-        rtcwake -d rtc0 -m no -s 40 2>&1 || echo 'No RTC alarm (the RTC has no time source): wake it yourself after 20 s with a key or the touchpad.'
         sleep 2
         systemctl suspend
     elif [ "$name" = button ]; then
@@ -307,14 +318,13 @@ cycle() {
     devices "after $name"
     snapshot "after $name"
     echo
-    ask "Cycle $name: fan while it slept? (on / off / unsure)"
-    ask "Cycle $name: keyboard backlight while it slept? (on / off / unsure)"
-    ask "Cycle $name: power LED while it slept? (steady / breathing / off / unsure)"
-    ask "Cycle $name: did the screen come back? (y / n)"; screen=$REPLY
-    ask "Cycle $name: did the keyboard and touchpad work after? (y / n)"; input=$REPLY
-    ask "Cycle $name: USB mouse moves the pointer? (y / n / none plugged in)"
-    ask "Cycle $name: Wi-Fi back, a web page loads? (y / n / unsure)"
-    [ "$screen" = y ] && [ "$input" = y ] && echo y > /tmp/glymur-cycle-$name || echo n > /tmp/glymur-cycle-$name
+    # Checked here rather than asked: USB devices back, Wi-Fi reconnected.
+    sleep 10
+    echo "USB devices: $usb0 before, $(ls /sys/bus/usb/devices | grep -c -- '-') after"
+    echo "network after resume: $(nmcli -t -f STATE,CONNECTIVITY general 2>&1)"
+    [ "$lidopen" = 1 ] && ask "Cycle $name: while it slept, the power-button LED and keyboard backlight? (e.g. LED breathing, backlight off)"
+    ask "Cycle $name: did the screen, keyboard and touchpad all come back? (y / n)"
+    [ "$REPLY" = y ] && echo y > /tmp/glymur-cycle-$name || echo n > /tmp/glymur-cycle-$name
     echo "owner: $(cat /tmp/glymur-cycle-$name)"
 }
 

@@ -69,8 +69,9 @@ linux-next lacks drop out. The package holds linux-next's own
 the repository's `dts/`. Install it with `install-kernel.sh --next`.
 
 The script forces an EFI console (`DRM_EFIDRM`; linux-next has no
-`SYSFB_SIMPLEFB`, and without it `-n1` showed nothing after GRUB) and
-built-in EFI pstore, so a crash before the root file system is saved.
+`SYSFB_SIMPLEFB`, and without it `-n1` showed nothing after GRUB). EFI
+pstore is no help here: on `-31` a deliberate crash left no record, since
+the QSEECOM variable service cannot write from a panic.
 
 ### `build-qcom-next-glymur.sh`
 

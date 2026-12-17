@@ -14,6 +14,9 @@ throughout.
 | about 13:33 | linux-next, upstream DTB | **black screen after GRUB, no journal, no pstore** (below) |
 | 13:37 (`39ddb28f`) | **`-31`, daily tree** | the runbook's A steps; first daily-tree boot since `-27` |
 | 14:25 (`c1affbbb`) | `-31`, daily tree | after an unrelated reboot by the owner: A4 USB |
+| 14:40 (`a65d9618`) | `-31`, test tree | `docs/linux-runbook-31-test-2026-12-17.md` steps 1 to 3; ended by the pstore crash test |
+| 14:52 (`b0e79b8a`) | `-31`, daily tree | step 4, suspend; froze in the battery drain cycle |
+| 15:19 (`bc19ceb9`) | `-31`, daily tree | after the forced power-off |
 
 ## `-31` on the daily tree
 
@@ -23,38 +26,100 @@ throughout.
 | A0 clock | **pass.** `rtc0` = `rtc-pm8xxx`, `hctosys=1`; `rtc0 - system` = 1 s, 12 h after `-30`'s `--set`. chrony had synchronised before the first command, so no "date before NTP" |
 | A1 logs | **pass.** No UBSAN, Unbalanced, Oops, BUG or WARNING lines; cpufreq `policy0` and `policy6`; nothing in `devices_deferred` |
 | A1 GPU | **pass.** GL, GLES, GLX and Vulkan on the Adreno X2-85 (Mesa 26.3 from `/opt/mesa-glymur`); glmark2 14958, GPU at 1.7 GHz under load |
-| **A1 speakers** | **pass on the first boot**: 440 Hz tones on both, left only, right only, each on the right side (PipeWire at 50%; the kernel cap holds). Both amplifiers logged a parity error at 401 s, during glmark2, before the test; the tones played after it. **Second boot: amplifiers `UNATTACHED`** after a bus fault (below) |
+| **A1 speakers** | **pass on the first boot**: 440 Hz tones on both, left only, right only, each on the right side (PipeWire at 50%; the kernel cap holds). Both amplifiers logged a parity error at 401 s, during glmark2, before the test; the tones played after it. **Later boots: the amplifiers dropped off the bus** after bus clashes that follow the audio stack opening the speakers (below) |
 | **A2 memory-latency polling** | **a saving in every cycle** (`memlat-power-20261217T134622.txt`; battery, idle desktop, backlight 2047, GNOME blanking off for the run): default 6.50 / 6.50 / 5.60 W, 1000 ms 5.03 / 5.44 / 5.14 W, so −1.47, −1.06, −0.46 W. Interrupts 2,555–2,694 a second against 8. The power fell through the run, so the true saving is nearer the last cycle's 0.5 W than the first's 1.5 W |
 | **A3 external monitor** | **pass on both ports.** Right port (hub's HDMI): `DP-2`, 1600×900, lit, desktop extended, the hub's stick works. Left port: `DP-1`, lit, extended, unplug and replug work (`display-test-20261217T141422.txt`, `-141553.txt`) |
 | **A4 USB-C** | **pass.** The Dell receiver straight into each port at full speed; the USB-C stick in each port at SuperSpeed (5000M), six attaches without error (`usb-1.txt` to `usb-3.txt`) |
 | **A4 USB-A stress** | **pass, 20 of 20** (`usb-test-20261217T143244.txt`): back at SuperSpeed every cycle, 0 link errors, 1 GiB read at 131 MB/s. The daily tree carries HP's PHY values since `-29` (`0x158 = 0xa0`, `0x178 = 0x90`, read back). The test-tree boot's failure at 13:27 below was on the same values |
 | **A4 charging** | **pass.** PD charging from either USB-C port (`ucsi.01`, `ucsi.02`). `qcom-battmgr-ac`/`-usb` still read `online=0` while charging. **The charge limit:** GNOME's "Maximise charge" stops charging instead of removing the limit; `docs/charge-limit-2026-12-17.md` |
 | **A4 power key** | **short taps are lost before Linux.** Presses of 0.57–0.73 s and a 2 s hold were each logged as one press and one release (the hold as 1.99 s), and GNOME's dialog followed each. Quick taps raised nothing: three taps left the `pmic_pwrkey` interrupt count at 8, the four logged pairs. The driver's software debounce is 1.95 ms (PON PBS `DBC_CTL` 0x871 = 0x05), so the filtering is upstream of the PMIC's power-key status, probably in HP's power-button path. `-27`'s "one press logged for two" fits this |
-| B suspend, pstore, Iris | not run |
+| B | on the test tree and the following boots, below |
 
-### Speakers lost on the second boot
+### Speaker clashes: they follow the audio stack, not USB-C
 
-On the 14:25 boot, after the hub, charger, receiver and USB-C stick were
-moved around the USB-C ports, the WSA SoundWire master (`6c80000`) logged:
+The WSA SoundWire master (`6c80000`) logged clashes (`SWR bus clsh
+detected`) on most boots today. After one, both amplifiers can drop off the
+bus (`UNATTACHED`) and stay off: the next playback fails with
+`pm_runtime_get` −61 on `wsa884x`, or plays nothing, as on `-15`
+(`docs/audio-speakers-down-2026-10-21.md`) and `-28`'s A/V boot.
 
-| Time | SoundWire | USB-C, nearest |
+At first the clashes on the 14:25 boot looked tied to USB-C plugging:
+
+| Time | SoundWire | Nearest event |
 | --- | --- | --- |
-| 86.7 s | `SWR bus clsh detected` | hub unplugged at 84.7 s |
-| 197.8 s | `SWR bus clsh detected` | USB-C stick unplugged at 197.7 s |
-| 218.9 s | `SWR unknown interrupt value: 2048`, then five `write overflow` | USB-C stick attached at 217.1 s |
+| 86.7 s | clash | hub unplugged at 84.7 s |
+| 197.8 s | clash | USB-C stick unplugged at 197.7 s |
+| 218.9 s | `SWR unknown interrupt value: 2048`, five `write overflow`, then PipeWire's `playback open failed: No data available` | USB-C stick attached at 217.1 s |
 
-GNOME's next sound then failed with `pm_runtime_get` −61 on `wsa884x`, and
-both amplifiers read `UNATTACHED` for the rest of the boot, as on `-15`
-(`docs/audio-speakers-down-2026-10-21.md`) and `-28`'s A/V boot. On the
-first boot the one clash (65.3 s) came 2.5 s before the hub enumerated.
-Not every USB-C event matched: the receiver's attaches and detaches did not.
+But GNOME plays its `device-added` and `device-removed` event sounds on a
+USB plug (`event-sounds` is on), so each plug also opened the speakers.
+The other boots show the same pattern with no USB-C event at all:
 
-A controlled test afterwards (`swr-usbc-plugtest.txt`), seven plug or
-unplug events of the stick in each port and a receiver move, logged no
-SoundWire event, but the amplifiers were already off the bus, and a clash
-needs a second device driving it. So USB-C plugging is a lead for the
-clashes, not a finding. Next: the same plug test on a fresh boot with the
-amplifiers attached, watching `status` of both `sdw:1:0:0217:0204:00:*`.
+| Boot | Clash | Just before |
+| --- | --- | --- |
+| 13:37, daily | 65.3 s | login |
+| 14:40, test | 15.169 s | the session's `sound.target` at 15.163 s (WirePlumber takes the card) |
+| 14:40, test | 96.9 s | the first test tone |
+| 14:52, daily | 18.928 s | the session's `sound.target` at 18.678 s |
+| 14:52, daily | 264.974 s | a text-console login at 264.96 s (the desktop session goes inactive, WirePlumber reconfigures) |
+| 14:52, daily | 274.248 s | back to the desktop (WirePlumber's endpoints re-registered at 273.99 s) |
+
+So a clash comes when PipeWire or WirePlumber opens, closes or reconfigures
+the speaker path, not from USB-C. Not every such moment clashes (none at
+the 15:19 boot's login; the amplifiers are attached there). The controlled
+plug test on the 14:25 boot (`swr-usbc-plugtest.txt`), with the amplifiers
+already off the bus, logged nothing, which fits: with no amplifier to open,
+nothing clashes. The Iris firmware banner 1.4 ms before the 15.169 s clash
+is a coincidence of timing. Next: reproduce on demand with the amplifiers
+attached, by opening and closing the speaker PCM (`aplay` of silence, then
+a WirePlumber profile switch) and logging each step and the amplifiers'
+`status`.
+
+The cursor jump the owner reported at about 14:44:50 on the test tree did
+not line up with a clash. A 60 s recording of the touchscreen, the
+touchpad and its "Mouse" node right after (the owner using the touchpad)
+showed no touchscreen contact, no "Mouse" motion and no touchpad step over
+15 mm.
+
+## The test tree (`docs/linux-runbook-31-test-2026-12-17.md`)
+
+| Step | Result |
+| --- | --- |
+| Boot | **The boot stick failed again**, the second test-tree boot of the day to do so: `error -71` at 2.45 s, re-enumerated at 3.0 s, more `-71` resets, `Cannot enable` at 8.0 and 10.1 s, then gone. The four daily-tree boots since 13:37 attached it (and passed 20 of 20 stress cycles), and so did the `-30` test-tree boot at 13:29, so the test tree does not always fail. The two trees carry the same USB-A PHY values; the failure comes before the headset codec (7.4 s) and Iris (15 s) start, so whether the test tree matters is open |
+| 1 speakers | amplifiers `UNATTACHED` 25 s after boot, after the clash at 15.169 s; the tones played twice were **silent** (`pw-play` returned 0, no ASoC error) |
+| 1 USB-C plug test | not run: the amplifiers were already off the bus |
+| **2 headset** | **unchanged from `-28`; `-30`'s SoundWire port fixes changed nothing visible.** Codec attached on `swr2`. Jack controls stay `off`; `GE 35 Detected Mode` reads 3 plugged and still 3 after unplugging. The alert storm started at the plug and ran at about 50 `MAX_RETRY on alert read` a second until the reboot (7,020 in the first 2.5 minutes). Six streams of a left-only tone: 4 left, 2 right, with identical codec registers, so the swap is before SoundWire. The microphone records on `SWR_MIC0` (peak 32768) with heavy white noise; the button press was not seen (`headset-test-20261217T144712.txt`) |
+| 3 Iris | **unchanged:** every H.264 session ends in firmware error `0x4000003` (`video-test-20261217T144949.txt`) |
+| **5 pstore crash** | **fail: no record.** `echo c > /proc/sysrq-trigger` at 614 s; after the forced power-off, `/var/lib/systemd/pstore/` is empty and there are 0 `dump-type` variables, although `efi_pstore` was registered. The QSEECOM variable service (`qcom_qseecom_uefisecapp`) has no non-blocking `set_variable`; its write takes a mutex and allocates TrustZone memory with `GFP_KERNEL`, which cannot work from a panic. So EFI pstore cannot catch crashes on this laptop; `-n2` drops the idea |
+
+## Suspend (daily tree, `suspend-test-20261217T145748.txt`)
+
+Run from a text console with `--console`, the charger in, after the crash
+test's reboot (the headset storm would have run through it on the test
+tree). Suspend is masked again.
+
+| Cycle | Result |
+| --- | --- |
+| `pm_test` freezer, devices | pass |
+| rtc | came back after 16 s, woken by hand: `rtcwake` failed (`set rtc wake alarm failed: Invalid argument`); `rtc-pm8xxx` refuses alarms. Wake IRQ 163, the lid line (GPIO 92). CX and DDR sleep 2.4 s |
+| lid (charger replugged asleep) | came back after 20 s, woken by the lid |
+| button | came back after 16 s; the wake IRQ logged is the lid's |
+| lid on AC, 3 minutes | came back after 179 s; **CX and DDR sleep about 136 s of it** (63 entries) |
+| **drain, battery, lid closed, 10 minutes** | **froze**: the journal ends at `PM: suspend entry (s2idle)` (637.7 s); the owner forced a power-off at about 15:19 |
+
+The owner's answers: screen, keyboard, touchpad, USB mouse and Wi-Fi back
+after every cycle; power LED breathing and keyboard backlight off while
+asleep with the lid open. Same as `-21` and `-26`: short cycles and AC come
+back, a long sleep on battery does not. Whether it hangs going down, while
+asleep, or on the way back cannot be told from the journal (it cannot write
+while suspended).
+
+`check-suspend.sh` asked about the fan, keyboard backlight and power LED in
+cycles with the lid closed, where nothing can be seen, and about a fan that
+is nearly silent. It now asks about the LED and backlight only in the
+lid-open cycles, no longer asks about the fan, checks USB and Wi-Fi itself,
+asks one question about the screen and input, and tries the RTC alarm
+before saying that the alarm will wake the laptop.
 
 ### Other
 
@@ -100,6 +165,7 @@ all `=y`). Against the daily tree, linux-next's own DTB:
   `opp-256`, and the DWC3 interrupt lists.
 None of these obviously stops the kernel before root.
 
-**Next:** rebuild as `-n2` with `CONFIG_DRM_EFIDRM=y` (and
-`CONFIG_DRM_SIMPLEDRM=y` kept), so the next attempt shows where it stops;
-`build-next-glymur.sh` should require it. Then photograph the last screen.
+**Next:** `build-next-glymur.sh` now forces `CONFIG_DRM_EFIDRM=y`, so
+`-n2` shows where it stops. EFI pstore cannot catch a crash here (above),
+so the photograph of the last screen is the record; at GRUB, raise
+`loglevel=4` to `loglevel=7` with `e`.
