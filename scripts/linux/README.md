@@ -68,6 +68,10 @@ linux-next lacks drop out. The package holds linux-next's own
 `mahua-hp-omnibook-5-bf1xxx.dtb`, checked against the GPIO allow-list, not
 the repository's `dts/`. Install it with `install-kernel.sh --next`.
 
+The script forces an EFI console (`DRM_EFIDRM`; linux-next has no
+`SYSFB_SIMPLEFB`, and without it `-n1` showed nothing after GRUB) and
+built-in EFI pstore, so a crash before the root file system is saved.
+
 ### `build-qcom-next-glymur.sh`
 
     GLYMUR_SUFFIX=-N build-qcom-next-glymur.sh <source> <out> [jobs]
