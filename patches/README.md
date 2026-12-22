@@ -159,6 +159,20 @@ backlight notice on a failed read, and the display-off and standby flags
 are cleared at probe, unbind and shutdown, as HP's ACPI does on
 disconnect. Our device trees' firmware paths move to `qcom/glymur/hp/`.
 
+linux-next test kernel `-n3` (2026-12-22,
+`7.4.0-next-20261221-glymur-n3`; package sha256
+`02f3b0201ac42953b8bc181bcbe85dabec1c746d47e40ef617dc88d28294a4fc`): `next-20261221` with the same board
+series, EC v3 and EC node as `-n1`, plus two posted fixes: Bjorn Andersson's
+eDP v8 programming sequence v2, without which this panel cannot train on
+linux-next, and Troels Vognbjerg's PDC mapping fix for the lid.
+`build-next-glymur.sh` now builds in `REGULATOR_QCOM_RPMH`: the NVMe link's
+supplies are RPMh rails and the linux-next entry has no initramfs, which is
+the likely reason `-n1` neither showed anything nor wrote a journal. `-n2`
+had the same flaw and was never staged. WSL worktree
+`~/glymur-build/.work/up-next-1221`, branch `hp-omnibook5-board-1221`.
+Runbook: `docs/linux-runbook-next-2026-12-22.md`. Built and
+staged on the boot stick on 2026-12-22, not booted yet.
+
 linux-next test kernel (2026-12-17, `7.4.0-rc7-next-20261216-glymur-n1`;
 package sha256
 `764bf6826adba6d068a5753338868a8a2f9f0a4c73b99f0042c02c56fc1d44e8`): `next-20261216` with the board series (the

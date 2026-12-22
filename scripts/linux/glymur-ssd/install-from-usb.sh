@@ -26,7 +26,8 @@ fi
 
 # A linux-next test kernel with the upstream device tree, in its own slot
 # (/boot/vmlinuz-next, /boot/glymur-dtb-next); the daily kernels stay.
-NX="$(ls "$K"/glymur-kernel-*-next-*-glymur-n*.tar.gz 2>/dev/null | sort -V | tail -1)"
+NX="$(ls "$K"/glymur-kernel-*-next-*-glymur-n*.tar.gz 2>/dev/null |
+    awk -F'-glymur-n' '{ print $NF + 0 "\t" $0 }' | sort -n | tail -1 | cut -f2-)"
 if [ -n "$NX" ]; then
     NKREL="$(basename "$NX" .tar.gz)"
     NKREL="${NKREL#glymur-kernel-}"

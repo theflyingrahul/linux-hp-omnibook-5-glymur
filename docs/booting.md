@@ -39,7 +39,9 @@ USB stick (right-hand USB-A port)        internal SSD
   Ubuntu installer's GRUB, with this project's menu entries added after the
   stock ones.
 - GRUB loads the kernel and the device tree from the Linux partition on the
-  SSD and boots it directly (no initramfs; NVMe and ext4 are built in).
+  SSD, with a small initramfs (`/boot/initrd-glymur`). NVMe and ext4 are
+  built in, but since kernel `-25` the SSD's PCIe link needs the RPMh
+  regulator module from that initramfs.
 - The SSD's EFI partition, Windows and Recovery are never written. Without
   the stick, the laptop boots Windows as before.
 - The stick has to stay in the right-hand USB-A port to boot Linux. It is

@@ -65,7 +65,8 @@ if [ -d "$BOOT/dtbs/$krel/qcom" ]; then
     [ -d "$BOOT/dtbs/$running/qcom" ] && ln -sfn "dtbs/$running/qcom" "$BOOT/glymur-dtb.old"
     ln -sfn "dtbs/$krel/qcom" "$BOOT/glymur-dtb"
 fi
-# The initramfs is only for plymouth; keep it matching when one is in use.
+# Keep the initramfs matching: besides plymouth it carries the RPMh regulator
+# module the NVMe link needs (from -25).
 if [ -e "$BOOT/initrd-glymur" ] && command -v update-initramfs >/dev/null; then
     update-initramfs -c -k "$krel"
     [ -f "$BOOT/initrd.img-$running" ] && ln -sfn "initrd.img-$running" "$BOOT/initrd-glymur.old"
