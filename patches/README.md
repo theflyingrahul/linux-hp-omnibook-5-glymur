@@ -19,8 +19,9 @@ Wi-Fi board data, firmware) are not kernel code. They live in
 
 ## Boot series (built by `scripts/linux/build-qcom-next-glymur.sh`)
 
-Apply to qcom-next `65efa5be073d` (tag `qcom-next-7.4-rc5-20261209`, 7.4-rc5,
-from kernel `-27`; it was `c6989d230fe6` (`qcom-next-7.4-rc3-20261120`) for
+Apply to qcom-next `04b1f42c4d2d` (tag `qcom-next-7.4-rc7-20261221`, 7.4-rc7,
+from kernel `-32`; it was `e5860b907829` for `-29` to `-31`, `0abb9e44ed4a`
+for `-28`, `65efa5be073d` for `-27`, `c6989d230fe6` (`qcom-next-7.4-rc3-20261120`) for
 `-25` and `-26`, `17bbb4b37bbc` (`qcom-next-7.3-20261031`) for
 `-19` to `-24`, `c7896917e523` (`qcom-next-7.3-rc6-20261023`) for
 `-18`, `1a0586064ee1` (`qcom-next-7.3-rc4-20261014`) for `-13`
@@ -28,9 +29,9 @@ to `-17`, `6b4daa845239` for
 `-8` to `-12`, `e428097a36d` for `-5` to `-7` and `a47c4c5aa` up to `-4`)
 in order:
 `upstream/qcom-next-acpi/0001–0003`, `upstream/qcom-next/0001` and
-`0003–0006`, `0009` and `0010`, `glymur-bringup/0001–0006`, then `backports/`
-(`0001`, `0023–0025`, `0072–0079`, `0081`, `0082`, `0084`, `0086`,
-`0088`, `0090`, `0092–0111`) (`scripts/linux/prepare-qcom-next-glymur.sh`). Kernel `-4` carried
+`0003–0006`, `0009–0013` and `0015`, `glymur-bringup/0001–0006` and `0008`,
+then `backports/` (`0001`, `0023–0025`, `0072–0079`, `0082`, `0084`, `0086`,
+`0088`, `0090`, `0097–0115`) (`scripts/linux/prepare-qcom-next-glymur.sh`). Kernel `-4` carried
 backports 0001–0002; `-5` carries all twelve; `-6` adds
 `upstream/qcom-next/0001`; `-7` adds `upstream/qcom-next/0002`; `-8` moves
 to the new base and adds `upstream/qcom-next/0003`; `-9` adds `0004`–`0005`
@@ -122,7 +123,32 @@ tree. `0005` reads the EC's pending event from register `0x00`, where HP's
 value left a fan notice unacknowledged and the event line firing about nine
 times a second (`docs/audit-2026-10-22.md`).
 
-After `-31` (2026-12-17, not built into a qcom-next kernel yet):
+Kernel `-32` (2026-12-22; package sha256
+`e85380cc57146dddc549d5a76de94fd0f79a0084533cfb157223a7c145c1d6f8`). qcom-next moved to
+`04b1f42c4d2d`, tag `qcom-next-7.4-rc7-20261221` (rebuilt on 7.4-rc7; about
+1,320 commits with new subjects). 57 patches; a fresh `prepare` reproduces
+the build tree (`993381f8…`). Changes:
+- Dropped, now in the base: `backports/0081` and `0092–0096`.
+- `upstream/qcom-next/0003` (the repeater's PMIC check) reworked: the base's
+  driver reads the repeater's revision at probe for its babble timer, and
+  the check now comes before that read.
+- New `backports/0115`, Luke Macken's "soundwire: qcom: wait for the link to
+  stop before gating the clock" (v3 as posted on 2026-12-04, not accepted
+  yet). It describes this laptop's speaker fault on the Mahua ThinkPad T14s
+  Gen 7: same controller, clock source and messages
+  (`docs/upstream-check-2026-12-22.md`). The driver here has the same
+  runtime-suspend path, and `swr0` is the same v3.1.0 block clocked from the WSA
+  macro.
+- First qcom-next build with the EC driver's v3 and the lowercase firmware
+  paths, both described next.
+- `0015` stays: the base carries the presence query again (`7b9a5e245113`).
+
+Built on the cross-build host without errors. Against `-31`'s package only
+`SENSORS_LTC4286` changes in the configuration (`y` to `m`), and the three
+DTBs pass the GPIO allow-list. Staged on the boot stick on 2026-12-22, not
+booted yet.
+
+After `-31` (2026-12-17, first built into `-32`):
 `upstream/qcom-next/0005`, the HP EC driver, now carries the six fixes of
 the EC series' v3 (branch `hp-omnibook5-ec-v3` on next-20261216): an event
 pending at probe or resume is handled (the line is edge-triggered and

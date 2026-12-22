@@ -596,6 +596,18 @@ window's interrupt rate and mean battery power to
 `/var/log/glymur/memlat-power-*.txt`. The CPUCP votes either way; only the
 read-back slows. It restores the original intervals when it ends.
 
+### `check-speaker-cycle.sh`
+
+    sudo bash check-speaker-cycle.sh [tries]
+
+From kernel `-32`'s kit. Opens the speakers with silence, 20 times by
+default, each time after the SoundWire bus has suspended (about 12 s a
+try). For each try it logs new bus clashes, parity errors and FIFO or link
+errors, and how many amplifiers are still attached, then plays one quiet
+tone. For comparing kernels with and without `backports/0115`
+(`docs/upstream-check-2026-12-22.md`). Log:
+`/var/log/glymur/speaker-cycle-*.txt`.
+
 ### `check-npu.sh`
 
     sudo bash check-npu.sh [dsp-dir]

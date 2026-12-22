@@ -36,39 +36,39 @@ index 44a805361e35..0954b995f24e 100644
  	select REGMAP_SPMI
  	help
 diff --git a/drivers/phy/qualcomm/phy-qcom-eusb2-repeater.c b/drivers/phy/qualcomm/phy-qcom-eusb2-repeater.c
-index ae0085473886..760cee2d5d59 100644
+index 4c3300c15454..08fe5c72cc0a 100644
 --- a/drivers/phy/qualcomm/phy-qcom-eusb2-repeater.c
 +++ b/drivers/phy/qualcomm/phy-qcom-eusb2-repeater.c
-@@ -10,6 +10,7 @@
+@@ -11,6 +11,7 @@
  #include <linux/of.h>
  #include <linux/phy/phy.h>
  #include <linux/spmi.h>
 +#include <soc/qcom/qcom-spmi-pmic.h>
  
  /* eUSB2 status registers */
- #define EUSB2_RPTR_STATUS		0x08
-@@ -59,6 +60,8 @@ struct eusb2_repeater_cfg {
- 	int init_tbl_num;
+ #define EUSB2_REVISION1			0x00
+@@ -73,6 +74,8 @@ struct eusb2_repeater_cfg {
  	const char * const *vreg_list;
  	int num_vregs;
+ 	bool babble_tmr;
 +	/* If set, the parent PMIC must report this subtype */
 +	unsigned int pmic_subtype;
  };
  
  struct eusb2_repeater {
-@@ -120,6 +123,7 @@ static const struct eusb2_repeater_cfg smb2370_eusb2_cfg = {
- 	.init_tbl_num	= ARRAY_SIZE(smb2370_init_tbl),
+@@ -136,6 +139,7 @@ static const struct eusb2_repeater_cfg smb2370_eusb2_cfg = {
  	.vreg_list	= pm8550b_vreg_l,
  	.num_vregs	= ARRAY_SIZE(pm8550b_vreg_l),
+ 	.babble_tmr	= true,
 +	.pmic_subtype	= SMB2370_SUBTYPE,
  };
  
  static int eusb2_repeater_init_vregs(struct eusb2_repeater *rptr)
-@@ -281,6 +285,22 @@ static int eusb2_repeater_probe(struct platform_device *pdev)
+@@ -357,6 +361,22 @@ static int eusb2_repeater_probe(struct platform_device *pdev)
  	if (IS_ERR(rptr->regmap))
  		return PTR_ERR(rptr->regmap);
  
-+	/* Never write to a different PMIC at this SPMI address */
++	/* Never touch a different PMIC at this SPMI address */
 +	if (rptr->cfg->pmic_subtype) {
 +		const struct qcom_spmi_pmic *pmic = qcom_pmic_get(dev);
 +
@@ -84,6 +84,6 @@ index ae0085473886..760cee2d5d59 100644
 +			 pmic->subtype, pmic->major, pmic->minor);
 +	}
 +
- 	ret = eusb2_repeater_init_vregs(rptr);
- 	if (ret < 0) {
- 		dev_err(dev, "unable to get supplies\n");
+ 	/*
+ 	 * The babble timer only exists on Barrington V2 silicon. Its revision
+ 	 * register is an always-on SPMI peripheral register, so detect the
