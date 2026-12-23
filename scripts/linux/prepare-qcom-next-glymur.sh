@@ -7,7 +7,7 @@ set -euo pipefail
 CLONE="${1:?usage: prepare-qcom-next-glymur.sh <qcom-next-clone> <new-worktree> [repo]}"
 WORKTREE="${2:?usage: prepare-qcom-next-glymur.sh <qcom-next-clone> <new-worktree> [repo]}"
 REPO="${3:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
-BASE=04b1f42c4d2dac351ea0da97312c12a5749d30b3
+BASE=36a13cf6e949479c2e5d781274f50311c9a9a067
 
 if [ -e "$WORKTREE" ]; then
     printf 'Refusing to reuse existing path: %s\n' "$WORKTREE" >&2

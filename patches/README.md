@@ -19,8 +19,9 @@ Wi-Fi board data, firmware) are not kernel code. They live in
 
 ## Boot series (built by `scripts/linux/build-qcom-next-glymur.sh`)
 
-Apply to qcom-next `04b1f42c4d2d` (tag `qcom-next-7.4-rc7-20261221`, 7.4-rc7,
-from kernel `-32`; it was `e5860b907829` for `-29` to `-31`, `0abb9e44ed4a`
+Apply to qcom-next `36a13cf6e949` (tag `qcom-next-7.4-20261222`, Linux 7.4,
+from kernel `-33`; it was `04b1f42c4d2d` (`qcom-next-7.4-rc7-20261221`) for
+`-32`, `e5860b907829` for `-29` to `-31`, `0abb9e44ed4a`
 for `-28`, `65efa5be073d` for `-27`, `c6989d230fe6` (`qcom-next-7.4-rc3-20261120`) for
 `-25` and `-26`, `17bbb4b37bbc` (`qcom-next-7.3-20261031`) for
 `-19` to `-24`, `c7896917e523` (`qcom-next-7.3-rc6-20261023`) for
@@ -31,7 +32,7 @@ in order:
 `upstream/qcom-next-acpi/0001–0003`, `upstream/qcom-next/0001` and
 `0003–0006`, `0009–0013` and `0015`, `glymur-bringup/0001–0006` and `0008`,
 then `backports/` (`0001`, `0023–0025`, `0072–0079`, `0082`, `0084`, `0086`,
-`0088`, `0090`, `0097–0115`) (`scripts/linux/prepare-qcom-next-glymur.sh`). Kernel `-4` carried
+`0088`, `0090`, `0097–0119`) (`scripts/linux/prepare-qcom-next-glymur.sh`). Kernel `-4` carried
 backports 0001–0002; `-5` carries all twelve; `-6` adds
 `upstream/qcom-next/0001`; `-7` adds `upstream/qcom-next/0002`; `-8` moves
 to the new base and adds `upstream/qcom-next/0003`; `-9` adds `0004`–`0005`
@@ -122,6 +123,29 @@ tree. `0005` reads the EC's pending event from register `0x00`, where HP's
 `IC10.INTR` reads it (field `CMD5`, no offset), instead of `0x05`; the old
 value left a fan notice unacknowledged and the event line firing about nine
 times a second (`docs/audit-2026-10-22.md`).
+
+Kernel `-33` (2026-12-23; package sha256
+`afaae8e170c8ff0f094459e43574b0806277cee01498e14b82c6e5458a94db6b`). qcom-next moved to
+`36a13cf6e949`, tag `qcom-next-7.4-20261222`: final Linux 7.4, about 400
+mainline fixes, and one revert for a Nord board. 61 patches; the 57 of `-32`
+apply unchanged, and a fresh `prepare` reproduces the build tree
+(`610009e5…`). It replaces `-32`, which was never booted. New, all from
+`docs/upstream-check-2026-12-23.md`:
+- `backports/0116` (mainline `d67a92da1c`): the eDP sink is read before the
+  mode is set, so the first enable no longer falls back to 18 bpp. Adapted:
+  qcom-next's `msm_dp_display_prepare_link()` also checks that the sink is
+  plugged, and that check stays.
+- `backports/0117` (posted 2026-12-22): Mahua's `gpuss-2` to `-4` thermal
+  zones slow the GPU at 95 °C.
+- `backports/0118` (mainline `a81d29df13`, stable): the audio DSP's playback
+  queue is filled only while the graph runs. Context adapted.
+- `backports/0119` (v2, posted 2026-12-19): the WSA884x driver uses its saved
+  regmap in runtime PM.
+
+Built on the cross-build host without errors. The configuration is `-32`'s;
+the DTBs differ from `-32`'s only in the three thermal zones, and all three
+pass the GPIO allow-list. Staged on the boot stick on
+2026-12-23, not booted yet.
 
 Kernel `-32` (2026-12-22; package sha256
 `e85380cc57146dddc549d5a76de94fd0f79a0084533cfb157223a7c145c1d6f8`). qcom-next moved to

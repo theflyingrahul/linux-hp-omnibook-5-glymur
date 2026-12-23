@@ -1,0 +1,104 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Anuj Tripathi <anuj.tripathi@oss.qualcomm.com>
+Date: Tue, 22 Dec 2026 17:36:55 +0530
+Subject: [PATCH] arm64: dts: qcom: mahua: Fix GPUSS 2-4 thermal zones
+
+The gpuss-2/3/4 thermal zones are specific to Mahua and are not
+inherited from Glymur, so they were never wired up for GPU throttling.
+
+Add GPU cooling bindings to these thermal zones, similar to the other
+GPU thermal zones.
+
+Signed-off-by: Anuj Tripathi <anuj.tripathi@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261222-mahua_kalambo_dt_changes-v1-1-021a4fa31b3b@oss.qualcomm.com
+(patch 1/2 as posted on 2026-12-22, not accepted yet when taken on
+2026-12-23; 2/2 is for Kalambo)
+---
+ arch/arm64/boot/dts/qcom/mahua.dtsi | 45 +++++++++++++++++++++++------
+ 1 file changed, 36 insertions(+), 9 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/qcom/mahua.dtsi b/arch/arm64/boot/dts/qcom/mahua.dtsi
+index 41a96acd208f..5330e4700cf6 100644
+--- a/arch/arm64/boot/dts/qcom/mahua.dtsi
++++ b/arch/arm64/boot/dts/qcom/mahua.dtsi
+@@ -597,13 +597,22 @@ &thermal_video_0 {
+ 
+ &thermal_zones {
+ 	gpuss-2-thermal {
++		polling-delay-passive = <100>;
++
+ 		thermal-sensors = <&tsens5 12>;
+ 
++		cooling-maps {
++			map0 {
++				trip = <&gpuss2_alert0>;
++				cooling-device = <&gpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++			};
++		};
++
+ 		trips {
+-			trip-point0 {
+-				temperature = <90000>;
++			gpuss2_alert0: trip-point0 {
++				temperature = <95000>;
+ 				hysteresis = <5000>;
+-				type = "hot";
++				type = "passive";
+ 			};
+ 
+ 			gpuss-2-critical {
+@@ -615,13 +624,22 @@ gpuss-2-critical {
+ 	};
+ 
+ 	gpuss-3-thermal {
++		polling-delay-passive = <100>;
++
+ 		thermal-sensors = <&tsens5 13>;
+ 
++		cooling-maps {
++			map0 {
++				trip = <&gpuss3_alert0>;
++				cooling-device = <&gpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++			};
++		};
++
+ 		trips {
+-			trip-point0 {
+-				temperature = <90000>;
++			gpuss3_alert0: trip-point0 {
++				temperature = <95000>;
+ 				hysteresis = <5000>;
+-				type = "hot";
++				type = "passive";
+ 			};
+ 
+ 			gpuss-3-critical {
+@@ -633,13 +651,22 @@ gpuss-3-critical {
+ 	};
+ 
+ 	gpuss-4-thermal {
++		polling-delay-passive = <100>;
++
+ 		thermal-sensors = <&tsens5 14>;
+ 
++		cooling-maps {
++			map0 {
++				trip = <&gpuss4_alert0>;
++				cooling-device = <&gpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++			};
++		};
++
+ 		trips {
+-			trip-point0 {
+-				temperature = <90000>;
++			gpuss4_alert0: trip-point0 {
++				temperature = <95000>;
+ 				hysteresis = <5000>;
+-				type = "hot";
++				type = "passive";
+ 			};
+ 
+ 			gpuss-4-critical {
+-- 
+2.53.0
+

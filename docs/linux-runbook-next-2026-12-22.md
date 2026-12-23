@@ -25,7 +25,7 @@ three.
 
 Package sha256 `02f3b020…` (`patches/README.md`).
 
-Do `-32`'s runbook first (`docs/linux-runbook-32-2026-12-22.md`); this test
+Do `-33`'s runbook first (`docs/linux-runbook-33-2026-12-23.md`); this test
 does not touch that kernel.
 
 ## Install

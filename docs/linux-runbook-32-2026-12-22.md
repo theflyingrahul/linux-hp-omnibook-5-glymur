@@ -1,5 +1,8 @@
 # Linux runbook for kernel -32, December 22, 2026
 
+**Superseded on 2026-12-23, never booted: use
+`docs/linux-runbook-33-2026-12-23.md`.**
+
 `-32` moves to Qualcomm's newest qcom-next (`04b1f42c4d2d`, Linux 7.4-rc7)
 and adds one fix, for the speakers (`docs/upstream-check-2026-12-22.md`).
 It is also the first qcom-next kernel with two changes made after `-31` was
