@@ -395,6 +395,23 @@ the first video core powered) and a `diag_pipes`/`diag_core_id` setting
 the kernel and the firmware logged: the fuse word, the settings sent, and
 any refusal. It ends by reloading the module without parameters.
 
+    sudo bash check-video.sh --late-core
+
+Kernel `-34`, test device tree: up to three trials that show the firmware the
+other core only while a stream starts (`docs/video-iris-firmware-2026-12-24.md`),
+compared frame by frame with the software decode. If one works, also HEVC, VP9
+and an encode. It stops when the video core hangs; reboot afterwards.
+
+    sudo bash check-video.sh --core-id N
+
+One decode, then one encode, with another core number, compared frame by frame
+with the software decode. For experiments only: no number is known to work
+(`docs/video-iris-firmware-2026-12-24.md`), and it can hang the video core.
+Test device tree, once per boot; reboot afterwards.
+
+Do not run the next one again: its trials use the core without power, and one
+of them locked up the laptop on `-26`.
+
     sudo bash check-video.sh --mahua
 
 From kernel `-19`, booted with the `-test-iris` device tree (`-test-av`

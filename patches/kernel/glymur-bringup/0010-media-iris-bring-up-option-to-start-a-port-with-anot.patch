@@ -1,0 +1,114 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Rahul Pon <theflyingrahul@gmail.com>
+Date: Thu, 24 Dec 2026 08:43:20 -0800
+Subject: [PATCH] media: iris: bring-up option to start a port with another
+ core ID
+
+Not for upstream. HP's video firmware takes Mahua's first video core for
+a disabled one. It checks the core when HFI_PROP_CORE_ID is set and again
+when a port starts, but not for each frame, and it seems to keep only bit
+1 of the ID as the core index. ID 4 should then pass the first check and
+select the first core, but the start would still be refused.
+
+With qcom_iris.diag_start_core_id=2 the driver sends ID 2 just before
+HFI_CMD_START and goes back to its own ID (diag_core_id) right after it,
+before any buffer of that port is queued. For check-video.sh. Default
+off: nothing changes without it.
+---
+ drivers/media/platform/qcom/iris/iris_diag.c   |  9 +++++++++
+ drivers/media/platform/qcom/iris/iris_diag.h   |  1 +
+ .../platform/qcom/iris/iris_hfi_gen2_command.c | 18 ++++++++++++++++--
+ 3 files changed, 26 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/media/platform/qcom/iris/iris_diag.c b/drivers/media/platform/qcom/iris/iris_diag.c
+index eec9601eb62b..e68932030098 100644
+--- a/drivers/media/platform/qcom/iris/iris_diag.c
++++ b/drivers/media/platform/qcom/iris/iris_diag.c
+@@ -31,6 +31,10 @@ static int diag_core_id = -1;
+ module_param(diag_core_id, int, 0644);
+ MODULE_PARM_DESC(diag_core_id, "HFI_PROP_CORE_ID for new sessions (-1: driver choice, 0: not sent)");
+ 
++static unsigned int diag_start_core_id;
++module_param(diag_start_core_id, uint, 0644);
++MODULE_PARM_DESC(diag_start_core_id, "HFI_PROP_CORE_ID to hold only while a port starts (0: off)");
++
+ static int diag_hw_core = -1;
+ module_param(diag_hw_core, int, 0444);
+ MODULE_PARM_DESC(diag_hw_core, "Hardware core (0 or 1) whose status, reset and NOC bits vcodec 0 uses (-1: its own)");
+@@ -100,6 +104,11 @@ u32 iris_diag_core_id(struct iris_core *core, u32 core_id)
+ 	return val;
+ }
+ 
++u32 iris_diag_start_core_id(void)
++{
++	return READ_ONCE(diag_start_core_id);
++}
++
+ u32 iris_diag_hw_core(u32 core_id)
+ {
+ 	int val = READ_ONCE(diag_hw_core);
+diff --git a/drivers/media/platform/qcom/iris/iris_diag.h b/drivers/media/platform/qcom/iris/iris_diag.h
+index a143c56b633e..8f45e5165f2e 100644
+--- a/drivers/media/platform/qcom/iris/iris_diag.h
++++ b/drivers/media/platform/qcom/iris/iris_diag.h
+@@ -11,6 +11,7 @@ int iris_diag_apply(struct iris_core *core);
+ void iris_diag_log_fuses(struct iris_core *core);
+ u32 iris_diag_pipes(struct iris_core *core, u32 pipes);
+ u32 iris_diag_core_id(struct iris_core *core, u32 core_id);
++u32 iris_diag_start_core_id(void);
+ u32 iris_diag_hw_core(u32 core_id);
+ void iris_diag_power_release(struct iris_core *core);
+ bool iris_diag_skip_partial(struct iris_inst *inst);
+diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c b/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c
+index d00e47a4a178..6d4aec198862 100644
+--- a/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c
++++ b/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c
+@@ -5,6 +5,7 @@
+ 
+ #include <linux/bitfield.h>
+ 
++#include "iris_diag.h"
+ #include "iris_hfi_gen2.h"
+ #include "iris_hfi_gen2_packet.h"
+ 
+@@ -1144,9 +1145,12 @@ static int iris_hfi_gen2_subscribe_property(struct iris_inst *inst, u32 plane)
+ 						    (subscribe_prop_size + 1) * sizeof(u32));
+ }
+ 
++static int iris_hfi_gen2_set_core_id(struct iris_inst *inst, u32 core_id);
++
+ static int iris_hfi_gen2_session_start(struct iris_inst *inst, u32 plane)
+ {
+ 	struct iris_inst_hfi_gen2 *inst_hfi_gen2 = to_iris_inst_hfi_gen2(inst);
++	u32 start_id = iris_diag_start_core_id();
+ 	int ret = 0;
+ 
+ 	ret = iris_hfi_gen2_subscribe_change_param(inst, plane);
+@@ -1157,6 +1161,12 @@ static int iris_hfi_gen2_session_start(struct iris_inst *inst, u32 plane)
+ 	if (ret)
+ 		return ret;
+ 
++	if (start_id) {
++		ret = iris_hfi_gen2_set_core_id(inst, start_id);
++		if (ret)
++			return ret;
++	}
++
+ 	iris_hfi_gen2_packet_session_command(inst,
+ 					     HFI_CMD_START,
+ 					     (HFI_HOST_FLAGS_RESPONSE_REQUIRED |
+@@ -1167,8 +1177,12 @@ static int iris_hfi_gen2_session_start(struct iris_inst *inst, u32 plane)
+ 					     NULL,
+ 					     0);
+ 
+-	return iris_hfi_queue_cmd_write(inst->core, inst_hfi_gen2->packet,
+-					inst_hfi_gen2->packet->size);
++	ret = iris_hfi_queue_cmd_write(inst->core, inst_hfi_gen2->packet,
++				       inst_hfi_gen2->packet->size);
++	if (ret || !start_id)
++		return ret;
++
++	return iris_hfi_gen2_set_core_id(inst, iris_diag_core_id(inst->core, inst->core_id));
+ }
+ 
+ static int iris_hfi_gen2_session_stop(struct iris_inst *inst, u32 plane)
