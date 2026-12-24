@@ -53,7 +53,7 @@ those two apart.
 
 The key is a throwaway. Its long-term blob stays in `/var/lib/glymur-hwkey`,
 readable by root only. The log has return values, sizes and SHA-256
-fingerprints, never the secret. Steps: part D of
+fingerprints, never the secret. Steps:
 `docs/linux-runbook-34-2026-12-24.md`.
 
 The calls look stateless, so Windows should not notice them. This is a reading

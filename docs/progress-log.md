@@ -5,6 +5,8 @@ The bring-up's dated log, newest first, moved here from the README on
 in [`status.md`](status.md); the detailed evidence is in the dated notes in
 this directory.
 
+**2026-12-24, late: one command tests `-34`.** `test-34.sh` runs what is left on each boot, judges it without asking and says what to boot next. It covers only what changed since `-33`; five of the nine suspend rounds need nobody (`pm_test` at `platform`). Not run on the laptop yet. Steps: `docs/linux-runbook-34-2026-12-24.md`.
+
 **2026-12-24, late: the TPM does not seem to need Windows for its storage.** A trace on Windows shows nine TPM commands that ask the driver for no file or RPMB access, and the secure world's files on C: are too old to hold the TPM's state. The message format was read from Windows' driver, and a read-only test for `-34` is built and staged (`check-tpm-read.sh`), not run. Notes: `docs/tpm-2026-12-24.md`.
 
 **2026-12-24, late: a test of hardware-wrapped keys.** The firmware reports that it can make keys that only the chip can open. `check-hwkey.sh` with a small module for `-34` tests this with a throwaway key: same secret after a restart and a power-off, tampered copies refused. Staged, not run. It does not touch the TPM. Notes: `docs/hardware-wrapped-keys-2026-12-24.md`.
