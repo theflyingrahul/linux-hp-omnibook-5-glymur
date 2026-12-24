@@ -27,7 +27,7 @@ charger in the right one until A5's swap.
 | **A7 GPU thermal zones** | **pass.** All five `gpuss` zones: `passive` at 95 °C, `critical` at 115 °C, one cooling device each (`devfreq-3d00000.gpu`). The runbook's one-liner prints 0 cooling devices for every zone: its `grep -vc _` also drops `cdev0`, because the full path contains `thermal_zone` |
 | **A8 audio after a pause** | **pass in the log** (`k33-a8-20261224T182357.txt`, run without the owner, PipeWire at 30%): 11 minutes of playback, a 70 s pause in which the bus suspended, playback again, then a switch to another file 20 s in. Every `pw-play` returned 0, both amplifiers stayed attached, and the kernel logged nothing at all for audio, no `Error queuing playback` or `CMD timeout`. The owner reports the sound coming back after a pause |
 | Iris (not in the runbook) | **still failing.** Hardware H.264 decode (`check-video.sh`, `video-test-20261224T191503.txt`) ends in the same session errors as on `-31`, in the same counts (`0x4000003` fatal ×10, `0x4000004` ×15, `0x1000006/7/9` ×4 each); software decode works. **First hardware encode try:** `ffmpeg -c:v h264_v4l2m2m`, 2 s of 720p test pattern, fails the same way (`0x4000003` ×4, `0x1000005` ×8, `0x1000009` ×20), empty output. No SMMU fault. The firmware's version banner, tagged as an error (`VFW_E`), reaches the text console each time something opens the codec, here at every console switch; `echo 0x10 > /sys/kernel/debug/iris/fw_level` keeps only fatal messages until reboot |
-| B suspend | not run (optional, and the owner was away) |
+| **B suspend** | **partly.** Four cycles slept and came back, with deep SoC sleep for 165 of 231 s in the longest, but the third lost Wi-Fi and kept the screen dark for about 114 s. The battery drain cycle was skipped (below) |
 
 ### The headset bus: `link failed to disconnect`
 
@@ -47,6 +47,66 @@ master of its own. `swr1` logs `swrm_wait_for_frame_gen_enabled: link status
 not disconnected` once at 4.2 s, on `-31` too. Whether the shared lanes keep
 `swr2`'s frame generator running is not known. The codec stays `Attached`.
 
+## B. Suspend (`suspend-test-20261224T191734.txt`)
+
+Same boot, with an external monitor on `DP-2`. `pm_test` freezer and devices
+pass. All cycles are s2idle.
+
+| Cycle | Came back after | CX, AOSS and DDR sleep | Wi-Fi |
+| --- | --- | --- | --- |
+| rtc (woken by hand) | 14 s | 0.5 s | reconnected |
+| lid | 65 s | 17 s | reconnected |
+| **button** | 128 s, **about 114 s of it awake with a dark screen** | 1 s | **lost** |
+| lid on AC | 231 s, **the last 20 s or so awake with a dark screen** | **165 s** (75 entries) | still lost |
+| drain, battery, 10 minutes | skipped by the owner | | |
+
+The owner's notes:
+
+- rtc: LED "breathe", keyboard backlight "off"; screen and input came back.
+- button: "what the hell was that? The machine kind of completely froze, and
+  the LED was breathing: no response to the keyboard or the power button.
+  Shut the lid, and the LED did not work. I thought the machine was fully
+  frozen and long-pressed the power button". Screen and input then came back.
+- lid on AC: "that is so damn weird. the machine did not respond at all for a
+  while. came up once I unplugged the charger".
+
+### It was awake, waiting for the Wi-Fi driver
+
+- **Button cycle:** the system woke after about 1 s asleep (wake IRQ 166, the
+  lid line). The Wi-Fi PCIe link came up, but the QCC2072 firmware did not
+  reach mission mode. `ath12k` waits 90 s for that
+  (`MHI_TIMEOUT_DEFAULT_MS`) in `resume_early`, which took 93.3 s
+  (`failed to start mhi: -110`), then 20 s more in `resume` for a restart that
+  could not happen. User space stays frozen and the screen off until both
+  end. Six power-key presses were logged at the moment it finished.
+- **Lid on AC cycle:** the failed start had left the driver's MHI state at
+  `INIT`, so it refused to start the chip (`-22`) and waited the 20 s again.
+  The logged wake IRQ is the lid's, so the charger's removal probably only
+  coincided with the end of the wait.
+- **Wi-Fi stays down** (`wlo1` unavailable, `WMI_PDEV_SET_PARAM` errors, `-108`).
+  A reboot should restore it; not yet confirmed.
+- **Why the firmware did not start is not known.** No earlier suspend in the
+  journals shows it. `Timeout waiting for L2 entry! LTSSM: 0x11` on the Wi-Fi
+  port is not the cause by itself: the good cycles here and on `-31` log it
+  too.
+- This does not explain the freezes on battery (`-21`, `-26`, `-31`).
+
+`patches/kernel/drafts/0120` bounds the wait in resume to two tries of 5 s
+with a chip reset between them, and skips the device afterwards if both fail.
+It applies to `-33`'s source and passes `checkpatch`; it is **not compiled or
+tested**.
+
+### The external monitor after the button cycle
+
+At 19:23:45, when the desktop came back, `DP display prepare failed, rc=-107`,
+then about 3 s of `vblank timeout` and `frame done timeout` on the external
+output's encoder. Not investigated.
+
+The owner answered "y" to keeping suspend enabled, so it was unmasked at the
+end of the test. Until the Wi-Fi fault is fixed, mask it again:
+`sudo systemctl mask sleep.target suspend.target`.
+
 ## Still open
 
-- B, optional: `sudo bash ~/check-suspend.sh --console`.
+- Suspend: compile and test `drafts/0120`; the 10-minute cycle on battery.
+- The external monitor's failed start after a resume.

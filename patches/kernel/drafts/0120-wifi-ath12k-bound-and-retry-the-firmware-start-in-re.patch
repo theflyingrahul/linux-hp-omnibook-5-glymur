@@ -1,0 +1,203 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Rahul Pon <theflyingrahul@gmail.com>
+Date: Thu, 24 Dec 2026 20:00:00 +0530
+Subject: [PATCH] wifi: ath12k: bound and retry the firmware start in resume
+
+On the HP OmniBook 5 16 (QCC2072) the firmware once did not reach mission
+mode after s2idle. ath12k_mhi_start() waited 90 s for it in resume_early,
+with user space frozen and the screen off, and ath12k_core_resume() then
+waited 20 s for a restart that could not happen. The failed start also
+left the MHI state at INIT, so the next resume failed with -EINVAL and
+waited 20 s again.
+
+In resume, wait 5 s, then reset the chip and try once more. The first try
+keeps the MHI devices, because QRTR cannot probe again until resume is
+over. If the second try fails too, leave the device alone in later
+suspend and resume callbacks instead of waiting. Undo the MHI
+initialization whenever the power up fails.
+
+Why the firmware did not start is not known. Not compiled or tested.
+
+Assisted-by: LLM
+---
+ drivers/net/wireless/ath/ath12k/core.c |  8 +++++-
+ drivers/net/wireless/ath/ath12k/core.h |  1 +
+ drivers/net/wireless/ath/ath12k/mhi.c  | 52 +++++++++++++++++++++++++++++++++-
+ drivers/net/wireless/ath/ath12k/mhi.h  |  1 +
+ drivers/net/wireless/ath/ath12k/pci.c  | 16 ++++++++++-
+ drivers/net/wireless/ath/ath12k/pci.h  |  1 +
+ 6 files changed, 76 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/net/wireless/ath/ath12k/core.c b/drivers/net/wireless/ath/ath12k/core.c
+index 852d010..cfc9cfc 100644
+--- a/drivers/net/wireless/ath/ath12k/core.c
++++ b/drivers/net/wireless/ath/ath12k/core.c
+@@ -143,6 +143,10 @@ static int ath12k_core_continue_suspend_resume(struct ath12k_base *ab)
+ 	if (!ab->hw_params->supports_suspend)
+ 		return -EOPNOTSUPP;
+ 
++	/* The device is down until the driver is rebound. */
++	if (ab->resume_failed)
++		return 0;
++
+ 	/* so far single_pdev_only chips have supports_suspend as true
+ 	 * so pass 0 as a dummy pdev_id here.
+ 	 */
+@@ -225,8 +229,10 @@ int ath12k_core_resume_early(struct ath12k_base *ab)
+ 
+ 	reinit_completion(&ab->restart_completed);
+ 	ret = ath12k_hif_power_up(ab);
+-	if (ret)
++	if (ret) {
+ 		ath12k_warn(ab, "failed to power up hif during resume: %d\n", ret);
++		ab->resume_failed = true;
++	}
+ 
+ 	return ret;
+ }
+diff --git a/drivers/net/wireless/ath/ath12k/core.h b/drivers/net/wireless/ath/ath12k/core.h
+index eb0c653..1bdb3a2 100644
+--- a/drivers/net/wireless/ath/ath12k/core.h
++++ b/drivers/net/wireless/ath/ath12k/core.h
+@@ -1125,6 +1125,7 @@ struct ath12k_base {
+ 	} fw;
+ 
+ 	struct completion restart_completed;
++	bool resume_failed;
+ 
+ #ifdef CONFIG_ACPI
+ 
+diff --git a/drivers/net/wireless/ath/ath12k/mhi.c b/drivers/net/wireless/ath/ath12k/mhi.c
+index b977ed5..887b992 100644
+--- a/drivers/net/wireless/ath/ath12k/mhi.c
++++ b/drivers/net/wireless/ath/ath12k/mhi.c
+@@ -14,6 +14,7 @@
+ #include "pci.h"
+ 
+ #define MHI_TIMEOUT_DEFAULT_MS	90000
++#define MHI_TIMEOUT_RESUME_MS	5000
+ #define OTP_INVALID_BOARD_ID	0xFFFF
+ #define OTP_VALID_DUALMAC_BOARD_ID_MASK		0x1000
+ #define MHI_CB_INVALID	0xff
+@@ -518,11 +519,60 @@ int ath12k_mhi_start(struct ath12k_pci *ab_pci)
+ 
+ 	ret = ath12k_mhi_set_state(ab_pci, ATH12K_MHI_POWER_ON);
+ 	if (ret)
+-		goto out;
++		goto err_deinit;
++
++	return 0;
++
++err_deinit:
++	ath12k_mhi_set_state(ab_pci, ATH12K_MHI_DEINIT);
++out:
++	return ret;
++}
++
++/* mhi_sync_power_up() destroys the MHI devices when it times out. */
++static int ath12k_mhi_power_on_keep_dev(struct ath12k_pci *ab_pci)
++{
++	struct mhi_controller *mhi_ctrl = ab_pci->mhi_ctrl;
++	int ret;
++
++	ret = mhi_async_power_up(mhi_ctrl);
++	if (ret)
++		return ret;
++
++	if (!wait_event_timeout(mhi_ctrl->state_event,
++				mhi_ctrl->ee == MHI_EE_AMSS,
++				msecs_to_jiffies(mhi_ctrl->timeout_ms))) {
++		mhi_power_down_keep_dev(mhi_ctrl, false);
++		return -ETIMEDOUT;
++	}
++
++	ath12k_mhi_set_state_bit(ab_pci, ATH12K_MHI_POWER_ON);
+ 
+ 	return 0;
++}
++
++int ath12k_mhi_start_resume(struct ath12k_pci *ab_pci, bool last_try)
++{
++	int ret;
++
++	/* User space is frozen, so do not wait as long as at probe. */
++	ab_pci->mhi_ctrl->timeout_ms = MHI_TIMEOUT_RESUME_MS;
++
++	ret = ath12k_mhi_set_state(ab_pci, ATH12K_MHI_INIT);
++	if (ret)
++		goto out;
++
++	/* Keep the MHI devices for a retry; QRTR cannot probe in resume. */
++	if (last_try)
++		ret = ath12k_mhi_set_state(ab_pci, ATH12K_MHI_POWER_ON);
++	else
++		ret = ath12k_mhi_power_on_keep_dev(ab_pci);
++
++	if (ret)
++		ath12k_mhi_set_state(ab_pci, ATH12K_MHI_DEINIT);
+ 
+ out:
++	ab_pci->mhi_ctrl->timeout_ms = MHI_TIMEOUT_DEFAULT_MS;
+ 	return ret;
+ }
+ 
+diff --git a/drivers/net/wireless/ath/ath12k/mhi.h b/drivers/net/wireless/ath/ath12k/mhi.h
+index 3674326..694d0df 100644
+--- a/drivers/net/wireless/ath/ath12k/mhi.h
++++ b/drivers/net/wireless/ath/ath12k/mhi.h
+@@ -32,6 +32,7 @@ enum ath12k_mhi_state {
+ };
+ 
+ int ath12k_mhi_start(struct ath12k_pci *ar_pci);
++int ath12k_mhi_start_resume(struct ath12k_pci *ab_pci, bool last_try);
+ void ath12k_mhi_stop(struct ath12k_pci *ar_pci, bool is_suspend);
+ int ath12k_mhi_register(struct ath12k_pci *ar_pci);
+ void ath12k_mhi_unregister(struct ath12k_pci *ar_pci);
+diff --git a/drivers/net/wireless/ath/ath12k/pci.c b/drivers/net/wireless/ath/ath12k/pci.c
+index e9b17ea..5971b5f 100644
+--- a/drivers/net/wireless/ath/ath12k/pci.c
++++ b/drivers/net/wireless/ath/ath12k/pci.c
+@@ -1452,7 +1452,19 @@ int ath12k_pci_power_up(struct ath12k_base *ab)
+ 	if (ath12k_fw_feature_supported(ab, ATH12K_FW_FEATURE_MULTI_QRTR_ID))
+ 		ath12k_pci_update_qrtr_node_id(ab);
+ 
+-	ret = ath12k_mhi_start(ab_pci);
++	if (test_and_clear_bit(ATH12K_PCI_FLAG_SUSPENDED, &ab_pci->flags)) {
++		ret = ath12k_mhi_start_resume(ab_pci, false);
++		if (ret) {
++			ath12k_warn(ab, "failed to start mhi in resume: %d, resetting\n",
++				    ret);
++			ath12k_pci_sw_reset(ab, true);
++			ath12k_pci_msi_enable(ab_pci);
++			ret = ath12k_mhi_start_resume(ab_pci, true);
++		}
++	} else {
++		ret = ath12k_mhi_start(ab_pci);
++	}
++
+ 	if (ret) {
+ 		ath12k_err(ab, "failed to start mhi: %d\n", ret);
+ 		return ret;
+@@ -1477,6 +1489,8 @@ void ath12k_pci_power_down(struct ath12k_base *ab, bool is_suspend)
+ 	ath12k_pci_force_wake(ab_pci->ab);
+ 	ath12k_pci_msi_disable(ab_pci);
+ 	ath12k_mhi_stop(ab_pci, is_suspend);
++	if (is_suspend)
++		set_bit(ATH12K_PCI_FLAG_SUSPENDED, &ab_pci->flags);
+ 	clear_bit(ATH12K_PCI_FLAG_INIT_DONE, &ab_pci->flags);
+ 	ath12k_pci_sw_reset(ab_pci->ab, false);
+ }
+diff --git a/drivers/net/wireless/ath/ath12k/pci.h b/drivers/net/wireless/ath/ath12k/pci.h
+index 409ef06..d801d5e 100644
+--- a/drivers/net/wireless/ath/ath12k/pci.h
++++ b/drivers/net/wireless/ath/ath12k/pci.h
+@@ -93,6 +93,7 @@ enum ath12k_pci_flags {
+ 	ATH12K_PCI_FLAG_IS_MSI_64,
+ 	ATH12K_PCI_ASPM_RESTORE,
+ 	ATH12K_PCI_FLAG_MULTI_MSI_VECTORS,
++	ATH12K_PCI_FLAG_SUSPENDED,
+ };
+ 
+ struct ath12k_pci_ops {
+-- 
+2.51.0

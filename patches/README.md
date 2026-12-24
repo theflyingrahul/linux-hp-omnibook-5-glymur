@@ -1258,6 +1258,13 @@ that the board DT does not declare yet.
 
 - `drafts/0002`, `drafts/0003`: the pinctrl-msm route to ACPI GPIO with PDC
   translation. They compiled in an isolated worktree but were never booted.
+- `drafts/0120` (2026-12-24, for the next kernel): `ath12k` waits 5 s instead
+  of 90 s for its firmware in resume, resets the chip and tries once more,
+  and skips the device in later suspends if that fails too. The first try
+  keeps the MHI devices, because QRTR cannot probe during resume; the last
+  one lets MHI destroy them, or QRTR's next `suspend_late` would use a freed
+  MHI context. Applies on `36a13cf6e949` plus `backports/0078`. Not compiled
+  or tested (`docs/runbook-results-33-2026-12-24.md`).
 - `archive/0005`: the default-off `QCOM0F10` register inspection path, which
   the out-of-tree modules have superseded.
 - `archive/0007` (`-28` only): `rtc-qcom-glink` reading the time through the
