@@ -5,6 +5,8 @@ The bring-up's dated log, newest first, moved here from the README on
 in [`status.md`](status.md); the detailed evidence is in the dated notes in
 this directory.
 
+**2026-12-25: the first real NPU test is ready, and the open hardware is listed again.** llama.cpp's Hexagon backend needs neither Qualcomm's AI Runtime nor a new kernel; it is built for v81 and added to `-34`'s kit as the last step of `test-34.sh`, with a small language model (Qwen3 0.6B) to compare the NPU with the CPU. Not run on the laptop yet. A check of all enabled devices in `-34`'s device tree found none without a driver, and found battery current sensors that nobody had looked at; `check-devices.sh` records what binds on the next boot. What is still open, kernel and userspace: `docs/hardware-gaps-2026-12-25.md`.
+
 **2026-12-25: the suspend logs read again.** On `-26`, `-31` and `-33` every sleep with the lid open ended by itself after 1 to 2 s, on the lid line, with nobody at the lid; the notes had called these "woken by hand". With the lid closed it stays asleep. The freezes on battery may be the same Wi-Fi wait as on `-33`; the notes had ruled that out without evidence. `check-suspend.sh` now catches a sleep that ends early, tries again with the lid's wake-up off, and keeps suspend enabled only after 10 minutes on battery pass. F11 is confirmed as a keyboard key without an EC event. Notes: `docs/suspend-review-2026-12-25.md`.
 
 **2026-12-24, late: one command tests `-34`.** `test-34.sh` runs what is left on each boot, judges it without asking and says what to boot next. It covers only what changed since `-33`; five of the nine suspend rounds need nobody (`pm_test` at `platform`). Not run on the laptop yet. Steps: `docs/linux-runbook-34-2026-12-24.md`.

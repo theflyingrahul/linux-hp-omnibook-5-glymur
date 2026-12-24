@@ -28,6 +28,10 @@ From the USB stick's `glymur-tools/kernels/` directory:
 
     bash install-from-usb.sh
 
+If you installed this kit before December 25, run it once more: it skips the
+kernel and adds the NPU programs and the two new checks. Steps already done
+stay done.
+
 Eject the stick's volume in Files and reboot into **"Ubuntu on SSD"**.
 "Ubuntu on SSD: previous kernel" boots `-33`.
 
@@ -48,9 +52,9 @@ what is done; `--again STEP` repeats one step.
 
 | Boot | What it does | What you do |
 | --- | --- | --- |
-| 1. "Ubuntu on SSD" | panel, Wi-Fi, battery, log, EC, a wrapped key; then suspend | connect Wi-Fi, unplug an external monitor, save your work. In the three sleeps press a key; close the lid once for 2 minutes. Then press F5, F9 and F11 |
+| 1. "Ubuntu on SSD" | panel, Wi-Fi, battery, log, a list of devices, EC, a wrapped key; then suspend | connect Wi-Fi, unplug an external monitor, save your work. In the three sleeps press a key; close the lid once for 2 minutes. Then press F5, F9 and F11 |
 | 2. "... test device tree" | the key after a restart; hardware video | nothing. If the video core hangs, it asks for another restart and goes on with the next trial |
-| 3. power off, wait 30 s, "Ubuntu on SSD" | the key after a power-off; the TPM, read-only | have the BitLocker recovery key somewhere other than this laptop, and answer its one question |
+| 3. power off, wait 30 s, "Ubuntu on SSD" | the key after a power-off; the TPM, read-only; the NPU (one to two minutes) | have the BitLocker recovery key somewhere other than this laptop, and answer its one question |
 | 4. Windows | | does it start without asking for the recovery key? |
 
 - Boot 1 takes about 10 minutes, most of it suspend. Its first five rounds
@@ -80,9 +84,10 @@ Only what changed since `-33`:
 | battery threshold errors | the present limit is written back |
 | hardware video switch (`docs/video-iris-firmware-2026-12-24.md`) | `check-video.sh --late-core` |
 | new: wrapped keys (`docs/hardware-wrapped-keys-2026-12-24.md`), TPM (`docs/tpm-2026-12-24.md`) | `check-hwkey.sh`, `check-tpm-read.sh` |
+| new, 2026-12-25: the first real work on the NPU; which devices have no driver (`docs/hardware-gaps-2026-12-25.md`) | `check-npu-run.sh`, `check-devices.sh` |
 
 Left out, verified up to `-33` and unchanged since: speakers, microphones,
-headset, USB, GPU, thermal zones, clock, NPU, charging, the LEDs seen by eye,
+headset, USB, GPU, thermal zones, clock, charging, the LEDs seen by eye,
 the function-key lock. Their
 scripts are still there for when their code changes.
 
