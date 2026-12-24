@@ -102,6 +102,11 @@ the CPU in WSL it reads 101 and writes about 35 tokens a second and answers
 the test question. **Not run on the NPU.** `check-npu-run.sh` is the last step
 of `test-34.sh`.
 
+After llama.cpp it runs a tiny module of our own
+(`scripts/linux/glymur-npu-probe/`). If llama.cpp fails, that tells whether the
+DSP refuses every unsigned module or only that one. The module passes on the
+v81 simulator, and HP's shell has every function it needs.
+
 ## What to do next, in order
 
 1. Boot `-34` and run `test-34.sh`: it decides video, suspend, the TPM and the
