@@ -60,6 +60,14 @@ what is done; `--again STEP` repeats one step.
   recorded as hung and not repeated by itself.
 - If the TPM step stops or hangs, do not repeat it. Restart and start Windows.
 
+- **Expect the first of the three sleeps to end by itself** after a second or
+  two: every lid-open sleep did since `-26` (`docs/suspend-review-2026-12-25.md`).
+  The script then switches the lid's wake-up off for the other two. Wake those
+  with a key. The result will read FAIL for that first sleep; that is known and
+  not `-34`'s fault.
+- Suspend is masked again after this test. It stays enabled only once the 10
+  minutes on battery pass (below).
+
 ## What is tested, and why
 
 Only what changed since `-33`:
@@ -75,7 +83,7 @@ Only what changed since `-33`:
 
 Left out, verified up to `-33` and unchanged since: speakers, microphones,
 headset, USB, GPU, thermal zones, clock, NPU, charging, the LEDs seen by eye,
-the function-key lock, and waking by the power button or the charger. Their
+the function-key lock. Their
 scripts are still there for when their code changes.
 
 ## Optional, another day
@@ -84,8 +92,10 @@ scripts are still there for when their code changes.
   to another changed. If you use one anyway, note flicker or a dark screen when
   you plug it in. If it is plugged in during boot 1's first checks, the script
   looks at it.
-- **The 10-minute sleep on battery** froze `-21`, `-26` and `-31`:
-  `sudo bash ~/check-suspend.sh --drain`.
+- **The 10-minute sleep on battery** froze `-21`, `-26` and `-31`, perhaps
+  through the same Wi-Fi wait: `sudo bash ~/check-suspend.sh --drain`. After
+  opening the lid, wait at least 30 s before you force it off, and note how long
+  you waited and whether the power LED was on.
 - **Wrapped keys without power** to their block, which may hang the laptop:
   `sudo bash ~/check-hwkey.sh --unpowered`.
 - If the wrapped-key step said that no key could be generated: at the GRUB menu
