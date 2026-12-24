@@ -19,9 +19,9 @@ Wi-Fi board data, firmware) are not kernel code. They live in
 
 ## Boot series (built by `scripts/linux/build-qcom-next-glymur.sh`)
 
-Apply to qcom-next `36a13cf6e949` (tag `qcom-next-7.4-20261222`, Linux 7.4,
-from kernel `-33`; it was `04b1f42c4d2d` (`qcom-next-7.4-rc7-20261221`) for
-`-32`, `e5860b907829` for `-29` to `-31`, `0abb9e44ed4a`
+Apply to qcom-next `8f886faff6c7` (tag `qcom-next-7.4-20261224.1`, Linux 7.4,
+from kernel `-34`; it was `36a13cf6e949` (`qcom-next-7.4-20261222`) for `-33`,
+`04b1f42c4d2d` (`qcom-next-7.4-rc7-20261221`) for `-32`, `e5860b907829` for `-29` to `-31`, `0abb9e44ed4a`
 for `-28`, `65efa5be073d` for `-27`, `c6989d230fe6` (`qcom-next-7.4-rc3-20261120`) for
 `-25` and `-26`, `17bbb4b37bbc` (`qcom-next-7.3-20261031`) for
 `-19` to `-24`, `c7896917e523` (`qcom-next-7.3-rc6-20261023`) for
@@ -30,9 +30,9 @@ to `-17`, `6b4daa845239` for
 `-8` to `-12`, `e428097a36d` for `-5` to `-7` and `a47c4c5aa` up to `-4`)
 in order:
 `upstream/qcom-next-acpi/0001–0003`, `upstream/qcom-next/0001` and
-`0003–0006`, `0009–0013` and `0015`, `glymur-bringup/0001–0006` and `0008`,
-then `backports/` (`0001`, `0023–0025`, `0072–0079`, `0082`, `0084`, `0086`,
-`0088`, `0090`, `0097–0119`) (`scripts/linux/prepare-qcom-next-glymur.sh`). Kernel `-4` carried
+`0003–0006`, `0009–0013` and `0015`, `glymur-bringup/0001–0006`, `0008` and
+`0010`, then `backports/` (`0001`, `0023–0025`, `0072–0079`, `0082`, `0084`, `0086`,
+`0088`, `0090`, `0097–0129`) (`scripts/linux/prepare-qcom-next-glymur.sh`). Kernel `-4` carried
 backports 0001–0002; `-5` carries all twelve; `-6` adds
 `upstream/qcom-next/0001`; `-7` adds `upstream/qcom-next/0002`; `-8` moves
 to the new base and adds `upstream/qcom-next/0003`; `-9` adds `0004`–`0005`
@@ -124,6 +124,58 @@ tree. `0005` reads the EC's pending event from register `0x00`, where HP's
 value left a fan notice unacknowledged and the event line firing about nine
 times a second (`docs/audit-2026-10-22.md`).
 
+Kernel `-34` (2026-12-24; package sha256
+`3f365c770ab8771449d4e8095c7bdb46c248db6a262340e0ed08b9ba8a8d31e6`). qcom-next moved to
+`8f886faff6c7`, tag `qcom-next-7.4-20261224.1`: still Linux 7.4, with camera and
+Nord work, a new version of the Wi-Fi link-speed series and, from the day's
+second tag, a rework of how `ath12k` maps received frames to links, which
+also changes QCC2072. 72 patches; a fresh `prepare` reproduces the built tree
+(`bed964cd…`). From `-33`'s results
+and `docs/upstream-check-2026-12-24.md`:
+- `backports/0001` placed again by hand: qcom-next reworked the eDP PHY driver
+  for Nord. The added and removed lines are the same.
+- `backports/0120` (mainline `82a0d4c27c`) and `0121` (`f94f6317d3`): the PCIe
+  controller's resume no longer turns ASPM on below it, and a second suspend
+  is skipped.
+- `backports/0122` (mainline `ca50a63977`): MHI's firmware loader no longer
+  uses a status it failed to read.
+- `backports/0123` (mainline `ffce9bb777`): errors of a charge threshold write
+  are returned.
+- `backports/0124` (posted 2026-10-31) and `0125` to `0127` (posted
+  2026-11-12, patches 1, 2 and 4): `ath12k` can start its firmware again after
+  a failure, and recover from one during resume. Patch 3 is not needed:
+  qcom-next keeps the thermal devices registered.
+- `backports/0128`, ours, on top of those and not posted: when the Wi-Fi
+  firmware does not start in resume, wait 5 s, reset the chip and try once
+  more, then let the resume go on and start it from the reset work. It logs
+  the chip's state. The first try keeps the MHI devices, because QRTR cannot
+  probe during resume; the second lets MHI destroy them, and the recovery
+  makes new ones after it. It replaces `drafts/0120`. Known limit: mac80211
+  has closed the interface by then, so Wi-Fi may have to be turned off and on
+  once.
+- `backports/0129`, ours, not posted: after a firmware recovery that failed,
+  the mac80211 queues stayed stopped, so scans worked and every join timed out
+  until a reboot. They are woken when the device starts from off. A radio that
+  was closed, or opened anew, during the recovery is not restarted a second
+  time, and a start is refused while the firmware is still being set up. Found
+  with the same driver code outside Linux on this laptop; not yet run on Linux.
+- `upstream/qcom-next/0005` (the EC driver, v3) before it is sent again: F11 is
+  no longer mapped, because its event `0x1e` was only ever read from HP's ACPI
+  and the key arrives from the keyboard as LCtrl+F17; a failed read of an LED
+  or of the backlight level returns the error instead of "off"; an unknown
+  backlight timeout reads as an error; `devm_kzalloc_obj()`; the ABI file
+  names 7.6.
+- `glymur-bringup/0010`, new, not for upstream: `qcom_iris.diag_start_core_id`
+  (default off) sends another core ID only while a port starts, to get video
+  core 0 past the firmware's check
+  (`docs/video-iris-firmware-2026-12-24.md`). `check-video.sh --late-core`
+  uses it.
+
+Built on the cross-build host without errors; the EC and `ath12k` drivers also
+build with `W=1` without warnings, and Iris with none from our patches. The package has the same files as `-33`'s
+and byte-identical DTBs, which pass the GPIO allow-list. Staged on the boot stick
+on 2026-12-24, not booted yet.
+
 Kernel `-33` (2026-12-23; package sha256
 `afaae8e170c8ff0f094459e43574b0806277cee01498e14b82c6e5458a94db6b`). qcom-next moved to
 `36a13cf6e949`, tag `qcom-next-7.4-20261222`: final Linux 7.4, about 400
@@ -144,8 +196,8 @@ apply unchanged, and a fresh `prepare` reproduces the build tree
 
 Built on the cross-build host without errors. The configuration is `-32`'s;
 the DTBs differ from `-32`'s only in the three thermal zones, and all three
-pass the GPIO allow-list. Staged on the boot stick on
-2026-12-23, not booted yet.
+pass the GPIO allow-list. Booted on 2026-12-24
+(`docs/runbook-results-33-2026-12-24.md`).
 
 Kernel `-32` (2026-12-22; package sha256
 `e85380cc57146dddc549d5a76de94fd0f79a0084533cfb157223a7c145c1d6f8`). qcom-next moved to
@@ -1258,13 +1310,7 @@ that the board DT does not declare yet.
 
 - `drafts/0002`, `drafts/0003`: the pinctrl-msm route to ACPI GPIO with PDC
   translation. They compiled in an isolated worktree but were never booted.
-- `drafts/0120` (2026-12-24, for the next kernel): `ath12k` waits 5 s instead
-  of 90 s for its firmware in resume, resets the chip and tries once more,
-  and skips the device in later suspends if that fails too. The first try
-  keeps the MHI devices, because QRTR cannot probe during resume; the last
-  one lets MHI destroy them, or QRTR's next `suspend_late` would use a freed
-  MHI context. Applies on `36a13cf6e949` plus `backports/0078`. Not compiled
-  or tested (`docs/runbook-results-33-2026-12-24.md`).
+- `drafts/0120` (2026-12-24, never built): replaced by `backports/0128`.
 - `archive/0005`: the default-off `QCOM0F10` register inspection path, which
   the out-of-tree modules have superseded.
 - `archive/0007` (`-28` only): `rtc-qcom-glink` reading the time through the

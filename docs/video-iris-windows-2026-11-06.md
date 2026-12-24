@@ -1,5 +1,9 @@
 # Video: How Windows Drives Mahua's One Video Core, November 6, 2026
 
+**Corrected on 2026-12-24** (`docs/video-iris-firmware-2026-12-24.md`): on this
+laptop Windows uses core 0 with core ID 1; the override to core 1 described
+below does not apply.
+
 Issue #9. Follows `docs/video-iris-fuse-2026-10-23.md` and the `-17` trials
 in `docs/runbook-results-17-2026-10-23.md`. Read-only work on HP's
 installed Adreno kernel driver (`qcdxkm8480.sys`, driver 32.0.146.0,

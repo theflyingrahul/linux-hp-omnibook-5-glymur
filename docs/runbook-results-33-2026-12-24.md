@@ -94,7 +94,8 @@ The owner's notes:
 `patches/kernel/drafts/0120` bounds the wait in resume to two tries of 5 s
 with a chip reset between them, and skips the device afterwards if both fail.
 It applies to `-33`'s source and passes `checkpatch`; it is **not compiled or
-tested**.
+tested**. (Later the same day: replaced by `backports/0128` in `-34`, which also
+recovers Wi-Fi in the background.)
 
 ### The external monitor after the button cycle
 
