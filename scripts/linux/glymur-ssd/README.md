@@ -658,8 +658,41 @@ runs `fastrpc_test` on the CDSP, unsigned and signed, with HP's DSP-side
 shell (`fastrpc_shell_3` from HP's Windows NPU driver `qcnspmcdm8480`,
 staged in `npu/cdsp/` and installed by `install-from-usb.sh` under
 `/usr/share/qcom/glymur/HP/omnibook-5-16-bf1xxx/dsp/cdsp`). Running models
-needs Qualcomm's AI Runtime (QNN) 2.39 for Linux, matching HP's
-`libQnnHtpV81Skel.so`.
+does not need Qualcomm's AI Runtime (QNN): `check-npu-run.sh` below uses
+llama.cpp's own DSP module.
+
+### `check-npu-run.sh`
+
+    sudo bash check-npu-run.sh [model.gguf]
+
+From `-34`'s kit, and the last step of `test-34.sh` (issue #20). Real work on
+the NPU with llama.cpp's Hexagon backend, which `install-from-usb.sh` unpacks
+into `~/glymur-npu` (`npu-llama-<commit>.tar.gz`, built from llama.cpp with
+its pinned toolchain image; only the v81 DSP module is kept). One to two
+minutes, offline:
+
+1. a session on the CDSP with an unsigned module of our own;
+2. `ADD`, 4-bit `MUL_MAT` and `SOFT_MAX` on the NPU, each result compared with
+   the CPU's by `test-backend-ops`, up to 15 s each;
+3. a language model, on the CPU and then on the NPU: speed, and a short text
+   that must name Paris. The kit has Qwen3 0.6B in 4 bits
+   (`Qwen3-0.6B-Q4_0.gguf` from `unsloth/Qwen3-0.6B-GGUF`, Apache-2.0), which
+   `install-from-usb.sh` puts in `~/glymur-npu`; another GGUF file can be named.
+
+It fails on a wrong result, when nothing ran, when either DSP stops, or on an
+SMMU fault. Programs are ended with `SIGTERM` only. Do not unload `fastrpc`
+to recover: others report that it breaks audio until a reboot. Log:
+`/var/log/glymur/npu-run-*.txt`.
+
+### `check-devices.sh`
+
+    sudo bash check-devices.sh
+
+Read-only, a few seconds; a step of `test-34.sh`. Lists every device without a
+driver, then what the bound ones offer: battery current limiting, power limits,
+power supplies, TEE services, watchdog, video, accelerators, and what UPower,
+PipeWire, BlueZ and fwupd see. The runtime side of
+`docs/hardware-gaps-2026-12-25.md`. Log: `/var/log/glymur/devices-*.txt`.
 
 ### `check-suspend.sh`
 

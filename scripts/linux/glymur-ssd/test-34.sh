@@ -6,7 +6,8 @@ set -u
 #   sudo bash test-34.sh --status   what is done and what is left
 #   sudo bash test-34.sh --again STEP
 # Only what changed since -33: display, Wi-Fi, EC driver, suspend, hardware
-# video, and the new wrapped-key and TPM tests. Steps that can hang the
+# video, and the new wrapped-key, TPM and NPU tests, plus a read-only list of
+# devices without a driver. Steps that can hang the
 # laptop are marked before they start and are not repeated by themselves.
 # docs/linux-runbook-34-2026-12-24.md
 
@@ -16,7 +17,7 @@ HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 S=/var/lib/glymur-test-34
 LOG=/var/log/glymur
 SUM=$LOG/test-34-summary.txt
-STEPS="basics ec suspend keys hwkey hwkey-restart hwkey-poweroff video tpm"
+STEPS="basics devices ec suspend keys hwkey hwkey-restart hwkey-poweroff video tpm npu"
 mkdir -p "$S" "$LOG"
 BOOT=$(cat /proc/sys/kernel/random/boot_id)
 done_() { [ -e "$S/$1.done" ]; }
@@ -100,6 +101,7 @@ basics() {
 
 # --- this boot's steps, the ones that can hang last
 if [ "$TREE" = daily ] && ! done_ basics; then title 'display, Wi-Fi, battery, kernel log'; basics 2>&1 | tee "$LOG/test-34-basics.txt" "$TMPOUT"; finish basics "$(ran)"; fi
+if [ "$TREE" = daily ] && ! done_ devices && [ -f "$HERE/check-devices.sh" ]; then title 'devices, read-only'; part check-devices.sh; finish devices "$(ran)"; fi
 if [ "$TREE" = daily ] && ! done_ ec; then title 'EC driver'; part check-ec.sh --auto; finish ec "$(ran)"; fi
 if ! done_ hwkey; then
     title 'hardware-wrapped keys'
@@ -121,6 +123,12 @@ if [ "$TREE" = daily ] && ! done_ tpm && done_ suspend && done_ keys && done_ vi
     start tpm; bash "$HERE/check-tpm-read.sh"
     new=$(find "$LOG" -name 'tpm-read-*.txt' -newer "$S/tpm.started" | tail -1)
     if [ -n "$new" ]; then finish tpm "$(grep -h '^RESULT' "$new" | tail -1 | sed 's/^RESULT: //')"; else unstart tpm; fi
+fi
+# The NPU after everything else: a crash of its DSP spoils no other result.
+if [ "$TREE" = daily ] && ! done_ npu && done_ suspend && done_ keys && done_ video && done_ hwkey-poweroff; then
+    title 'the NPU, one to two minutes'
+    echo "$BOOT" > "$S/risky"
+    start npu; part check-npu-run.sh; finish npu "$(ran)"
 fi
 if [ "$TREE" = daily ] && ! done_ suspend; then
     title 'suspend (save your work; unplug an external monitor)'
@@ -145,7 +153,7 @@ left() { ! done_ "$1"; }
 if [ "$TREE" = daily ] && left video; then how=reboot; say='restart into "Ubuntu on SSD: test device tree"'
 elif left video || { [ "$TREE" = test ] && left hwkey-restart; }; then how=reboot; say='restart into "Ubuntu on SSD: test device tree" again'
 elif left hwkey-poweroff; then how=poweroff; say='power off, wait 30 s, then start "Ubuntu on SSD"'
-elif left basics || left ec || left suspend || left keys || left tpm || left hwkey-restart; then how=reboot; say='restart into "Ubuntu on SSD"'
+elif left basics || left ec || left suspend || left keys || left tpm || left npu || left devices || left hwkey-restart; then how=reboot; say='restart into "Ubuntu on SSD"'
 else
     echo; echo 'All done. Last thing: start Windows once and see whether it asks for the BitLocker'
     echo "recovery key. The results: $SUM and the logs in $LOG."

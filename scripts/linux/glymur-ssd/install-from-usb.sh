@@ -66,6 +66,19 @@ if [ -d "$K/npu/cdsp" ]; then
     sudo install -m 644 "$K/npu/cdsp/"* "$D/"
 fi
 
+# llama.cpp with the Hexagon v81 backend, for check-npu-run.sh.
+NPU="$(ls "$K"/npu-llama-*.tar.gz 2>/dev/null | sort -V | tail -1)"
+if [ -n "$NPU" ]; then
+    echo "== unpacking $(basename "$NPU") into ~/glymur-npu"
+    mkdir -p "$HOME/glymur-npu"
+    tar -xzf "$NPU" -C "$HOME/glymur-npu" --strip-components=1
+    # a small language model for its last part
+    for m in "$K"/npu-model/*.gguf; do
+        [ -f "$m" ] && [ ! -f "$HOME/glymur-npu/${m##*/}" ] || continue
+        cp "$m" "$HOME/glymur-npu/"
+    done
+fi
+
 MESA="$(ls "$K"/mesa-glymur-*.tar.gz 2>/dev/null | sort -V | tail -1)"
 if [ -n "$MESA" ]; then
     echo "== installing $(basename "$MESA")"
@@ -219,7 +232,8 @@ for f in check-gpu-test.sh check-mesa.sh charging-watch.sh check-usb.sh check-ec
          check-audio.sh check-headset.sh watch-audio.sh check-battmgr-notify.sh check-video.sh \
          check-display.sh check-hotkeys.sh ec-event-capture.sh dump-efivars.sh          check-suspend.sh check-rtc.sh check-efivars-write.sh check-npu.sh setup-npu.sh npu-caps.c \
          check-chid.sh stubble-hwids.py check-dt-audit.sh check-scmi-raw.sh check-memlat-power.sh check-speaker-cycle.sh \
-         check-hwkey.sh glymur_hwkey.ko check-tpm-read.sh glymur_tpm_read.ko test-34.sh; do
+         check-hwkey.sh glymur_hwkey.ko check-tpm-read.sh glymur_tpm_read.ko \
+         check-npu-run.sh check-devices.sh test-34.sh; do
     if [ -f "$K/$f" ]; then cp "$K/$f" "$HOME/$f"; fi
 done
 # The WirePlumber rule for a boot with Iris on: kept aside, never installed.

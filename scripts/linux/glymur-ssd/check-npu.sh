@@ -33,7 +33,7 @@ dpkg -l 'fastrpc*' 'libfastrpc*' 'hexagon-dsp*' 2>/dev/null | grep '^ii'
 ls -l "$DSP" 2>&1 | head -30
 
 sect "FastRPC test on the CDSP"
-export ADSP_LIBRARY_PATH="$DSP:/usr/lib/dsp/cdsp:/usr/share/qcom/glymur/dsp/cdsp"
+export ADSP_LIBRARY_PATH="$DSP;/usr/lib/dsp/cdsp;/usr/share/qcom/glymur/dsp/cdsp"
 export DSP_LIBRARY_PATH="$ADSP_LIBRARY_PATH"
 # The healthcheck only looks in its configured libdir and /usr/lib.
 export LD_LIBRARY_PATH="/usr/lib/aarch64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
