@@ -27,8 +27,8 @@ Expose:
   attribute;
 - the function-key lock as a read-only fn_lock attribute, read as HP's
   ACPI reads it and notified when Left Shift+Fn switches it in the EC;
-- the F9 (mic mute) and F11 (programmable) hotkeys, which only the EC
-  reports, as input events, using HP's WMI key codes as hp-wmi maps them.
+- the F9 (mic mute) hotkey, which only the EC reports, as an input event,
+  using HP's WMI key code as hp-wmi maps it.
 
 On suspend and resume, tell the EC what HP's modern standby _DSM tells
 it: display off and standby entry, then standby exit and display on. The
@@ -46,20 +46,20 @@ methods use on this laptop.
  .../ABI/testing/sysfs-driver-hp-omnibook-5-ec |  26 +
  drivers/platform/arm64/Kconfig                |  18 +
  drivers/platform/arm64/Makefile               |   1 +
- drivers/platform/arm64/hp-omnibook-5-ec.c     | 625 ++++++++++++++++++
- 4 files changed, 670 insertions(+)
+ drivers/platform/arm64/hp-omnibook-5-ec.c     | 631 ++++++++++++++++++
+ 4 files changed, 676 insertions(+)
  create mode 100644 Documentation/ABI/testing/sysfs-driver-hp-omnibook-5-ec
  create mode 100644 drivers/platform/arm64/hp-omnibook-5-ec.c
 
 diff --git a/Documentation/ABI/testing/sysfs-driver-hp-omnibook-5-ec b/Documentation/ABI/testing/sysfs-driver-hp-omnibook-5-ec
 new file mode 100644
-index 000000000000..ca1e2ed34137
+index 000000000000..9cba99e86605
 --- /dev/null
 +++ b/Documentation/ABI/testing/sysfs-driver-hp-omnibook-5-ec
 @@ -0,0 +1,26 @@
 +What:		/sys/bus/i2c/devices/<bus>-0076/fn_lock
-+Date:		November 2026
-+KernelVersion:	7.5
++Date:		December 2026
++KernelVersion:	7.6
 +Contact:	Rahul Pon <theflyingrahul@gmail.com>
 +Description:
 +		(RO) The function-key lock of the HP OmniBook 5 16:
@@ -73,8 +73,8 @@ index 000000000000..ca1e2ed34137
 +		the attribute is notified when it does.
 +
 +What:		/sys/bus/i2c/devices/<bus>-0076/kbd_backlight_timeout
-+Date:		November 2026
-+KernelVersion:	7.5
++Date:		December 2026
++KernelVersion:	7.6
 +Contact:	Rahul Pon <theflyingrahul@gmail.com>
 +Description:
 +		(RW) How long the keyboard backlight of the HP OmniBook 5 16
@@ -126,10 +126,10 @@ index 3bc3d4669c27..6c72726eaeb2 100644
  obj-$(CONFIG_EC_LENOVO_THINKPAD_T14S) += lenovo-thinkpad-t14s.o
 diff --git a/drivers/platform/arm64/hp-omnibook-5-ec.c b/drivers/platform/arm64/hp-omnibook-5-ec.c
 new file mode 100644
-index 000000000000..afe77b964fda
+index 000000000000..c84d7ad50c52
 --- /dev/null
 +++ b/drivers/platform/arm64/hp-omnibook-5-ec.c
-@@ -0,0 +1,625 @@
+@@ -0,0 +1,631 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
 + * HP OmniBook 5 16 (Snapdragon X2) embedded controller
@@ -215,7 +215,6 @@ index 000000000000..afe77b964fda
 +	{ KE_IGNORE, 0x0d, },			/* backlight key, run by the EC */
 +	{ KE_KEY, 0x11, { KEY_MICMUTE } },	/* F9, WMI 0x270 */
 +	{ KE_IGNORE, 0x1d, },			/* backlight key, run by the EC */
-+	{ KE_KEY, 0x1e, { KEY_PROG2 } },	/* F11, WMI 0x21a8 */
 +	{ KE_IGNORE, 0x30, },			/* fan and thermistor notices */
 +	{ KE_IGNORE, 0x31, },
 +	{ KE_IGNORE, 0x32, },
@@ -375,9 +374,11 @@ index 000000000000..afe77b964fda
 +{
 +	struct hpec_led *led = container_of(cdev, struct hpec_led, cdev);
 +	u8 reply[HPEC_REPLY_LEN];
++	int ret;
 +
-+	if (hpec_command(led->ec, HPEC_LED, HPEC_LED_GET, reply))
-+		return LED_OFF;
++	ret = hpec_command(led->ec, HPEC_LED, HPEC_LED_GET, reply);
++	if (ret)
++		return ret;
 +
 +	return reply[1] & HPEC_LED_STATE(led->index) ? LED_ON : LED_OFF;
 +}
@@ -415,8 +416,13 @@ index 000000000000..afe77b964fda
 +{
 +	struct hpec *ec = container_of(cdev, struct hpec, kbd_led);
 +	unsigned int level;
++	int ret;
 +
-+	return hpec_kbd_level(ec, &level) ? LED_OFF : level;
++	ret = hpec_kbd_level(ec, &level);
++	if (ret)
++		return ret;
++
++	return level;
 +}
 +
 +/*
@@ -528,7 +534,7 @@ index 000000000000..afe77b964fda
 +		return ret;
 +
 +	if (reply[0] >= ARRAY_SIZE(hpec_kbd_timeouts))
-+		return sysfs_emit(buf, "%#x\n", reply[0]);
++		return -EIO;
 +
 +	return sysfs_emit(buf, "%s\n", hpec_kbd_timeouts[reply[0]]);
 +}
@@ -582,7 +588,7 @@ index 000000000000..afe77b964fda
 +	unsigned int i;
 +	int ret;
 +
-+	ec = devm_kzalloc(dev, sizeof(*ec), GFP_KERNEL);
++	ec = devm_kzalloc_obj(dev, *ec);
 +	if (!ec)
 +		return -ENOMEM;
 +
@@ -755,6 +761,3 @@ index 000000000000..afe77b964fda
 +MODULE_AUTHOR("Rahul Pon <theflyingrahul@gmail.com>");
 +MODULE_DESCRIPTION("HP OmniBook 5 16 embedded controller");
 +MODULE_LICENSE("GPL");
--- 
-2.53.0
-
