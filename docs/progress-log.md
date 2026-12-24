@@ -5,6 +5,8 @@ The bring-up's dated log, newest first, moved here from the README on
 in [`status.md`](status.md); the detailed evidence is in the dated notes in
 this directory.
 
+**2026-12-24, late: the TPM does not seem to need Windows for its storage.** A trace on Windows shows nine TPM commands that ask the driver for no file or RPMB access, and the secure world's files on C: are too old to hold the TPM's state. The message format was read from Windows' driver, and a read-only test for `-34` is built and staged (`check-tpm-read.sh`), not run. Notes: `docs/tpm-2026-12-24.md`.
+
 **2026-12-24, late: a test of hardware-wrapped keys.** The firmware reports that it can make keys that only the chip can open. `check-hwkey.sh` with a small module for `-34` tests this with a throwaway key: same secret after a restart and a power-off, tampered copies refused. Staged, not run. It does not touch the TPM. Notes: `docs/hardware-wrapped-keys-2026-12-24.md`.
 
 **2026-12-24, night: why hardware video fails.** The Windows driver, a trace of it at work and HP's video firmware were compared with the Linux driver. Windows decodes on the first video core with the same core number and power switch as Linux. The firmware takes bit 27 of this chip's fuse word for "first core disabled" and refuses that core, but only on the command path Linux uses. The second core, which it accepts, has no power, so those trials hung. The question went to Qualcomm's Mahua series on the list. Meanwhile `-34` carries an experiment: the check runs when the core number is set and when a stream starts, but not for each frame, so the driver can show the firmware the other core only for the start (`check-video.sh --late-core`, not run yet). Notes: `docs/video-iris-firmware-2026-12-24.md`.

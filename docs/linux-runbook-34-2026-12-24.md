@@ -140,7 +140,30 @@ parts.
 6. Start Windows once afterwards. **Pass:** it starts as usual, without asking
    for the BitLocker recovery key.
 
+## E. The TPM, read-only
+
+Do this last, in a boot of its own, on the daily tree
+(`docs/tpm-2026-12-24.md`). It talks to the TPM that BitLocker uses. It can
+only read, but no one has done this on this laptop from Linux.
+
+1. Have the BitLocker recovery key somewhere other than this laptop, and check
+   that you can read it.
+2. Start the daily tree and run it soon after login:
+
+       sudo bash ~/check-tpm-read.sh
+
+   It asks twice, and stops by itself when something is not as expected.
+   **Pass:** `RESULT: the TPM answers read-only commands from Linux`, with both
+   lockout lines "unchanged".
+3. Restart and start Windows. **Pass:** it starts as usual, without asking for
+   the recovery key. Then, in Windows, `tpmtool getdeviceinformation` still
+   says "Is Initialized: True" and "Lockout Counter: 0".
+4. If it stopped or something hung, do not run it again. Restart, start
+   Windows, and send the log.
+
 ## Hand back
+
+- `/var/log/glymur/tpm-read-*.txt` from E, and how Windows started.
 
 - `/var/log/glymur/hwkey-*.txt` from D, and whether Windows started as usual.
 
