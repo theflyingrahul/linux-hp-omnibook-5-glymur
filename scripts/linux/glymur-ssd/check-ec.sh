@@ -170,18 +170,14 @@ else
     echo "no fn_lock attribute"
 fi
 
-# The EC's backlight events also notify the timeout (corrected v2). The key
-# that changes the timeout from the keyboard is not established: Windows
-# says "Hold to change duration" for the backlight key.
+# Holding the backlight key changes the timeout and notifies it (-33).
 sect "keyboard backlight timeout from the keyboard"
 if [ -n "$T" ] && [ -e "$T" ]; then
     echo "timeout now: $(cat "$T")"
-    for k in "the backlight key (F5)" "F6"; do
-        echo "Hold $k for 3 s, then let go (waiting 20 s for a notification)."
-        waitnotify "$T" 20
-        echo "timeout reads: $(cat "$T")"
-        ask "Did the backlight or its timeout change when you held $k? Anything on screen?"
-    done
+    echo "Hold the backlight key (F5) for 3 s, then let go (waiting 20 s for a notification)."
+    waitnotify "$T" 20
+    echo "timeout reads: $(cat "$T")"
+    ask "Did the backlight or its timeout change when you held F5? Anything on screen?"
     journalctl -k --no-pager --since "-2 min" | grep -E 'EC event' | tail -10 || true
 fi
 

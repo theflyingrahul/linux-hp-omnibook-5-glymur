@@ -257,8 +257,8 @@ The embedded-controller report, from kernel `-9`; the event line needs
 - the function-key lock (`fn_lock`, read-only from the corrected v2): F7
   before and after each of two Left Shift+Fn presses, and whether the
   attribute was notified; it never writes the mode;
-- the backlight timeout changed from the keyboard: a 3 s hold of F5, then
-  of F6, each waiting for a notification on `kbd_backlight_timeout`;
+- the backlight timeout changed from the keyboard: a 3 s hold of F5,
+  waiting for a notification on `kbd_backlight_timeout`;
 - every EC event the driver logs (`dyndbg`, from `-20`; left on until the
   next boot);
 - the F6/F9 mute LEDs (`platform::mute`, `platform::micmute`): it asks
