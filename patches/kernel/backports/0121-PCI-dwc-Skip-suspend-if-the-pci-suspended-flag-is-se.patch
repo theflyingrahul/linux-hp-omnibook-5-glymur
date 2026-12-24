@@ -1,0 +1,41 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Date: Wed, 9 Dec 2026 18:37:43 +0530
+Subject: [PATCH 63/70] PCI: dwc: Skip suspend if the 'pci->suspended' flag is
+ set
+
+'pci->suspended' flag can still be set when the dw_pcie_suspend_noirq() API
+gets called. This can happen when dw_pcie_resume_noirq() fails to resume
+the controller and the host gets suspended again. PM framework will trigger
+the driver's suspend_noirq() callback even when there is a failure with
+resume_noirq(). So when dw_pcie_suspend_noirq() gets invoked when the
+controller resources are not active, then a DBI access can lead to SError.
+
+So to avoid it, check for the 'suspended' flag and skip the suspend if it
+is set.
+
+Fixes: edb5ca3262e2 ("PCI: dwc: Perform cleanup in the error path of dw_pcie_resume_noirq()")
+Reported-by: Igor Velkov <iav@iav.lv>
+Closes: https://lore.kernel.org/all/20261114-b4-pci-meson-suspend-v1-0-be3d04a13304@iav.lv/
+Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
+Cc: stable@vger.kernel.org # v7.2+
+Link: https://patch.msgid.link/20261209130743.619645-1-manivannan.sadhasivam@oss.qualcomm.com
+---
+ drivers/pci/controller/dwc/pcie-designware-host.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/pci/controller/dwc/pcie-designware-host.c b/drivers/pci/controller/dwc/pcie-designware-host.c
+index 0f54e2ba1d7d..5001cf7afb59 100644
+--- a/drivers/pci/controller/dwc/pcie-designware-host.c
++++ b/drivers/pci/controller/dwc/pcie-designware-host.c
+@@ -1230,6 +1230,9 @@ int dw_pcie_suspend_noirq(struct dw_pcie *pci)
+ 	int ret = 0;
+ 	u32 val;
+ 
++	if (pci->suspended)
++		return 0;
++
+ 	if (!dw_pcie_link_up(pci))
+ 		goto stop_link;
+ 

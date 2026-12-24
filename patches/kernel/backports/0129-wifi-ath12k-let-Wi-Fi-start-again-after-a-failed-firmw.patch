@@ -1,0 +1,141 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Rahul Pon <theflyingrahul@gmail.com>
+Date: Thu, 24 Dec 2026 07:43:23 -0800
+Subject: [PATCH] wifi: ath12k: let Wi-Fi start again after a failed firmware
+ recovery
+
+When the firmware crashes, ath12k_core_pre_reconfigure_recovery() stops
+the mac80211 queues. Only ath12k_mac_op_reconfig_complete() wakes them,
+so only a recovery that went well. If it fails, for example because the
+firmware crashes again, mac80211 closes the interfaces. User space can
+open them again and scans work, as the firmware does those itself, but
+every frame to an access point stays in a stopped queue: each join times
+out until a reboot.
+
+Wake the queues when the device is started from off.
+
+ath12k_core_restart() also calls ieee80211_restart_hw() for a radio that
+was closed, or closed and opened again, in the meantime. The latter is
+then started a second time. Restart only a radio that waits for it, and
+end the reset here if there is none. Refuse a start while the firmware is
+still being set up again, so that a radio that is on at this point was
+opened on the new firmware.
+
+Seen with the same driver code outside Linux on the HP OmniBook 5 16
+(QCC2072): after two crashes within seconds, 26 of 26 joins timed out.
+---
+ drivers/net/wireless/ath/ath12k/core.c | 37 +++++++++++++++++++++-----
+ drivers/net/wireless/ath/ath12k/mac.c  | 16 +++++++++++
+ 2 files changed, 46 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/net/wireless/ath/ath12k/core.c b/drivers/net/wireless/ath/ath12k/core.c
+index f6d917e9ae01..b2994175fe0a 100644
+--- a/drivers/net/wireless/ath/ath12k/core.c
++++ b/drivers/net/wireless/ath/ath12k/core.c
+@@ -1714,10 +1714,22 @@ static void ath12k_core_post_reconfigure_recovery(struct ath12k_base *ab)
+ 	complete(&ab->driver_recovery);
+ }
+ 
++/* End a reset that no mac80211 restart will complete. */
++static void ath12k_core_reset_done(struct ath12k_base *ab)
++{
++	atomic_dec(&ab->reset_count);
++	complete(&ab->reset_complete);
++	ab->is_reset = false;
++	atomic_set(&ab->fail_cont_count, 0);
++	ath12k_dbg(ab, ATH12K_DBG_BOOT, "reset success\n");
++}
++
+ static void ath12k_core_restart(struct work_struct *work)
+ {
+ 	struct ath12k_base *ab = container_of(work, struct ath12k_base, restart_work);
+ 	struct ath12k_hw_group *ag = ab->ag;
++	enum ath12k_hw_state state;
++	bool restarting = false;
+ 	struct ath12k_hw *ah;
+ 	int ret, i;
+ 
+@@ -1729,13 +1741,8 @@ static void ath12k_core_restart(struct work_struct *work)
+ 
+ 	if (ab->is_reset) {
+ 		if (!test_bit(ATH12K_FLAG_REGISTERED, &ab->dev_flags) ||
+-		    ab->fw_down) {
+-			atomic_dec(&ab->reset_count);
+-			complete(&ab->reset_complete);
+-			ab->is_reset = false;
+-			atomic_set(&ab->fail_cont_count, 0);
+-			ath12k_dbg(ab, ATH12K_DBG_BOOT, "reset success\n");
+-		}
++		    ab->fw_down)
++			ath12k_core_reset_done(ab);
+ 
+ 		/* mac80211 has stopped the device and starts it again when an
+ 		 * interface is opened.
+@@ -1755,10 +1762,26 @@ static void ath12k_core_restart(struct work_struct *work)
+ 
+ 		for (i = 0; i < ag->num_hw; i++) {
+ 			ah = ath12k_ag_to_ah(ag, i);
++
++			wiphy_lock(ah->hw->wiphy);
++			state = ah->state;
++			wiphy_unlock(ah->hw->wiphy);
++
++			/* Closed, or opened anew on this firmware: restarting
++			 * it would start it a second time.
++			 */
++			if (state == ATH12K_HW_STATE_OFF ||
++			    state == ATH12K_HW_STATE_ON)
++				continue;
++
++			restarting = true;
+ 			ieee80211_restart_hw(ah->hw);
+ 		}
+ 
+ 		mutex_unlock(&ag->mutex);
++
++		if (!restarting && ab->is_reset)
++			ath12k_core_reset_done(ab);
+ 	}
+ 
+ exit_restart:
+diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
+index f3f7ed85cd23..41e24c40588c 100644
+--- a/drivers/net/wireless/ath/ath12k/mac.c
++++ b/drivers/net/wireless/ath/ath12k/mac.c
+@@ -10333,6 +10333,7 @@ int ath12k_mac_op_start(struct ieee80211_hw *hw)
+ {
+ 	struct ath12k_hw *ah = ath12k_hw_to_ah(hw);
+ 	struct ath12k *ar;
++	bool was_off;
+ 	int ret, i;
+ 
+ 	if (ath12k_ftm_mode)
+@@ -10344,6 +10345,17 @@ int ath12k_mac_op_start(struct ieee80211_hw *hw)
+ 
+ 	guard(mutex)(&ah->hw_mutex);
+ 
++	/* Not on a firmware that is still being set up again */
++	for_each_ar(ah, ar, i) {
++		if (test_bit(ATH12K_FLAG_RECOVERY, &ar->ab->dev_flags) ||
++		    test_bit(ATH12K_FLAG_CRASH_FLUSH, &ar->ab->dev_flags)) {
++			ah->state = ATH12K_HW_STATE_OFF;
++			return -ESHUTDOWN;
++		}
++	}
++
++	was_off = ah->state == ATH12K_HW_STATE_OFF;
++
+ 	switch (ah->state) {
+ 	case ATH12K_HW_STATE_OFF:
+ 		ah->state = ATH12K_HW_STATE_ON;
+@@ -10372,6 +10384,10 @@ int ath12k_mac_op_start(struct ieee80211_hw *hw)
+ 		}
+ 	}
+ 
++	/* A recovery that failed leaves them stopped. */
++	if (was_off)
++		ieee80211_wake_queues(hw);
++
+ 	return 0;
+ 
+ fail_start:

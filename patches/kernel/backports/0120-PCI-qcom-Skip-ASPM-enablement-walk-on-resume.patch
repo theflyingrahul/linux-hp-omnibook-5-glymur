@@ -1,0 +1,50 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+Date: Thu, 26 Nov 2026 11:14:34 +0530
+Subject: [PATCH 62/70] PCI: qcom: Skip ASPM enablement walk on resume
+
+qcom_pcie_host_post_init_2_7_0() runs from pp->ops->post_init() on both
+initial host init and resume (via dw_pcie_resume_noirq()). It walks the
+bus via qcom_pcie_enable_aspm() to call pci_set_power_state_locked() and
+pci_enable_link_state_locked() on every downstream device.
+
+When the host controller resumes, downstream PCI devices have not yet been
+resumed and may not even be powered up, so accesses to them can fail
+with errors such as:
+
+  pcieport 0000:02:01.0: Unable to change power state from D3hot to D0, device inaccessible
+  ath12k_wifi7_pci 0000:03:00.0: Unable to change power state from D3hot to D0, device inaccessible
+  pcieport 0000:02:02.0: Unable to change power state from D3hot to D0, device inaccessible
+  pci 0000:05:00.0: Unable to change power state from unknown to D0, device inaccessible
+
+The walk is also redundant on resume because pci_restore_state() restores
+PCI_EXP_LNKCTL and calls pci_restore_aspm_l1ss_state() to restore L1 PM
+Substates as each device resumes.
+
+Skip the walk while pci->suspended is set, as dw_pcie_resume_noirq() keeps
+it set until after post_init() runs.
+
+Fixes: 2cc0e7454c78 ("PCI: qcom: Add D3cold support")
+Signed-off-by: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+[bhelgaas: tweak commit log]
+Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
+Link: https://patch.msgid.link/20261126-qcom-aspm-resume-v1-1-a34625656e92@oss.qualcomm.com
+---
+ drivers/pci/controller/dwc/pcie-qcom.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/pci/controller/dwc/pcie-qcom.c b/drivers/pci/controller/dwc/pcie-qcom.c
+index 9c3ebf0e2066..e8bf4463accb 100644
+--- a/drivers/pci/controller/dwc/pcie-qcom.c
++++ b/drivers/pci/controller/dwc/pcie-qcom.c
+@@ -1295,6 +1295,9 @@ static void qcom_pcie_host_post_init_2_7_0(struct qcom_pcie *pcie)
+ {
+ 	struct dw_pcie_rp *pp = &pcie->pci->pp;
+ 
++	if (pcie->pci->suspended)
++		return;
++
+ 	pci_walk_bus(pp->bridge->bus, qcom_pcie_enable_aspm, NULL);
+ }
+ 

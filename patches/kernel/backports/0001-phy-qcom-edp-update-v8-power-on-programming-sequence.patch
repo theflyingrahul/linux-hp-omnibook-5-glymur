@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
 Date: Fri, 20 Nov 2026 22:22:47 -0800
-Subject: [PATCH] phy: qcom: edp: update v8 power-on programming sequence
+Subject: [PATCH 22/70] phy: qcom: edp: update v8 power-on programming sequence
 
 While the introduction of the v8 programming sequence brought functional
 eDP support for the 4-lane 8.1Gbps case, it doesn't entirely match the
@@ -26,10 +26,10 @@ Signed-off-by: Rahul Pon <theflyingrahul@gmail.com>
  1 file changed, 597 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/phy/qualcomm/phy-qcom-edp.c b/drivers/phy/qualcomm/phy-qcom-edp.c
-index 9c72bff93f5f..0b2c37c7c986 100644
+index b64d0259a52d..1c65a2b4572d 100644
 --- a/drivers/phy/qualcomm/phy-qcom-edp.c
 +++ b/drivers/phy/qualcomm/phy-qcom-edp.c
-@@ -72,6 +72,30 @@
+@@ -65,6 +65,30 @@
  
  #define TXn_TRAN_DRVR_EMP_EN                    0x0078
  
@@ -60,10 +60,10 @@ index 9c72bff93f5f..0b2c37c7c986 100644
  struct qcom_edp_swing_pre_emph_cfg {
  	const u8 (*swing_hbr_rbr)[4][4];
  	const u8 (*swing_hbr3_hbr2)[4][4];
-@@ -98,6 +122,12 @@ struct phy_ver_ops {
- 	int (*com_configure_pll)(const struct qcom_edp *edp);
- 	int (*com_configure_ssc)(const struct qcom_edp *edp);
- 	int (*com_ldo_config)(const struct qcom_edp *edp);
+@@ -85,6 +109,12 @@ struct phy_ver_ops {
+ 	int (*tx_res_config)(const struct qcom_edp *edp);
+ 	int (*set_voltages)(struct qcom_edp *edp, u8 swing, u8 emph);
+ 	int (*dcc_calibrate)(const struct qcom_edp *edp);
 +	int (*prepare_power_on)(const struct qcom_edp *edp);
 +	int (*configure_tx_pre_pll)(const struct qcom_edp *edp);
 +	int (*configure_rate_pcs)(const struct qcom_edp *edp,
@@ -73,7 +73,7 @@ index 9c72bff93f5f..0b2c37c7c986 100644
  };
  
  struct qcom_edp_phy_cfg {
-@@ -308,6 +338,46 @@ static const u8 edp_phy_aux_cfg_v8[DP_AUX_CFG_SIZE] = {
+@@ -295,6 +325,46 @@ static const u8 edp_phy_aux_cfg_v8[DP_AUX_CFG_SIZE] = {
  	0x00, 0x00, 0xa0, 0x00, 0x0a, 0x26, 0x0a, 0x03, 0x37, 0x03, 0x02, 0x02, 0x04,
  };
  
@@ -120,8 +120,8 @@ index 9c72bff93f5f..0b2c37c7c986 100644
  static const u8 edp_phy_vco_div_cfg_v8[4] = {
  	0x00, 0x00, 0x02, 0x01,
  };
-@@ -1123,6 +1193,16 @@ static int qcom_edp_phy_power_on_v8(const struct qcom_edp *edp)
- 				  val, val & BIT(7), 5, 200);
+@@ -1131,6 +1201,16 @@ static int qcom_edp_phy_power_on_v8(const struct qcom_edp *edp)
+ 				     val, val & BIT(7), 5, 200);
  }
  
 +static int qcom_edp_com_configure_pll_glymur(const struct qcom_edp *edp);
@@ -137,8 +137,8 @@ index 9c72bff93f5f..0b2c37c7c986 100644
  static const struct phy_ver_ops qcom_edp_phy_ops_v8 = {
  	.com_power_on		= qcom_edp_phy_power_on_v8,
  	.com_resetsm_cntrl	= qcom_edp_phy_com_resetsm_cntrl_v8,
-@@ -1133,12 +1213,28 @@ static const struct phy_ver_ops qcom_edp_phy_ops_v8 = {
- 	.com_ldo_config		= qcom_edp_ldo_config_v6,
+@@ -1142,12 +1222,28 @@ static const struct phy_ver_ops qcom_edp_phy_ops_v8 = {
+ 	.tx_res_config		= qcom_edp_tx_res_config_default,
  };
  
 +/* Glymur: the v8 sequence validated there, with the per-version hooks */
@@ -168,9 +168,9 @@ index 9c72bff93f5f..0b2c37c7c986 100644
 +	.ver_ops = &qcom_edp_phy_ops_glymur,
  	.phy_status_reg = DP_PHY_STATUS,
  	.tx2_tx3_lane_ctl = DP_PHY_TX2_TX3_LANE_CTL,
- 	.tx_res_cfg = tx_res_cfg_default,
-@@ -1146,6 +1242,501 @@ static struct qcom_edp_phy_cfg glymur_phy_cfg = {
- 	.c_ready_status_reg = DP_QSERDES_V8_COM_C_READY_STATUS,
+ 	.tx_band_reg = TXn_TX_BAND,
+@@ -1450,6 +1546,501 @@ static const struct qcom_edp_phy_cfg nord_edp_phy_cfg = {
+ 	.tx_band_hbr3		= 0x07,
  };
  
 +static int qcom_edp_set_link_rate_aux_cfg2(const struct qcom_edp *edp)
@@ -671,9 +671,9 @@ index 9c72bff93f5f..0b2c37c7c986 100644
  static int qcom_edp_phy_power_on(struct phy *phy)
  {
  	const struct qcom_edp *edp = phy_get_drvdata(phy);
-@@ -1155,6 +1746,9 @@ static int qcom_edp_phy_power_on(struct phy *phy)
- 	u32 val;
+@@ -1460,6 +2051,9 @@ static int qcom_edp_phy_power_on(struct phy *phy)
  	u8 cfg1;
+ 	u8 tx_band;
  
 +	if (edp->cfg->ver_ops->prepare_power_on)
 +		return qcom_edp_phy_power_on_split(edp);
