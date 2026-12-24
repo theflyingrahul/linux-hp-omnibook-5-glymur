@@ -61,6 +61,9 @@ sed 's/root=[^ ]*/root=…/' /proc/cmdline
 # "cannot tell the EC" warning land in each cycle's kernel log.
 echo 'module hp_omnibook_5_ec +p' > /sys/kernel/debug/dynamic_debug/control 2>/dev/null &&
     echo "EC event logging on" || echo "EC event logging not available"
+# On -33 the Wi-Fi firmware once did not start on resume: log MHI's steps.
+echo 'module mhi +p' > /sys/kernel/debug/dynamic_debug/control 2>/dev/null &&
+    echo "MHI logging on" || echo "MHI logging not available"
 echo "mem_sleep: $(cat /sys/power/mem_sleep)   state: $(cat /sys/power/state)"
 systemctl is-enabled $TARGETS 2>&1 | paste -sd' ' | sed 's/^/targets: /'
 
@@ -322,6 +325,9 @@ cycle() {
     sleep 10
     echo "USB devices: $usb0 before, $(ls /sys/bus/usb/devices | grep -c -- '-') after"
     echo "network after resume: $(nmcli -t -f STATE,CONNECTIVITY general 2>&1)"
+    echo "Wi-Fi firmware start (nothing listed = normal):"
+    journalctl -k --no-pager --since "@$t0" -o short-monotonic |
+        grep -E 'no mission mode|failed to start mhi|failed to power up hif|recovered from the failed resume|restart complete' || true
     [ "$lidopen" = 1 ] && ask "Cycle $name: while it slept, the power-button LED and keyboard backlight? (e.g. LED breathing, backlight off)"
     ask "Cycle $name: did the screen, keyboard and touchpad all come back? (y / n)"
     [ "$REPLY" = y ] && echo y > /tmp/glymur-cycle-$name || echo n > /tmp/glymur-cycle-$name
