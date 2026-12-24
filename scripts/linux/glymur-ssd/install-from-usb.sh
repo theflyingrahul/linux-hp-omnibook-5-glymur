@@ -219,7 +219,7 @@ for f in check-gpu-test.sh check-mesa.sh charging-watch.sh check-usb.sh check-ec
          check-audio.sh check-headset.sh watch-audio.sh check-battmgr-notify.sh check-video.sh \
          check-display.sh check-hotkeys.sh ec-event-capture.sh dump-efivars.sh          check-suspend.sh check-rtc.sh check-efivars-write.sh check-npu.sh setup-npu.sh npu-caps.c \
          check-chid.sh stubble-hwids.py check-dt-audit.sh check-scmi-raw.sh check-memlat-power.sh check-speaker-cycle.sh \
-         check-hwkey.sh glymur_hwkey.ko check-tpm-read.sh glymur_tpm_read.ko; do
+         check-hwkey.sh glymur_hwkey.ko check-tpm-read.sh glymur_tpm_read.ko test-34.sh; do
     if [ -f "$K/$f" ]; then cp "$K/$f" "$HOME/$f"; fi
 done
 # The WirePlumber rule for a boot with Iris on: kept aside, never installed.
@@ -229,23 +229,10 @@ if [ -d "$K/iris-test" ]; then
 fi
 sync
 echo
-echo "Done. Reboot into \"Ubuntu on SSD: test device tree\" and follow"
-echo "docs/linux-runbook-26-2026-11-21.md. The checks, from a terminal:"
-echo "  sudo bash ~/check-chid.sh       (hardware IDs for systemd-stub/stubble; no external monitor)"
-echo "  sudo bash ~/check-efivars-write.sh   (one EFI variable write; --verify after the reboot)"
-echo "  sudo bash ~/check-rtc.sh        (RTC: the PMK8850 counter and SDAM, then the GLink RTC; Wi-Fi on)"
-echo "  sudo bash ~/check-npu.sh        (NPU: FastRPC on the CDSP)"
-echo "  sudo bash ~/check-suspend.sh    (last: three supervised suspend cycles)"
-echo "  bash ~/check-mesa.sh"
-echo "  sudo bash ~/check-headset.sh    (headset jack; have a wired headset at hand)"
-echo "  sudo bash ~/check-ec.sh         (fan, temperatures, backlight, mute LEDs, hotkeys)"
-echo "  sudo bash ~/check-usb.sh        (plug USB-C and USB 2.0 devices in first; --ss-stress: USB-A)"
-echo "  sudo bash ~/charging-watch.sh   (plug, unplug, replug; type notes)"
-echo "  sudo bash ~/check-audio.sh      (speakers, microphones, names, mute LEDs, F6/F9)"
-echo "  sudo bash ~/watch-audio.sh      (leave running: what drops the speaker amplifiers)"
-echo "  sudo bash ~/check-battmgr-notify.sh   (with the charger at hand)"
-echo "  sudo bash ~/check-video.sh      (hardware video decoding)"
-echo "  sudo bash ~/check-display.sh    (external monitor on each USB-C port)"
+echo "Done. Reboot into \"Ubuntu on SSD\", log in, connect Wi-Fi and run"
+echo "  sudo bash ~/test-34.sh"
+echo "It does everything this kernel needs and says what to boot next."
+echo "docs/linux-runbook-34-2026-12-24.md has the details."
 echo "If the desktop is still corrupted, press Ctrl+Alt+F3, log in, and run"
 echo "  bash ~/gpu-corruption-test.sh"
 if [ "$SYSTEM_MESA" = 1 ] && [ -n "$MESA" ]; then

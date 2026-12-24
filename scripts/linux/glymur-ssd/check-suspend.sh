@@ -1,32 +1,34 @@
 #!/usr/bin/env bash
 set -u
 
-# Supervised s2idle test (kernel -20 on). See README.md.
-#   sudo bash check-suspend.sh [--sync-state] [--deep] [--pm-test-only]
-# First a pm_test pass (freezer, devices) that bisects a hang without
-# sleeping; --pm-test-only stops after it.
-# s2idle only, unless --deep: the firmware refuses PSCI system suspend
-# (-95), so every "deep" attempt takes the CPUs offline, fails and falls back.
-# Three suspend cycles: woken by an RTC alarm, by opening the lid (the
-# charger replugged while asleep), by the power button; then a fourth, not
-# gating, lid closed on AC for 2 minutes. Each logs its wake IRQ. Each resume records what came back. Suspend stays unmasked
-# only if you say so at the end, after every cycle resumed; if a resume
-# hangs and the laptop is powered off, a one-shot unit masks it again at
-# the next boot.
-# --console: see above (no_console_suspend, loglevel 8).
+# s2idle test (kernel -20 on; without questions from -34). See README.md.
+#   sudo bash check-suspend.sh [--drain] [--blockers] [--sync-state] [--deep] [--console]
+# First five rounds that need nobody: pm_test "platform" runs every driver's
+# suspend and resume, the Wi-Fi firmware's restart included, without
+# sleeping. Then three short sleeps woken by a key and one of 2 minutes with
+# the lid closed. The script judges each: time to resume, Wi-Fi, USB, errors.
+# Suspend stays enabled when all passed and is masked otherwise. If a resume
+# hangs and the laptop is powered off, a one-shot unit masks it at the next
+# boot. Not repeated here, verified up to -33 and unchanged since: the
+# power-button wake, unplugging the charger while asleep, the LEDs.
+# --drain: also 10 minutes on battery (froze on -21, -26 and -31).
+# --blockers: what keeps the SoC awake. --console: messages on the console.
 # --sync-state first releases the providers still waiting for sync_state
 # (the clocks held by the unbound GPU management unit), whose boot votes
 # otherwise keep DDR and the SoC rails up in suspend.
+# --deep: PSCI system suspend, which the firmware refuses (-95).
 
 [ "$(id -u)" -eq 0 ] || { echo 'run with sudo' >&2; exit 1; }
 SYNC=0
 DEEP=0
-PMTEST_ONLY=0
+DRAIN=0
+BLOCKERS=0
 CONSOLE=0
 for a in "$@"; do
     [ "$a" = --sync-state ] && SYNC=1
     [ "$a" = --deep ] && DEEP=1
-    [ "$a" = --pm-test-only ] && PMTEST_ONLY=1
+    [ "$a" = --drain ] && DRAIN=1
+    [ "$a" = --blockers ] && BLOCKERS=1
     [ "$a" = --console ] && CONSOLE=1
 done
 OUT="/var/log/glymur/suspend-test-$(date +%Y%m%dT%H%M%S).txt"
@@ -36,21 +38,11 @@ redact() {
         -e 's/\b[0-9A-Fa-f]{8}(-[0-9A-Fa-f]{4}){3}-[0-9A-Fa-f]{12}\b/<uuid>/g' \
         -e 's/(SSID|ssid)[ :=]+.*/\1 <ssid>/'
 }
-exec 3>/dev/tty 2>/dev/null || exec 3>&2
 exec > >(redact | tee "$OUT") 2>&1
 sect() { printf '\n==== %s\n' "$*"; }
 # A marker in the persistent journal, synced, so that after a hang the
 # previous boot's journal shows the last step reached.
 mark() { logger -t check-suspend "$*"; journalctl --sync 2>/dev/null; sync; }
-# The question goes straight to the terminal (the log pipe only passes whole
-# lines, so a prompt sent through it shows up after the answer). Keys pressed
-# while it slept are thrown away first. The answer is left in $REPLY.
-ask() {
-    while read -r -t 0.05 -n 4096 _ </dev/tty 2>/dev/null; do :; done
-    printf '\n%s ' "$1" >&3
-    read -r REPLY </dev/tty
-    printf '  Q: %s\n  A: %s\n' "$1" "$REPLY"
-}
 TARGETS="sleep.target suspend.target"
 
 sect system
@@ -173,14 +165,12 @@ done | sort
 
 devices before
 snapshot before
-mark "blocker snapshot: start"
-blockers before
-mark "blocker snapshot: done"
+if [ "$BLOCKERS" = 1 ]; then
+    mark "blocker snapshot: start"
+    blockers before
+    mark "blocker snapshot: done"
+fi
 
-echo
-echo "Suspend is about to be unmasked for this test ($TARGETS)."
-ask 'Continue? (y/n)'
-[ "$REPLY" = y ] || { echo stopped; exit 0; }
 MEM_SLEEP_WAS=$(sed -n 's/.*\[\(.*\)\].*/\1/p' /sys/power/mem_sleep)
 if [ "$DEEP" = 0 ] && grep -q s2idle /sys/power/mem_sleep; then
     echo s2idle > /sys/power/mem_sleep
@@ -221,23 +211,58 @@ systemctl daemon-reload
 systemctl enable glymur-suspend-guard.service 2>&1 | tail -1
 systemctl unmask $TARGETS
 
-# Bisect a hang without sleeping: pm_test stops a suspend at a level and
-# resumes after 5 s by itself. "freezer": tasks frozen; "devices": every
-# driver's normal suspend callback has run (the late and noirq phases and
-# the s2idle loop come after). A hang at "devices" is a driver.
+WIFI=$(nmcli -t -f DEVICE,TYPE device 2>/dev/null | awk -F: '$2 == "wifi" {print $1; exit}')
+GW=$(ip route show default dev "${WIFI:-none}" 2>/dev/null | awk '{print $3; exit}')
+reach() { ping -c 1 -W 2 -I "$WIFI" "$GW" >/dev/null 2>&1; }
+PING=no; [ -n "$GW" ] && reach && PING=yes
+# Connected, and the router answers if it did before the test.
+wifi_up() {
+    [ "$(nmcli -g GENERAL.STATE device show "$WIFI" 2>/dev/null | cut -d' ' -f1)" = 100 ] || return 1
+    [ "$PING" = no ] || reach
+}
+WIFI_WAS=no; [ -n "$WIFI" ] && wifi_up && WIFI_WAS=yes
+echo "Wi-Fi: ${WIFI:-none}, connected before the test: $WIFI_WAS"
+usbcount() { ls /sys/bus/usb/devices | grep -c -- '-'; }
+declare -A RES
+PATIENCE=90
+# judge NAME T0 USB-BEFORE: time the drivers took, Wi-Fi, USB, errors
+judge() {
+    local name=$1 t0=$2 usb0=$3 log ms w=0 bad=
+    sleep 5
+    if [ "$WIFI_WAS" = yes ]; then
+        while ! wifi_up && [ "$w" -lt "$PATIENCE" ]; do sleep 1; w=$((w + 1)); done
+        # Once it stayed away, later rounds need not wait as long again.
+        wifi_up || { bad="$bad Wi-Fi not back after $w s;"; PATIENCE=15; }
+    else
+        bad="$bad Wi-Fi was not connected before the test;"
+    fi
+    log=$(journalctl -k -b --no-pager --since "@$t0" -o short-monotonic)
+    ms=$(echo "$log" | grep -oE '(noirq |early )?resume of devices complete after [0-9.]+ msecs' |
+        awk '{s += $(NF-1)} END {printf "%d", s}')
+    for _ in $(seq 1 15); do [ "$(usbcount)" -ge "$usb0" ] && break; sleep 1; done
+    [ "$ms" -gt 0 ] || echo "note: no resume times in the kernel log"
+    [ "$ms" -gt 8000 ] && bad="$bad drivers took $ms ms to resume;"
+    [ "$(usbcount)" -lt "$usb0" ] && bad="$bad USB devices $usb0 -> $(usbcount);"
+    echo "$log" | grep -qE 'error -71|Device offlined' && bad="$bad USB errors;"
+    echo "$log" | grep -E 'no mission mode|failed to start mhi|failed to power up hif|recovered from the failed resume' &&
+        bad="$bad Wi-Fi firmware start failed (above);"
+    echo "$log" | grep -qE 'Oops|BUG:|WARNING:|DP display prepare failed|vblank timeout' && bad="$bad kernel or display errors;"
+    RES[$name]=${bad:-pass}
+    echo "$name: ${RES[$name]} (drivers resumed in $ms ms, Wi-Fi back after $w s)"
+}
+# Every driver's suspend and resume without sleeping; back after 5 s.
 pmtest() {
-    local lvl=$1 t0 rc
-    sect "pm_test: $lvl"
-    grep -qw "$lvl" /sys/power/pm_test 2>/dev/null || { echo "pm_test has no $lvl: $(cat /sys/power/pm_test 2>&1)"; return; }
-    echo "$lvl" > /sys/power/pm_test
-    mark "pm_test $lvl: suspending"
+    local n=$1 t0 usb0
+    sect "round $n without sleep (pm_test platform)"
+    grep -qw platform /sys/power/pm_test 2>/dev/null || { echo "pm_test has no platform level"; RES[round$n]="not run"; return; }
+    usb0=$(usbcount)
+    echo platform > /sys/power/pm_test
+    mark "pm_test platform $n: suspending"
     t0=$(date +%s)
-    echo mem > /sys/power/state 2>&1; rc=$?
+    echo mem > /sys/power/state 2>&1; echo "rc=$?"
     echo none > /sys/power/pm_test
-    mark "pm_test $lvl: back"
-    echo "came back after $(( $(date +%s) - t0 )) s, rc=$rc"
-    journalctl -k --no-pager --since "@$t0" -o short-monotonic |
-        grep -E 'PM:|suspend|resum|error|fail|timeout|Unbalanced|returns' | tail -40
+    mark "pm_test platform $n: back"
+    judge "round$n" "$t0" "$usb0"
 }
 # qcom-next's adaptive NVMe link-rate switching retrains the link from a
 # timer with no suspend hook, and failed every few seconds on -21; the
@@ -249,109 +274,67 @@ for f in /sys/class/nvme/nvme*/speed/enable; do
     echo "$f was $(cat "$f")"
     echo 0 > "$f" && echo "$f now $(cat "$f")"
 done
-echo "pm_test levels: $(cat /sys/power/pm_test 2>&1)"
-pmtest freezer
-pmtest devices
-if [ "$PMTEST_ONLY" = 1 ]; then
-    systemctl mask $TARGETS
-    systemctl disable glymur-suspend-guard.service >/dev/null 2>&1; rm -f "$GUARD"; systemctl daemon-reload
-    [ -n "$PMDBG" ] && echo "$PMDBG" > /sys/power/pm_debug_messages
-    [ -n "$PMPT" ] && echo "$PMPT" > /sys/power/pm_print_times
-    [ -n "$CSUSP" ] && echo "$CSUSP" > /sys/module/printk/parameters/console_suspend; [ -n "$PRK" ] && echo "$PRK" > /proc/sys/kernel/printk
-    echo "pm_test only: suspend masked again. log: $OUT"
-    exit 0
-fi
+for n in 1 2 3 4 5; do pmtest "$n"; done
 
 cycle() {
-    local name=$1 how=$2 maxwait=${3:-240} t0 before after i s el e0 e1
+    local name=$1 maxwait=$2 t0 before after s c a el e0 e1 w usb0
     local -A c0 a0
-    sect "cycle: $name"
+    sect "sleep: $name"
     before=$(cat /sys/power/suspend_stats/success 2>/dev/null || echo 0)
     for s in cxsd aosd ddr; do read -r c0[$s] a0[$s] < <(aop $s); done
-    e0=$(energy)
+    e0=$(energy); usb0=$(usbcount)
     t0=$(date +%s)
-    local usb0 lidopen=0
-    usb0=$(ls /sys/bus/usb/devices | grep -c -- '-')
-    case "$name" in rtc|button) lidopen=1 ;; esac
-    if [ "$name" = rtc ]; then
-        # Set the alarm before saying what wakes it: rtc-pm8xxx has refused
-        # alarms here (EINVAL) on every run so far.
-        if rtcwake -d rtc0 -m no -s 40 >/dev/null 2>&1; then
-            how="Suspending now; the RTC alarm wakes it in about 40 s. If it is still asleep after 90 s, press a key."
-        else
-            how="Suspending now. The RTC alarm cannot be set (rtc0 refuses it), so wake it yourself after 20 s: press a key."
-        fi
-    fi
-    echo "$how"
-    [ "$lidopen" = 1 ] && echo "While it sleeps, note the power-button LED and the keyboard backlight. You are asked once afterwards."
-    sync
-    journalctl --sync 2>/dev/null
     mark "cycle $name: suspending now"
-    if [ "$name" = rtc ]; then
-        sleep 2
-        systemctl suspend
-    elif [ "$name" = button ]; then
-        sleep 3
-        systemctl suspend
-    fi
-    for i in $(seq 1 "$maxwait"); do
+    case "$name" in key*) sleep 4; systemctl suspend ;; esac
+    after=$before
+    for _ in $(seq 1 "$maxwait"); do
         after=$(cat /sys/power/suspend_stats/success 2>/dev/null || echo 0)
         [ "$after" -gt "$before" ] && break
         sleep 1
     done
-    sleep 8
     el=$(( $(date +%s) - t0 ))
-    echo "resumed after $el s; suspend successes $before -> $after"
     mark "cycle $name: resumed after $el s"
-    # How deep the SoC went: the AOP counters' growth during the cycle
-    # (durations are AOP timer ticks, 19.2 MHz).
+    if [ "$after" -le "$before" ]; then echo "$name: it never slept"; RES[$name]="did not sleep"; return; fi
+    echo "resumed after $el s"
+    # AOP counters: how deep the SoC went (19.2 MHz ticks).
     for s in cxsd aosd ddr; do
         read -r c a < <(aop $s)
-        printf 'residency %-4s: entries +%d, %d ticks = %d s of %d s\n' "$s" \
-            $(( c - ${c0[$s]} )) $(( a - ${a0[$s]} )) $(( (a - ${a0[$s]}) / 19200000 )) "$el"
+        printf 'residency %-4s: entries +%d, %d s of %d s\n' "$s" \
+            $(( c - ${c0[$s]} )) $(( (a - ${a0[$s]}) / 19200000 )) "$el"
     done
     e1=$(energy)
     if [ -n "$e0" ] && [ -n "$e1" ] && [ "$el" -gt 0 ]; then
-        echo "battery: $e0 -> $e1 uWh, $(( (e0 - e1) * 3600 / el / 1000 )) mW average (meaningful on battery only)"
+        echo "battery: $e0 -> $e1 uWh, $(( (e0 - e1) * 3600 / el / 1000 )) mW average (on battery only)"
     fi
     w=$(cat /sys/power/pm_wakeup_irq 2>/dev/null)
     echo "wake IRQ: ${w:-none}${w:+ ($(awk -v i="$w:" '$1 == i {$1 = ""; print}' /proc/interrupts | tr -s ' ' | cut -c1-120))}"
-    sect "kernel log of the cycle"
-    journalctl -k --no-pager --since "@$t0" -o short-monotonic | tail -250
-    devices "after $name"
-    snapshot "after $name"
-    echo
-    # Checked here rather than asked: USB devices back, Wi-Fi reconnected.
-    sleep 10
-    echo "USB devices: $usb0 before, $(ls /sys/bus/usb/devices | grep -c -- '-') after"
-    echo "network after resume: $(nmcli -t -f STATE,CONNECTIVITY general 2>&1)"
-    echo "Wi-Fi firmware start (nothing listed = normal):"
-    journalctl -k --no-pager --since "@$t0" -o short-monotonic |
-        grep -E 'no mission mode|failed to start mhi|failed to power up hif|recovered from the failed resume|restart complete' || true
-    [ "$lidopen" = 1 ] && ask "Cycle $name: while it slept, the power-button LED and keyboard backlight? (e.g. LED breathing, backlight off)"
-    ask "Cycle $name: did the screen, keyboard and touchpad all come back? (y / n)"
-    [ "$REPLY" = y ] && echo y > /tmp/glymur-cycle-$name || echo n > /tmp/glymur-cycle-$name
-    echo "owner: $(cat /tmp/glymur-cycle-$name)"
+    judge "$name" "$t0" "$usb0"
+    {
+        sect "kernel log of $name"
+        journalctl -k --no-pager --since "@$t0" -o short-monotonic | tail -250
+        devices "after $name"
+        snapshot "after $name"
+    } | redact >> "$OUT.log"
 }
 
-cycle rtc "Suspending now; the RTC alarm wakes it in about 40 s. If it is still asleep after 90 s, press the power button."
-cycle lid "Close the lid now. While it sleeps, unplug the charger, wait 10 s, plug it back in, wait 10 s more, then open the lid."
-cycle button "Suspending in 3 s; wait 20 s, then press the power button briefly."
-# Not gating: on the Zenbook A16 the lid line pulses once in deep sleep on
-# AC and wakes it; a short "resumed after" here shows the same.
-cycle lid-ac "With the charger plugged in, close the lid and leave it closed for 2 minutes, then open it."
-# Not gating: a real drain figure needs the battery and some minutes.
-ask 'Measure the sleep drain: 10 minutes on battery with the lid closed? (y / n)'
-if [ "$REPLY" = y ]; then
-    cycle drain "Unplug the charger now, close the lid, wait 10 minutes, then open it and plug the charger back in." 900
-    blockers "after drain"
+CYCLES="key1 key2 key3 lid"
+for n in 1 2 3; do
+    echo; echo ">>> Sleep $n of 3 in 4 s. Wait until the power LED breathes, count to 10, press a key."
+    cycle "key$n" 240
+done
+echo; echo ">>> Now close the lid, wait 2 minutes, open it."
+cycle lid 600
+if [ "$DRAIN" = 1 ]; then
+    echo; echo ">>> Unplug the charger, close the lid, wait 10 minutes, open it, plug the charger in."
+    cycle drain 1200
+    CYCLES="$CYCLES drain"
 fi
 
 sect result
 ok=1
-for c in rtc lid button; do
-    printf '%s: %s\n' "$c" "$(cat /tmp/glymur-cycle-$c)"
-    [ "$(cat /tmp/glymur-cycle-$c)" = y ] || ok=0
+for c in round1 round2 round3 round4 round5 $CYCLES; do
+    printf '%-7s %s\n' "$c" "${RES[$c]:-not run}"
+    [ "${RES[$c]:-}" = pass ] || ok=0
 done
 systemctl disable glymur-suspend-guard.service >/dev/null 2>&1
 rm -f "$GUARD"
@@ -360,12 +343,10 @@ systemctl daemon-reload
 [ -n "$PMPT" ] && echo "$PMPT" > /sys/power/pm_print_times
 [ -n "$CSUSP" ] && echo "$CSUSP" > /sys/module/printk/parameters/console_suspend; [ -n "$PRK" ] && echo "$PRK" > /proc/sys/kernel/printk
 [ -n "${MEM_SLEEP_WAS:-}" ] && echo "$MEM_SLEEP_WAS" > /sys/power/mem_sleep 2>/dev/null
-KEEP=n
-if [ "$ok" = 1 ]; then ask 'Keep suspend enabled (lid close suspends from now on)? (y / n)'; KEEP=$REPLY; fi
-if [ "$KEEP" = y ]; then
-    echo 'suspend stays unmasked'
+if [ "$ok" = 1 ]; then
+    echo "RESULT: suspend PASS; it stays enabled (off again: sudo systemctl mask $TARGETS)"
 else
     systemctl mask $TARGETS
-    echo 'suspend masked again'
+    echo 'RESULT: suspend FAIL (above); masked again'
 fi
-echo "log: $OUT"
+echo "log: $OUT and $OUT.log"

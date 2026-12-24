@@ -237,11 +237,31 @@ with an EDID and the device tree's compatible to `chid-*.txt`. The kit
 carries `hwids.py` as `stubble-hwids.py`, pinned to ubuntu/stubble
 `14963a6` (LGPL-2.1); it is not in this repository.
 
+### `test-34.sh`
+
+    sudo bash test-34.sh [--status | --again STEP]
+
+Everything kernel `-34` needs tested, with the same command on every boot
+(`docs/linux-runbook-34-2026-12-24.md`). It runs the steps left for the booted
+device tree, judges them itself, records the results in
+`/var/log/glymur/test-34-summary.txt` and says what to boot next. State is kept
+in `/var/lib/glymur-test-34`. A step that can hang the laptop is marked before
+it starts; if the laptop had to be restarted during it, it is recorded as hung
+and the kernel log of that boot is saved. Only what changed since the last
+tested kernel is in it: a new kernel gets its own list.
+
 ### `check-ec.sh`
 
-    sudo bash check-ec.sh
+    sudo bash check-ec.sh [--auto | --keys | --full]
 
-The embedded-controller report, from kernel `-9`; the event line needs
+Without an option it asks nothing: it checks the sensors, writes and reads back
+the two mute LEDs and the backlight timeout, checks that a wrong timeout is
+refused and that the backlight level is read-only, then waits up to 30 s for
+one press each of F5, F9 and F11, and prints PASS or FAIL. `--auto` leaves the
+keys out, `--keys` does only them.
+
+`--full` is the long report with questions, for a new driver or new EC
+firmware, from kernel `-9`; the event line needs
 "Ubuntu on SSD: test device tree" (`docs/ec-2026-09-30.md`):
 - the EC bus (`i2c9`, `0xa84000`) and the `hp-omnibook-5-ec` driver in the
   kernel log;
@@ -268,7 +288,7 @@ The embedded-controller report, from kernel `-9`; the event line needs
   keyboard, the consumer-control device and the EC hotkeys device;
 - the keyboard's HID report descriptor, read-only.
 
-Run it at a terminal on the desktop; it waits for your answers.
+Run `--full` at a terminal on the desktop; it waits for your answers.
 
 If the driver did not bind, it sends HP's read commands by hand with
 `i2ctransfer` (from `i2c-tools`), and nothing that changes the EC's
@@ -643,39 +663,36 @@ needs Qualcomm's AI Runtime (QNN) 2.39 for Linux, matching HP's
 
 ### `check-suspend.sh`
 
-    sudo bash check-suspend.sh [--sync-state]
+    sudo bash check-suspend.sh [--drain] [--blockers] [--sync-state] [--deep] [--console]
 
-From `-21` it starts with a `pm_test` pass that bisects a hang without
-sleeping: `freezer` (tasks frozen) and `devices` (every driver's normal
-suspend callback run), each resuming after 5 s by itself; `--pm-test-only`
-stops there. Every step leaves a synced marker (`check-suspend`) in the
-persistent journal, so after a hard reset `journalctl -b -1` shows the last
-step reached. Its blocker snapshot reads only the clock framework's
-counters: `clk_summary` reads every clock's hardware and can hang.
+From `-34` it asks nothing. First five rounds with `pm_test` at `platform`:
+every driver's suspend and resume runs, the Wi-Fi firmware's restart included,
+and the laptop comes back by itself after 5 s without having slept. Then three
+short s2idle sleeps, woken by a key, and one of 2 minutes with the lid closed.
+The real-time clock cannot wake this laptop (it refuses alarms).
 
-From kernel `-20`: three supervised s2idle cycles, woken by an RTC alarm,
-by opening the lid (with the charger unplugged and replugged while asleep)
-and by the power button, then a fourth that does not gate keeping suspend:
-the lid closed on AC for 2 minutes, to catch a lid line that wakes it. Each
-cycle logs its wake IRQ, the network state and the EC's debug events, and
-asks what the fan, keyboard backlight and power LED did while asleep and
-whether the USB mouse and Wi-Fi came back. Each cycle also prints how long
-the SoC spent in CX collapse, AOSS sleep and DDR low power (`qcom_stats`,
-19.2 MHz ticks) and the battery drain in mW; an optional 10-minute cycle on
-battery gives a real drain figure. Before the cycles (and after the drain
-cycle) it lists what can keep the SoC up: crystal and RPMh clock users,
-non-zero interconnect votes, enabled regulators, the DSPs and PCIe link
-power management. Before and after each cycle it
-logs the RPMh sleep counters (`qcom_stats`: how often the SoC reached AOSS
-sleep, CX collapse and DDR sleep), `/sys/power/suspend_stats`, the USB
-tree, Wi-Fi, the sound cards, the power supplies, the display connectors
-and the EC, plus the kernel log of the cycle. It unmasks `sleep.target` and
-`suspend.target` for the test and masks them again at the end unless every
-cycle resumed and the operator asks to keep suspend. `--sync-state` first
-writes `state_synced` for every provider still waiting for `sync_state`
-(the clock controllers held by the unbound GPU management unit,
-`docs/gmu-sync-state-2026-11-06.md`), as Tyler Baker did on the ASUS
-Zenbook A16 to reach CX collapse.
+After each it waits for Wi-Fi (connected, and the router answers) and judges:
+the time the drivers took to resume (more than 8 s fails), Wi-Fi, the number of
+USB devices, USB errors, a failed Wi-Fi firmware start, and kernel or display
+errors. It prints how long the SoC spent in CX collapse, AOSS sleep and DDR low
+power (`qcom_stats`, 19.2 MHz ticks) and the wake IRQ; the kernel log and the
+device lists go to a second file, `suspend-test-*.txt.log`.
+
+Suspend stays enabled when everything passed and is masked otherwise. Every
+step leaves a synced marker (`check-suspend`) in the persistent journal, so
+after a hard reset `journalctl -b -1` shows the last step reached, and a
+one-shot unit masks suspend at the next boot.
+
+- `--drain`: also 10 minutes on battery with the lid closed, for a real drain
+  figure. It froze the laptop on `-21`, `-26` and `-31`.
+- `--blockers`: lists what can keep the SoC up: crystal and RPMh clock users,
+  interconnect votes, regulators, the DSPs and PCIe link power management. It
+  reads only the clock framework's counters: `clk_summary` reads every clock's
+  hardware and can hang.
+- `--sync-state` first writes `state_synced` for every provider still waiting
+  for `sync_state` (the clock controllers held by the unbound GPU management
+  unit, `docs/gmu-sync-state-2026-11-06.md`), as Tyler Baker did on the ASUS
+  Zenbook A16 to reach CX collapse.
 
 ### `install-boot-logo.sh`
 

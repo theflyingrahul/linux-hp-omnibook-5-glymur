@@ -5,7 +5,7 @@ set -u
 # glymur_tpm_read.ko (scripts/linux/glymur-tpm-read/) next to this script.
 # It can only send GetCapability and PCR_Read. No clear, no NV write, no key,
 # no authorization, and no TPM device for other programs to use.
-# docs/tpm-2026-12-24.md. Have the BitLocker recovery key at hand, not only on
+# Asks one question, before anything is sent. docs/tpm-2026-12-24.md. Have the BitLocker recovery key at hand, not only on
 # this laptop, and start Windows afterwards.
 #   sudo bash check-tpm-read.sh
 
@@ -20,7 +20,8 @@ if journalctl -k -b --no-pager | grep -q 'glymur_tpm_read: .*FAILED'; then
     echo 'a stage already failed in this boot. Send the log; do not try again before a restart.'; exit 1
 fi
 
-echo 'This sends read-only requests to the TPM that BitLocker uses.'
+echo 'This sends five read-only commands (capabilities, PCRs 0 to 7) to the TPM that'
+echo 'BitLocker uses, after three checks. It stops by itself at the first surprise.'
 read -r -p 'Do you have the BitLocker recovery key somewhere other than this laptop? [yes/no] ' a
 [ "$a" = yes ] || { echo 'Stopped. Nothing was sent.'; exit 1; }
 
@@ -48,10 +49,6 @@ stage 1 'is the app there' || stop 1
 stage 2 'its version and the address of its window' || stop 2
 stage 3 'the header of the window' || stop 3
 
-echo
-echo 'Next: five read-only TPM commands (capabilities and PCRs 0 to 7).'
-read -r -p 'Send them? [yes/no] ' a
-[ "$a" = yes ] || { say 'Stopped before the first TPM command, as asked.'; say "Saved to $OUT"; exit 0; }
 stage 4 'read-only TPM commands' || stop 4
 
 # The variable properties were read first and last: did the lockout state move?

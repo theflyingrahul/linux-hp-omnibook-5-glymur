@@ -1,14 +1,17 @@
 #!/usr/bin/env bash
 set -u
 
-# EC report, kernel -9 on; the event line needs the test device tree.
-# See README.md.
-#   sudo bash check-ec.sh
+# HP embedded controller (kernel -9 on). See README.md.
+#   sudo bash check-ec.sh [--auto | --keys | --full]
+# Without an option: what the script can judge by itself, then one press each
+# of F5, F9 and F11. --auto leaves the keys out, --keys does only them.
+# --full is the long report with questions, for a new driver or new firmware.
 
 [ "$(id -u)" -eq 0 ] || { echo 'run with sudo' >&2; exit 1; }
 OUT="/var/log/glymur/ec-test-$(date +%Y%m%dT%H%M%S).txt"
 mkdir -p /var/log/glymur
 exec > >(tee "$OUT") 2>&1
+MODE="${1:-quick}"; MODE=${MODE#--}
 sect() { printf '\n==== %s\n' "$*"; }
 
 sect system
@@ -52,7 +55,7 @@ for h in /sys/class/hwmon/hwmon*; do
     [ "$(cat "$h/name" 2>/dev/null)" = hp_omnibook_ec ] && HW=$h
 done
 if [ -n "$HW" ]; then
-    for i in 1 2 3 4 5; do
+    for i in $([ "$MODE" = full ] && echo 1 2 3 4 5 || echo 1); do
         line="fan1 $(cat "$HW/fan1_input" 2>&1) rpm"
         for t in "$HW"/temp*_input; do
             line+=" | $(cat "${t%_input}_label" 2>/dev/null): $(cat "$t" 2>&1)"
@@ -62,6 +65,73 @@ if [ -n "$HW" ]; then
     done
 else
     echo "no hp_omnibook_ec hwmon device"
+fi
+
+if [ "$MODE" != full ]; then
+    fail=0
+    ok() { printf '%-34s %s\n' "$1" "$2"; case "$2" in PASS*) ;; *) fail=1 ;; esac; }
+    E=/sys/bus/i2c/devices/${BUS:-x}-0076
+    KL=/sys/class/leds/platform::kbd_backlight
+    if [ "$MODE" != keys ]; then
+        sect "checks"
+        t=$(cat "$HW/temp1_input" 2>/dev/null || echo 0)
+        [ "$t" -gt 5000 ] && [ "$t" -lt 110000 ] && [ -n "$(cat "$HW/fan1_input" 2>/dev/null)" ] &&
+            ok "fan and temperatures" PASS || ok "fan and temperatures" "FAIL ($t)"
+        # LED reads return their errors from v3 on
+        for n in mute micmute; do
+            L=/sys/class/leds/platform::$n
+            [ -e "$L" ] || { ok "LED $n" "FAIL (missing)"; continue; }
+            was=$(cat "$L/brightness"); trig=$(sed -n 's/.*\[\(.*\)\].*/\1/p' "$L/trigger"); got=
+            for v in 0 1 0; do echo $v > "$L/brightness"; sleep 0.3; got="$got$(cat "$L/brightness" 2>&1)"; done
+            echo "$was" > "$L/brightness"; [ -n "$trig" ] && echo "$trig" > "$L/trigger"
+            [ "$got" = 010 ] && ok "LED $n written and read back" PASS || ok "LED $n written and read back" "FAIL ($got)"
+        done
+        T=$E/kbd_backlight_timeout; was=$(cat "$T" 2>&1); got=
+        for v in 30s always; do echo $v > "$T" 2>/dev/null; got="$got $(cat "$T" 2>&1)"; done
+        echo "$was" > "$T" 2>/dev/null
+        [ "$got" = " 30s always" ] && ok "backlight timeout" PASS || ok "backlight timeout" "FAIL ($was:$got)"
+        echo nonsense > "$T" 2>/dev/null && ok "a wrong timeout is refused" FAIL || ok "a wrong timeout is refused" PASS
+        a=$(cat "$KL/brightness" 2>&1); { echo 0 > "$KL/brightness"; } 2>/dev/null; b=$(cat "$KL/brightness" 2>&1)
+        case "$a$b" in [012][012]) [ "$a" = "$b" ] && ok "backlight level readable, read-only" PASS || ok "backlight level" "FAIL ($a then $b)" ;; *) ok "backlight level" "FAIL ($a, $b)" ;; esac
+    fi
+    if [ "$MODE" != auto ]; then
+        sect "keys"
+        python3 - "$KL" <<'PY' || fail=1
+import os, re, select, struct, sys, time
+fds = {}
+for block in open("/proc/bus/input/devices").read().split("\n\n"):
+    name = re.search(r'N: Name="([^"]*)"', block); ev = re.search(r"H: Handlers=.*?(event\d+)", block)
+    if name and ev and any(w in name[1] for w in ("Keyboard", "EC hotkeys")):
+        fds[os.open("/dev/input/" + ev[1], os.O_RDONLY)] = name[1]
+level = lambda: open(sys.argv[1] + "/brightness").read().strip()
+seen = {"F5": level(), "F9": False, "F11": False}; first = seen["F5"]; ec = set()
+print("Press F5, F9 and F11 once each (30 s).", flush=True)
+fmt = "llHHi"; size = struct.calcsize(fmt); end = time.time() + 30; f5 = False
+while time.time() < end and not (f5 and seen["F9"] and seen["F11"]):
+    for fd in select.select(list(fds), [], [], 0.3)[0]:
+        data = os.read(fd, size * 16)
+        for i in range(0, len(data) - size + 1, size):
+            _, _, typ, code, val = struct.unpack(fmt, data[i:i + size])
+            if typ != 1 or val != 1: continue
+            if "EC hotkeys" in fds[fd]:
+                ec.add(code)
+                if code == 248: seen["F9"] = True
+            elif code == 187: seen["F11"] = True
+    f5 = f5 or level() != first
+bad = False
+for key, good, what in (("F5", f5, "backlight level changes"), ("F9", seen["F9"], "KEY_MICMUTE from the EC"),
+                        ("F11", seen["F11"], "F17 from the keyboard")):
+    print(f"{key + ': ' + what:<34} {'PASS' if good else 'FAIL (or not pressed)'}"); bad |= not good
+if ec - {248}: print("unexpected EC keys:", sorted(ec - {248})); bad = True
+sys.exit(bad)
+PY
+    fi
+    journalctl -k -b --no-pager | grep -E 'unknown EC event|cannot (read|clear) EC|cannot tell the EC' | tail -5 |
+        grep . && ok "EC messages in the log" "FAIL (above)" || ok "EC messages in the log" "PASS (none)"
+    echo
+    [ "$fail" = 0 ] && echo "RESULT: EC $MODE PASS" || echo "RESULT: EC $MODE FAIL (above)"
+    echo "saved to $OUT"
+    exit "$fail"
 fi
 
 ask() { local a; while read -r -t 0.05 -n 4096 _ </dev/tty 2>/dev/null; do :; done; read -r -p "$1 " a </dev/tty; a=$(printf '%s' "$a" | sed -E 's/\x1b\[[0-9;]*[~A-Za-z]//g; s/\[[0-9]+~//g'); echo "answer: $a"; }
