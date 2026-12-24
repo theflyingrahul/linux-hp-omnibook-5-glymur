@@ -91,5 +91,20 @@ echo "cdsp: $(cdsp cdsp)  adsp: $(cdsp adsp)  hottest NPU sensor: $(hot)"
 [ "$(cdsp adsp)" = running ] || bad="$bad the audio DSP stopped;"
 journalctl -k --no-pager -o short --since "$START" | grep -iE 'fastrpc|cdsp|remoteproc|context fault' | tail -20 | tee "$TMP/k"
 grep -qiE 'context fault|crash|fatal' "$TMP/k" && bad="$bad kernel errors;"
-[ -z "$bad" ] && result PASS
-result "FAIL:$bad"
+
+# Last, and with a verdict of its own: does the DSP refuse all unsigned
+# modules, or only llama.cpp's?
+probe='not in the kit'
+if [ -x "$KIT/bin/npu-probe" ]; then
+    sect '4. a tiny module of our own'
+    if [ "$(cdsp cdsp)" = running ]; then
+        START=$(date '+%Y-%m-%d %H:%M:%S')
+        run 20 "$KIT/bin/npu-probe" 2>&1; rc=$?
+        [ "$rc" = 0 ] && probe='all right' || probe="failed (exit $rc)"
+        journalctl -k --no-pager -o short --since "$START" | grep -iE 'fastrpc|cdsp|remoteproc|context fault' | tail -10
+        echo "cdsp: $(cdsp cdsp)  adsp: $(cdsp adsp)"
+        [ "$(cdsp cdsp)" = running ] || probe="$probe, the CDSP stopped"
+    else probe='not run, the CDSP had stopped'; fi
+fi
+[ -z "$bad" ] && result "PASS (probe: $probe)"
+result "FAIL:$bad (probe: $probe)"

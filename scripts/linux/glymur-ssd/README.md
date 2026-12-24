@@ -679,6 +679,10 @@ minutes, offline:
    (`Qwen3-0.6B-Q4_0.gguf` from `unsloth/Qwen3-0.6B-GGUF`, Apache-2.0), which
    `install-from-usb.sh` puts in `~/glymur-npu`; another GGUF file can be named.
 
+4. `npu-probe` (`scripts/linux/glymur-npu-probe/`), a tiny module of our own,
+   after the verdict on the first three and with its own. If llama.cpp fails,
+   it tells whether the DSP refuses every unsigned module or only that one.
+
 It fails on a wrong result, when nothing ran, when either DSP stops, or on an
 SMMU fault. Programs are ended with `SIGTERM` only. Do not unload `fastrpc`
 to recover: others report that it breaks audio until a reboot. Log:

@@ -72,7 +72,12 @@ if [ -n "$NPU" ]; then
     echo "== unpacking $(basename "$NPU") into ~/glymur-npu"
     mkdir -p "$HOME/glymur-npu"
     tar -xzf "$NPU" -C "$HOME/glymur-npu" --strip-components=1
-    # a small language model for its last part
+    # a tiny module of our own, scripts/linux/glymur-npu-probe
+    if [ -f "$K/npu-probe/npu-probe" ]; then
+        install -m 755 "$K/npu-probe/npu-probe" "$HOME/glymur-npu/bin/"
+        install -m 644 "$K/npu-probe/libnpu_probe.so" "$HOME/glymur-npu/lib/"
+    fi
+    # a small language model
     for m in "$K"/npu-model/*.gguf; do
         [ -f "$m" ] && [ ! -f "$HOME/glymur-npu/${m##*/}" ] || continue
         cp "$m" "$HOME/glymur-npu/"
