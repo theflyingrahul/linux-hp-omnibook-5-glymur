@@ -678,7 +678,15 @@ errors. It prints how long the SoC spent in CX collapse, AOSS sleep and DDR low
 power (`qcom_stats`, 19.2 MHz ticks) and the wake IRQ; the kernel log and the
 device lists go to a second file, `suspend-test-*.txt.log`.
 
-Suspend stays enabled when everything passed and is masked otherwise. Every
+It also measures the time asleep and fails a sleep that ended by itself: under
+5 s for the key sleeps, 60 s for the lid, 5 minutes for `--drain`. From `-26` on,
+sleeps with the lid open ended after 1 to 2 s on the lid's interrupt. When the
+lid line ends a key sleep, the remaining ones run with
+`/sys/devices/platform/gpio-keys/power/wakeup` set to `disabled`, and it is
+enabled again afterwards.
+
+Suspend stays enabled only when everything passed with `--drain`, and is masked
+otherwise. Every
 step leaves a synced marker (`check-suspend`) in the persistent journal, so
 after a hard reset `journalctl -b -1` shows the last step reached, and a
 one-shot unit masks suspend at the next boot.

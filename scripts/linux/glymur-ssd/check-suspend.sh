@@ -7,10 +7,13 @@ set -u
 # suspend and resume, the Wi-Fi firmware's restart included, without
 # sleeping. Then three short sleeps woken by a key and one of 2 minutes with
 # the lid closed. The script judges each: time to resume, Wi-Fi, USB, errors.
-# Suspend stays enabled when all passed and is masked otherwise. If a resume
-# hangs and the laptop is powered off, a one-shot unit masks it at the next
-# boot. Not repeated here, verified up to -33 and unchanged since: the
-# power-button wake, unplugging the charger while asleep, the LEDs.
+# It also tells a sleep that ended by itself from one ended by the key: from
+# -26 on, every sleep with the lid open ended after 1 to 2 s on the lid's
+# interrupt, with nobody at the lid. When that happens, the next sleeps run
+# with the lid's wake-up off, which shows whether the lid line is the cause.
+# Suspend stays enabled only when all passed with --drain, and is masked
+# otherwise. If a resume hangs and the laptop is powered off, a one-shot unit masks it at the next
+# boot. Not repeated here: unplugging the charger while asleep, the LEDs.
 # --drain: also 10 minutes on battery (froze on -21, -26 and -31).
 # --blockers: what keeps the SoC awake. --console: messages on the console.
 # --sync-state first releases the providers still waiting for sync_state
@@ -222,6 +225,10 @@ wifi_up() {
 }
 WIFI_WAS=no; [ -n "$WIFI" ] && wifi_up && WIFI_WAS=yes
 echo "Wi-Fi: ${WIFI:-none}, connected before the test: $WIFI_WAS"
+# Milliseconds spent asleep since boot
+asleep() { python3 -c 'import time; print(int((time.clock_gettime(time.CLOCK_BOOTTIME) - time.clock_gettime(time.CLOCK_MONOTONIC)) * 1000))' 2>/dev/null || echo 0; }
+LIDWAKE=/sys/devices/platform/gpio-keys/power/wakeup
+LIDOFF=0
 usbcount() { ls /sys/bus/usb/devices | grep -c -- '-'; }
 declare -A RES
 PATIENCE=90
@@ -277,12 +284,12 @@ done
 for n in 1 2 3 4 5; do pmtest "$n"; done
 
 cycle() {
-    local name=$1 maxwait=$2 t0 before after s c a el e0 e1 w usb0
+    local name=$1 maxwait=$2 t0 before after s c a el e0 e1 w usb0 z0 z min=5 self=
     local -A c0 a0
     sect "sleep: $name"
     before=$(cat /sys/power/suspend_stats/success 2>/dev/null || echo 0)
     for s in cxsd aosd ddr; do read -r c0[$s] a0[$s] < <(aop $s); done
-    e0=$(energy); usb0=$(usbcount)
+    e0=$(energy); usb0=$(usbcount); z0=$(asleep)
     t0=$(date +%s)
     mark "cycle $name: suspending now"
     case "$name" in key*) sleep 4; systemctl suspend ;; esac
@@ -295,7 +302,8 @@ cycle() {
     el=$(( $(date +%s) - t0 ))
     mark "cycle $name: resumed after $el s"
     if [ "$after" -le "$before" ]; then echo "$name: it never slept"; RES[$name]="did not sleep"; return; fi
-    echo "resumed after $el s"
+    z=$(( $(asleep) - z0 ))
+    echo "resumed after $el s, $(( z / 1000 )).$(( z % 1000 / 100 )) s of them asleep"
     # AOP counters: how deep the SoC went (19.2 MHz ticks).
     for s in cxsd aosd ddr; do
         read -r c a < <(aop $s)
@@ -307,8 +315,17 @@ cycle() {
         echo "battery: $e0 -> $e1 uWh, $(( (e0 - e1) * 3600 / el / 1000 )) mW average (on battery only)"
     fi
     w=$(cat /sys/power/pm_wakeup_irq 2>/dev/null)
-    echo "wake IRQ: ${w:-none}${w:+ ($(awk -v i="$w:" '$1 == i {$1 = ""; print}' /proc/interrupts | tr -s ' ' | cut -c1-120))}"
+    w="${w:-none}${w:+ ($(awk -v i="$w:" '$1 == i {$1 = ""; print}' /proc/interrupts | tr -s ' ' | cut -c1-120))}"
+    echo "wake IRQ: $w"
+    case "$name" in lid) min=60 ;; drain) min=300 ;; esac
+    [ "$z" -lt $(( min * 1000 )) ] && self=" woke by itself after $(( z / 1000 )) s;"
+    case "$name:$w" in key*lid*) self=" woke by itself on the lid line after $(( z / 1000 )) s;" ;; esac
     judge "$name" "$t0" "$usb0"
+    if [ -n "$self" ]; then
+        [ "${RES[$name]}" = pass ] && RES[$name]=
+        RES[$name]="${RES[$name]}$self"
+        echo "$name:$self"
+    fi
     {
         sect "kernel log of $name"
         journalctl -k --no-pager --since "@$t0" -o short-monotonic | tail -250
@@ -321,7 +338,12 @@ CYCLES="key1 key2 key3 lid"
 for n in 1 2 3; do
     echo; echo ">>> Sleep $n of 3 in 4 s. Wait until the power LED breathes, count to 10, press a key."
     cycle "key$n" 240
+    case "${RES[key$n]:-}" in *"lid line"*)
+        [ "$LIDOFF" = 0 ] && [ -w "$LIDWAKE" ] && echo disabled > "$LIDWAKE" && LIDOFF=1 &&
+            echo "The next sleeps run with the lid's wake-up off." ;;
+    esac
 done
+[ "$LIDOFF" = 1 ] && echo enabled > "$LIDWAKE"
 echo; echo ">>> Now close the lid, wait 2 minutes, open it."
 cycle lid 600
 if [ "$DRAIN" = 1 ]; then
@@ -343,8 +365,14 @@ systemctl daemon-reload
 [ -n "$PMPT" ] && echo "$PMPT" > /sys/power/pm_print_times
 [ -n "$CSUSP" ] && echo "$CSUSP" > /sys/module/printk/parameters/console_suspend; [ -n "$PRK" ] && echo "$PRK" > /proc/sys/kernel/printk
 [ -n "${MEM_SLEEP_WAS:-}" ] && echo "$MEM_SLEEP_WAS" > /sys/power/mem_sleep 2>/dev/null
-if [ "$ok" = 1 ]; then
+if [ "$LIDOFF" = 1 ]; then
+    echo "The lid's wake-up was off from the sleep after the first self-wake on; it is on again."
+fi
+if [ "$ok" = 1 ] && [ "$DRAIN" = 1 ]; then
     echo "RESULT: suspend PASS; it stays enabled (off again: sudo systemctl mask $TARGETS)"
+elif [ "$ok" = 1 ]; then
+    systemctl mask $TARGETS
+    echo 'RESULT: suspend PASS; masked again until 10 minutes on battery pass too (--drain)'
 else
     systemctl mask $TARGETS
     echo 'RESULT: suspend FAIL (above); masked again'
