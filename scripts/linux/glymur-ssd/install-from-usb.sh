@@ -219,7 +219,7 @@ for f in check-gpu-test.sh check-mesa.sh charging-watch.sh check-usb.sh check-ec
          check-audio.sh check-headset.sh watch-audio.sh check-battmgr-notify.sh check-video.sh \
          check-display.sh check-hotkeys.sh ec-event-capture.sh dump-efivars.sh          check-suspend.sh check-rtc.sh check-efivars-write.sh check-npu.sh setup-npu.sh npu-caps.c \
          check-chid.sh stubble-hwids.py check-dt-audit.sh check-scmi-raw.sh check-memlat-power.sh check-speaker-cycle.sh \
-         check-hwkey.sh glymur_hwkey.ko; do
+         check-hwkey.sh glymur_hwkey.ko check-tpm-read.sh glymur_tpm_read.ko; do
     if [ -f "$K/$f" ]; then cp "$K/$f" "$HOME/$f"; fi
 done
 # The WirePlumber rule for a boot with Iris on: kept aside, never installed.
