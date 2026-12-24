@@ -106,7 +106,37 @@ The owner answered "y" to keeping suspend enabled, so it was unmasked at the
 end of the test. Until the Wi-Fi fault is fixed, mask it again:
 `sudo systemctl mask sleep.target suspend.target`.
 
+### An accidental fifth suspend, 19:34
+
+The owner chose Suspend instead of Shut Down in GNOME, in the same boot with
+Wi-Fi still down. It took about 54 s from the click to a working desktop:
+
+| Time | What happened |
+| --- | --- |
+| 19:34:56 | suspend requested |
+| 19:35:20 | power key pressed, before the system had suspended |
+| 19:35:27 | `gnome-shell` still held its delay lock, so logind gave up waiting after 30 s; suspend entry |
+| 19:35:50 | back, after 23 s, most of it the known 20 s `ath12k` wait (`-22`, then `-110`) |
+
+So the Wi-Fi fault repeats on every suspend after the first failure, as in the
+lid on AC cycle. `drafts/0120` is meant to remove this wait. Why
+`gnome-shell` held its lock is not known. The wake source was not logged.
+
+### The boot stick drops off USB after a resume
+
+From the resume of the lid on AC cycle (19:27:37) the SanDisk boot stick in
+the right USB-A port kept resetting: `Device not responding to setup address`,
+`device not accepting address N, error -71`, then `Device offlined` and read
+errors on `sda` at 19:30:24. It disconnected and came back several times until
+19:32:02, when it stayed away. After the 19:35 resume it enumerates at
+SuperSpeed again, but it is still being reset and has no block device
+(19:36). The first three cycles had no such errors. It is the signature seen
+at boot on `-30` (`docs/runbook-results-31-2026-12-17.md`). Whether the
+stick, the port or the controller's resume is at fault is not known.
+
 ## Still open
 
 - Suspend: compile and test `drafts/0120`; the 10-minute cycle on battery.
+- The boot stick after a resume: does a power cycle bring it back, and does
+  it happen again?
 - The external monitor's failed start after a resume.
