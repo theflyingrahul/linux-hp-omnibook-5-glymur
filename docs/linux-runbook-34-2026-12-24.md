@@ -119,7 +119,30 @@ one earlier video trial of another kind locked up the laptop.
 4. Afterwards reboot into the daily tree. If the laptop does not respond for
    2 minutes, hold the power button.
 
+## D. Hardware-wrapped keys
+
+Can the chip hold a secret (`docs/hardware-wrapped-keys-2026-12-24.md`)? Any
+device tree; it does not touch the TPM. It can share the reboots of the other
+parts.
+
+1. `sudo bash ~/check-hwkey.sh`. **Pass:** `RESULT: hardware-wrapped keys work
+   in this boot`.
+2. After any later restart: `sudo bash ~/check-hwkey.sh restart`. **Pass:** same
+   secret.
+3. Shut down, wait 30 s, start again: `sudo bash ~/check-hwkey.sh poweroff`.
+   **Pass:** same secret. This is the result that matters most.
+4. If step 1 says that no key could be generated: at the GRUB menu press `e`,
+   add `qcom_ice.use_wrapped_keys=1` to the `linux` line, start, and run
+   `sudo bash ~/check-hwkey.sh --new`.
+5. Last of all, with your work saved: `sudo bash ~/check-hwkey.sh --unpowered`.
+   It may hang the laptop; if nothing responds for 2 minutes, hold the power
+   button. The log keeps the last step before a hang.
+6. Start Windows once afterwards. **Pass:** it starts as usual, without asking
+   for the BitLocker recovery key.
+
 ## Hand back
+
+- `/var/log/glymur/hwkey-*.txt` from D, and whether Windows started as usual.
 
 - `/var/log/glymur/video-test-*.txt` from C.
 
