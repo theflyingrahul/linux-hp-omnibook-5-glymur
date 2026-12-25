@@ -9,9 +9,11 @@ set -euo pipefail
 # then: sudo bash check-npu.sh
 
 [ "$(id -u)" -eq 0 ] || { echo 'run with sudo' >&2; exit 1; }
+# --config: only the configuration below, no packages, no build.
 REF=8f59273
 SRC="${SRC:-/var/tmp/fastrpc-src}"
 
+if [ "${1:-}" != --config ]; then
 apt-get install -y --no-install-recommends fastrpc-support libfastrpc1 libfastrpc-dev \
     git build-essential autoconf automake libtool pkg-config libyaml-dev libbsd-dev
 
@@ -26,19 +28,27 @@ cd "$SRC"
 make -j2 -C test
 install -m 755 test/fastrpc_test test/fastrpc-healthcheck /usr/local/bin/
 command -v fastrpc_test fastrpc-healthcheck
+fi
 
 # FastRPC finds the DSP files by the device-tree model name, and its
 # healthcheck looks for firmware under /lib/firmware, not .../updates.
-install -d /usr/share/qcom/conf.d
-cat > /usr/share/qcom/conf.d/hp-omnibook-5-16-bf1xxx.yaml <<'YAML'
-machines:
-  HP OmniBook 5 Laptop 16-bf1xxx:
-    DSP_LIBRARY_PATH: glymur/HP/omnibook-5-16-bf1xxx/dsp
-  HP OmniBook 5 Laptop 16-bf1xxx (test):
-    DSP_LIBRARY_PATH: glymur/HP/omnibook-5-16-bf1xxx/dsp
-  HP OmniBook 5 Laptop 16-bf1xxx (test, A/V):
-    DSP_LIBRARY_PATH: glymur/HP/omnibook-5-16-bf1xxx/dsp
-YAML
+# Ubuntu's library reads /usr/share/hexagon-dsp, the self-built healthcheck
+# /usr/share/qcom. The library skips a conf file that is a link.
+D=glymur/HP/omnibook-5-16-bf1xxx/dsp
+for base in qcom hexagon-dsp; do
+    B=/usr/share/$base
+    install -d "$B/conf.d"
+    [ "$base" = qcom ] || [ -e "$B/glymur" ] || ln -s ../qcom/glymur "$B/glymur"
+    {
+        echo 'machines:'
+        for tree in '' ' (test)' ' (test, A/V)'; do
+            echo "  HP OmniBook 5 Laptop 16-bf1xxx$tree:"
+            echo "    DSP_LIBRARY_PATH: $D;$B/$D/cdsp"
+        done
+    } > "$B/conf.d/hp-omnibook-5-16-bf1xxx.yaml"
+done
+systemctl try-restart cdsprpcd.service || true
+[ "${1:-}" != --config ] || exit 0
 FW=qcom/glymur/HP
 [ -e "/lib/firmware/$FW" ] || [ ! -d "/lib/firmware/updates/$FW" ] ||
     ln -s "../../updates/$FW" "/lib/firmware/$FW"
