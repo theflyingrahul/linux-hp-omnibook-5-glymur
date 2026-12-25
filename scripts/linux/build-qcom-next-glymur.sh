@@ -59,6 +59,11 @@ CONFIG_EC_HP_OMNIBOOK5=m
 # EFI pstore on, as upstream and Ubuntu default it (owner, 2026-12-15; off
 # from -17 to -28).
 # CONFIG_EFI_VARS_PSTORE_DEFAULT_DISABLE is not set
+# Kernel log in RAM that outlives a reset (ramoops@900000000), from -35.
+# Built in, so it registers before the efi_pstore module, which cannot
+# write from a panic on this laptop.
+CONFIG_PSTORE_RAM=y
+CONFIG_PSTORE_CONSOLE=y
 # Headset codec (WCD9378) through the SDCA class driver, from -19.
 CONFIG_SND_SOC_SDCA=m
 CONFIG_SND_SOC_SDCA_CLASS=m

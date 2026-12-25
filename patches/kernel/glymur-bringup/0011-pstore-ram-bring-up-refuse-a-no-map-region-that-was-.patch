@@ -1,0 +1,36 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Rahul Pon <theflyingrahul@gmail.com>
+Date: Fri, 25 Dec 2026 01:25:23 -0800
+Subject: [PATCH] pstore/ram: bring-up: refuse a no-map region that was not
+ reserved
+
+The early reservation of a no-map region fails with an error message if
+the EFI stub placed the kernel or an initrd there. The platform device is
+created all the same, and ramoops then writes its log into memory that is
+in use. With KASLR over 30 GB that can happen on about one boot in 500.
+
+On arm64, refuse the region if the kernel still maps it as normal memory.
+---
+ fs/pstore/ram.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/fs/pstore/ram.c b/fs/pstore/ram.c
+index aa056d0395a4..a7db09105463 100644
+--- a/fs/pstore/ram.c
++++ b/fs/pstore/ram.c
+@@ -664,6 +664,15 @@ static int ramoops_parse_dt(struct platform_device *pdev,
+ 
+ 	pdata->mem_size = resource_size(res);
+ 	pdata->mem_address = res->start;
++
++#ifdef CONFIG_ARM64
++	/* Not reserved if the kernel or an initrd was loaded there */
++	if (of_property_read_bool(of_node, "no-map") &&
++	    pfn_is_map_memory(PHYS_PFN(res->start))) {
++		dev_err(&pdev->dev, "%pR is in use, not logging\n", res);
++		return -EBUSY;
++	}
++#endif
+ 	/*
+ 	 * Setting "unbuffered" is deprecated and will be ignored if
+ 	 * "mem_type" is also specified.

@@ -30,8 +30,8 @@ to `-17`, `6b4daa845239` for
 `-8` to `-12`, `e428097a36d` for `-5` to `-7` and `a47c4c5aa` up to `-4`)
 in order:
 `upstream/qcom-next-acpi/0001–0003`, `upstream/qcom-next/0001` and
-`0003–0006`, `0009–0013`, `0015` and `0016`, `glymur-bringup/0001–0006`, `0008` and
-`0010`, then `backports/` (`0001`, `0023–0025`, `0072–0079`, `0082`, `0084`, `0086`,
+`0003–0006`, `0009–0013`, `0015` and `0016`, `glymur-bringup/0001–0006`, `0008`,
+`0010` and `0011`, then `backports/` (`0001`, `0023–0025`, `0072–0079`, `0082`, `0084`, `0086`,
 `0088`, `0090`, `0097–0130`) (`scripts/linux/prepare-qcom-next-glymur.sh`). Kernel `-4` carried
 backports 0001–0002; `-5` carries all twelve; `-6` adds
 `upstream/qcom-next/0001`; `-7` adds `upstream/qcom-next/0002`; `-8` moves
@@ -124,8 +124,11 @@ tree. `0005` reads the EC's pending event from register `0x00`, where HP's
 value left a fan notice unacknowledged and the event line firing about nine
 times a second (`docs/audit-2026-10-22.md`).
 
-For kernel `-35` (2026-12-25, compiled with `W=1`, not built as a package or
-booted). qcom-next is still `8f886faff6c7`:
+Kernel `-35` (2026-12-25; package sha256
+`8bb3a671b11dae4428e8e41fa0d896e8091385850d0e7ccd36a14864c709d0ba`). qcom-next is
+still `8f886faff6c7`, and mainline (`a79543c10b`) has no new commit in our
+drivers since `-34`'s check. 75 patches; a fresh `prepare` reproduces the built
+tree (`20afba15…`):
 - `upstream/qcom-next/0016`, ours, not posted: the DisplayPort driver holds one
   runtime PM reference for a connected sink instead of one per check, so the
   controller suspends after an unplug and its interrupts stop
@@ -134,6 +137,18 @@ booted). qcom-next is still `8f886faff6c7`:
 - `backports/0130`, ours, not posted: `0128`'s retry writes the QRTR node ID
   again after its reset
   (`docs/runbook-results-34-suspend-2026-12-25.md`).
+- `glymur-bringup/0011`, new: `ramoops` refuses its memory if the early
+  reservation failed because the kernel was loaded there. Otherwise it would
+  write its log over memory in use.
+- Configuration and device trees: the kernel log also goes to 2 MiB of RAM at
+  `0x900000000` (`CONFIG_PSTORE_RAM`, `CONFIG_PSTORE_CONSOLE`), for freezes that
+  leave nothing on disk. Whether it outlives a reset here is not known
+  (`docs/linux-runbook-35-2026-12-25.md`).
+
+Built on the cross-build host without errors. Against `-34`, the configuration
+differs only in those options and what they select, `ramoops` and
+`reed_solomon` are built in instead of modules, and each DTB has the one new
+node; all three pass the GPIO allow-list. Not on the boot stick yet, not booted.
 
 Kernel `-34` (2026-12-24; package sha256
 `3f365c770ab8771449d4e8095c7bdb46c248db6a262340e0ed08b9ba8a8d31e6`). qcom-next moved to

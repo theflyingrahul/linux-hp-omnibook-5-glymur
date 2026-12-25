@@ -52,6 +52,24 @@
 			wakeup-event-action = <EV_ACT_DEASSERTED>;
 		};
 	};
+
+	reserved-memory {
+		/*
+		 * Kernel log that outlives a reset, for freezes that leave
+		 * nothing on disk. Not a firmware region: Windows' memory map
+		 * has 0x8c0000000-0xfffffffff as plain RAM and its loader
+		 * reserves nothing there.
+		 */
+		ramoops@900000000 {
+			compatible = "ramoops";
+			reg = <0x9 0x00000000 0x0 0x200000>;
+			no-map;
+
+			record-size = <0x20000>;
+			console-size = <0x100000>;
+			ecc-size = <16>;
+		};
+	};
 };
 
 &i2c0 {
