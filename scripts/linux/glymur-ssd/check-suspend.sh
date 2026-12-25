@@ -2,7 +2,7 @@
 set -u
 
 # s2idle test (kernel -20 on; without questions from -34). See README.md.
-#   sudo bash check-suspend.sh [--drain] [--blockers] [--sync-state] [--deep] [--console]
+#   sudo bash check-suspend.sh [--drain] [--blockers] [--sync-state] [--deep] [--console] [--keep-ram]
 # First five rounds that need nobody: pm_test "platform" runs every driver's
 # suspend and resume, the Wi-Fi firmware's restart included, without
 # sleeping. Then three short sleeps woken by a key and one of 2 minutes with
@@ -20,6 +20,10 @@ set -u
 # (the clocks held by the unbound GPU management unit), whose boot votes
 # otherwise keep DDR and the SoC rails up in suspend.
 # --deep: PSCI system suspend, which the firmware refuses (-95).
+# From -35 the kernel log also goes to RAM that may outlive a reset (ramoops);
+# the next boot moves it to /var/lib/systemd/pstore. --keep-ram: until the
+# next boot, do not ask the firmware to clear the RAM after a reset. That
+# request protects what is in RAM from someone who has the laptop.
 
 [ "$(id -u)" -eq 0 ] || { echo 'run with sudo' >&2; exit 1; }
 SYNC=0
@@ -27,12 +31,14 @@ DEEP=0
 DRAIN=0
 BLOCKERS=0
 CONSOLE=0
+KEEPRAM=0
 for a in "$@"; do
     [ "$a" = --sync-state ] && SYNC=1
     [ "$a" = --deep ] && DEEP=1
     [ "$a" = --drain ] && DRAIN=1
     [ "$a" = --blockers ] && BLOCKERS=1
     [ "$a" = --console ] && CONSOLE=1
+    [ "$a" = --keep-ram ] && KEEPRAM=1
 done
 OUT="/var/log/glymur/suspend-test-$(date +%Y%m%dT%H%M%S).txt"
 mkdir -p /var/log/glymur
@@ -187,7 +193,31 @@ PMPT=$(cat /sys/power/pm_print_times 2>/dev/null)
 # with Ctrl+Alt+F3 before the cycle).
 CSUSP=$(cat /sys/module/printk/parameters/console_suspend 2>/dev/null)
 PRK=$(cat /proc/sys/kernel/printk 2>/dev/null)
-if [ "$CONSOLE" = 1 ]; then
+# The RAM log is a console too: muted in suspend unless told otherwise.
+RAMLOG=0
+[ "$(cat /sys/module/pstore/parameters/backend 2>/dev/null)" = ramoops ] && RAMLOG=1
+if [ "$RAMLOG" = 1 ]; then
+    sect "kernel log in RAM"
+    echo "earlier logs: $(ls /var/lib/systemd/pstore 2>/dev/null | wc -l) entries in /var/lib/systemd/pstore"
+    # Four bytes of attributes, then the value: 1 clears the RAM.
+    MOR=/sys/firmware/efi/efivars/MemoryOverwriteRequestControl-e20939be-32d4-41be-a150-897f85d49829
+    mor() { od -An -tu1 -j4 -N1 "$MOR" 2>/dev/null | tr -d ' '; }
+    if [ ! -e "$MOR" ]; then
+        echo "the firmware has no request to clear the RAM"
+    else
+        if [ "$KEEPRAM" = 1 ]; then
+            chattr -i "$MOR" 2>/dev/null
+            { head -c 4 "$MOR"; printf '\0'; } > /run/glymur-mor &&
+                dd if=/run/glymur-mor of="$MOR" bs=5 count=1 conv=notrunc status=none
+            rm -f /run/glymur-mor
+        fi
+        case "$(mor)" in
+            0) echo "RAM is kept over a reset (until the next boot)" ;;
+            *) echo "the firmware clears the RAM after a reset (request $(mor)): the log is lost; see --keep-ram" ;;
+        esac
+    fi
+fi
+if [ "$CONSOLE" = 1 ] || [ "$RAMLOG" = 1 ]; then
     echo N > /sys/module/printk/parameters/console_suspend
     echo 8 > /proc/sys/kernel/printk
 fi
@@ -238,6 +268,13 @@ judge() {
     sleep 5
     if [ "$WIFI_WAS" = yes ]; then
         while ! wifi_up && [ "$w" -lt "$PATIENCE" ]; do sleep 1; w=$((w + 1)); done
+        # A round without sleep bypasses NetworkManager, so after a late
+        # recovery of the firmware nobody opens the interface again.
+        if ! wifi_up && journalctl -k -b --no-pager --since "@$t0" | grep -q 'recovered from the failed resume'; then
+            nmcli radio wifi off; sleep 2; nmcli radio wifi on
+            for _ in $(seq 1 30); do wifi_up && break; sleep 1; done
+            wifi_up && echo "$name: Wi-Fi works again after turning it off and on"
+        fi
         # Once it stayed away, later rounds need not wait as long again.
         wifi_up || { bad="$bad Wi-Fi not back after $w s;"; PATIENCE=15; }
     else

@@ -237,6 +237,16 @@ with an EDID and the device tree's compatible to `chid-*.txt`. The kit
 carries `hwids.py` as `stubble-hwids.py`, pinned to ubuntu/stubble
 `14963a6` (LGPL-2.1); it is not in this repository.
 
+### `test-35.sh`
+
+    sudo bash test-35.sh [--keep-ram | --status | --again STEP]
+
+What kernel `-35` changed, with the same command on every boot of the daily
+device tree (`docs/linux-runbook-35-2026-12-25.md`): the panel after three
+blanks, the DisplayPort interrupts after a monitor is unplugged, suspend, and
+whether the kernel log in RAM outlives a restart or a freeze. Results:
+`/var/log/glymur/test-35-summary.txt`; state: `/var/lib/glymur-test-35`.
+
 ### `test-34.sh`
 
     sudo bash test-34.sh [--status | --again STEP]
@@ -710,7 +720,7 @@ PipeWire, BlueZ and fwupd see. The runtime side of
 
 ### `check-suspend.sh`
 
-    sudo bash check-suspend.sh [--drain] [--blockers] [--sync-state] [--deep] [--console]
+    sudo bash check-suspend.sh [--drain] [--blockers] [--sync-state] [--deep] [--console] [--keep-ram]
 
 From `-34` it asks nothing. First five rounds with `pm_test` at `platform`:
 every driver's suspend and resume runs, the Wi-Fi firmware's restart included,
@@ -738,6 +748,15 @@ step leaves a synced marker (`check-suspend`) in the persistent journal, so
 after a hard reset `journalctl -b -1` shows the last step reached, and a
 one-shot unit masks suspend at the next boot.
 
+With `ramoops` (from `-35`) the script also keeps the kernel's consoles on
+during the test, so that the log in RAM covers the suspend itself. A round
+without sleep bypasses NetworkManager: if the Wi-Fi firmware recovered late, the
+script turns Wi-Fi off and on once and says so.
+
+- `--keep-ram`: writes 0 to the EFI variable `MemoryOverwriteRequestControl`,
+  so the firmware does not clear the RAM at the next reset. The kernel sets it
+  again at every start. Until then, someone who takes the laptop and resets it
+  could read what was in the RAM.
 - `--drain`: also 10 minutes on battery with the lid closed, for a real drain
   figure. It froze the laptop on `-21`, `-26` and `-31`.
 - `--blockers`: lists what can keep the SoC up: crystal and RPMh clock users,
