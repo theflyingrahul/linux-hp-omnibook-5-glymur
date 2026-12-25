@@ -144,8 +144,13 @@ it, for about 3.5 GB per session. `check-npu-run.sh` sets that with
 ## Next
 
 1. A larger model, and the garbage with a split model.
-2. The queue patch on FastRPC 1.0.10, for models above 3.5 GB. It applies, but
-   1.0.10 keeps its queues in a hash table where the patch reads an array, so it
-   needs a small change. Whether the kernel driver accepts these mappings is
-   also open.
+2. Models above 3.5 GB. **Built on December 25, not run yet:** FastRPC at its
+   newest commit (`cee3789f0d`, after 1.0.10) with the queue patch in the newer
+   form its author ships since November 30, which fits the hash table without a
+   change (`scripts/linux/build-fastrpc-npu.sh`). It has the extended mappings
+   that the old build refused, and every function llama.cpp's library looks up.
+   Test: `sudo NPU_RPC=new bash check-npu-run.sh`, then the same with
+   `GGML_HEXAGON_DMA64=1`. Whether the kernel driver accepts these mappings is
+   still open. The llama.cpp of the kit (`b3c478156`) is already newer than the
+   last change to its Hexagon backend (December 23).
 3. Power the matrix unit on in our own module, then lock it.

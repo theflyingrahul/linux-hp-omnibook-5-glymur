@@ -34,7 +34,7 @@ boot.
 
 | Device | Kernel | Userspace |
 | --- | --- | --- |
-| Speakers at full volume (#3) | Srinivas Kandagatla's speaker protection, v6 of 2026-12-16 (25 patches, not merged). It includes the device-tree change for the ThinkPad T14s Gen 7: the same chip, amplifiers and reset pin. Ours lacks the V/I feedback path | a topology with the protection modules and a UCM profile that turns them on; none is published. This laptop's calibration is known |
+| Speakers at full volume (#3) | Srinivas Kandagatla's speaker protection, v6 of 2026-12-16 (25 patches, not merged). It includes the device-tree change for the ThinkPad T14s Gen 7: the same chip, amplifiers and reset pin. Ours lacks the V/I feedback path | a topology with the protection modules and a UCM profile that turns them on. Corrected later the same day: both are published for the T14s, but its excursion limits (0.45 and 0.60 mm) are above HP's 0.38 mm, so HP's records must replace them (`captures/2026-12-25-k34/reports/audio.md`). This laptop's calibration is known |
 | Speaker and microphone tuning (#2) | ready (static calibration) | HP's records in a topology of our own |
 | Headset jack (#4) | codec and SoundWire multi-master are in linux-next; hardware jack detection is posted (2026-12-05) | linux-msm's topology for the T14s has had headset paths since 2026-11-26 |
 | Battery current limiting (#16) | **found in this pass:** the driver (`qcom_bcl_hwmon`, posted, v5) and two sensors are already in `-34`. Nobody has looked at them | nothing reads them |

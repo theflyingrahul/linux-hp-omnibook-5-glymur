@@ -30,9 +30,9 @@ to `-17`, `6b4daa845239` for
 `-8` to `-12`, `e428097a36d` for `-5` to `-7` and `a47c4c5aa` up to `-4`)
 in order:
 `upstream/qcom-next-acpi/0001–0003`, `upstream/qcom-next/0001` and
-`0003–0006`, `0009–0013`, `0015` and `0016`, `glymur-bringup/0001–0006`, `0008`,
-`0010` and `0011`, then `backports/` (`0001`, `0023–0025`, `0072–0079`, `0082`, `0084`, `0086`,
-`0088`, `0090`, `0097–0130`) (`scripts/linux/prepare-qcom-next-glymur.sh`). Kernel `-4` carried
+`0003–0006`, `0009–0013`, `0015` and `0016`, `glymur-bringup/0001–0006`, `0008`
+and `0010–0012`, then `backports/` (`0001`, `0023–0025`, `0072–0079`, `0082`, `0084`, `0086`,
+`0088`, `0090`, `0097–0131`) (`scripts/linux/prepare-qcom-next-glymur.sh`). Kernel `-4` carried
 backports 0001–0002; `-5` carries all twelve; `-6` adds
 `upstream/qcom-next/0001`; `-7` adds `upstream/qcom-next/0002`; `-8` moves
 to the new base and adds `upstream/qcom-next/0003`; `-9` adds `0004`–`0005`
@@ -123,6 +123,18 @@ tree. `0005` reads the EC's pending event from register `0x00`, where HP's
 `IC10.INTR` reads it (field `CMD5`, no offset), instead of `0x05`; the old
 value left a fan notice unacknowledged and the event line firing about nine
 times a second (`docs/audit-2026-10-22.md`).
+
+For kernel `-36` (2026-12-25, compiled, not built as a package):
+- `glymur-bringup/0012`, not for upstream: `qcom_iris.diag_enc_arp_size` (default
+  off) gives the video encoder a larger ARP buffer
+  (`docs/video-encoder-arp-2026-12-25.md`). `check-video.sh --late-core` uses it.
+- `backports/0131`, ours, not posted: in resume, Wi-Fi goes on when the event
+  that its second boot loader runs is a second late, and logs the boot loaders'
+  status when the firmware does not start
+  (`docs/windows-firmware-study-2026-12-25.md`). Adds `mhi_enter_sbl()`.
+- Test device tree: the lid without `wakeup-event-action` (same note).
+- To correct in `upstream/qcom-next/0005` before v3 is sent: the EC pulses its
+  event line and does not hold it; its register `0x23` does not exist.
 
 Kernel `-35` (2026-12-25; package sha256
 `8bb3a671b11dae4428e8e41fa0d896e8091385850d0e7ccd36a14864c709d0ba`). qcom-next is

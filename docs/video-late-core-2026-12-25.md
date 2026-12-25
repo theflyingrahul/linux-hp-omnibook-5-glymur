@@ -51,8 +51,8 @@ level, profile, one or two pipes.
 - **Guess, not shown:** at this point the session holds ID 2, the core without
   power, and the encoder may set up something on that core, while the decoder
   reads the core only for each frame.
-- To find out: what `venc_c2Start` creates after Reorder and where it reads the
-  core index, in the firmware image with Ghidra on Windows.
+- **Read in the firmware the same day:** most likely not the core but a buffer
+  that is too small (`docs/video-encoder-arp-2026-12-25.md`).
 - **A failed encode breaks the next session:** the firmware reports system
   error `0x5000003` in the first session after it, also after 3 s or more of
   idle time, and restarts. The session after that works. Seen every time after
