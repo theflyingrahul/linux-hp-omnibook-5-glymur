@@ -1,6 +1,7 @@
 # Kernel -34, December 25, 2026: logs for the Windows side
 
-`7.4.0-glymur-34`, **test device tree in all three boots**, on battery. Serial
+`7.4.0-glymur-34`, on battery, **test device tree** in the three boots up to
+06:13; `suspend/` is from the daily tree. Serial
 numbers, addresses, UUIDs, the machine ID and the user name are replaced;
 `audit` lines are left out of `kernel-boot-0613.txt`.
 
@@ -15,6 +16,7 @@ and battery numbers after that are not valid.
 | `interrupts-dp-storm.txt`, `dp-storm-debugfs.txt`, `dp-storm-trace.txt` | the storm while running: counts 5 s apart, DisplayPort state, power domains, clocks, function trace of the handler |
 | `video/` | first run (ffmpeg stops) and second run (H.264, HEVC, VP9 right; encoder fails) |
 | `npu/` | five runs in order, FastRPC journal with DSP messages, operation checks, perplexity, precision modes |
+| `suspend/` | the suspend tests of the 07:08 boot on the **daily** tree (Wi-Fi fails, then the freeze), the next boot stalled by the USB stick, EC and device lists; login, network name and serial lines removed |
 | `reports/` | audio, GPU and display, power, suspend and Wi-Fi, video: written by AI subagents from this laptop's state and public sources. They mark what is inferred; check before relying on it |
 
 Not in here: the 23 decode cases of `check-video-formats.py` (only in
@@ -40,6 +42,8 @@ Write-ups: `docs/hardware-wrapped-keys-hang-2026-12-25.md`,
    need HWKM mode?
 5. **Suspend on battery:** nothing survives a freeze. `ramoops` and
    `PSTORE_CONSOLE` in the next kernel?
+6. **Wi-Fi after a resume:** `0128`/`0129` do not bring it back
+   (`docs/runbook-results-34-suspend-2026-12-25.md`).
 
 ## For the next kernel and kit
 

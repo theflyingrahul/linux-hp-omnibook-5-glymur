@@ -1,0 +1,63 @@
+# Suspend on -34: Wi-Fi Breaks, Then the Laptop Freezes, December 25, 2026
+
+`7.4.0-glymur-34`, daily device tree, on battery. Logs:
+`captures/2026-12-25-k34/suspend/`. **Suspend stays masked.**
+
+## What happened
+
+| Step | Result |
+| --- | --- |
+| Practice round 1 (drivers only, no sleep) | right, 2.1 s |
+| Practice round 2 | Wi-Fi firmware did not start, twice; resume took 11.7 s; the driver then reported "recovered", but Wi-Fi was gone |
+| Rounds 3 to 5 | drivers right, Wi-Fi not connected |
+| Sleep 1 | 4.6 s, ended by the lid line; Wi-Fi joined again; the boot stick's port failed (`error -71`) |
+| Sleep 2 | the first try to sleep was given up after 20 s, because the USB hub worker was busy with that port; then 518 s asleep, deepest state reached, 0.8 W on average; **the resume took 27 s** |
+| Sleep 3 | the log ends at `PM: suspend entry`; the owner found the LED breathing and no reaction, and switched off |
+
+## The two Wi-Fi faults
+
+The chip sometimes stays in its boot loader on resume (`no mission mode in
+resume: ee 0, device ee 1`): 2 of 7 resumes. Our patches `0128` and `0129` kept
+the wait short, their first run on hardware, but do not repair Wi-Fi:
+
+1. **Round 2, both tries fail.** The later recovery starts the chip, but
+   mac80211 has already failed its resume (`-108`) and closed the interface.
+   Nothing opened it again.
+2. **Sleep 2, the second try works.** The firmware reaches mission mode, but
+   `ath12k_core_resume()` then waits 20 s for a restart that never completes
+   (`timeout while waiting for restart complete`, `-110`). After that every
+   command to the firmware times out (`wmi command 16387 timeout`). This wait
+   is most of the 27 s.
+
+## The freeze
+
+Not explained: kernel messages of a sleep reach the disk only after it. What was
+different from the two sleeps that worked:
+
+- Wi-Fi's firmware was not answering when the sleep began;
+- an iPhone was plugged into a USB-C port and in use as a network adapter 3 s
+  before it.
+
+Neither is shown to be the cause. The freezes on `-21`, `-26` and `-31` were on
+battery too. This sleep was not meant to be long, so the length is not needed
+for a freeze.
+
+## The slow boot afterwards
+
+The next boot stood still from second 2 to 69: the SanDisk stick was reset again
+and again while its partitions were read, and it went on when the stick was
+pulled out. This is the known fault of the right USB-A port (`error -71`, also
+at cold boots on `-18`, `-21` and `-30`). It did not stop after plugging it in
+again. Stick or port is not decided.
+
+## Next
+
+1. `0128`: after a second try that works, run the restart as after a firmware
+   crash, or tell the core that none will come; do not wait 20 s. Open the
+   interface again after a late recovery. Compare with Julius Bairaktaris' two
+   posted patches first.
+2. `ramoops` and `PSTORE_CONSOLE`, to see where a freeze stops.
+3. A sleep test with Wi-Fi's driver unloaded and nothing on USB-C. If it does
+   not freeze over several sleeps, Wi-Fi is the suspect.
+4. The stick in another port, or another stick in this port.
+5. Until then, boot without waiting for a removable disk.

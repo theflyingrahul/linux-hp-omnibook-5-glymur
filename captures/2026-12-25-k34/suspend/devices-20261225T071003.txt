@@ -1,0 +1,243 @@
+7.4.0-glymur-34
+HP OmniBook 5 Laptop 16-bf1xxx 
+
+==== devices without a driver
+platform   10001000.ctcu                              qcom,glymur-ctcu qcom,sa8775p-ctcu 
+platform   17600000.watchdog                          qcom,apss-wdt-glymur qcom,kpss-wdt 
+platform   32300000.remoteproc:glink-edge:fastrpc:compute-cb@1 qcom,fastrpc-compute-cb 
+platform   32300000.remoteproc:glink-edge:fastrpc:compute-cb@2 qcom,fastrpc-compute-cb 
+platform   32300000.remoteproc:glink-edge:fastrpc:compute-cb@3 qcom,fastrpc-compute-cb 
+platform   32300000.remoteproc:glink-edge:fastrpc:compute-cb@4 qcom,fastrpc-compute-cb 
+platform   32300000.remoteproc:glink-edge:fastrpc:compute-cb@5 qcom,fastrpc-compute-cb 
+platform   32300000.remoteproc:glink-edge:fastrpc:compute-cb@6 qcom,fastrpc-compute-cb 
+platform   32300000.remoteproc:glink-edge:fastrpc:compute-cb@7 qcom,fastrpc-compute-cb 
+platform   32300000.remoteproc:glink-edge:fastrpc:compute-cb@8 qcom,fastrpc-compute-cb 
+platform   32300000.remoteproc:glink-edge:fastrpc:compute-cb@c qcom,fastrpc-compute-cb 
+platform   32300000.remoteproc:glink-edge:fastrpc:compute-cb@d qcom,fastrpc-compute-cb 
+platform   32300000.remoteproc:glink-edge:fastrpc:compute-cb@e qcom,fastrpc-compute-cb 
+platform   6800000.remoteproc:glink-edge:fastrpc:compute-cb@3 qcom,fastrpc-compute-cb 
+platform   6800000.remoteproc:glink-edge:fastrpc:compute-cb@4 qcom,fastrpc-compute-cb 
+platform   6800000.remoteproc:glink-edge:fastrpc:compute-cb@5 qcom,fastrpc-compute-cb 
+platform   6800000.remoteproc:glink-edge:fastrpc:compute-cb@6 qcom,fastrpc-compute-cb 
+platform   6800000.remoteproc:glink-edge:fastrpc:compute-cb@7 qcom,fastrpc-compute-cb 
+platform   6800000.remoteproc:glink-edge:fastrpc:compute-cb@8 qcom,fastrpc-compute-cb 
+platform   timer                                      arm,armv8-timer 
+soundwire  sdw-master-1-0                             qcom,soundwire-v3.1.0 
+serial     serial0                                    qcom,geni-uart 
+usb        2-1:1.4                                    
+auxiliary  arm-psci.psci-reboot-mode.0                
+auxiliary  aux_bridge.aux_bridge.2                    qcom,glymur-qmp-usb3-dp-phy 
+auxiliary  pmic_glink.rtc-glink.0                     qcom,glymur-pmic-glink qcom,pmic-glink 
+auxiliary  qce.crypto.0                               qcom,glymur-qce qcom,sm8150-qce qcom,qce 
+auxiliary  qcom_spmi_adc5_gen3.adc5_tm_gen3.0         qcom,spmi-adc5-gen4 
+rpmsg      32300000.remoteproc:glink-edge.LOOPBACK_CTL_CDSP.-1.-1 
+rpmsg      32300000.remoteproc:glink-edge.cdsprmglink-apps-dsp.-1.-1 
+rpmsg      6800000.remoteproc:glink-edge.adsp_apps2.-1.-1 
+rpmsg      6800000.remoteproc:glink-edge.bt_cp_ctrl.-1.-1 
+rpmsg      6800000.remoteproc:glink-edge.sleepmonglink-apps-adsp.-1.-1 
+rpmsg      d00000.remoteproc:glink-edge.PMIC_LOGS_SOCCP_APPS.-1.-1 
+mhi        mhi0                                       
+35 without a driver
+deferred: 
+
+==== battery current limiting, power limits, throttling
+qcom_battmgr_bat             in0=12244 power1=-7823000
+qcom_battmgr_ac             
+qcom_battmgr_usb             in0=0 curr1=0
+qcom_battmgr_wls            
+hp_omnibook_ec               fan1=0
+nvme                        
+c426000.spmi:pmic@1:sensor@4700
+c448000.spmi:pmic@9:sensor@4700 in0=12014 curr1=892
+ucsi_source_psy_pmic_glink.ucsi.01 in0=0 curr1=0
+ucsi_source_psy_pmic_glink.ucsi.02 in0=0 curr1=0
+wsa884x                     
+wsa884x                     
+ath12k_hwmon                
+sys                          energy=1077708432  constraint_0=0 constraint_1=0 constraint_2=0 constraint_3=0
+soc                          energy=191286034  constraint_0=0 constraint_1=0 constraint_2=0 constraint_3=0
+cl0                          energy=80412068  constraint_0=unreadable
+cl1                          energy=61728484  constraint_0=unreadable
+cl2                          energy=0  constraint_0=unreadable
+igpu                         energy=2776365  constraint_0=unreadable
+dgpu                         energy=0  constraint_0=unreadable
+nsp                          energy=74218  constraint_0=unreadable
+mmcx                         energy=1624999  constraint_0=unreadable
+infra                        energy=44742164  constraint_0=unreadable
+dram                         energy=14711906  constraint_0=unreadable
+mdm                          energy=0  constraint_0=unreadable
+wlan                         energy=616611012  constraint_0=unreadable
+usb1                         energy=0  constraint_0=unreadable
+usb2                         energy=0  constraint_0=unreadable
+usb3                         energy=0  constraint_0=unreadable
+3d00000.gpu/governor:simple_ondemand
+ddr-qos/governor:remote
+ddr/governor:remote
+llcc/governor:remote
+3d00000.gpu/cur_freq:310000000
+ddr-qos/cur_freq:1
+ddr/cur_freq:1708000000
+llcc/cur_freq:725000000
+3d00000.gpu/max_freq:1700000000
+ddr-qos/max_freq:100
+ddr/max_freq:4761000000
+llcc/max_freq:1211000000
+/sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq:4032000
+/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq:3417600
+
+==== power supplies
+qcom-battmgr-ac: online=0  status= type=
+qcom-battmgr-bat: online= status=Discharging  type=
+qcom-battmgr-usb: online=0  status= type=[Unknown] SDP DCP CDP ACA C PD PD_DRP PD_PPS BrickID 
+qcom-battmgr-wls: online=0  status= type=
+ucsi-source-psy-pmic_glink.ucsi.01: online=0  status=Not charging  type=[C] PD PD_PPS 
+ucsi-source-psy-pmic_glink.ucsi.02: online=0  status=Not charging  type=[C] PD PD_PPS 
+
+==== security and trusted firmware
+ls: cannot access '/dev/tpm*': No such file or directory
+/dev/hwrng
+/dev/tee0
+TEE services: 
+random: qcom_hwrng   watchdog:  state=
+RuntimeWatchdogUSec=0
+RebootWatchdogUSec=10min
+
+==== video, camera, accelerators
+video0: HP True Vision FHD Camera: HP T 
+video1: HP True Vision FHD Camera: HP T 
+video2: HP True Vision FHD Camera: HP I 
+video3: HP True Vision FHD Camera: HP I 
+ls: cannot access '/dev/accel/*': No such file or directory
+/dev/dri/renderD128
+/dev/fastrpc-adsp-secure
+/dev/fastrpc-cdsp
+/dev/fastrpc-cdsp-secure
+soccp : attached 
+adsp : running 
+cdsp : running 
+
+==== what userspace sees
+--- UPower
+Device: /org/freedesktop/UPower/devices/line_power_qcom_battmgr_ac
+    online:              no
+    icon-name:          'ac-adapter-symbolic'
+Device: /org/freedesktop/UPower/devices/battery_qcom_battmgr_bat
+    state:               discharging
+    charge-cycles:       106
+    percentage:          72%
+    charge-start-threshold:        75%
+    charge-end-threshold:          80%
+    charge-threshold-supported:    yes
+    icon-name:          'battery-full-symbolic'
+Device: /org/freedesktop/UPower/devices/line_power_qcom_battmgr_usb
+    online:              no
+    icon-name:          'ac-adapter-symbolic'
+Device: /org/freedesktop/UPower/devices/line_power_qcom_battmgr_wls
+    online:              no
+    icon-name:          'ac-adapter-symbolic'
+Device: /org/freedesktop/UPower/devices/line_power_ucsi_source_psy_pmic_glinkxucsix01
+    online:              no
+    icon-name:          'ac-adapter-symbolic'
+Device: /org/freedesktop/UPower/devices/line_power_ucsi_source_psy_pmic_glinkxucsix02
+    online:              no
+    icon-name:          'ac-adapter-symbolic'
+Device: /org/freedesktop/UPower/devices/DisplayDevice
+--- power profiles
+* balanced:
+    PlatformDriver:	placeholder
+
+  power-saver:
+    PlatformDriver:	placeholder
+--- audio
+Audio
+ ├─ Devices:
+ │      52. Qualcomm(R) Aqstic(TM) ACX Static Endpoints Audio Device [alsa]
+ │  
+ ├─ Sinks:
+ │  *   56. Internal Speakers                   [vol: 1.00]
+ │  
+ ├─ Sources:
+ │  *   57. Microphone Array                    [vol: 1.00 MUTED]
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+
+Video
+--- cameras
+Video
+ ├─ Devices:
+ │  
+ ├─ Sinks:
+ │  
+ ├─ Sources:
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+
+Settings
+--- keyboard backlight
+ao 1 "/org/freedesktop/UPower/KbdBacklight/platformookbd_backlight"
+--- Bluetooth
+Controller xx:xx:xx:xx:xx:xx (public)
+	Powered: yes
+	UUID: A/V Remote Control        (<uuid>)
+	UUID: Handsfree Audio Gateway   (<uuid>)
+	UUID: PnP Information           (<uuid>)
+	UUID: Audio Sink                (<uuid>)
+	UUID: Audio Source              (<uuid>)
+	UUID: A/V Remote Control Target (<uuid>)
+	UUID: Generic Access Profile    (<uuid>)
+	UUID: Generic Attribute Profile (<uuid>)
+	UUID: Device Information        (<uuid>)
+	UUID: Vendor specific           (<uuid>)
+	UUID: Handsfree                 (<uuid>)
+	Roles: central
+	Roles: peripheral
+--- firmware updates (list only)
+├─HP True Vision FHD Camera:
+│     Current version:    0.7
+├─MZVMX1T0HDLD-00BH1:
+│     Current version:    HPS0NLXV
+├─System Firmware:
+│ │   Current version:    252051456
+│ │   Update State:       Success
+│ ├─UEFI Key Exchange Key:
+│ │ └─KEK CA:
+│ │       Current version: 2023
+│ ├─UEFI Secure Boot PK:
+│ │     Current version:  2017
+│ ├─UEFI Signature Database:
+│ │ ├─UEFI Secure Boot DB:
+│ │ │     Current version: 2017
+│ │ └─Windows UEFI CA:
+│ │       Current version: 2023
+│ └─UEFI dbx:
+│       Current version:  20230501
+├─UEFI Device Firmware:
+│     Current version:    0
+│     Update State:       Success
+├─UEFI Device Firmware:
+│     Current version:    0
+│     Update State:       Success
+├─UEFI Device Firmware:
+│     Current version:    7
+│     Update State:       Success
+└─Ultra:
+      Current version:    1.00
+
+==== missing firmware files and errors in this boot
+      1 bluetooth hci0: Direct firmware load for qca/ornbcscal11.b17 failed with error -2
+      3 msm_dpu ae01000.display-controller: Direct firmware load for qcom/gen80100_sqe.fw failed with error -2
+      2 integrity: Couldn't get size: 0x8000000000000003
+      1 qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier fde000.phy for /pmic-glink/connector@1
+      1 qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier fd5000.phy for /pmic-glink/connector@0
+      1 qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier a800000.usb for /pmic-glink/connector@1
+      1 qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier a600000.usb for /pmic-glink/connector@0
+      1 integrity: MODSIGN: Couldn't get UEFI db list
+      1 aux_bridge.aux_bridge aux_bridge.aux_bridge.2: error -ENODEV: failed to acquire drm_bridge
+      1 ERROR: could not get IIO channel /soc@0/arbiter@c400000/spmi@c426000/pmic@7/temp-alarm@a00:thermal(0)
+
+RESULT: 35 devices without a driver, listed in the log
+log: /var/log/glymur/devices-20261225T071003.txt

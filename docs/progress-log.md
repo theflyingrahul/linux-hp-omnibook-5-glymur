@@ -17,6 +17,10 @@ this directory.
 
 **2026-12-25: a language model runs on the NPU.** A small module of our own runs on it and its vector results equal the CPU's. llama.cpp hangs with Ubuntu's FastRPC library because of a queue mode in the DSP firmware; with a patched private copy its operations match the CPU, and Qwen3 0.6B reads about 7 to 9 times as fast as on the CPU and writes at about the same speed (an earlier version of this note said 100 and 8 times; an interrupt storm had slowed the CPU). One setting makes it as accurate as the CPU. Notes: `docs/npu-first-work-2026-12-25.md`.
 
+**2026-12-25: `-34`'s other tests.** Display, Wi-Fi before suspend, battery, EC and the function keys pass. The TPM test stopped after its first stage by a fault of the script: the lookup of `qcom.tz.tpm` had answered 0, nothing else was sent. Windows has to be started before it is repeated.
+
+**2026-12-25: `-34` fails the suspend test.** Wi-Fi's firmware did not start on 2 of 7 resumes, and our recovery patches did not bring it back; one resume took 27 s. The third sleep froze the laptop. Suspend stays masked. Notes: `docs/runbook-results-34-suspend-2026-12-25.md`.
+
 **2026-12-25: hardware video decoding works for the first time.** On `-34` with the test device tree, H.264, HEVC, VP9 and AV1 decode up to 4K, the last three also in 10-bit, with every frame identical to software. The driver names another core only while a port starts, which gets past the firmware's check. Encoding still fails, and daily use needs a kernel change. Notes: `docs/video-late-core-2026-12-25.md`.
 
 **2026-12-25: the wrapped-key test hangs the laptop.** The firmware call that should make a key most likely never returns. No key was made, and `test-34.sh` no longer repeats the step. The display, Wi-Fi, EC and suspend tests of `-34` have not run yet. Notes: `docs/hardware-wrapped-keys-hang-2026-12-25.md`.

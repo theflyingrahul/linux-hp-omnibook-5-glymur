@@ -1,0 +1,321 @@
+Dec 25 07:10:23.656984 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-DISCONNECTED bssid=xx:xx:xx:xx:xx:xx reason=3 locally_generated=1
+Dec 25 07:10:23.656984 glymur wpa_supplicant[1522]: wlo1: Added BSSID xx:xx:xx:xx:xx:xx into ignore list, ignoring for 10 seconds
+Dec 25 07:10:23.656984 glymur wpa_supplicant[1522]: wlo1: BSSID xx:xx:xx:xx:xx:xx ignore list count incremented to 2, ignoring for 10 seconds
+Dec 25 07:10:23.656984 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-REGDOM-CHANGE init=DRIVER type=WORLD
+Dec 25 07:10:23.656984 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-REGDOM-CHANGE init=DRIVER type=WORLD
+Dec 25 07:10:23.654644 glymur NetworkManager[1477]: <info>  [1798162823.6546] device (wlo1): ip:dhcp4: restarting
+Dec 25 07:10:23.654666 glymur NetworkManager[1477]: <info>  [1798162823.6546] dhcp4 (wlo1): canceled DHCP transaction
+Dec 25 07:10:23.654669 glymur NetworkManager[1477]: <info>  [1798162823.6546] dhcp4 (wlo1): activation: beginning transaction (timeout in 45 seconds)
+Dec 25 07:10:23.654674 glymur NetworkManager[1477]: <info>  [1798162823.6546] dhcp4 (wlo1): state changed no lease
+Dec 25 07:10:23.654697 glymur NetworkManager[1477]: <info>  [1798162823.6546] dhcp4 (wlo1): activation: beginning transaction (timeout in 45 seconds)
+Dec 25 07:10:23.660234 glymur NetworkManager[1477]: <info>  [1798162823.6602] device (wlo1): supplicant interface state: completed -> disconnected
+Dec 25 07:10:23.660245 glymur NetworkManager[1477]: <info>  [1798162823.6602] device (p2p-dev-wlo1): supplicant management interface state: completed -> disconnected
+Dec 25 07:10:23.784150 glymur check-suspend[7800]: pm_test platform 1: back
+Dec 25 07:10:23.784675 glymur NetworkManager[1477]: <info>  [1798162823.7846] device (wlo1): supplicant interface state: disconnected -> scanning
+Dec 25 07:10:23.784688 glymur NetworkManager[1477]: <info>  [1798162823.7846] device (p2p-dev-wlo1): supplicant management interface state: disconnected -> scanning
+Dec 25 07:10:24.689044 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-ADDED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:10:24.689044 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-ADDED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:10:24.689044 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-ADDED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:10:24.689044 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-ADDED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:10:24.689044 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-ADDED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:10:24.689044 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-ADDED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:10:24.689044 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-ADDED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:10:24.689044 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-ADDED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:10:24.689481 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-ADDED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:10:24.689481 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-ADDED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:10:24.689481 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-ADDED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:10:24.689481 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-ADDED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:10:24.689481 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-ADDED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:10:24.689481 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-ADDED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:10:24.689481 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-ADDED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:10:24.689481 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-ADDED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:10:24.689481 glymur wpa_supplicant[1522]: wlo1: SME: Trying to authenticate with xx:xx:xx:xx:xx:xx (SSID='<ssid>' freq=5500 MHz)
+Dec 25 07:10:24.924138 glymur NetworkManager[1477]: <info>  [1798162824.9241] device (wlo1): supplicant interface state: scanning -> authenticating
+Dec 25 07:10:24.924145 glymur NetworkManager[1477]: <info>  [1798162824.9241] device (p2p-dev-wlo1): supplicant management interface state: scanning -> authenticating
+Dec 25 07:10:24.930097 glymur wpa_supplicant[1522]: wlo1: Trying to associate with xx:xx:xx:xx:xx:xx (SSID='<ssid>' freq=5500 MHz)
+Dec 25 07:10:24.930263 glymur NetworkManager[1477]: <info>  [1798162824.9302] device (wlo1): supplicant interface state: authenticating -> associating
+Dec 25 07:10:24.930270 glymur NetworkManager[1477]: <info>  [1798162824.9302] device (p2p-dev-wlo1): supplicant management interface state: authenticating -> associating
+Dec 25 07:10:24.959686 glymur wpa_supplicant[1522]: wlo1: Associated with xx:xx:xx:xx:xx:xx
+Dec 25 07:10:24.959704 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-SUBNET-STATUS-UPDATE status=0
+Dec 25 07:10:24.964840 glymur NetworkManager[1477]: <info>  [1798162824.9648] device (wlo1): supplicant interface state: associating -> associated
+Dec 25 07:10:24.964846 glymur NetworkManager[1477]: <info>  [1798162824.9648] device (p2p-dev-wlo1): supplicant management interface state: associating -> associated
+Dec 25 07:10:25.153903 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-REMOVED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:10:25.153930 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-ADDED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:10:25.159160 glymur NetworkManager[1477]: <info>  [1798162825.1591] device (wlo1): supplicant interface state: associated -> 4way_handshake
+Dec 25 07:10:25.159168 glymur NetworkManager[1477]: <info>  [1798162825.1591] device (p2p-dev-wlo1): supplicant management interface state: associated -> 4way_handshake
+Dec 25 07:10:25.192171 glymur wpa_supplicant[1522]: wlo1: WPA: Key negotiation completed with xx:xx:xx:xx:xx:xx [PTK=CCMP GTK=CCMP]
+Dec 25 07:10:25.192171 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-CONNECTED - Connection to xx:xx:xx:xx:xx:xx completed [id=0 id_str=]
+Dec 25 07:10:25.193677 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-REGDOM-CHANGE init=DRIVER type=WORLD
+Dec 25 07:10:25.193756 glymur NetworkManager[1477]: <info>  [1798162825.1937] device (wlo1): supplicant interface state: 4way_handshake -> completed
+Dec 25 07:10:25.194594 glymur NetworkManager[1477]: <info>  [1798162825.1945] device (wlo1): ip:dhcp4: restarting
+Dec 25 07:10:25.194687 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-REGDOM-CHANGE init=DRIVER type=WORLD
+Dec 25 07:10:25.201074 glymur NetworkManager[1477]: <info>  [1798162825.2010] dhcp4 (wlo1): canceled DHCP transaction
+Dec 25 07:10:25.201079 glymur NetworkManager[1477]: <info>  [1798162825.2010] dhcp4 (wlo1): state changed no lease
+Dec 25 07:10:25.201112 glymur NetworkManager[1477]: <info>  [1798162825.2011] dhcp4 (wlo1): activation: beginning transaction (timeout in 45 seconds)
+Dec 25 07:10:25.201154 glymur NetworkManager[1477]: <info>  [1798162825.2011] device (p2p-dev-wlo1): supplicant management interface state: 4way_handshake -> completed
+Dec 25 07:10:25.237564 glymur NetworkManager[1477]: <info>  [1798162825.2375] dhcp4 (wlo1): state changed new lease, address=<ip>, acd pending
+Dec 25 07:10:25.237650 glymur NetworkManager[1477]: <info>  [1798162825.2376] dhcp4 (wlo1): state changed new lease, address=<ip>
+Dec 25 07:10:25.263558 glymur systemd[1]: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+Dec 25 07:10:25.269757 glymur systemd[1]: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+Dec 25 07:10:29.000110 glymur check-suspend[8896]: pm_test platform 2: suspending
+Dec 25 07:10:46.679897 glymur NetworkManager[1477]: <info>  [1798162846.6798] device (wlo1): ip:dhcp4: restarting
+Dec 25 07:10:46.681414 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-DISCONNECTED bssid=xx:xx:xx:xx:xx:xx reason=3 locally_generated=1
+Dec 25 07:10:46.679919 glymur NetworkManager[1477]: <info>  [1798162846.6799] dhcp4 (wlo1): canceled DHCP transaction
+Dec 25 07:10:46.679922 glymur NetworkManager[1477]: <info>  [1798162846.6799] dhcp4 (wlo1): activation: beginning transaction (timeout in 45 seconds)
+Dec 25 07:10:46.679927 glymur NetworkManager[1477]: <info>  [1798162846.6799] dhcp4 (wlo1): state changed no lease
+Dec 25 07:10:46.679949 glymur NetworkManager[1477]: <info>  [1798162846.6799] dhcp4 (wlo1): activation: beginning transaction (timeout in 45 seconds)
+Dec 25 07:10:46.680249 glymur NetworkManager[1477]: <warn>  [1798162846.6802] l3cfg[0a73546f933fa362,ifindex=2]: unable to configure IPv6 route: type unicast fe80::/64 dev 2 metric 1024 mss 0 rt-src ipv6ll
+Dec 25 07:10:46.684876 glymur NetworkManager[1477]: <info>  [1798162846.6848] device (wlo1): supplicant interface state: completed -> interface_disabled
+Dec 25 07:10:46.684883 glymur NetworkManager[1477]: <info>  [1798162846.6848] device (p2p-dev-wlo1): supplicant management interface state: completed -> interface_disabled
+Dec 25 07:10:46.798252 glymur check-suspend[8907]: pm_test platform 2: back
+Dec 25 07:10:52.930037 glymur systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+Dec 25 07:10:56.681143 glymur NetworkManager[1477]: <warn>  [1798162856.6811] l3cfg[0a73546f933fa362,ifindex=2]: unable to configure IPv4 route: type unicast <ip>/20 dev 2 metric 600 mss 0 rt-src rt-kernel scope link pref-src <ip>
+Dec 25 07:10:56.681154 glymur NetworkManager[1477]: <warn>  [1798162856.6811] l3cfg[0a73546f933fa362,ifindex=2]: unable to configure IPv4 route: type unicast <ip>/0 via <ip> dev 2 metric 600 mss 0 rt-src dhcp pref-src <ip>
+Dec 25 07:11:01.972143 glymur NetworkManager[1477]: <info>  [1798162861.9721] dhcp4 (wlo1): state changed no lease
+Dec 25 07:11:01.993097 glymur systemd[1]: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+Dec 25 07:11:01.999007 glymur systemd[1]: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+Dec 25 07:11:12.016433 glymur systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+Dec 25 07:11:25.080465 glymur NetworkManager[1477]: <warn>  [1798162885.0804] ndisc[0xc4233cd05460,"wlo1"]: solicit: failure sending router solicitation: Network is unreachable (101)
+Dec 25 07:11:31.972886 glymur NetworkManager[1477]: <info>  [1798162891.9728] device (wlo1): state change: activated -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+Dec 25 07:11:31.973033 glymur NetworkManager[1477]: <info>  [1798162891.9730] manager: NetworkManager state is now DISCONNECTED
+Dec 25 07:11:31.973271 glymur NetworkManager[1477]: <warn>  [1798162891.9732] device (wlo1): Activation: failed for connection '<ssid>'
+Dec 25 07:11:31.973590 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-SCAN-FAILED ret=-100
+Dec 25 07:11:31.973588 glymur NetworkManager[1477]: <info>  [1798162891.9735] device (wlo1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+Dec 25 07:11:31.976428 glymur systemd[1]: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+Dec 25 07:11:31.982080 glymur NetworkManager[1477]: <info>  [1798162891.9820] dhcp4 (wlo1): canceled DHCP transaction
+Dec 25 07:11:31.982086 glymur NetworkManager[1477]: <info>  [1798162891.9820] dhcp4 (wlo1): activation: beginning transaction (timeout in 45 seconds)
+Dec 25 07:11:31.982093 glymur NetworkManager[1477]: <info>  [1798162891.9820] dhcp4 (wlo1): state changed no lease
+Dec 25 07:11:31.982228 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-REMOVED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:11:31.982252 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-REMOVED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:11:31.982265 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-REMOVED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:11:31.982265 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-REMOVED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:11:31.982265 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-REMOVED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:11:31.982291 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-REMOVED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:11:31.982291 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-REMOVED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:11:31.982291 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-REMOVED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:11:31.982291 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-REMOVED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:11:31.982291 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-REMOVED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:11:31.982291 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-REMOVED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:11:31.982291 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-REMOVED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:11:31.982354 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-REMOVED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:11:31.982354 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-REMOVED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:11:31.982354 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-REMOVED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:11:31.982354 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-REMOVED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:11:31.982354 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-REMOVED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:11:31.982396 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-DSCP-POLICY clear_all
+Dec 25 07:11:31.984279 glymur systemd[1]: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+Dec 25 07:11:32.685181 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-SCAN-FAILED ret=-100
+Dec 25 07:11:35.974185 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-SCAN-FAILED ret=-100
+Dec 25 07:11:40.973141 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-SCAN-FAILED ret=-100
+Dec 25 07:11:42.005486 glymur systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+Dec 25 07:11:47.972960 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-SCAN-FAILED ret=-100
+Dec 25 07:11:55.729442 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-SCAN-FAILED ret=-100
+Dec 25 07:11:57.974599 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-SCAN-FAILED ret=-100
+Dec 25 07:12:00.643400 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-SCAN-FAILED ret=-100
+Dec 25 07:12:11.972827 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-SCAN-FAILED ret=-100
+Dec 25 07:12:15.629227 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-SCAN-FAILED ret=-100
+Dec 25 07:12:22.929130 glymur check-suspend[10805]: pm_test platform 3: suspending
+Dec 25 07:12:31.206835 glymur check-suspend[10813]: pm_test platform 3: back
+Dec 25 07:12:36.266429 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-SCAN-FAILED ret=-100
+Dec 25 07:12:37.767078 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-SCAN-FAILED ret=-100
+Dec 25 07:12:51.497036 glymur check-suspend[10974]: pm_test platform 4: suspending
+Dec 25 07:12:59.743961 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-SCAN-FAILED ret=-100
+Dec 25 07:12:59.831180 glymur check-suspend[10982]: pm_test platform 4: back
+Dec 25 07:13:04.974823 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-SCAN-FAILED ret=-100
+Dec 25 07:13:14.633315 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-SCAN-FAILED ret=-100
+Dec 25 07:13:20.091916 glymur check-suspend[11143]: pm_test platform 5: suspending
+Dec 25 07:13:28.367598 glymur check-suspend[11150]: pm_test platform 5: back
+Dec 25 07:13:37.692846 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-SCAN-FAILED ret=-100
+Dec 25 07:13:47.972897 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-SCAN-FAILED ret=-100
+Dec 25 07:13:48.845769 glymur check-suspend[11325]: cycle key1: suspending now
+Dec 25 07:13:52.634319 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-SCAN-FAILED ret=-100
+Dec 25 07:13:52.898950 glymur systemd-logind[1516]: suspend requested from client PID 11330 ('systemctl') (unit <email>)...
+Dec 25 07:13:52.899711 glymur systemd-logind[1516]: The system will suspend now!
+Dec 25 07:13:52.899898 glymur NetworkManager[1477]: <info>  [1798163032.8998] manager: sleep: sleep requested (sleeping: no  enabled: yes)
+Dec 25 07:13:52.899943 glymur NetworkManager[1477]: <info>  [1798163032.8999] device (wlo1): state change: disconnected -> unmanaged (reason 'unmanaged-nm-disabled', managed-type: 'full')
+Dec 25 07:13:52.900340 glymur NetworkManager[1477]: <info>  [1798163032.9003] device (p2p-dev-wlo1): state change: disconnected -> unmanaged (reason 'unmanaged-nm-disabled', managed-type: 'full')
+Dec 25 07:13:52.900394 glymur NetworkManager[1477]: <info>  [1798163032.9003] manager: NetworkManager state is now DISABLED (ASLEEP)
+Dec 25 07:13:52.901214 glymur wpa_supplicant[1522]: p2p-dev-wlo1: CTRL-EVENT-DSCP-POLICY clear_all
+Dec 25 07:13:52.936409 glymur wpa_supplicant[1522]: p2p-dev-wlo1: CTRL-EVENT-DSCP-POLICY clear_all
+Dec 25 07:13:52.936409 glymur wpa_supplicant[1522]: nl80211: deinit ifname=p2p-dev-wlo1 disabled_11b_rates=0
+Dec 25 07:13:52.946185 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-DSCP-POLICY clear_all
+Dec 25 07:13:52.969083 glymur wpa_supplicant[1522]: wlo1: Removed BSSID xx:xx:xx:xx:xx:xx from ignore list (clear)
+Dec 25 07:13:52.969147 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-DSCP-POLICY clear_all
+Dec 25 07:13:52.969147 glymur wpa_supplicant[1522]: nl80211: deinit ifname=wlo1 disabled_11b_rates=0
+Dec 25 07:13:53.939756 glymur upowerd[2113]: writing '0' to device failed
+Dec 25 07:13:53.939898 glymur gsd-power[4061]: failed to turn the kbd backlight off: GDBus.Error:org.freedesktop.UPower.GeneralError: error writing brightness 0
+Dec 25 07:13:53.952126 glymur systemd-sleep[11343]: Successfully froze unit 'user.slice'.
+Dec 25 07:13:53.958691 glymur systemd-sleep[11343]: Performing sleep operation 'suspend'...
+Dec 25 07:14:01.096087 glymur systemd-sleep[11343]: System returned from sleep operation 'suspend'.
+Dec 25 07:14:01.121926 glymur systemd-sleep[11343]: Successfully thawed unit 'user.slice'.
+Dec 25 07:14:01.124131 glymur systemd-logind[1516]: Operation 'suspend' finished.
+Dec 25 07:14:01.124349 glymur NetworkManager[1477]: <info>  [1798163041.1243] manager: sleep: wake requested (sleeping: yes  enabled: yes)
+Dec 25 07:14:01.124386 glymur NetworkManager[1477]: <info>  [1798163041.1243] device (wlo1): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec 25 07:14:01.127878 glymur NetworkManager[1477]: <info>  [1798163041.1278] device (p2p-dev-wlo1): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec 25 07:14:01.127899 glymur NetworkManager[1477]: <warn>  [1798163041.1278] device (p2p-dev-wlo1): error setting IPv4 forwarding to '0': Resource temporarily unavailable
+Dec 25 07:14:01.128001 glymur NetworkManager[1477]: <info>  [1798163041.1279] manager: NetworkManager state is now DISCONNECTED
+Dec 25 07:14:01.128635 glymur check-suspend[11400]: cycle key1: resumed after 13 s
+Dec 25 07:14:01.143800 glymur NetworkManager[1477]: <info>  [1798163041.1437] device (wlo1): supplicant interface state: internal-starting -> disconnected
+Dec 25 07:14:01.145429 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-REGDOM-CHANGE init=DRIVER type=WORLD
+Dec 25 07:14:01.145429 glymur wpa_supplicant[1522]: p2p-dev-wlo1: Channel list changed: 6 GHz was enabled
+Dec 25 07:14:01.145429 glymur wpa_supplicant[1522]: wlo1: Channel list changed: 6 GHz was enabled
+Dec 25 07:14:01.145429 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-REGDOM-CHANGE init=DRIVER type=WORLD
+Dec 25 07:14:01.143811 glymur NetworkManager[1477]: <info>  [1798163041.1438] device (p2p-dev-wlo1): state change: unavailable -> unmanaged (reason 'unmanaged-link-not-init', managed-type: 'removed')
+Dec 25 07:14:01.143938 glymur NetworkManager[1477]: <info>  [1798163041.1439] Wi-Fi P2P device controlled by interface wlo1 created
+Dec 25 07:14:01.144010 glymur NetworkManager[1477]: <info>  [1798163041.1440] manager: (p2p-dev-wlo1): new 802.11 Wi-Fi P2P device (/org/freedesktop/NetworkManager/Devices/4)
+Dec 25 07:14:01.144052 glymur NetworkManager[1477]: <info>  [1798163041.1440] device (p2p-dev-wlo1): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec 25 07:14:01.144070 glymur NetworkManager[1477]: <warn>  [1798163041.1440] device (p2p-dev-wlo1): error setting IPv4 forwarding to '0': Resource temporarily unavailable
+Dec 25 07:14:01.144159 glymur NetworkManager[1477]: <info>  [1798163041.1441] device (wlo1): state change: unavailable -> disconnected (reason 'supplicant-available', managed-type: 'full')
+Dec 25 07:14:01.144286 glymur NetworkManager[1477]: <info>  [1798163041.1442] device (p2p-dev-wlo1): state change: unavailable -> disconnected (reason 'none', managed-type: 'full')
+Dec 25 07:14:07.334942 glymur NetworkManager[1477]: <info>  [1798163047.3349] policy: auto-activating connection '<ssid>' (<uuid>)
+Dec 25 07:14:07.335110 glymur NetworkManager[1477]: <info>  [1798163047.3351] device (wlo1): Activation: starting connection '<ssid>' (<uuid>)
+Dec 25 07:14:07.335145 glymur NetworkManager[1477]: <info>  [1798163047.3351] device (wlo1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+Dec 25 07:14:07.335223 glymur NetworkManager[1477]: <info>  [1798163047.3352] manager: NetworkManager state is now CONNECTING
+Dec 25 07:14:07.335295 glymur NetworkManager[1477]: <info>  [1798163047.3352] device (wlo1): state change: prepare -> config (reason 'none', managed-type: 'full')
+Dec 25 07:14:07.335528 glymur NetworkManager[1477]: <info>  [1798163047.3355] device (wlo1): Activation: (wifi) access point '<ssid>' has security, but secrets are required.
+Dec 25 07:14:07.335537 glymur NetworkManager[1477]: <info>  [1798163047.3355] device (wlo1): state change: config -> need-auth (reason 'none', managed-type: 'full')
+Dec 25 07:14:07.336032 glymur NetworkManager[1477]: <info>  [1798163047.3360] device (wlo1): state change: need-auth -> prepare (reason 'none', managed-type: 'full')
+Dec 25 07:14:07.336102 glymur NetworkManager[1477]: <info>  [1798163047.3360] device (wlo1): state change: prepare -> config (reason 'none', managed-type: 'full')
+Dec 25 07:14:07.336176 glymur NetworkManager[1477]: <info>  [1798163047.3361] device (wlo1): Activation: (wifi) connection '<ssid>' has security, and secrets exist.  No new secrets needed.
+Dec 25 07:14:07.336204 glymur NetworkManager[1477]: <info>  [1798163047.3362] Config: added 'ssid' value '<ssid>'
+Dec 25 07:14:07.336208 glymur NetworkManager[1477]: <info>  [1798163047.3362] Config: added 'scan_ssid' value '1'
+Dec 25 07:14:07.336212 glymur NetworkManager[1477]: <info>  [1798163047.3362] Config: added 'bgscan' value 'simple:30:-65:300'
+Dec 25 07:14:07.336225 glymur NetworkManager[1477]: <info>  [1798163047.3362] Config: added 'auth_alg' value 'OPEN'
+Dec 25 07:14:07.336230 glymur NetworkManager[1477]: <info>  [1798163047.3362] Config: added 'password' value '<hidden>'
+Dec 25 07:14:07.336235 glymur NetworkManager[1477]: <info>  [1798163047.3362] Config: added 'eap' value 'TTLS'
+Dec 25 07:14:07.336238 glymur NetworkManager[1477]: <info>  [1798163047.3362] Config: added 'fragment_size' value '1266'
+Dec 25 07:14:07.336244 glymur NetworkManager[1477]: <info>  [1798163047.3362] Config: added 'phase2' value 'auth=MSCHAPV2'
+Dec 25 07:14:07.336255 glymur NetworkManager[1477]: <info>  [1798163047.3362] Config: added 'proactive_key_caching' value '1'
+Dec 25 07:14:07.337564 glymur wpa_supplicant[1522]: wlo1: SME: Trying to authenticate with xx:xx:xx:xx:xx:xx (SSID='<ssid>' freq=5280 MHz)
+Dec 25 07:14:07.608790 glymur NetworkManager[1477]: <info>  [1798163047.6087] device (wlo1): supplicant interface state: disconnected -> authenticating
+Dec 25 07:14:07.608800 glymur NetworkManager[1477]: <info>  [1798163047.6087] device (p2p-dev-wlo1): supplicant management interface state: disconnected -> authenticating
+Dec 25 07:14:07.656547 glymur wpa_supplicant[1522]: wlo1: Added BSSID xx:xx:xx:xx:xx:xx into ignore list, ignoring for 10 seconds
+Dec 25 07:14:07.656547 glymur wpa_supplicant[1522]: wlo1: BSSID xx:xx:xx:xx:xx:xx ignore list count incremented to 2, ignoring for 10 seconds
+Dec 25 07:14:07.670250 glymur NetworkManager[1477]: <info>  [1798163047.6702] device (wlo1): supplicant interface state: authenticating -> disconnected
+Dec 25 07:14:07.670261 glymur NetworkManager[1477]: <info>  [1798163047.6702] device (wlo1): Activation: (wifi) disconnected during association, retrying connection
+Dec 25 07:14:07.670266 glymur NetworkManager[1477]: <info>  [1798163047.6702] device (p2p-dev-wlo1): supplicant management interface state: authenticating -> disconnected
+Dec 25 07:14:07.768446 glymur NetworkManager[1477]: <info>  [1798163047.7684] device (wlo1): supplicant interface state: disconnected -> scanning
+Dec 25 07:14:07.768460 glymur NetworkManager[1477]: <info>  [1798163047.7684] device (p2p-dev-wlo1): supplicant management interface state: disconnected -> scanning
+Dec 25 07:14:08.617192 glymur wpa_supplicant[1522]: wlo1: SME: Trying to authenticate with xx:xx:xx:xx:xx:xx (SSID='<ssid>' freq=5500 MHz)
+Dec 25 07:14:08.812310 glymur NetworkManager[1477]: <info>  [1798163048.8122] device (wlo1): supplicant interface state: scanning -> authenticating
+Dec 25 07:14:08.812319 glymur NetworkManager[1477]: <info>  [1798163048.8123] device (p2p-dev-wlo1): supplicant management interface state: scanning -> authenticating
+Dec 25 07:14:08.817190 glymur wpa_supplicant[1522]: wlo1: Trying to associate with xx:xx:xx:xx:xx:xx (SSID='<ssid>' freq=5500 MHz)
+Dec 25 07:14:08.822706 glymur NetworkManager[1477]: <info>  [1798163048.8227] device (wlo1): supplicant interface state: authenticating -> associating
+Dec 25 07:14:08.822713 glymur NetworkManager[1477]: <info>  [1798163048.8227] device (p2p-dev-wlo1): supplicant management interface state: authenticating -> associating
+Dec 25 07:14:08.847882 glymur wpa_supplicant[1522]: wlo1: Associated with xx:xx:xx:xx:xx:xx
+Dec 25 07:14:08.848017 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-SUBNET-STATUS-UPDATE status=0
+Dec 25 07:14:08.853056 glymur NetworkManager[1477]: <info>  [1798163048.8530] device (wlo1): supplicant interface state: associating -> associated
+Dec 25 07:14:08.853065 glymur NetworkManager[1477]: <info>  [1798163048.8530] device (p2p-dev-wlo1): supplicant management interface state: associating -> associated
+Dec 25 07:14:08.968290 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-ADDED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:14:08.973595 glymur NetworkManager[1477]: <info>  [1798163048.9735] device (wlo1): supplicant interface state: associated -> 4way_handshake
+Dec 25 07:14:08.973604 glymur NetworkManager[1477]: <info>  [1798163048.9736] device (p2p-dev-wlo1): supplicant management interface state: associated -> 4way_handshake
+Dec 25 07:14:09.002244 glymur wpa_supplicant[1522]: wlo1: WPA: Key negotiation completed with xx:xx:xx:xx:xx:xx [PTK=CCMP GTK=CCMP]
+Dec 25 07:14:09.002244 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-CONNECTED - Connection to xx:xx:xx:xx:xx:xx completed [id=0 id_str=]
+Dec 25 07:14:09.004008 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-REGDOM-CHANGE init=DRIVER type=WORLD
+Dec 25 07:14:09.004015 glymur NetworkManager[1477]: <info>  [1798163049.0040] device (wlo1): supplicant interface state: 4way_handshake -> completed
+Dec 25 07:14:09.004024 glymur NetworkManager[1477]: <info>  [1798163049.0040] device (wlo1): Activation: (wifi) Stage 2 of 5 (Device Configure) successful. Connected to wireless network "<ssid>"
+Dec 25 07:14:09.004030 glymur NetworkManager[1477]: <info>  [1798163049.0040] device (p2p-dev-wlo1): supplicant management interface state: 4way_handshake -> completed
+Dec 25 07:14:09.004087 glymur NetworkManager[1477]: <info>  [1798163049.0040] device (wlo1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+Dec 25 07:14:09.004162 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-REGDOM-CHANGE init=DRIVER type=WORLD
+Dec 25 07:14:09.004481 glymur NetworkManager[1477]: <info>  [1798163049.0044] dhcp4 (wlo1): activation: beginning transaction (timeout in 45 seconds)
+Dec 25 07:14:09.131570 glymur NetworkManager[1477]: <info>  [1798163049.1315] dhcp4 (wlo1): state changed new lease, address=<ip>, acd pending
+Dec 25 07:14:09.284276 glymur NetworkManager[1477]: <info>  [1798163049.2842] dhcp4 (wlo1): state changed new lease, address=<ip>
+Dec 25 07:14:09.285179 glymur NetworkManager[1477]: <info>  [1798163049.2851] policy: set '<ssid>' (wlo1) as default for IPv4 routing and DNS
+Dec 25 07:14:09.288153 glymur systemd[1]: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+Dec 25 07:14:09.293208 glymur NetworkManager[1477]: <info>  [1798163049.2931] device (wlo1): state change: ip-config -> ip-check (reason 'none', managed-type: 'full')
+Dec 25 07:14:09.294339 glymur systemd[1]: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+Dec 25 07:14:09.294936 glymur NetworkManager[1477]: <info>  [1798163049.2949] device (wlo1): state change: ip-check -> secondaries (reason 'none', managed-type: 'full')
+Dec 25 07:14:09.294981 glymur NetworkManager[1477]: <info>  [1798163049.2949] device (wlo1): state change: secondaries -> activated (reason 'none', managed-type: 'full')
+Dec 25 07:14:09.295082 glymur NetworkManager[1477]: <info>  [1798163049.2950] manager: NetworkManager state is now CONNECTED_SITE
+Dec 25 07:14:09.296193 glymur NetworkManager[1477]: <info>  [1798163049.2961] device (wlo1): Activation: successful, device activated.
+Dec 25 07:14:09.970878 glymur NetworkManager[1477]: <info>  [1798163049.9708] manager: NetworkManager state is now CONNECTED_GLOBAL
+Dec 25 07:14:11.063610 glymur check-suspend[11940]: cycle key2: suspending now
+Dec 25 07:14:15.093329 glymur systemd-logind[1516]: suspend requested from client PID 11976 ('systemctl') (unit <email>)...
+Dec 25 07:14:15.093843 glymur systemd-logind[1516]: The system will suspend now!
+Dec 25 07:14:15.093923 glymur NetworkManager[1477]: <info>  [1798163055.0938] manager: sleep: sleep requested (sleeping: no  enabled: yes)
+Dec 25 07:14:15.093993 glymur NetworkManager[1477]: <info>  [1798163055.0939] device (p2p-dev-wlo1): state change: disconnected -> unmanaged (reason 'unmanaged-nm-disabled', managed-type: 'full')
+Dec 25 07:14:15.094452 glymur NetworkManager[1477]: <info>  [1798163055.0944] manager: NetworkManager state is now DISABLED (ASLEEP)
+Dec 25 07:14:15.094535 glymur NetworkManager[1477]: <info>  [1798163055.0945] device (wlo1): state change: activated -> deactivating (reason 'sleeping', managed-type: 'full')
+Dec 25 07:14:15.102158 glymur NetworkManager[1477]: <info>  [1798163055.1021] dhcp4 (wlo1): canceled DHCP transaction
+Dec 25 07:14:15.102167 glymur NetworkManager[1477]: <info>  [1798163055.1021] dhcp4 (wlo1): activation: beginning transaction (timeout in 45 seconds)
+Dec 25 07:14:15.102174 glymur NetworkManager[1477]: <info>  [1798163055.1021] dhcp4 (wlo1): state changed no lease
+Dec 25 07:14:15.274293 glymur wpa_supplicant[1522]: nl80211: send_event_marker failed: Source based routing not supported
+Dec 25 07:14:15.274293 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-DISCONNECTED bssid=xx:xx:xx:xx:xx:xx reason=3 locally_generated=1
+Dec 25 07:14:15.275633 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-DSCP-POLICY clear_all
+Dec 25 07:14:15.275795 glymur NetworkManager[1477]: <info>  [1798163055.2757] device (wlo1): state change: deactivating -> disconnected (reason 'sleeping', managed-type: 'full')
+Dec 25 07:14:15.276841 glymur NetworkManager[1477]: <info>  [1798163055.2768] device (wlo1): supplicant interface state: completed -> disconnected
+Dec 25 07:14:15.277085 glymur NetworkManager[1477]: <info>  [1798163055.2770] device (wlo1): state change: disconnected -> unmanaged (reason 'unmanaged-nm-disabled', managed-type: 'full')
+Dec 25 07:14:15.307915 glymur wpa_supplicant[1522]: wlo1: PMKSA-CACHE-REMOVED xx:xx:xx:xx:xx:xx 0
+Dec 25 07:14:15.314128 glymur systemd-sleep[12038]: Successfully froze unit 'user.slice'.
+Dec 25 07:14:15.318085 glymur systemd-sleep[12038]: Performing sleep operation 'suspend'...
+Dec 25 07:14:15.324264 glymur wpa_supplicant[1522]: p2p-dev-wlo1: CTRL-EVENT-DSCP-POLICY clear_all
+Dec 25 07:14:15.324426 glymur wpa_supplicant[1522]: p2p-dev-wlo1: CTRL-EVENT-DSCP-POLICY clear_all
+Dec 25 07:14:15.324438 glymur wpa_supplicant[1522]: nl80211: deinit ifname=p2p-dev-wlo1 disabled_11b_rates=0
+Dec 25 07:14:15.329424 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-DSCP-POLICY clear_all
+Dec 25 07:14:15.329506 glymur wpa_supplicant[1522]: wlo1: Removed BSSID xx:xx:xx:xx:xx:xx from ignore list (clear)
+Dec 25 07:14:15.330858 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-DSCP-POLICY clear_all
+Dec 25 07:14:15.330858 glymur wpa_supplicant[1522]: nl80211: deinit ifname=wlo1 disabled_11b_rates=0
+Dec 25 07:23:49.861471 glymur systemd-sleep[12038]: System returned from sleep operation 'suspend'.
+Dec 25 07:23:49.898621 glymur systemd-sleep[12038]: Successfully thawed unit 'user.slice'.
+Dec 25 07:23:49.901216 glymur systemd-logind[1516]: Operation 'suspend' finished.
+Dec 25 07:23:49.901467 glymur NetworkManager[1477]: <info>  [1798163629.9014] manager: sleep: wake requested (sleeping: yes  enabled: yes)
+Dec 25 07:23:49.901512 glymur NetworkManager[1477]: <info>  [1798163629.9015] device (wlo1): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec 25 07:23:49.904013 glymur check-suspend[12117]: cycle key2: resumed after 578 s
+Dec 25 07:23:52.927173 glymur NetworkManager[1477]: <warn>  [1798163632.9271] platform-linux: do-change-link[2]: failure 11 (Resource temporarily unavailable)
+Dec 25 07:23:52.927489 glymur NetworkManager[1477]: <info>  [1798163632.9274] device (p2p-dev-wlo1): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec 25 07:23:52.927505 glymur NetworkManager[1477]: <warn>  [1798163632.9275] device (p2p-dev-wlo1): error setting IPv4 forwarding to '0': Resource temporarily unavailable
+Dec 25 07:23:52.927564 glymur NetworkManager[1477]: <info>  [1798163632.9275] manager: NetworkManager state is now DISCONNECTED
+Dec 25 07:23:55.935167 glymur wpa_supplicant[1522]: Could not set interface wlo1 flags (UP): Resource temporarily unavailable
+Dec 25 07:23:55.935167 glymur wpa_supplicant[1522]: nl80211: Could not set interface 'wlo1' UP
+Dec 25 07:23:55.935167 glymur wpa_supplicant[1522]: nl80211: deinit ifname=wlo1 disabled_11b_rates=0
+Dec 25 07:23:55.935578 glymur wpa_supplicant[1522]: wlo1: Failed to initialize driver interface
+Dec 25 07:23:55.935578 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-DSCP-POLICY clear_all
+Dec 25 07:23:55.935494 glymur NetworkManager[1477]: <error> [1798163635.9354] device (wlo1): Couldn't initialize supplicant interface: GDBus.Error:fi.w1.wpa_supplicant1.UnknownError: wpa_supplicant couldn't grab this interface.
+Dec 25 07:23:59.500468 glymur systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+Dec 25 07:24:06.240173 glymur NetworkManager[1477]: <warn>  [1798163646.2401] device (wlo1): re-acquiring supplicant interface (#1).
+Dec 25 07:24:09.247115 glymur wpa_supplicant[1522]: Could not set interface wlo1 flags (UP): Resource temporarily unavailable
+Dec 25 07:24:09.247115 glymur wpa_supplicant[1522]: nl80211: Could not set interface 'wlo1' UP
+Dec 25 07:24:09.247115 glymur wpa_supplicant[1522]: nl80211: deinit ifname=wlo1 disabled_11b_rates=0
+Dec 25 07:24:09.247358 glymur wpa_supplicant[1522]: wlo1: Failed to initialize driver interface
+Dec 25 07:24:09.247358 glymur wpa_supplicant[1522]: wlo1: CTRL-EVENT-DSCP-POLICY clear_all
+Dec 25 07:24:09.247296 glymur NetworkManager[1477]: <error> [1798163649.2472] device (wlo1): Couldn't initialize supplicant interface: GDBus.Error:fi.w1.wpa_supplicant1.UnknownError: wpa_supplicant couldn't grab this interface.
+Dec 25 07:24:10.826146 glymur check-suspend[13116]: cycle key3: suspending now
+Dec 25 07:24:11.812557 glymur NetworkManager[1477]: <info>  [1798163651.8125] manager: (eth0): new Ethernet device (/org/freedesktop/NetworkManager/Devices/5)
+Dec 25 07:24:11.823534 glymur NetworkManager[1477]: <info>  [1798163651.8235] device (eth0): interface index 3 renamed iface from 'eth0' to 'enx<mac>'
+Dec 25 07:24:11.826780 glymur NetworkManager[1477]: <info>  [1798163651.8267] device (enx<mac>): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec 25 07:24:11.828124 glymur NetworkManager[1477]: <info>  [1798163651.8281] settings: (enx<mac>): created default wired connection 'Wired connection 1'
+Dec 25 07:24:12.959662 glymur NetworkManager[1477]: <info>  [1798163652.9596] device (enx<mac>): carrier: link connected
+Dec 25 07:24:12.959761 glymur NetworkManager[1477]: <info>  [1798163652.9597] device (enx<mac>): state change: unavailable -> disconnected (reason 'carrier-changed', managed-type: 'full')
+Dec 25 07:24:12.960008 glymur NetworkManager[1477]: <info>  [1798163652.9600] policy: auto-activating connection 'Wired connection 1' (<uuid>)
+Dec 25 07:24:12.960202 glymur NetworkManager[1477]: <info>  [1798163652.9601] device (enx<mac>): Activation: starting connection 'Wired connection 1' (<uuid>)
+Dec 25 07:24:12.960228 glymur NetworkManager[1477]: <info>  [1798163652.9602] device (enx<mac>): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+Dec 25 07:24:12.960297 glymur NetworkManager[1477]: <info>  [1798163652.9602] manager: NetworkManager state is now CONNECTING
+Dec 25 07:24:12.960349 glymur NetworkManager[1477]: <info>  [1798163652.9603] device (enx<mac>): state change: prepare -> config (reason 'none', managed-type: 'full')
+Dec 25 07:24:12.960511 glymur NetworkManager[1477]: <info>  [1798163652.9605] device (enx<mac>): state change: config -> ip-config (reason 'none', managed-type: 'full')
+Dec 25 07:24:12.960638 glymur NetworkManager[1477]: <info>  [1798163652.9606] dhcp4 (enx<mac>): activation: beginning transaction (timeout in 45 seconds)
+Dec 25 07:24:14.233366 glymur NetworkManager[1477]: <info>  [1798163654.2333] dhcp4 (enx<mac>): state changed new lease, address=<ip>, acd pending
+Dec 25 07:24:14.387120 glymur NetworkManager[1477]: <info>  [1798163654.3871] dhcp4 (enx<mac>): state changed new lease, address=<ip>
+Dec 25 07:24:14.387969 glymur NetworkManager[1477]: <info>  [1798163654.3879] policy: set 'Wired connection 1' (enx<mac>) as default for IPv4 routing and DNS
+Dec 25 07:24:14.391567 glymur systemd[1]: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+Dec 25 07:24:14.394673 glymur NetworkManager[1477]: <info>  [1798163654.3946] device (enx<mac>): state change: ip-config -> ip-check (reason 'none', managed-type: 'full')
+Dec 25 07:24:14.398263 glymur systemd[1]: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+Dec 25 07:24:14.398937 glymur NetworkManager[1477]: <info>  [1798163654.3989] device (enx<mac>): state change: ip-check -> secondaries (reason 'none', managed-type: 'full')
+Dec 25 07:24:14.399003 glymur NetworkManager[1477]: <info>  [1798163654.3989] device (enx<mac>): state change: secondaries -> activated (reason 'none', managed-type: 'full')
+Dec 25 07:24:14.399146 glymur NetworkManager[1477]: <info>  [1798163654.3991] manager: NetworkManager state is now CONNECTED_SITE
+Dec 25 07:24:14.399279 glymur NetworkManager[1477]: <info>  [1798163654.3992] device (enx<mac>): Activation: successful, device activated.
+Dec 25 07:24:14.891689 glymur systemd-logind[1516]: suspend requested from client PID 13232 ('systemctl') (unit <email>)...
+Dec 25 07:24:14.892204 glymur systemd-logind[1516]: The system will suspend now!
+Dec 25 07:24:14.892294 glymur NetworkManager[1477]: <info>  [1798163654.8922] manager: sleep: sleep requested (sleeping: no  enabled: yes)
+Dec 25 07:24:14.892338 glymur NetworkManager[1477]: <info>  [1798163654.8923] device (wlo1): state change: unavailable -> unmanaged (reason 'unmanaged-nm-disabled', managed-type: 'full')
+Dec 25 07:24:14.892640 glymur NetworkManager[1477]: <info>  [1798163654.8926] device (p2p-dev-wlo1): state change: unavailable -> unmanaged (reason 'unmanaged-nm-disabled', managed-type: 'full')
+Dec 25 07:24:14.892740 glymur NetworkManager[1477]: <info>  [1798163654.8927] manager: NetworkManager state is now DISABLED (ASLEEP)
+Dec 25 07:24:14.892799 glymur NetworkManager[1477]: <info>  [1798163654.8927] device (enx<mac>): state change: activated -> deactivating (reason 'sleeping', managed-type: 'full')
+Dec 25 07:24:14.901014 glymur NetworkManager[1477]: <info>  [1798163654.9010] dhcp4 (enx<mac>): canceled DHCP transaction
+Dec 25 07:24:14.901022 glymur NetworkManager[1477]: <info>  [1798163654.9010] dhcp4 (enx<mac>): activation: beginning transaction (timeout in 45 seconds)
+Dec 25 07:24:14.901029 glymur NetworkManager[1477]: <info>  [1798163654.9010] dhcp4 (enx<mac>): state changed no lease
+Dec 25 07:24:14.922346 glymur NetworkManager[1477]: <info>  [1798163654.9223] device (enx<mac>): state change: deactivating -> disconnected (reason 'sleeping', managed-type: 'full')
+Dec 25 07:24:14.923100 glymur NetworkManager[1477]: <info>  [1798163654.9230] device (enx<mac>): state change: disconnected -> unmanaged (reason 'unmanaged-nm-disabled', managed-type: 'full')
+Dec 25 07:24:15.711191 glymur upowerd[2113]: writing '0' to device failed
+Dec 25 07:24:15.711364 glymur gsd-power[4061]: failed to turn the kbd backlight off: GDBus.Error:org.freedesktop.UPower.GeneralError: error writing brightness 0
+Dec 25 07:24:15.719984 glymur systemd-sleep[13293]: Successfully froze unit 'user.slice'.
+Dec 25 07:24:15.724654 glymur systemd-sleep[13293]: Performing sleep operation 'suspend'...

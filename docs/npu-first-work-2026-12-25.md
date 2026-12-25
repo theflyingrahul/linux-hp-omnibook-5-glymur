@@ -18,6 +18,11 @@ in 4 bits, tokens a second:
 So the NPU reads about 7 to 9 times as fast as the CPU and writes at about the
 same speed.
 
+- **Repeated in a boot without the interrupt storm** (`-34`, daily tree): NPU,
+  accurate mode, 9799 read and 209 written; CPU with 12 threads 1463 and 206.
+  So about 7 times as fast in reading and the same in writing.
+- `test-34.sh` reported "hung" at 07:38: it ran with Ubuntu's FastRPC library.
+  It now takes the patched one if it is installed.
 - The text of the default mode drifts into a loop: accuracy, next section.
 - **The CPU numbers of that run are wrong.** Since 06:39:51 an interrupt storm
   (`dp_display_isr`, about 70,000 a second, after a USB-C hub with a monitor was
@@ -52,6 +57,12 @@ better; NPU runs repeat exactly) and tokens a second:
 | `MM_FWHT=2`, `OPLOWER=0` | 14.52 | 8144 | 204 |
 | 16-bit float matrices (`MM_SELECT=2`) | 14.51 | 8813 | 204 |
 | matrix unit off (`NHMX=0`) | 14.46 | 666 | 210 |
+
+The accurate mode fails 44 of 83 `MUL_MAT` and 4 of 121 `ADD` comparisons that
+the default passes: errors of 0.0006 to 0.0031 against a limit of 0.0005. It
+spreads the rounding over all values, which costs a little everywhere and avoids
+large errors in single ones. `check-npu-run.sh` therefore compares the
+operations in the default mode and runs the model in this one.
 
 llama.cpp documents the default as tuned for speed. `check-npu-run.sh` now uses
 `MM_FWHT=2`, whose text also does not loop. One small model and one text: not a
