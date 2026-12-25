@@ -296,14 +296,25 @@ judge() {
     RES[$name]=${bad:-pass}
     echo "$name: ${RES[$name]} (drivers resumed in $ms ms, Wi-Fi back after $w s)"
 }
-failcount() { cat /sys/power/suspend_stats/fail 2>/dev/null || echo 0; }
-lastfail() { echo "$(cat /sys/power/suspend_stats/last_failed_dev 2>/dev/null) ($(cat /sys/power/suspend_stats/last_failed_errno 2>/dev/null))"; }
+STATS=/sys/power/suspend_stats
+failcount() { cat "$STATS/fail" 2>/dev/null || echo 0; }
+failsteps() { grep -H . "$STATS"/failed_* 2>/dev/null | sed 's#.*/failed_##' | sort; }
+# What refused, given failsteps from before: the steps that failed since, and
+# a device only if one of them runs drivers (last_failed_dev is never cleared).
+lastfail() {
+    local st d=
+    st=$(comm -13 <(echo "$1") <(failsteps) | cut -d: -f1 | paste -sd' ')
+    case "$st" in *suspend*|*resume*) d=$(cat "$STATS/last_failed_dev" 2>/dev/null) ;; esac
+    echo "at step: ${st:-not recorded}${d:+, last device $d} (error $(cat "$STATS/last_failed_errno" 2>/dev/null))"
+}
+# systemd tries a refused sleep again by itself (seen on -34).
+sleepjob() { case "$(systemctl is-active systemd-suspend.service 2>/dev/null)" in activ*|deactivating|reloading) return 0 ;; esac; return 1; }
 # Every driver's suspend and resume without sleeping; back after 5 s.
 pmtest() {
-    local n=$1 t0 usb0 rc
+    local n=$1 t0 usb0 rc st0
     sect "round $n without sleep (pm_test platform)"
     grep -qw platform /sys/power/pm_test 2>/dev/null || { echo "pm_test has no platform level"; RES[round$n]="not run"; return; }
-    usb0=$(usbcount)
+    usb0=$(usbcount); st0=$(failsteps)
     echo platform > /sys/power/pm_test
     mark "pm_test platform $n: suspending"
     t0=$(date +%s)
@@ -313,7 +324,7 @@ pmtest() {
     judge "round$n" "$t0" "$usb0"
     if [ "$rc" != 0 ]; then
         [ "${RES[round$n]}" = pass ] && RES[round$n]=
-        RES[round$n]="${RES[round$n]} suspend refused by $(lastfail);"
+        RES[round$n]="${RES[round$n]} suspend refused $(lastfail "$st0");"
         echo "round$n:${RES[round$n]}"
     fi
 }
@@ -330,30 +341,32 @@ done
 for n in 1 2 3 4 5; do pmtest "$n"; done
 
 cycle() {
-    local name=$1 maxwait=$2 fail0 t0 before after s c a el e0 e1 w usb0 z0 z min=5 self=
+    local name=$1 maxwait=$2 fail0 st0 t0 before after s c a el e0 e1 w usb0 z0 z min=5 self=
     local -A c0 a0
     sect "sleep: $name"
     before=$(cat /sys/power/suspend_stats/success 2>/dev/null || echo 0)
     for s in cxsd aosd ddr; do read -r c0[$s] a0[$s] < <(aop $s); done
     e0=$(energy); usb0=$(usbcount); z0=$(asleep)
-    t0=$(date +%s); fail0=$(failcount)
+    t0=$(date +%s); fail0=$(failcount); st0=$(failsteps)
     mark "cycle $name: suspending now"
     case "$name" in key*) sleep 4; systemctl suspend ;; esac
     after=$before
     for _ in $(seq 1 "$maxwait"); do
         after=$(cat /sys/power/suspend_stats/success 2>/dev/null || echo 0)
         [ "$after" -gt "$before" ] && break
-        [ "$(failcount)" -gt "$fail0" ] && break
+        [ "$(failcount)" -gt "$fail0" ] && ! sleepjob && break
         sleep 1
     done
+    after=$(cat /sys/power/suspend_stats/success 2>/dev/null || echo 0)
     el=$(( $(date +%s) - t0 ))
     mark "cycle $name: resumed after $el s"
     if [ "$after" -le "$before" ]; then
         RES[$name]="did not sleep"
-        [ "$(failcount)" -gt "$fail0" ] && RES[$name]="did not sleep: refused by $(lastfail)"
+        [ "$(failcount)" -gt "$fail0" ] && RES[$name]="did not sleep: refused $(lastfail "$st0")"
         echo "$name: ${RES[$name]}"
         return
     fi
+    [ "$(failcount)" -gt "$fail0" ] && echo "$name: a first try was refused $(lastfail "$st0"); a later one slept"
     z=$(( $(asleep) - z0 ))
     echo "resumed after $el s, $(( z / 1000 )).$(( z % 1000 / 100 )) s of them asleep"
     # AOP counters: how deep the SoC went (19.2 MHz ticks).
