@@ -53,11 +53,16 @@ for f in "$S"/*.started; do
     journalctl -k -b -1 --no-pager > "$LOG/test-34-hang-$s.txt" 2>/dev/null
     if [ "$s" = video ]; then
         n=$(( $(cat "$S/video.trial" 2>/dev/null || echo 1) + 1 )); echo "$n" > "$S/video.trial"; unstart video
-        [ "$n" -gt 3 ] && finish video 'HUNG in the last trial'
+        [ "$n" -gt 2 ] && finish video 'HUNG in the last trial'
         continue
     fi
     finish "$s" 'HUNG: the laptop was restarted during it'
 done
+# Before December 25 the key step was not marked: its log just stops.
+if ! done_ hwkey && [ "${1:-}" != --again ] && [ ! -s /var/lib/glymur-hwkey/lt.bin ]; then
+    f=$(find "$LOG" -name 'hwkey-*-first.txt' | sort | tail -1)
+    [ -n "$f" ] && ! grep -qE '^RESULT|^==== kernel log' "$f" && finish hwkey "HUNG: $(basename "$f") stops in the middle"
+fi
 
 TMPOUT=$(mktemp) || exit 1
 trap 'rm -f -- "${TMPOUT:?}"' EXIT
@@ -106,16 +111,16 @@ if [ "$TREE" = daily ] && ! done_ ec; then title 'EC driver'; part check-ec.sh -
 if ! done_ hwkey; then
     title 'hardware-wrapped keys'
     if [ -s /var/lib/glymur-hwkey/lt.bin ]; then finish hwkey 'done in an earlier run'
-    else part check-hwkey.sh; finish hwkey "$(ran)"; fi
+    else start hwkey; part check-hwkey.sh; finish hwkey "$(ran)"; fi
 fi
 KEYBOOT=$(cat /var/lib/glymur-hwkey/boot 2>/dev/null)
 if [ -z "$KEYBOOT" ]; then
     for s in hwkey-restart hwkey-poweroff; do done_ $s || finish $s 'not possible: no key'; done
 elif [ "$KEYBOOT" != "$BOOT" ]; then
     if [ -s "$S/powered-off" ] && [ "$(cat "$S/powered-off")" != "$BOOT" ]; then
-        done_ hwkey-poweroff || { title 'the key after a power-off'; part check-hwkey.sh poweroff; finish hwkey-poweroff "$(ran)"; }
+        done_ hwkey-poweroff || { title 'the key after a power-off'; start hwkey-poweroff; part check-hwkey.sh poweroff; finish hwkey-poweroff "$(ran)"; }
         : > "$S/powered-off"
-    elif ! done_ hwkey-restart; then title 'the key after a restart'; part check-hwkey.sh restart; finish hwkey-restart "$(ran)"; fi
+    elif ! done_ hwkey-restart; then title 'the key after a restart'; start hwkey-restart; part check-hwkey.sh restart; finish hwkey-restart "$(ran)"; fi
 fi
 # The TPM last of all, in a boot without a risky step before it.
 if [ "$TREE" = daily ] && ! done_ tpm && done_ suspend && done_ keys && done_ video && done_ hwkey-poweroff && [ "$(cat "$S/risky" 2>/dev/null)" != "$BOOT" ]; then
@@ -144,7 +149,7 @@ if [ "$TREE" = test ] && ! done_ video; then
     echo "$BOOT" > "$S/risky"
     start video; part check-video.sh --late-core "$n"
     next=$(grep -oE 'go on with: --late-core [0-9]+' "$TMPOUT" | grep -oE '[0-9]+$')
-    if [ -n "$next" ] && [ "$next" -le 3 ] && ! grep -q 'WORKS' "$TMPOUT"; then echo "$next" > "$S/video.trial"; unstart video
+    if [ -n "$next" ] && [ "$next" -le 2 ] && ! grep -q 'WORKS' "$TMPOUT"; then echo "$next" > "$S/video.trial"; unstart video
     else finish video "$(ran)"; fi
 fi
 
