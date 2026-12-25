@@ -166,6 +166,7 @@ if [ "${1:-}" = --late-core ]; then
             sed 's/^qcom-iris [^ ]* //; s/^\(<VFW_[^>]*>\)/\1/' | awk '!c[$0]++ {o[++k]=$0} END {for (i=1; i<=k; i++) print c[o[i]], o[i]}' | head -200
     }
     reset_params() {
+        [ -w "$P/diag_enc_arp_size" ] && echo 0 > "$P/diag_enc_arp_size"
         echo 0 > "$P/diag_start_core_id"; echo -1 > "$P/diag_core_id"; echo N > "$P/diag_partial_av1_only"
         [ -n "$OLDLVL" ] && echo "$OLDLVL" > "$LVL"
         echo 'file iris_hfi_gen2_response.c -p' > "$DYN" 2>/dev/null
@@ -203,6 +204,10 @@ if [ "${1:-}" = --late-core ]; then
         done
         if [ "$hung" -eq 0 ]; then
             sect "H.264 encode"
+            # The firmware sets the encoder up for two cores and needs a larger
+            # ARP buffer (docs/video-encoder-arp-2026-12-25.md).
+            if [ -w "$P/diag_enc_arp_size" ]; then echo 409600 > "$P/diag_enc_arp_size"; echo "ARP buffer: $(cat "$P/diag_enc_arp_size") bytes"
+            else echo 'no diag_enc_arp_size in this kernel: the encoder will most likely fail'; fi
             rm -f "$TMP/hw.mp4"; journalctl --sync 2>/dev/null; sync
             timeout -k 5 20 ffmpeg -nostdin -hide_banner -loglevel warning -y -i "$TMP/short.h264" \
                 -pix_fmt nv12 -c:v h264_v4l2m2m -b:v 4M "$TMP/hw.mp4" > "$TMP/ff.log" 2>&1

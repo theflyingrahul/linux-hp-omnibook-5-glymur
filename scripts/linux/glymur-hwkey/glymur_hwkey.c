@@ -10,6 +10,8 @@
 #include <crypto/sha2.h>
 #include <linux/blk-crypto.h>
 #include <linux/debugfs.h>
+#include <linux/io.h>
+#include <linux/ioport.h>
 #include <linux/module.h>
 #include <linux/mutex.h>
 #include <linux/of.h>
@@ -32,6 +34,7 @@ static struct platform_device *test_pdev;
 static struct device *ice_dev;
 static struct qcom_ice *ice;
 static struct dentry *dir;
+static void __iomem *regs;
 static DEFINE_MUTEX(lock);
 static bool clocks_off, domain_off;
 
@@ -241,6 +244,38 @@ static const struct file_operations power_fops = {
 	.release = single_release,
 };
 
+/* "status": registers the kernel's ICE driver reads too; no firmware call, no write. */
+static const struct {
+	const char *name;
+	u32 offset;
+} status_regs[] = {
+	{ "version", 0x0008 },
+	{ "bist_status", 0x0070 },
+	{ "control", 0x0000 },
+	{ "hwkm_ctl", 0x9000 },
+	{ "hwkm_status", 0x9004 },
+};
+
+static int status_show(struct seq_file *s, void *unused)
+{
+	unsigned int i;
+	u32 val;
+
+	guard(mutex)(&lock);
+	if (clocks_off)
+		return -EBUSY;
+
+	for (i = 0; i < ARRAY_SIZE(status_regs); i++) {
+		pr_info("status: reading %s\n", status_regs[i].name);
+		val = readl(regs + status_regs[i].offset);
+		pr_info("status: %s %#x\n", status_regs[i].name, val);
+		seq_printf(s, "%s 0x%08x\n", status_regs[i].name, val);
+	}
+
+	return 0;
+}
+DEFINE_SHOW_ATTRIBUTE(status);
+
 /*
  * devm_of_qcom_ice_get() takes the engine from the consumer's "qcom,ice"
  * phandle. The only consumer in the device tree is the UFS host this laptop
@@ -253,6 +288,7 @@ static int hwkey_probe(struct platform_device *pdev)
 	static __be32 phandle;
 	struct platform_device *ice_pdev;
 	struct device_node *np;
+	struct resource *res;
 
 	np = of_find_compatible_node(NULL, NULL, "qcom,inline-crypto-engine");
 	if (!np)
@@ -278,10 +314,20 @@ static int hwkey_probe(struct platform_device *pdev)
 		return PTR_ERR(ice);
 	}
 
+	/* The ICE driver holds the region, so map it without requesting it. */
+	res = platform_get_resource(ice_pdev, IORESOURCE_MEM, 0);
+	if (res && resource_size(res) >= 0xa000)
+		regs = ioremap(res->start, resource_size(res));
+	if (!regs) {
+		put_device(ice_dev);
+		return -ENOMEM;
+	}
+
 	dir = debugfs_create_dir("glymur-hwkey", NULL);
 	debugfs_create_file("generate", 0400, dir, NULL, &generate_fops);
 	debugfs_create_file("derive", 0600, dir, NULL, &derive_fops);
 	debugfs_create_file("power", 0600, dir, NULL, &power_fops);
+	debugfs_create_file("status", 0400, dir, NULL, &status_fops);
 
 	return 0;
 }
@@ -291,6 +337,7 @@ static void hwkey_remove(struct platform_device *pdev)
 	debugfs_remove(dir);
 	if (power_on())
 		dev_err(&pdev->dev, "could not turn ICE on again\n");
+	iounmap(regs);
 	memzero_explicit(lt_key, sizeof(lt_key));
 	put_device(ice_dev);
 }

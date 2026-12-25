@@ -6,6 +6,8 @@ set -u
 #   sudo bash check-npu-run.sh [model.gguf]
 #   sudo NPU_RPC=1 bash check-npu-run.sh   with the patched library in
 #       glymur-npu/rpc, which llama.cpp needs (docs/npu-first-work-2026-12-25.md)
+#   NPU_RPC=new: the one built from newer source, in glymur-npu/rpc-new; add
+#       GGML_HEXAGON_DMA64=1 to try models above 3.5 GB
 
 [ "$(id -u)" -eq 0 ] || { echo 'run with sudo' >&2; exit 1; }
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
@@ -49,8 +51,9 @@ RPC=$(ldconfig -p | awk '/libcdsprpc\.so/ {print $NF; exit}')
 [ -n "$RPC" ] || result 'not run: no libcdsprpc (run: sudo bash ~/setup-npu.sh)'
 dpkg -l libfastrpc1 2>/dev/null | awk '/^ii/ {print $2, $3}'
 # The backend opens "libcdsprpc.so", which only the -dev package links.
-if [ "${NPU_RPC:-0}" = 1 ]; then
+if [ "${NPU_RPC:-0}" != 0 ]; then
     RPC=$KIT/rpc/libcdsprpc.so.1.0.0
+    [ "$NPU_RPC" = new ] && RPC=$KIT/rpc-new/libcdsprpc.so.1.0.0
     [ -f "$RPC" ] || result "not run: no $RPC"
     # That library cannot map into the extended address space, which 64-bit
     # DMA uses. Without it a session is limited to about 3.5 GB.

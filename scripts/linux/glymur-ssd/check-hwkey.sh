@@ -5,7 +5,8 @@ set -u
 # Uses glymur_hwkey.ko (scripts/linux/glymur-hwkey/), which must lie next to
 # this script and fit the running kernel. A throwaway key; only SHA-256
 # fingerprints are printed or logged. Nothing is sent to the TPM.
-#   sudo bash check-hwkey.sh              first run: make a key and test it
+#   sudo bash check-hwkey.sh status       read the key manager's status; makes no key
+#   sudo bash check-hwkey.sh              first run: make a key and test it; HUNG the laptop on -34
 #   sudo bash check-hwkey.sh restart      after a warm restart: same secret?
 #   sudo bash check-hwkey.sh poweroff     after a full power-off: same secret?
 #   sudo bash check-hwkey.sh --unpowered  last of all, work saved: may hang
@@ -14,7 +15,7 @@ set -u
 [ "$(id -u)" -eq 0 ] || { echo 'run with sudo' >&2; exit 1; }
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 MODE="${1:-first}"
-case "$MODE" in first|restart|poweroff|--unpowered|--new) ;; *) echo 'usage: check-hwkey.sh [restart | poweroff | --unpowered | --new]'; exit 1 ;; esac
+case "$MODE" in first|status|restart|poweroff|--unpowered|--new) ;; *) echo 'usage: check-hwkey.sh [status | restart | poweroff | --unpowered | --new]'; exit 1 ;; esac
 S=/var/lib/glymur-hwkey
 D=/sys/kernel/debug/glymur-hwkey
 OUT="/var/log/glymur/hwkey-$(date +%Y%m%dT%H%M%S)-${MODE#--}.txt"
@@ -44,6 +45,23 @@ rmmod glymur_hwkey 2>/dev/null
 if [ "$MODE" = --unpowered ]; then insmod "$K" allow_unpowered=1; else insmod "$K"; fi || { echo 'module did not load'; klog; exit 1; }
 cat "$D/power"
 grep -E 'gcc_ufs_phy|1d88000' /sys/kernel/debug/pm_genpd/pm_genpd_summary 2>/dev/null
+if [ "$MODE" = status ]; then
+    sect "key manager status"
+    [ -e "$D/status" ] || { echo "$K is too old for this"; exit 1; }
+    echo 'if this is the last line, reading the registers hung the laptop'; sync; sleep 2
+    cat "$D/status" | tee "$T/st"
+    v=$(val "$T/st" hwkm_status)
+    [ -n "$v" ] || { echo 'RESULT: no status'; klog; exit 1; }
+    miss=''
+    # Bits as in the kernel's drivers/soc/qcom/ice.c, HWKM version 2
+    for b in 0:key-table-cleared 1:boot-list-0 2:boot-list-1 7:crypto-self-test 9:self-test; do
+        if [ $(( (v >> ${b%%:*}) & 1 )) = 1 ]; then echo "  done:     ${b#*:}"; else echo "  NOT done: ${b#*:}"; miss=1; fi
+    done
+    if [ "$v" = 0xffffffff ]; then echo 'RESULT: the block does not answer (all ones)'
+    elif [ -n "$miss" ]; then echo 'RESULT: the key manager never finished starting: "generate" cannot work'
+    else echo 'RESULT: the key manager has started; the hang has another cause'; fi
+    klog; echo; echo "Saved to $OUT"; exit 0
+fi
 if grep -q 'hwkm_mode 1' "$D/power"; then echo 'HWKM mode: setting ICE up first'; echo enable > "$D/power"; fi
 
 if [ "$MODE" = first ] && [ -s "$S/lt.bin" ]; then

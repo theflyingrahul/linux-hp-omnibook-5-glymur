@@ -73,6 +73,16 @@ The script forces an EFI console (`DRM_EFIDRM`; linux-next has no
 pstore is no help here: on `-31` a deliberate crash left no record, since
 the QSEECOM variable service cannot write from a panic.
 
+### `build-fastrpc-npu.sh`
+
+    build-fastrpc-npu.sh [output directory]
+
+Builds a private `libcdsprpc` for llama.cpp on the NPU, on arm64 Linux: Qualcomm's
+FastRPC at a pinned commit with the Queue Monitor patch of
+`n1c0la84/book4-edge-linux`, downloaded and checked by its SHA-256. It installs
+nothing; the script's header says where the library goes
+(`docs/npu-first-work-2026-12-25.md`).
+
 ### `build-qcom-next-glymur.sh`
 
     GLYMUR_SUFFIX=-N build-qcom-next-glymur.sh <source> <out> [jobs]

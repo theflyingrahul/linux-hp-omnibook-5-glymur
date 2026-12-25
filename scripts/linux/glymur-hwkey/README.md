@@ -8,7 +8,9 @@ layouts: `docs/hardware-wrapped-keys-2026-12-24.md`. Run it with
 
 Files in `/sys/kernel/debug/glymur-hwkey/`:
 
-- `generate` (read): makes a new key and returns its long-term blob;
+- `status` (read): the version, self-test and key manager status registers. No
+  firmware call and no write, so this comes first;
+- `generate` (read; hung the laptop on `-34`): makes a new key and returns its long-term blob;
 - `derive` (write a long-term blob, then read): prepare and derive, with return
   values and SHA-256 fingerprints. The secret itself never leaves the module;
 - `power` (read or write): `enable` does the ICE setup of a storage driver;

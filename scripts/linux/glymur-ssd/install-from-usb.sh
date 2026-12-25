@@ -72,6 +72,10 @@ if [ -n "$NPU" ]; then
     echo "== unpacking $(basename "$NPU") into ~/glymur-npu"
     mkdir -p "$HOME/glymur-npu"
     tar -xzf "$NPU" -C "$HOME/glymur-npu" --strip-components=1
+    # FastRPC from newer source, scripts/linux/build-fastrpc-npu.sh
+    if [ -f "$K/npu-rpc/libcdsprpc.so.1.0.0" ]; then
+        install -D -m 755 "$K/npu-rpc/libcdsprpc.so.1.0.0" "$HOME/glymur-npu/rpc-new/libcdsprpc.so.1.0.0"
+    fi
     # a tiny module of our own, scripts/linux/glymur-npu-probe
     if [ -f "$K/npu-probe/npu-probe" ]; then
         install -m 755 "$K/npu-probe/npu-probe" "$HOME/glymur-npu/bin/"
