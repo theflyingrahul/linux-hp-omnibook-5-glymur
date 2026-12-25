@@ -1,0 +1,76 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Rahul Pon <theflyingrahul@gmail.com>
+Date: Fri, 25 Dec 2026 02:04:03 -0800
+Subject: [PATCH] media: iris: bring-up option for the encoder's ARP buffer
+ size
+
+On the HP OmniBook 5 16 (Mahua) the encoder's start fails without a
+reason, right after the firmware created its components. The firmware
+(video-firmware.3.6) cuts its ARP buffer into pieces there and gives up
+if they do not fit. It checks and logs the size of every other buffer.
+
+Its log shows two VPPSG and two VSPAP components, one set for each core.
+Qualcomm's downstream driver asks for 360448 bytes instead of 204800 for
+sessions on two cores of this generation; the pieces read in the firmware
+add up to 409600 in the other case where both sets exist.
+
+qcom_iris.diag_enc_arp_size replaces the fixed 204800 bytes for new
+sessions. 0, the default, keeps the driver's size.
+---
+ drivers/media/platform/qcom/iris/iris_diag.c       | 9 +++++++++
+ drivers/media/platform/qcom/iris/iris_diag.h       | 1 +
+ drivers/media/platform/qcom/iris/iris_vpu_buffer.c | 3 ++-
+ 3 files changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/media/platform/qcom/iris/iris_diag.c b/drivers/media/platform/qcom/iris/iris_diag.c
+index e68932030098..6c7ee4e98a5b 100644
+--- a/drivers/media/platform/qcom/iris/iris_diag.c
++++ b/drivers/media/platform/qcom/iris/iris_diag.c
+@@ -47,6 +47,15 @@ static bool diag_partial_av1_only;
+ module_param(diag_partial_av1_only, bool, 0644);
+ MODULE_PARM_DESC(diag_partial_av1_only, "Attach the decoder's partial-data buffer to AV1 sessions only");
+ 
++static unsigned int diag_enc_arp_size;
++module_param(diag_enc_arp_size, uint, 0644);
++MODULE_PARM_DESC(diag_enc_arp_size, "Size of the encoder's ARP buffer in new sessions (0: driver's size)");
++
++u32 iris_diag_enc_arp_size(u32 size)
++{
++	return max(size, min(READ_ONCE(diag_enc_arp_size), SZ_4M));
++}
++
+ bool iris_diag_skip_partial(struct iris_inst *inst)
+ {
+ 	return diag_partial_av1_only && inst->codec != V4L2_PIX_FMT_AV1;
+diff --git a/drivers/media/platform/qcom/iris/iris_diag.h b/drivers/media/platform/qcom/iris/iris_diag.h
+index 8f45e5165f2e..f88b6eb61ec2 100644
+--- a/drivers/media/platform/qcom/iris/iris_diag.h
++++ b/drivers/media/platform/qcom/iris/iris_diag.h
+@@ -15,5 +15,6 @@ u32 iris_diag_start_core_id(void);
+ u32 iris_diag_hw_core(u32 core_id);
+ void iris_diag_power_release(struct iris_core *core);
+ bool iris_diag_skip_partial(struct iris_inst *inst);
++u32 iris_diag_enc_arp_size(u32 size);
+ 
+ #endif
+diff --git a/drivers/media/platform/qcom/iris/iris_vpu_buffer.c b/drivers/media/platform/qcom/iris/iris_vpu_buffer.c
+index 674229fe487c..913c441e558d 100644
+--- a/drivers/media/platform/qcom/iris/iris_vpu_buffer.c
++++ b/drivers/media/platform/qcom/iris/iris_vpu_buffer.c
+@@ -3,6 +3,7 @@
+  * Copyright (c) 2022-2024 Qualcomm Innovation Center, Inc. All rights reserved.
+  */
+ 
++#include "iris_diag.h"
+ #include "iris_instance.h"
+ #include "iris_vpu_buffer.h"
+ #include "iris_hfi_gen1_defines.h"
+@@ -1772,7 +1773,7 @@ u32 hfi_buffer_dpb_enc_ar50lt(u32 frame_width, u32 frame_height, bool is_ten_bit
+ 
+ static u32 iris_vpu_enc_arp_size(struct iris_inst *inst)
+ {
+-	return HFI_BUFFER_ARP_ENC;
++	return iris_diag_enc_arp_size(HFI_BUFFER_ARP_ENC);
+ }
+ 
+ inline bool is_scaling_enabled(struct iris_inst *inst)

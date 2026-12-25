@@ -1,0 +1,248 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Rahul Pon <theflyingrahul@gmail.com>
+Date: Fri, 25 Dec 2026 02:17:42 -0800
+Subject: [PATCH] wifi: ath12k: go on without the boot loader's event, log a
+ failed boot
+
+On the HP OmniBook 5 16 (QCC2072) the firmware does not start on some
+resumes. The device then reports the state change to M0, but not that the
+second boot loader (SBL) runs. Its register says that it does (EE 1), and
+the host waits for the event until it times out.
+
+If that event is a second late and the register says SBL, go on with the
+download as if it had arrived. A start takes less than 0.5 s otherwise.
+If only its interrupt was lost, the event is found later: do not start the
+download again then, but say so.
+
+If the firmware does not start all the same, log the boot status and the
+first words of the boot loaders' logs in the device's memory. Windows'
+driver for this device reads them at these addresses when a start fails.
+
+Whether the event is lost or the loader is stuck is not known; the log
+is to tell.
+---
+ drivers/bus/mhi/host/pm.c             | 21 ++++++++++++++++++++
+ drivers/net/wireless/ath/ath12k/mhi.c | 28 ++++++++++++++++++---------
+ drivers/net/wireless/ath/ath12k/pci.c | 28 +++++++++++++++++++++++++++
+ drivers/net/wireless/ath/ath12k/pci.h | 12 ++++++++++++
+ include/linux/mhi.h                   | 12 ++++++++++++
+ 5 files changed, 92 insertions(+), 9 deletions(-)
+
+diff --git a/drivers/bus/mhi/host/pm.c b/drivers/bus/mhi/host/pm.c
+index a23d33a914c9..e4340bf46368 100644
+--- a/drivers/bus/mhi/host/pm.c
++++ b/drivers/bus/mhi/host/pm.c
+@@ -176,6 +176,8 @@ int mhi_ready_state_transition(struct mhi_controller *mhi_cntrl)
+ 	u32 timeout_ms;
+ 	int ret, i;
+ 
++	mhi_cntrl->sbl_entered = false;
++
+ 	/* Check if device entered error state */
+ 	if (MHI_PM_IN_FATAL_STATE(mhi_cntrl->pm_state)) {
+ 		dev_err(dev, "Device link is not accessible\n");
+@@ -819,6 +821,12 @@ void mhi_pm_st_worker(struct work_struct *work)
+ 			mhi_fw_load_handler(mhi_cntrl);
+ 			break;
+ 		case DEV_ST_TRANSITION_SBL:
++			/* The event can still come after mhi_enter_sbl() */
++			if (mhi_cntrl->sbl_entered) {
++				dev_warn(&mhi_cntrl->mhi_dev->dev, "Late event for SBL\n");
++				break;
++			}
++			mhi_cntrl->sbl_entered = true;
+ 			write_lock_irq(&mhi_cntrl->pm_lock);
+ 			mhi_cntrl->ee = MHI_EE_SBL;
+ 			write_unlock_irq(&mhi_cntrl->pm_lock);
+@@ -1323,6 +1331,19 @@ int mhi_sync_power_up(struct mhi_controller *mhi_cntrl)
+ }
+ EXPORT_SYMBOL(mhi_sync_power_up);
+ 
++bool mhi_enter_sbl(struct mhi_controller *mhi_cntrl)
++{
++	bool missed = false;
++
++	read_lock_irq(&mhi_cntrl->pm_lock);
++	if (MHI_REG_ACCESS_VALID(mhi_cntrl->pm_state) && mhi_cntrl->ee == MHI_EE_PBL)
++		missed = mhi_get_exec_env(mhi_cntrl) == MHI_EE_SBL;
++	read_unlock_irq(&mhi_cntrl->pm_lock);
++
++	return missed && !mhi_queue_state_transition(mhi_cntrl, DEV_ST_TRANSITION_SBL);
++}
++EXPORT_SYMBOL_GPL(mhi_enter_sbl);
++
+ int mhi_force_rddm_mode(struct mhi_controller *mhi_cntrl)
+ {
+ 	struct device *dev = &mhi_cntrl->mhi_dev->dev;
+diff --git a/drivers/net/wireless/ath/ath12k/mhi.c b/drivers/net/wireless/ath/ath12k/mhi.c
+index 94da359ba7b4..4e71fc76b166 100644
+--- a/drivers/net/wireless/ath/ath12k/mhi.c
++++ b/drivers/net/wireless/ath/ath12k/mhi.c
+@@ -14,6 +14,7 @@
+ #include "pci.h"
+ 
+ #define MHI_TIMEOUT_DEFAULT_MS	90000
++#define MHI_TIMEOUT_SBL_EVENT_MS	1000
+ #define MHI_TIMEOUT_RESUME_MS	5000
+ #define MHI_TIMEOUT_FW_DOWN_MS	10000
+ #define OTP_INVALID_BOARD_ID	0xFFFF
+@@ -532,24 +533,36 @@ int ath12k_mhi_start(struct ath12k_pci *ab_pci)
+ 	return ret;
+ }
+ 
+-/* mhi_sync_power_up() destroys the MHI devices when it times out. */
+-static int ath12k_mhi_power_on_keep_dev(struct ath12k_pci *ab_pci)
++/* As mhi_sync_power_up(), but that one always destroys the MHI devices when it
++ * times out, and relies on the event that tells that the boot loader runs.
++ */
++static int ath12k_mhi_power_on_resume(struct ath12k_pci *ab_pci, bool keep_dev)
+ {
+ 	struct mhi_controller *mhi_ctrl = ab_pci->mhi_ctrl;
++	struct ath12k_base *ab = ab_pci->ab;
+ 	int ret;
+ 
+ 	ret = mhi_async_power_up(mhi_ctrl);
+ 	if (ret)
+ 		return ret;
+ 
++	if (!wait_event_timeout(mhi_ctrl->state_event,
++				mhi_ctrl->ee == MHI_EE_AMSS,
++				msecs_to_jiffies(MHI_TIMEOUT_SBL_EVENT_MS)) &&
++	    mhi_enter_sbl(mhi_ctrl))
++		ath12k_warn(ab, "no event from the boot loader in resume, going on\n");
++
+ 	if (!wait_event_timeout(mhi_ctrl->state_event,
+ 				mhi_ctrl->ee == MHI_EE_AMSS,
+ 				msecs_to_jiffies(mhi_ctrl->timeout_ms))) {
+-		ath12k_warn(ab_pci->ab,
+-			    "no mission mode in resume: ee %d, device ee %d, state %d\n",
++		ath12k_warn(ab, "no mission mode in resume: ee %d, device ee %d, state %d\n",
+ 			    mhi_ctrl->ee, mhi_get_exec_env(mhi_ctrl),
+ 			    mhi_get_mhi_state(mhi_ctrl));
+-		mhi_power_down_keep_dev(mhi_ctrl, false);
++		ath12k_pci_log_boot(ab);
++		if (keep_dev)
++			mhi_power_down_keep_dev(mhi_ctrl, false);
++		else
++			mhi_power_down(mhi_ctrl, false);
+ 		return -ETIMEDOUT;
+ 	}
+ 
+@@ -572,10 +585,7 @@ int ath12k_mhi_start_resume(struct ath12k_pci *ab_pci, bool last_try)
+ 		goto out;
+ 
+ 	/* A retry needs the MHI devices: QRTR cannot probe again in resume. */
+-	if (last_try)
+-		ret = ath12k_mhi_set_state(ab_pci, ATH12K_MHI_POWER_ON);
+-	else
+-		ret = ath12k_mhi_power_on_keep_dev(ab_pci);
++	ret = ath12k_mhi_power_on_resume(ab_pci, !last_try);
+ 
+ out:
+ 	ab_pci->mhi_ctrl->timeout_ms = MHI_TIMEOUT_DEFAULT_MS;
+diff --git a/drivers/net/wireless/ath/ath12k/pci.c b/drivers/net/wireless/ath/ath12k/pci.c
+index 2bc7a4852a04..c6fb080932f9 100644
+--- a/drivers/net/wireless/ath/ath12k/pci.c
++++ b/drivers/net/wireless/ath/ath12k/pci.c
+@@ -1435,6 +1435,34 @@ static void ath12k_pci_coredump_download(struct ath12k_base *ab)
+ }
+ #endif
+ 
++static void ath12k_pci_log_sram(struct ath12k_base *ab, const char *name, u32 start, u32 size)
++{
++	u32 val[SBL_LOG_SIZE / sizeof(u32)];
++	int i, n = min_t(u32, size / sizeof(u32), ARRAY_SIZE(val));
++
++	for (i = 0; i < n; i++)
++		val[i] = ath12k_pci_read32(ab, start + i * sizeof(u32));
++
++	ath12k_warn(ab, "%s log at 0x%x: %*ph\n", name, start, (int)(n * sizeof(u32)), val);
++}
++
++/* Only for a device that did not boot */
++void ath12k_pci_log_boot(struct ath12k_base *ab)
++{
++	u32 addr = ath12k_pci_read32(ab, PCIE_BHI_ERRDBG2);
++	u32 size = ath12k_pci_read32(ab, PCIE_BHI_ERRDBG3);
++
++	ath12k_warn(ab, "boot status: pbl 0x%x, bootstrap 0x%x, errdbg 0x%x 0x%x\n",
++		    ath12k_pci_read32(ab, TCSR_PBL_LOGGING),
++		    ath12k_pci_read32(ab, PBL_BOOTSTRAP_STATUS), addr, size);
++
++	ath12k_pci_log_sram(ab, "pbl", PBL_LOG_START, PBL_LOG_SIZE);
++
++	if (IS_ALIGNED(addr, 4) && addr >= SBL_LOG_START && addr < SBL_LOG_END &&
++	    size && size <= SBL_LOG_END - addr)
++		ath12k_pci_log_sram(ab, "sbl", addr, size);
++}
++
+ int ath12k_pci_power_up(struct ath12k_base *ab)
+ {
+ 	struct ath12k_pci *ab_pci = ath12k_pci_priv(ab);
+diff --git a/drivers/net/wireless/ath/ath12k/pci.h b/drivers/net/wireless/ath/ath12k/pci.h
+index d801d5e59498..ac5f1035bf05 100644
+--- a/drivers/net/wireless/ath/ath12k/pci.h
++++ b/drivers/net/wireless/ath/ath12k/pci.h
+@@ -14,6 +14,17 @@
+ #define PCIE_SOC_GLOBAL_RESET			0x3008
+ #define PCIE_SOC_GLOBAL_RESET_V			1
+ 
++/* Boot loader status and logs, as Windows' driver reads them */
++#define TCSR_PBL_LOGGING			0x01b000f8
++#define PBL_BOOTSTRAP_STATUS			0x01910008
++#define PCIE_BHI_ERRDBG2			0x01e0e238
++#define PCIE_BHI_ERRDBG3			0x01e0e23c
++#define PBL_LOG_START				0x01403d98
++#define PBL_LOG_SIZE				0x28
++#define SBL_LOG_START				0x01435000
++#define SBL_LOG_END				0x0144c000
++#define SBL_LOG_SIZE				0x30
++
+ #define WLAON_WARM_SW_ENTRY			0x1f80504
+ #define WLAON_SOC_RESET_CAUSE_REG		0x01f8060c
+ 
+@@ -176,6 +187,7 @@ int ath12k_pci_hif_resume(struct ath12k_base *ab);
+ void ath12k_pci_stop(struct ath12k_base *ab);
+ int ath12k_pci_start(struct ath12k_base *ab);
+ int ath12k_pci_power_up(struct ath12k_base *ab);
++void ath12k_pci_log_boot(struct ath12k_base *ab);
+ void ath12k_pci_power_down(struct ath12k_base *ab, bool is_suspend);
+ int ath12k_pci_register_driver(const enum ath12k_device_family device_id,
+ 			       struct ath12k_pci_driver *driver);
+diff --git a/include/linux/mhi.h b/include/linux/mhi.h
+index d27db66e1225..ab458cfdc5ba 100644
+--- a/include/linux/mhi.h
++++ b/include/linux/mhi.h
+@@ -384,6 +384,7 @@ struct mhi_controller_config {
+  * @index: Index of the MHI controller instance
+  * @bounce_buf: Use of bounce buffer
+  * @fbc_download: MHI host needs to do complete image transfer (optional)
++ * @sbl_entered: The host has seen SBL since the last reset (internal)
+  * @wake_set: Device wakeup set flag
+  * @no_m3: Device doesn't support M3 state
+  * @irq_flags: irq flags passed to request_irq (optional)
+@@ -474,6 +475,7 @@ struct mhi_controller {
+ 	int index;
+ 	bool bounce_buf;
+ 	bool fbc_download;
++	bool sbl_entered;
+ 	bool wake_set;
+ 	bool no_m3;
+ 	unsigned long irq_flags;
+@@ -650,6 +652,16 @@ int mhi_async_power_up(struct mhi_controller *mhi_cntrl);
+  */
+ int mhi_sync_power_up(struct mhi_controller *mhi_cntrl);
+ 
++/**
++ * mhi_enter_sbl - Go on with the download if the event for SBL is missing
++ * @mhi_cntrl: MHI controller
++ *
++ * To be called only when the event is long overdue.
++ *
++ * Return: true if the device is in SBL and the host had not noticed
++ */
++bool mhi_enter_sbl(struct mhi_controller *mhi_cntrl);
++
+ /**
+  * mhi_power_down - Power down the MHI device and also destroy the
+  *                  'struct device' for the channels associated with it.
