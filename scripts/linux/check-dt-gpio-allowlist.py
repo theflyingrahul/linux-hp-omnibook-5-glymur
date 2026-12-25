@@ -12,6 +12,8 @@ Usage: check-dt-gpio-allowlist.py [--ngpios 251] [--spare 18,70,119] DTB [DTB ..
 --spare names pins that may be neither used nor reserved (the display-lab
 DTB leaves the eDP pins free for a runtime overlay); they must still not be
 reserved.
+--protected 4-7,10-11,... is for the pin-test DTB: exactly these pins must be
+reserved, none of them used, and unused pins may stay unreserved.
 Needs pylibfdt (python3-libfdt). Exit status 1 on any mismatch.
 """
 
@@ -137,7 +139,7 @@ def used_pins(fdt, tlmm, tlmm_path):
     return used
 
 
-def check(path, ngpios, spare=frozenset()):
+def check(path, ngpios, spare=frozenset(), protected=None):
     with open(path, 'rb') as handle:
         fdt = libfdt.Fdt(handle.read())
     tlmm, tlmm_path = find_tlmm(fdt)
@@ -161,8 +163,13 @@ def check(path, ngpios, spare=frozenset()):
     for pin in sorted(spare & reserved):
         print(f'{path}: FAIL spare GPIO {pin} is reserved')
         ok = False
-    for pin in sorted(set(range(ngpios)) - reserved - set(used) - spare):
-        print(f'{path}: FAIL GPIO {pin} is neither used nor reserved')
+    if protected is None:
+        for pin in sorted(set(range(ngpios)) - reserved - set(used) - spare):
+            print(f'{path}: FAIL GPIO {pin} is neither used nor reserved')
+            ok = False
+    elif reserved != protected:
+        print(f'{path}: FAIL reserved pins differ from the protected list: '
+              f'{sorted(reserved ^ protected)}')
         ok = False
     for pin in sorted(used):
         print(f'  GPIO {pin:3d}: ' + ', '.join(sorted(used[pin])))
@@ -177,10 +184,18 @@ def main():
                         help='TLMM pin count (pinctrl-glymur.c ngpios: 251)')
     parser.add_argument('--spare', default='',
                         help='comma-separated pins allowed to be unused and unreserved')
+    parser.add_argument('--protected', default=None,
+                        help='pins and ranges that must be exactly the reserved ones')
     parser.add_argument('dtb', nargs='+')
     args = parser.parse_args()
     spare = frozenset(int(p) for p in args.spare.split(',') if p)
-    results = [check(path, args.ngpios, spare) for path in args.dtb]
+    protected = None
+    if args.protected is not None:
+        protected = set()
+        for part in args.protected.split(','):
+            first, _, last = part.partition('-')
+            protected.update(range(int(first), int(last or first) + 1))
+    results = [check(path, args.ngpios, spare, protected) for path in args.dtb]
     return 0 if all(results) else 1
 
 

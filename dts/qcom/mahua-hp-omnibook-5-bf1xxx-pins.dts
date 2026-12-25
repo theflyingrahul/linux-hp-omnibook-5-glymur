@@ -1,0 +1,28 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * HP OmniBook 5 16-bf1xxx, pin test: the daily device tree with a short list
+ * of reserved GPIOs instead of the allow-list that reserves every unused pin.
+ *
+ * HP's ACPI does not say which pins belong to the secure world. This list is
+ * the union of what the Glymur and Mahua laptops in Linux reserve. Linux reads
+ * the state of every other pin at boot, so if HP protects one more, the laptop
+ * can reset or hang early. Boot it on its own, with nothing unsaved
+ * (docs/linux-runbook-36-2026-12-25.md).
+ */
+/dts-v1/;
+
+#include "mahua-hp-omnibook-5-bf1xxx.dts"
+
+/ {
+	model = "HP OmniBook 5 Laptop 16-bf1xxx (pin test)";
+};
+
+&tlmm {
+	gpio-reserved-ranges = <4 4>,	/* EC, secure I3C */
+			       <10 2>,	/* out-of-band UART */
+			       <27 1>,	/* TZ trigger on the ThinkPad T14s */
+			       <44 4>,	/* TPM, security SPI */
+			       <65 1>,	/* EC reset */
+			       <90 2>,	/* TPM on the Zenbooks */
+			       <139 1>;	/* TZ trigger on the ThinkPad T14s */
+};

@@ -149,8 +149,11 @@ if compgen -G "$REPO_DIR/dts/qcom/*-hp-*.dts" >/dev/null; then
         dtb="$OUT/arch/arm64/boot/dts/qcom/$(basename "$dts" .dts).dtb"
         rm -f "$dtb"
         "${MAKE[@]}" "qcom/$(basename "$dtb")" >/dev/null
-        if python3 -c 'import libfdt' 2>/dev/null && ! python3 "$CHECK" "$dtb" >/dev/null; then
-            python3 "$CHECK" "$dtb" | grep FAIL >&2
+        # The pin-test DTB reserves only the pins known to be protected.
+        args=()
+        case "$dts" in *-pins.dts) args=(--protected 4-7,10-11,27,44-47,65,90-91,139) ;; esac
+        if python3 -c 'import libfdt' 2>/dev/null && ! python3 "$CHECK" "${args[@]}" "$dtb" >/dev/null; then
+            python3 "$CHECK" "${args[@]}" "$dtb" | grep FAIL >&2
             exit 1
         fi
         cp "$dtb" "$STAGE/dtbs/qcom/"

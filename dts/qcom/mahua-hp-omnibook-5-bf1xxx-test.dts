@@ -100,6 +100,9 @@
  *
  * In test from kernel -36 (docs/windows-firmware-study-2026-12-25.md):
  * - the lid line keeps both edges armed in suspend, as HP's ACPI declares it.
+ * - speaker protection, first step: the amplifiers' voltage and current
+ *   feedback runs with the speakers. No protection in the DSP yet, so the
+ *   volume cap stays (docs/speaker-protection-2026-11-10.md).
  */
 /dts-v1/;
 
@@ -273,6 +276,31 @@
 	video-firmware {
 		iommus = <&apps_smmu 0x19e2 0x0>;
 	};
+};
+
+/*
+ * The feedback half of the speaker link, as on the ThinkPad T14s Gen 7: each
+ * amplifier's V/I sense, two SoundWire capture ports and the WSA macro's
+ * feedback path.
+ */
+&sound {
+	wsa-dai-link {
+		codec {
+			sound-dai = <&spkr_left 0>, <&spkr_right 0>,
+				    <&swr0 0>, <&lpass_wsamacro 0>,
+				    <&spkr_left 1>, <&spkr_right 1>,
+				    <&swr0 12>, <&swr0 13>,
+				    <&lpass_wsamacro 2>;
+		};
+	};
+};
+
+&spkr_left {
+	#sound-dai-cells = <1>;
+};
+
+&spkr_right {
+	#sound-dai-cells = <1>;
 };
 
 &tlmm {
