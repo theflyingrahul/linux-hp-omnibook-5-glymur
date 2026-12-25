@@ -1,0 +1,34 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
+Date: Tue, 6 Oct 2026 22:34:53 +0530
+Subject: [PATCH 136/152] ASoC: dt-bindings: qcom,wsa8840: allow one sound DAI
+ cell
+
+The codec now has a VI sense capture DAI next to the playback DAI, so
+boards which wire up speaker protection need to address them separately.
+Allow '#sound-dai-cells' to be 1 for those, keeping 0 valid for the
+boards which only use playback.
+
+Signed-off-by: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
+Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+---
+ Documentation/devicetree/bindings/sound/qcom,wsa8840.yaml | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/Documentation/devicetree/bindings/sound/qcom,wsa8840.yaml b/Documentation/devicetree/bindings/sound/qcom,wsa8840.yaml
+index 866c5e780fb0..42ae6d60a874 100644
+--- a/Documentation/devicetree/bindings/sound/qcom,wsa8840.yaml
++++ b/Documentation/devicetree/bindings/sound/qcom,wsa8840.yaml
+@@ -41,7 +41,10 @@ properties:
+     maxItems: 6
+ 
+   '#sound-dai-cells':
+-    const: 0
++    enum: [0, 1]
++    description:
++      Must be 1 on boards which use the VI sense capture DAI, so that the
++      playback and capture DAIs can be addressed separately.
+ 
+   vdd-1p8-supply: true
+   vdd-io-supply: true

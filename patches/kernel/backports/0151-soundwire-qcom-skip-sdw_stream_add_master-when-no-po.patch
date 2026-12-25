@@ -1,0 +1,38 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Date: Fri, 11 Dec 2026 15:26:35 +0000
+Subject: [PATCH 151/152] soundwire: qcom: skip sdw_stream_add_master when no
+ ports are allocated
+
+On SoCs where a controller carries both PCM-direction CPU DAIs (e.g. WSA
+RX_0 playback and the paired Pin12/Pin13 VI capture DAIs on X1E/Glymur),
+ASoC fires hw_params on every CPU DAI of the link. When no slave is
+attached to this bus for the opposite direction, qcom_swrm_stream_alloc_ports()
+walks the slave list and finds nothing to program, nports stays 0, but it
+still calls sdw_stream_add_master() which attaches an empty sdw_master_runtime
+to the stream's master_list and gets ripped back out on hw_free.
+
+Skip the sdw_stream_add_master() call when nports is zero so empty master
+runtimes are never attached. No functional change on links that do allocate
+ports.
+
+Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+---
+ drivers/soundwire/qcom.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
+index 2edf8d864ee3..a0ea361eeb37 100644
+--- a/drivers/soundwire/qcom.c
++++ b/drivers/soundwire/qcom.c
+@@ -1707,6 +1707,10 @@ static int qcom_swrm_stream_alloc_ports(struct qcom_swrm_ctrl *ctrl,
+ 		}
+ 	}
+ 
++	/* No slaves on this bus means no ports; skip attaching an empty master runtime. */
++	if (!nports)
++		return 0;
++
+ 	sdw_stream_add_master(&ctrl->bus, &sconfig, pconfig,
+ 			      nports, stream);
+ 

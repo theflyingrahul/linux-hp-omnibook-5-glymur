@@ -1,0 +1,27 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Date: Sun, 22 Nov 2026 14:40:26 +0000
+Subject: [PATCH 134/152] ASoC: soc-dai: export snd_soc_dai_stream_valid
+
+Modular users outside soc-core need this helper to filter DAIs by
+direction (e.g. the qcom SoundWire machine driver, which iterates
+codec DAIs on a multi_direction_codecs BE link to handle each
+direction's stream runtime). Export it.
+
+Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+---
+ sound/soc/soc-dai.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/sound/soc/soc-dai.c b/sound/soc/soc-dai.c
+index 9e34f34eac3d..5d6385b02719 100644
+--- a/sound/soc/soc-dai.c
++++ b/sound/soc/soc-dai.c
+@@ -706,6 +706,7 @@ bool snd_soc_dai_stream_valid(const struct snd_soc_dai *dai, int dir)
+ 	/* If the codec specifies any channels at all, it supports the stream */
+ 	return stream->channels_min;
+ }
++EXPORT_SYMBOL_GPL(snd_soc_dai_stream_valid);
+ 
+ void snd_soc_dai_active_update(struct snd_soc_dai *dai, int stream, int action)
+ {

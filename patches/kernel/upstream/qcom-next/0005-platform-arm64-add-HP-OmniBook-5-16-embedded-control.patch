@@ -9,9 +9,10 @@ I2C at address 0x76 and takes commands through a mailbox: wait for an
 idle status (0xef), write the command and sub-command (0xed), wait for
 completion, then read the 32-byte reply (0xee). Its interrupt line
 signals events, read from register 0x00 and acknowledged by writing 0
-back, as HP's ACPI does. The line is edge-triggered and stays asserted
-until the event is acknowledged, so an event already pending at probe or
-at resume is handled then.
+back, as HP's ACPI does. The EC pulses the line, and
+repeats that, until the event is acknowledged, and holds back later
+events until then, so an event already pending at probe or at resume is
+handled there.
 
 Expose:
 - the fan speed and the four thermistors HP's thermal zones use, through
@@ -32,7 +33,6 @@ Expose:
 
 On suspend and resume, tell the EC what HP's modern standby _DSM tells
 it: display off and standby entry, then standby exit and display on. The
-standby state goes to register 0x23, as on Qualcomm's reference EC. The
 first transfer after wake-up can fail on the EC's I2C bus, so the
 standby exit is retried, as the Huawei Gaokun EC driver does. The LED
 core suspends the mute LEDs first, so no LED command reaches the EC
@@ -46,8 +46,8 @@ methods use on this laptop.
  .../ABI/testing/sysfs-driver-hp-omnibook-5-ec |  26 +
  drivers/platform/arm64/Kconfig                |  18 +
  drivers/platform/arm64/Makefile               |   1 +
- drivers/platform/arm64/hp-omnibook-5-ec.c     | 631 ++++++++++++++++++
- 4 files changed, 676 insertions(+)
+ drivers/platform/arm64/hp-omnibook-5-ec.c     | 614 ++++++++++++++++++
+ 4 files changed, 659 insertions(+)
  create mode 100644 Documentation/ABI/testing/sysfs-driver-hp-omnibook-5-ec
  create mode 100644 drivers/platform/arm64/hp-omnibook-5-ec.c
 
@@ -126,10 +126,10 @@ index 3bc3d4669c27..6c72726eaeb2 100644
  obj-$(CONFIG_EC_LENOVO_THINKPAD_T14S) += lenovo-thinkpad-t14s.o
 diff --git a/drivers/platform/arm64/hp-omnibook-5-ec.c b/drivers/platform/arm64/hp-omnibook-5-ec.c
 new file mode 100644
-index 000000000000..c84d7ad50c52
+index 000000000000..011d79b5da0d
 --- /dev/null
 +++ b/drivers/platform/arm64/hp-omnibook-5-ec.c
-@@ -0,0 +1,631 @@
+@@ -0,0 +1,614 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
 + * HP OmniBook 5 16 (Snapdragon X2) embedded controller
@@ -157,10 +157,6 @@ index 000000000000..c84d7ad50c52
 +
 +/* The pending event, cleared by writing 0 (HP's IC10.INTR, field CMD5) */
 +#define HPEC_EVENT		0x00
-+/* Modern standby state, as on Qualcomm's reference EC (HP's IC10.FC23) */
-+#define HPEC_STANDBY		0x23
-+#define HPEC_STANDBY_EXIT	0x00
-+#define HPEC_STANDBY_ENTER	0x01
 +#define HPEC_STATUS		0xef
 +#define HPEC_REQUEST		0xed
 +#define HPEC_REPLY		0xee
@@ -436,8 +432,8 @@ index 000000000000..c84d7ad50c52
 +	int event, ret, i;
 +
 +	/*
-+	 * The EC holds its event line asserted until the event is cleared, so
-+	 * a failed read or clear would leave no edge for any later event.
++	 * The EC pulses its event line again and again until the event is
++	 * cleared, and reports the next event only after that.
 +	 */
 +	scoped_guard(mutex, &ec->lock) {
 +		for (i = 0; i < HPEC_RETRIES; i++) {
@@ -497,9 +493,8 @@ index 000000000000..c84d7ad50c52
 +}
 +
 +/*
-+ * The event line is edge-triggered and stays asserted until the event is
-+ * cleared, so an event left pending (before probe, or while the interrupt
-+ * was disabled for suspend) would block all later ones: handle it.
++ * An event left pending (before probe, or while the interrupt was disabled
++ * for suspend) holds back all later ones: handle it now.
 + */
 +static void hpec_drain_events(struct hpec *ec)
 +{
@@ -667,29 +662,19 @@ index 000000000000..c84d7ad50c52
 +	return 0;
 +}
 +
-+static int hpec_standby(struct hpec *ec, bool enter)
-+{
-+	guard(mutex)(&ec->lock);
-+
-+	return i2c_smbus_write_byte_data(ec->client, HPEC_STANDBY,
-+					 enter ? HPEC_STANDBY_ENTER : HPEC_STANDBY_EXIT);
-+}
-+
 +/* Resume in the order of HP's modern standby _DSM: standby exit, display on */
 +static int hpec_resume(struct device *dev)
 +{
 +	struct hpec *ec = dev_get_drvdata(dev);
 +	int i, ret, err;
 +
-+	/* The first transfer after wake-up can fail on the EC's bus */
++	/* The EC sleeps in standby: the first transfer to it can fail */
 +	for (i = 0; i < HPEC_RETRIES; i++) {
-+		ret = hpec_standby(ec, false);
++		ret = hpec_command(ec, HPEC_OS_FLAG, HPEC_OS_FLAG_STANDBY, NULL);
 +		if (!ret)
 +			break;
 +		msleep(100);
 +	}
-+	err = hpec_command(ec, HPEC_OS_FLAG, HPEC_OS_FLAG_STANDBY, NULL);
-+	ret = ret ?: err;
 +	err = hpec_command(ec, HPEC_OS_FLAG, HPEC_OS_FLAG_DISPLAY_OFF, NULL);
 +	ret = ret ?: err;
 +
@@ -716,8 +701,6 @@ index 000000000000..c84d7ad50c52
 +
 +	ret = hpec_command(ec, HPEC_OS_FLAG,
 +			   HPEC_OS_FLAG_SET | HPEC_OS_FLAG_DISPLAY_OFF, NULL);
-+	if (!ret)
-+		ret = hpec_standby(ec, true);
 +	if (!ret)
 +		ret = hpec_command(ec, HPEC_OS_FLAG,
 +				   HPEC_OS_FLAG_SET | HPEC_OS_FLAG_STANDBY, NULL);
