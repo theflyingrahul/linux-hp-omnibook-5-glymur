@@ -17,6 +17,9 @@ Observed:
 - CPU cluster 0 spent 0.0 % in cluster idle and the system domain 0.0 %; cluster 1 reached 56 % in the quietest window.
 - `mpstat` shows CPU 0 91 % idle: interrupt time is not accounted, so ordinary tools hide this.
 
+**Correction, later the same day:** a trace shows "video ready", not "PLL unlocked". The next paragraph is wrong; see
+`docs/displayport-interrupt-storm-2026-12-25.md`.
+
 Inferred, not proved (the DP status register was not read): the DP PHY PLL "unlocked" interrupt stays asserted after the
 unplug. qcom-next `c36f05a868` (2026-12-18, "don't forward PLL_UNLOCK_DET to the AUX interrupt handler") is in `-34`
 (its strings are in `msm.ko`). With the link off it only writes a debug message and returns "handled". Before it, the

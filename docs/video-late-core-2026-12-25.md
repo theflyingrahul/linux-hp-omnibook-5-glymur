@@ -8,6 +8,19 @@ and no hang. This also confirms the reading of the firmware in
 `docs/video-iris-firmware-2026-12-24.md`: only the property and the start check
 the core, and ID 4 selects the one Windows uses.
 
+## Corrections, later the same day
+
+From `captures/2026-12-25-k34/reports/video.md`:
+
+- `ffmpeg` does not stop at the empty buffer but at the `V4L2_EVENT_EOS` that
+  iris sends with it, and only when capture starts before the header is parsed:
+  a race. H.264 and HEVC were right in 6 of 16 runs, VP9 in 9 of 9. With the
+  capture start held back, 30 of 30. A posted iris series fixes the driver side.
+- GStreamer's V4L2 decoders work: 42 of 42 runs, all four codecs.
+- Sizes up to 8K, size changes in mid-stream, seeking and damaged input: no
+  fault or hang. 4K HEVC 10-bit: 165 frames a second.
+- The encoder fails at whichever port starts second, not at "port 1".
+
 ## Every format (`check-video-formats.py`)
 
 | Decode | 720p | 1080p | 2160p |

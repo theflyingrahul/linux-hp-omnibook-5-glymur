@@ -1,0 +1,118 @@
+
+226: 112390147 dp_display_isr
+227: 0 dp_display_isr
+228: 135 dp_display_isr
+/usr/bin/perf
+/usr/bin/trace-cmd
+nop
+187
+msm_dp_aux_isr [msm]
+msm_dp_ctrl_train_pattern_set.isra.0 [msm]
+msm_dp_ctrl_enable_irq [msm]
+msm_dp_ctrl_disable_irq [msm]
+msm_dp_ctrl_isr [msm]
+msm_dp_display_irq_thread [msm]
+msm_dp_display_irq_handler [msm]
+msm_dp_display_process_hpd_high.isra.0 [msm]
+msm_dp_hpd_plug_handle.isra.0 [msm]
+msm_dp_hpd_unplug_handle.isra.0 [msm]
+msm_dp_link_get_period.isra.0 [msm]
+msm_dp_mst_display_hpd_irq [msm]
+msm_dp_mst_poll_hpd_irq [msm]
+funcgraph-retaddr
+funcgraph-retval
+funcgraph-retval-hex
+== function graph of the handler, 3 ms
+  0)   4.114 us    |  __drm_dev_dbg(); /* ret=0x0 */
+  0)               |  msm_dp_display_irq_handler [msm]() {
+  0)   4.584 us    |    msm_dp_aux_get_hpd_intr_status [msm](); /* ret=0x0 */
+  0)               |    msm_dp_ctrl_isr [msm]() {
+  0)   1.354 us    |      __drm_dev_dbg(); /* ret=0x0 */
+  0)               |      complete() {
+  0)   0.208 us    |        _raw_spin_lock_irqsave(); /* ret=0xc0 */
+  0)   0.157 us    |        _raw_spin_unlock_irqrestore(); /* ret=0x0 */
+  0)   0.833 us    |      } /* complete ret=0x0 */
+  0)   7.448 us    |    } /* msm_dp_ctrl_isr [msm] ret=0x1 */
+  0) + 13.698 us   |  } /* msm_dp_display_irq_handler [msm] ret=0x1 */
+  0)               |  msm_dp_display_irq_handler [msm]() {
+  0)   4.532 us    |    msm_dp_aux_get_hpd_intr_status [msm](); /* ret=0x0 */
+  0)               |    msm_dp_ctrl_isr [msm]() {
+  0)   1.302 us    |      __drm_dev_dbg(); /* ret=0x0 */
+  0)               |      complete() {
+  0)   0.208 us    |        _raw_spin_lock_irqsave(); /* ret=0xc0 */
+  0)   0.157 us    |        _raw_spin_unlock_irqrestore(); /* ret=0x0 */
+  0)   0.833 us    |      } /* complete ret=0x0 */
+  0)   7.448 us    |    } /* msm_dp_ctrl_isr [msm] ret=0x1 */
+  0) + 13.698 us   |  } /* msm_dp_display_irq_handler [msm] ret=0x1 */
+  0)               |  msm_dp_display_irq_handler [msm]() {
+  0)   4.584 us    |    msm_dp_aux_get_hpd_intr_status [msm](); /* ret=0x0 */
+  0)               |    msm_dp_ctrl_isr [msm]() {
+  0)   1.354 us    |      __drm_dev_dbg(); /* ret=0x0 */
+  0)               |      complete() {
+  0)   0.208 us    |        _raw_spin_lock_irqsave(); /* ret=0xc0 */
+  0)   0.156 us    |        _raw_spin_unlock_irqrestore(); /* ret=0x0 */
+  0)   0.834 us    |      } /* complete ret=0x0 */
+  0)   7.448 us    |    } /* msm_dp_ctrl_isr [msm] ret=0x1 */
+  0) + 13.646 us   |  } /* msm_dp_display_irq_handler [msm] ret=0x1 */
+  0)               |  msm_dp_display_irq_handler [msm]() {
+  0)   4.531 us    |    msm_dp_aux_get_hpd_intr_status [msm](); /* ret=0x0 */
+  0)               |    msm_dp_ctrl_isr [msm]() {
+  0)   1.354 us    |      __drm_dev_dbg(); /* ret=0x0 */
+  0)               |      complete() {
+  0)   0.209 us    |        _raw_spin_lock_irqsave(); /* ret=0xc0 */
+  0)   0.156 us    |        _raw_spin_unlock_irqrestore(); /* ret=0x0 */
+  0)   0.833 us    |      } /* complete ret=0x0 */
+  0)   7.448 us    |    } /* msm_dp_ctrl_isr [msm] ret=0x1 */
+  0) + 13.593 us   |  } /* msm_dp_display_irq_handler [msm] ret=0x1 */
+  0)               |  msm_dp_display_irq_handler [msm]() {
+  0)   4.531 us    |    msm_dp_aux_get_hpd_intr_status [msm](); /* ret=0x0 */
+  0)               |    msm_dp_ctrl_isr [msm]() {
+  0)   1.354 us    |      __drm_dev_dbg(); /* ret=0x0 */
+  0)               |      complete() {
+  0)   0.156 us    |        _raw_spin_lock_irqsave(); /* ret=0xc0 */
+  0)   0.156 us    |        _raw_spin_unlock_irqrestore(); /* ret=0x0 */
+  0)   0.781 us    |      } /* complete ret=0x0 */
+  0)   7.500 us    |    } /* msm_dp_ctrl_isr [msm] ret=0x1 */
+  0) + 13.698 us   |  } /* msm_dp_display_irq_handler [msm] ret=0x1 */
+  0)               |  msm_dp_display_irq_handler [msm]() {
+  0)   4.479 us    |    msm_dp_aux_get_hpd_intr_status [msm](); /* ret=0x0 */
+  0)               |    msm_dp_ctrl_isr [msm]() {
+  0)   1.354 us    |      __drm_dev_dbg(); /* ret=0x0 */
+  0)               |      complete() {
+  0)   0.156 us    |        _raw_spin_lock_irqsave(); /* ret=0xc0 */
+  0)   0.157 us    |        _raw_spin_unlock_irqrestore(); /* ret=0x0 */
+  0)   0.833 us    |      } /* complete ret=0x0 */
+  0)   7.448 us    |    } /* msm_dp_ctrl_isr [msm] ret=0x1 */
+== runtime state
+af54000.displayport-controller active usage 2 active_ms 3187484
+af5c000.displayport-controller suspended usage 0 active_ms 227
+disp_cc_mdss_dptx1_pixel1_clk_src 0 0 0
+disp_cc_mdss_dptx1_pixel1_clk 0 0 0
+disp_cc_mdss_dptx1_pixel0_clk_src 0 0 0
+disp_cc_mdss_dptx1_pixel0_clk 0 0 0
+disp_cc_mdss_dptx1_link_clk_src 0 0 0
+disp_cc_mdss_dptx1_link_dpin_div_clk_src 0 0 0
+disp_cc_mdss_dptx1_link_dpin_clk 0 0 0
+disp_cc_mdss_dptx1_link_div_clk_src 0 0 0
+disp_cc_mdss_dptx1_usb_router_link_intf_clk 0 0 0
+disp_cc_mdss_dptx1_link_intf_clk 0 0 0
+disp_cc_mdss_dptx1_link_clk 0 0 0
+disp_cc_mdss_dptx0_pixel1_clk_src 0 0 1350000000
+disp_cc_mdss_dptx0_pixel1_clk 0 0 1350000000
+disp_cc_mdss_dptx0_pixel0_clk_src 0 0 148500000
+disp_cc_mdss_dptx0_pixel0_clk 0 0 148500000
+disp_cc_mdss_dptx0_link_clk_src 0 0 540000000
+disp_cc_mdss_dptx0_link_dpin_div_clk_src 0 0 540000000
+disp_cc_mdss_dptx0_link_dpin_clk 0 0 540000000
+disp_cc_mdss_dptx0_link_div_clk_src 0 0 135000000
+disp_cc_mdss_dptx0_usb_router_link_intf_clk 0 0 135000000
+    786 fmt="dp_video_ready
+      5 fmt="OBJ ID: %d (%d)
+      2 fmt="plane%d FB[%u]
+      1 fmt="updating vblank count on crtc %u: current=%llu, diff=%u, hw=%u hw_last=%u
+      1 fmt="crtc:%d enabled:%d core_clk:%llu
+      1 fmt="crtc%d event:%u ts:%lld
+      1 fmt="crtc%d
+      1 fmt="Freeing atomic state %p
+      1 fmt="Clearing atomic state %p
+      1 fmt="%s: send event: %p
