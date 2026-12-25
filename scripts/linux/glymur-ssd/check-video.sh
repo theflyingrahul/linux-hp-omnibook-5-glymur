@@ -23,7 +23,7 @@ set -u
 # firmware most likely refuses every odd number, and 2 hangs
 # (docs/video-iris-firmware-2026-12-24.md). It can hang the video core: use a
 # fresh boot with your work saved, and reboot if it fails.
-# --late-core [N] (kernel -34, glymur-bringup/0010): up to three trials that
+# --late-core [N] (kernel -34, glymur-bringup/0010): two trials that
 # hold core ID 2 only while a port starts and ID 4 otherwise, to get video
 # core 0 past the firmware's check. If decoding works, also HEVC, VP9 and an
 # encode. Stops when the core hangs; after a reboot, N starts at trial N.
@@ -32,6 +32,7 @@ set -u
 [ "$(id -u)" -eq 0 ] || { echo 'run with sudo' >&2; exit 1; }
 OUT="/var/log/glymur/video-test-$(date +%Y%m%dT%H%M%S).txt"
 TMP=/tmp/glymur-video
+HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 mkdir -p /var/log/glymur "$TMP"
 exec > >(tee "$OUT") 2>&1
 sect() { printf '\n==== %s\n' "$*"; }
@@ -128,7 +129,7 @@ fi
 
 if [ "${1:-}" = --late-core ]; then
     FIRST="${2:-1}"
-    case "$FIRST" in 1|2|3) ;; *) echo 'usage: check-video.sh --late-core [1|2|3]'; exit 1 ;; esac
+    case "$FIRST" in 1|2) ;; *) echo 'usage: check-video.sh --late-core [1|2]'; exit 1 ;; esac
     P=/sys/module/qcom_iris/parameters
     LVL=/sys/kernel/debug/iris/fw_level
     TROUBLE='failed to suspend|error booting up|SMMU may be deadlocked|Unhandled context fault|Internal error|Oops'
@@ -139,23 +140,30 @@ if [ "${1:-}" = --late-core ]; then
     fi
     sums() { grep -v '^#' "$1" 2>/dev/null | awk -F', *' '{print $NF}'; }
     # decode CODEC FILE: 0 all frames right, 1 wrong or failed, 2 hung
+    # v4l2-ctl, not ffmpeg: ffmpeg takes the empty buffer that ends a format
+    # change for the end of the video and stops before the first frame
+    # (docs/video-late-core-2026-12-25.md).
     decode() {
-        local n h same rc
-        ffmpeg -nostdin -hide_banner -loglevel error -y -i "$2" -pix_fmt yuv420p -f framemd5 "$TMP/sw.md5"
-        rm -f "$TMP/hw.md5"
+        local n h same rc dev fmt
+        dev=$(v4l2-ctl --list-devices 2>/dev/null | awk '/^Iris Decoder/ {getline; print $1; exit}')
+        [ -n "$dev" ] || { echo 'no Iris decoder device'; return 1; }
+        case "$1" in h264) fmt=H264 ;; hevc) fmt=HEVC ;; vp9) fmt=VP90 ;; esac
+        rm -f "$TMP/hw.nv12" "$TMP/in.hdr"; : > "$TMP/hw.nv12"
+        ffmpeg -nostdin -hide_banner -loglevel error -y -i "$2" -pix_fmt nv12 -f rawvideo "$TMP/sw.nv12"
+        python3 "$HERE/video-frames.py" pack "$1" "$2" "$TMP/in.hdr" || return 1
         logger -t check-video "$1 decode starts"; journalctl --sync 2>/dev/null; sync
-        timeout -k 5 20 ffmpeg -nostdin -hide_banner -loglevel warning -y -c:v "$1_v4l2m2m" \
-            -i "$2" -pix_fmt yuv420p -f framemd5 "$TMP/hw.md5" > "$TMP/ff.log" 2>&1
-        rc=$?; tail -5 "$TMP/ff.log"
-        n=$(sums "$TMP/sw.md5" | wc -l); h=$(sums "$TMP/hw.md5" | wc -l)
-        same=$(paste <(sums "$TMP/sw.md5") <(sums "$TMP/hw.md5") | awk '$1 == $2 && $1 != ""' | wc -l)
-        echo "$1: ffmpeg exit $rc; frames: software $n, hardware $h, identical $same"
-        [ "$rc" -ge 124 ] && return 2
-        [ "$n" -gt 0 ] && [ "$same" -eq "$n" ] && [ "$h" -eq "$n" ]
+        timeout -k 5 20 v4l2-ctl -d "$dev" --set-fmt-video-out=width=1280,height=720,pixelformat="$fmt" \
+            --set-fmt-video=pixelformat=NV12 --stream-mmap --stream-out-mmap \
+            --stream-from-hdr "$TMP/in.hdr" --stream-to "$TMP/hw.nv12" > "$TMP/dec.log" 2>&1
+        rc=$?; tail -5 "$TMP/dec.log"
+        read -r n h same < <(python3 "$HERE/video-frames.py" compare "$TMP/sw.nv12" "$TMP/hw.nv12" 1280 720)
+        echo "$1: v4l2-ctl exit $rc; frames: software ${n:-0}, hardware ${h:-0} ($(stat -c %s "$TMP/hw.nv12") bytes), identical ${same:-0}"
+        [ "$rc" -eq 124 ] || [ "$rc" -eq 137 ] && return 2
+        [ "${n:-0}" -gt 0 ] && [ "${same:-0}" -eq "$n" ] && [ "$h" -eq "$n" ]
     }
     klog() {
-        journalctl -k --no-pager -o cat --since "$1" | grep -iE 'iris|VFW_|video|smmu|Oops' |
-            sed 's/^qcom-iris [^ ]* //; s/^\(<VFW_[^>]*>\)/\1/' | awk '!c[$0]++ {o[++k]=$0} END {for (i=1; i<=k; i++) print c[o[i]], o[i]}' | head -60
+        journalctl -k --no-pager -o cat --since "$1" | grep -iE 'iris|VFW_|video|smmu|Oops' | grep -vE 'Current cmd|FTB cmd|HFI_PROP_|internal buffer|IMAGE_V|BUILD_TIME' |
+            sed 's/^qcom-iris [^ ]* //; s/^\(<VFW_[^>]*>\)/\1/' | awk '!c[$0]++ {o[++k]=$0} END {for (i=1; i<=k; i++) print c[o[i]], o[i]}' | head -200
     }
     reset_params() {
         echo 0 > "$P/diag_start_core_id"; echo -1 > "$P/diag_core_id"; echo N > "$P/diag_partial_av1_only"
@@ -167,16 +175,16 @@ if [ "${1:-}" = --late-core ]; then
     DYN=/sys/kernel/debug/dynamic_debug/control
     echo 'file iris_hfi_gen2_response.c +p' > "$DYN" 2>/dev/null
     src="testsrc2=size=1280x720:rate=30"
-    ffmpeg -nostdin -hide_banner -loglevel error -y -f lavfi -i "$src" -t 2 -c:v libx264 -pix_fmt yuv420p "$TMP/short.mp4"
+    ffmpeg -nostdin -hide_banner -loglevel error -y -f lavfi -i "$src" -t 2 -c:v libx264 -pix_fmt yuv420p "$TMP/short.h264"
     works=0; hung=0; i=0
     # core ID, ID while a port starts, partial-data buffer for AV1 only
-    for t in "4 2 N" "4 2 Y" "4 0 N"; do
+    for t in "4 2 N" "4 2 Y"; do
         i=$((i + 1)); [ "$i" -lt "$FIRST" ] && continue
         set -- $t
         sect "trial $i: core ID $1, while starting $2 (0: the same), partial buffer AV1 only $3"
         echo "$1" > "$P/diag_core_id"; echo "$2" > "$P/diag_start_core_id"; echo "$3" > "$P/diag_partial_av1_only"
         since=$(date '+%Y-%m-%d %H:%M:%S')
-        decode h264 "$TMP/short.mp4"; r=$?
+        decode h264 "$TMP/short.h264"; r=$?
         sleep 3
         echo "-- kernel log"; klog "$since"
         [ "$r" -eq 0 ] && { works=1; break; }
@@ -188,20 +196,20 @@ if [ "${1:-}" = --late-core ]; then
         echo; echo "RESULT: hardware H.264 decoding WORKS (trial $i)"
         since=$(date '+%Y-%m-%d %H:%M:%S')
         sect "more codecs with the same setting"
-        ffmpeg -nostdin -hide_banner -loglevel error -y -f lavfi -i "$src" -t 2 -c:v libx265 -x265-params log-level=error -pix_fmt yuv420p "$TMP/short-hevc.mp4"
-        ffmpeg -nostdin -hide_banner -loglevel error -y -f lavfi -i "$src" -t 2 -c:v libvpx-vp9 -deadline realtime -cpu-used 8 -b:v 4M -pix_fmt yuv420p "$TMP/short-vp9.webm"
-        for c in "hevc $TMP/short-hevc.mp4" "vp9 $TMP/short-vp9.webm"; do
+        ffmpeg -nostdin -hide_banner -loglevel error -y -f lavfi -i "$src" -t 2 -c:v libx265 -x265-params log-level=error -pix_fmt yuv420p "$TMP/short.hevc"
+        ffmpeg -nostdin -hide_banner -loglevel error -y -f lavfi -i "$src" -t 2 -c:v libvpx-vp9 -deadline realtime -cpu-used 8 -b:v 4M -pix_fmt yuv420p "$TMP/short.ivf"
+        for c in "hevc $TMP/short.hevc" "vp9 $TMP/short.ivf"; do
             decode $c; [ $? -eq 2 ] && { hung=1; break; }
         done
         if [ "$hung" -eq 0 ]; then
             sect "H.264 encode"
             rm -f "$TMP/hw.mp4"; journalctl --sync 2>/dev/null; sync
-            timeout -k 5 20 ffmpeg -nostdin -hide_banner -loglevel warning -y -i "$TMP/short.mp4" \
+            timeout -k 5 20 ffmpeg -nostdin -hide_banner -loglevel warning -y -i "$TMP/short.h264" \
                 -pix_fmt nv12 -c:v h264_v4l2m2m -b:v 4M "$TMP/hw.mp4" > "$TMP/ff.log" 2>&1
             rc=$?; tail -5 "$TMP/ff.log"; echo "encode: ffmpeg exit $rc"
-            [ "$rc" -ge 124 ] && hung=1
+            [ "$rc" -eq 124 ] || [ "$rc" -eq 137 ] && hung=1
             echo "encoded frames that decode: $(ffmpeg -nostdin -loglevel error -i "$TMP/hw.mp4" -f framemd5 - 2>/dev/null | grep -vc '^#') of 60"
-            ffmpeg -nostdin -hide_banner -i "$TMP/hw.mp4" -i "$TMP/short.mp4" -lavfi psnr -f null - 2>&1 | grep -oE 'average:[^ ]+' | sed 's/^/PSNR /'
+            ffmpeg -nostdin -hide_banner -i "$TMP/hw.mp4" -i "$TMP/short.h264" -lavfi psnr -f null - 2>&1 | grep -oE 'average:[^ ]+' | sed 's/^/PSNR /'
         fi
         echo "-- kernel log"; klog "$since"
     else

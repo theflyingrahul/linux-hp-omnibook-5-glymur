@@ -393,6 +393,16 @@ how to find what makes the amplifiers leave the bus
 (`docs/audio-speakers-down-2026-10-21.md`). The log goes to
 `/var/log/glymur/audio-watch-*.txt`.
 
+### `check-video-formats.py`
+
+    python3 check-video-formats.py [--list] [--prepare] [NAME...]
+
+Decodes every format the Iris video core offers (H.264, HEVC, VP9, AV1; 8-bit
+and 10-bit; 720p to 4K) and compares each frame with software, then tries the
+encoder. It runs as a normal user and does not change the driver's settings;
+without the late core ID the firmware refuses every session. NAME is the start
+of a test's name, such as `dec-` or `enc-h264`. It stops at a fault or hang.
+
 ### `check-video.sh`
 
     sudo bash check-video.sh
