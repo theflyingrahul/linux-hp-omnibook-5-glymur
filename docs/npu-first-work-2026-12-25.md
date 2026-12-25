@@ -10,17 +10,20 @@
 `SOFT_MAX` 237 of 237 equal to the CPU within the test's tolerance. Qwen3 0.6B
 in 4 bits, tokens a second:
 
-| | CPU | NPU |
-| --- | --- | --- |
-| Reading (256 tokens) | 112 | 11033 |
-| Writing (32 tokens) | 26 | 211 |
+| | CPU, 6 threads on CPUs 6-11 | NPU, default | NPU, accurate mode |
+| --- | --- | --- | --- |
+| Reading (256 tokens) | 1277 | 11033 | 9526 |
+| Writing (32 tokens) | 195 | 211 | 210 |
 
-- **The text needs a closer look.** Both answer "Paris" and begin alike. Then
-  the CPU repeats a whole sentence and the NPU falls into "of the country of
-  the country". Small rounding differences can do that to a small model without
-  sampling, but so can a loss of accuracy. Not decided yet.
-- The CPU's writing speed looks low for this chip, so the ratio may flatter the
-  NPU. Threads and build were not tuned.
+So the NPU reads about 7 to 9 times as fast as the CPU and writes at about the
+same speed.
+
+- The text of the default mode drifts into a loop: accuracy, next section.
+- **The CPU numbers of that run are wrong.** Since 06:39:51 an interrupt storm
+  (`dp_display_isr`, about 70,000 a second, after a USB-C hub with a monitor was
+  unplugged) had taken nearly all of CPU 0, and llama.cpp's threads wait for the
+  slowest one. The corrected numbers are in the table. The NPU runs shared that
+  boot and may be slowed too; repeat both after a reboot.
 - NPU sensor 45 degrees C afterwards. No crash of either DSP.
 
 The runs before it, in order:
@@ -35,6 +38,40 @@ The runs before it, in order:
 | llama.cpp's Hexagon backend | hangs with Ubuntu's library; **runs with a patched one** (below) |
 
 The first two runs failed before any of this (next section).
+
+## Accuracy: a setting
+
+Perplexity of Qwen3 0.6B over 8 pieces of 512 tokens of the GPL text (lower is
+better; NPU runs repeat exactly) and tokens a second:
+
+| Mode | Perplexity | Read | Write |
+| --- | --- | --- | --- |
+| CPU (CPUs 6-11) | 14.45 | 1277 | 195 |
+| NPU, default (8-bit weights and activations) | 15.33 | 11007 | 201 |
+| **NPU, `GGML_HEXAGON_MM_FWHT=2`** | **14.33** | **9526** | **210** |
+| `MM_FWHT=2`, `OPLOWER=0` | 14.52 | 8144 | 204 |
+| 16-bit float matrices (`MM_SELECT=2`) | 14.51 | 8813 | 204 |
+| matrix unit off (`NHMX=0`) | 14.46 | 666 | 210 |
+
+llama.cpp documents the default as tuned for speed. `check-npu-run.sh` now uses
+`MM_FWHT=2`, whose text also does not loop. One small model and one text: not a
+general proof.
+
+Comparison with the CPU, operation by operation, in the default mode:
+
+- `MUL_MAT` and relatives, stopped by a time limit: 2519 right, 120 beyond the
+  tolerance, all with weights in `q8_0`, `q6_K` or `f8_e4m3`; the errors are
+  0.001 to 0.005 against a limit of 0.0005. Whether another mode passes is not
+  tested.
+- 25 other operations ran, none wrong (`ARGSORT`, `GET_ROWS` and `ROPE` not to
+  the end). `MEAN` and `GROUP_NORM` are not supported. Attention, convolution
+  and activation functions were not reached.
+- **Splitting a model between NPU and CPU gives garbage:** with 14 or 28 layers
+  on the NPU (`-ngl`) the perplexity is in the thousands. With all of them it is
+  right. Cause unknown; use `-ngl 99` only.
+
+llama.cpp powers the matrix unit on (`HAP_power_set_HMX_v2`) before it uses it;
+our own module does not, which probably explains its refused lock (`0x4`).
 
 ## The configuration folder
 
@@ -83,8 +120,8 @@ the CPU:
 
 ### The language model
 
-Qwen3 0.6B in 4 bits (`npu-run-20261225T064242.txt`). On the CPU: 119 tokens a
-second read, 25 written, right answer. On the NPU the same refused mapping
+Qwen3 0.6B in 4 bits (`npu-run-20261225T064242.txt`). On the CPU the
+answer was right (its speed was spoiled by the interrupt storm above). On the NPU the same refused mapping
 stopped it (368 MB, flag `0x12`), so **there is no speed or text from the NPU
 yet**.
 
@@ -95,10 +132,9 @@ it, for about 3.5 GB per session. `check-npu-run.sh` sets that with
 
 ## Next
 
-1. Accuracy: perplexity of the same model on CPU and NPU over a longer text, and
-   a larger model.
+1. A larger model, and the garbage with a split model.
 2. The queue patch on FastRPC 1.0.10, for models above 3.5 GB. It applies, but
    1.0.10 keeps its queues in a hash table where the patch reads an array, so it
    needs a small change. Whether the kernel driver accepts these mappings is
    also open.
-3. The matrix unit lock in our own module.
+3. Power the matrix unit on in our own module, then lock it.

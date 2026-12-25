@@ -55,7 +55,9 @@ if [ "${NPU_RPC:-0}" = 1 ]; then
     # That library cannot map into the extended address space, which 64-bit
     # DMA uses. Without it a session is limited to about 3.5 GB.
     export GGML_HEXAGON_DMA64="${GGML_HEXAGON_DMA64:-0}"
-    echo "64-bit DMA: $GGML_HEXAGON_DMA64"
+    # As accurate as the CPU; the default loses about 6% in perplexity.
+    export GGML_HEXAGON_MM_FWHT="${GGML_HEXAGON_MM_FWHT:-2}"
+    echo "64-bit DMA: $GGML_HEXAGON_DMA64, FWHT: $GGML_HEXAGON_MM_FWHT"
 fi
 export GGML_NO_BACKTRACE=1
 echo "FastRPC library: $RPC"
