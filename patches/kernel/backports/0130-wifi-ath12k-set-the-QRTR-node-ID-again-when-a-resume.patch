@@ -1,0 +1,34 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Rahul Pon <theflyingrahul@gmail.com>
+Date: Fri, 25 Dec 2026 01:15:13 -0800
+Subject: [PATCH] wifi: ath12k: set the QRTR node ID again when a resume is
+ retried
+
+ath12k_pci_power_up() writes the QRTR node ID to a chip register after
+each reset, if the firmware supports it, and the driver looks up the QMI
+service under that ID. The retry for firmware that does not start in
+resume resets the chip once more, but does not write the ID again. The
+firmware can then start under another ID, and the driver never finds it.
+
+Seen on the HP OmniBook 5 16 (QCC2072, firmware features 0x3): the
+second try reached mission mode, but QMI did not start. The resume waited
+20 s for the restart and Wi-Fi stayed down until a reboot. That the
+missing ID is the cause is not proven yet.
+---
+ drivers/net/wireless/ath/ath12k/pci.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/net/wireless/ath/ath12k/pci.c b/drivers/net/wireless/ath/ath12k/pci.c
+index c6985a2f44ec..2bc7a4852a04 100644
+--- a/drivers/net/wireless/ath/ath12k/pci.c
++++ b/drivers/net/wireless/ath/ath12k/pci.c
+@@ -1461,6 +1461,9 @@ int ath12k_pci_power_up(struct ath12k_base *ab)
+ 				    ret);
+ 			ath12k_pci_sw_reset(ab, true);
+ 			ath12k_pci_msi_enable(ab_pci);
++			/* As after the reset above */
++			if (ath12k_fw_feature_supported(ab, ATH12K_FW_FEATURE_MULTI_QRTR_ID))
++				ath12k_pci_update_qrtr_node_id(ab);
+ 			ret = ath12k_mhi_start_resume(ab_pci, true);
+ 		}
+ 	} else {

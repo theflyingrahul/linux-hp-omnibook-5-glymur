@@ -30,9 +30,9 @@ to `-17`, `6b4daa845239` for
 `-8` to `-12`, `e428097a36d` for `-5` to `-7` and `a47c4c5aa` up to `-4`)
 in order:
 `upstream/qcom-next-acpi/0001–0003`, `upstream/qcom-next/0001` and
-`0003–0006`, `0009–0013` and `0015`, `glymur-bringup/0001–0006`, `0008` and
+`0003–0006`, `0009–0013`, `0015` and `0016`, `glymur-bringup/0001–0006`, `0008` and
 `0010`, then `backports/` (`0001`, `0023–0025`, `0072–0079`, `0082`, `0084`, `0086`,
-`0088`, `0090`, `0097–0129`) (`scripts/linux/prepare-qcom-next-glymur.sh`). Kernel `-4` carried
+`0088`, `0090`, `0097–0130`) (`scripts/linux/prepare-qcom-next-glymur.sh`). Kernel `-4` carried
 backports 0001–0002; `-5` carries all twelve; `-6` adds
 `upstream/qcom-next/0001`; `-7` adds `upstream/qcom-next/0002`; `-8` moves
 to the new base and adds `upstream/qcom-next/0003`; `-9` adds `0004`–`0005`
@@ -124,6 +124,17 @@ tree. `0005` reads the EC's pending event from register `0x00`, where HP's
 value left a fan notice unacknowledged and the event line firing about nine
 times a second (`docs/audit-2026-10-22.md`).
 
+For kernel `-35` (2026-12-25, compiled with `W=1`, not built as a package or
+booted). qcom-next is still `8f886faff6c7`:
+- `upstream/qcom-next/0016`, ours, not posted: the DisplayPort driver holds one
+  runtime PM reference for a connected sink instead of one per check, so the
+  controller suspends after an unplug and its interrupts stop
+  (`docs/displayport-interrupt-storm-2026-12-25.md`). The internal panel's
+  controller can now suspend while the screen is blank.
+- `backports/0130`, ours, not posted: `0128`'s retry writes the QRTR node ID
+  again after its reset
+  (`docs/runbook-results-34-suspend-2026-12-25.md`).
+
 Kernel `-34` (2026-12-24; package sha256
 `3f365c770ab8771449d4e8095c7bdb46c248db6a262340e0ed08b9ba8a8d31e6`). qcom-next moved to
 `8f886faff6c7`, tag `qcom-next-7.4-20261224.1`: still Linux 7.4, with camera and
@@ -174,7 +185,7 @@ and `docs/upstream-check-2026-12-24.md`:
 Built on the cross-build host without errors; the EC and `ath12k` drivers also
 build with `W=1` without warnings, and Iris with none from our patches. The package has the same files as `-33`'s
 and byte-identical DTBs, which pass the GPIO allow-list. Staged on the boot stick
-on 2026-12-24, not booted yet.
+on 2026-12-24, booted on 2026-12-25 (`captures/2026-12-25-k34/README.md`).
 
 Kernel `-33` (2026-12-23; package sha256
 `afaae8e170c8ff0f094459e43574b0806277cee01498e14b82c6e5458a94db6b`). qcom-next moved to
