@@ -19,8 +19,9 @@ not protect the speakers yet. Do not raise the limit
 
 ## Install
 
-The kit is not on the stick yet. The stick also needs one new menu entry,
-"Ubuntu on SSD: pin test". From `glymur-tools/kernels/`:
+The kit and the new menu entry "Ubuntu on SSD: pin test" are on the stick since
+December 25. In Linux, from the stick's `glymur-tools/kernels/`, as your normal
+user:
 
     bash install-from-usb.sh
 
