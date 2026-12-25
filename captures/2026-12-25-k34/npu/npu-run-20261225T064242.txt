@@ -1,0 +1,148 @@
+
+==== what is there
+7.4.0-glymur-34
+HP OmniBook 5 Laptop 16-bf1xxx (test)
+cdsp: running  adsp: running  hottest NPU sensor: 42 °C
+llama.cpp b3c478156041f545dc4f36a036e1a283ccac62b2 2026-12-24
+ghcr.io/snapdragon-toolchain/arm64-linux:v0.8@sha256:1cd251b4a1b1b62bafd52857b948daf3d41064934adbd01ab9fa6f0760d69456
+shell: /usr/share/qcom/glymur/HP/omnibook-5-16-bf1xxx/dsp/cdsp/fastrpc_shell_unsigned_3
+libfastrpc1 1.0.6-2
+FastRPC library: /home/user/glymur-npu/rpc/libcdsprpc.so.1.0.0
+
+==== 1. a session with our own unsigned module
+ggml-hex: Loading driver libcdsprpc.so
+ggml-hex: Hexagon backend (experimental) : allocating new registry : ndev 1
+ggml-hex: Hexagon Arch version v81, DMA64 enabled
+ggml-hex: device 0: HTP0 (phys=0, virt=0, domain=cdsp:3)
+Available devices:
+  HTP0: Hexagon (0 MiB, 0 MiB free)
+exit 0
+
+==== 2. the same maths on the NPU and the CPU, compared
+ADD        ok 108   fail 0    not supported 60    no summary (exit 134)
+#16 0x0000b55a136ee6e4 in main ()
+[Inferior 1 (process 42951) detached]
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  ggml-hex: fastrpc_mmap failed (see log for details)
+/home/user/check-npu-run.sh: line 34: 42950 Aborted                    (core dumped) timeout -s TERM "$s" "$@"
+MUL_MAT    ok 83    fail 0    not supported 42    83/83 tests passed (exit 0)
+SOFT_MAX   ok 237   fail 0    not supported 4     237/237 tests passed (exit 0)
+
+==== 3. a language model: Qwen3-0.6B-Q4_0.gguf
+--- device none
+| model                          |       size |     params | backend    | ngl | dev          |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------------ | --------------: | -------------------: |
+| qwen3 0.6B Q4_0                | 358.78 MiB |   596.05 M | HTP        |  99 | none         |           pp256 |        118.73 ± 2.12 |
+| qwen3 0.6B Q4_0                | 358.78 MiB |   596.05 M | HTP        |  99 | none         |            tg32 |         25.34 ± 1.79 |
+
+build: b3c4781 (1)
+The capital of France is Paris. The capital of France is also the capital of the country. The capital of France is also the capital of the country. The capital of France is also the capital of the country. The capital
+
+
+--- device HTP0
+[New LWP 47316]
+[New LWP 47315]
+[New LWP 47314]
+[New LWP 47313]
+[New LWP 47312]
+[New LWP 47311]
+[New LWP 47310]
+[New LWP 47309]
+[New LWP 47308]
+[New LWP 47307]
+[New LWP 47306]
+[New LWP 46714]
+[New LWP 46713]
+[New LWP 46712]
+[New LWP 46711]
+[New LWP 46710]
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/aarch64-linux-gnu/libthread_db.so.1".
+__syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/aarch64/syscall_cancel.S:50
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/aarch64/syscall_cancel.S:50
+50	in ../sysdeps/unix/sysv/linux/aarch64/syscall_cancel.S
+#1  0x0000e412c9e91ca0 in internal_syscall_cancel (a1=<optimized out>, a2=<optimized out>, a3=<optimized out>, a4=<optimized out>, a5=0, a6=0, nr=260) at ../sysdeps/unix/sysv/linux/sysdep-cancel.h:53
+#2  syscall_cancel (a1=<optimized out>, a2=<optimized out>, a3=<optimized out>, a4=<optimized out>, a5=0, a6=0, nr=260) at ../sysdeps/unix/sysv/linux/sysdep-cancel.h:79
+79	in ../sysdeps/unix/sysv/linux/sysdep-cancel.h
+#3  __GI___wait4 (pid=<optimized out>, stat_loc=<optimized out>, options=<optimized out>, usage=<optimized out>) at ../sysdeps/unix/sysv/linux/wait4.c:30
+#4  0x0000e412ca3707fc in ggml_print_backtrace () from /home/user/glymur-npu/lib/libggml-base.so.1
+#5  0x0000e412ca387914 in ggml_uncaught_exception() () from /home/user/glymur-npu/lib/libggml-base.so.1
+#6  0x0000e412ca144610 in ?? () from /usr/lib/aarch64-linux-gnu/libstdc++.so.6
+#7  0x0000e412ca13a124 in std::terminate() () from /usr/lib/aarch64-linux-gnu/libstdc++.so.6
+#8  0x0000e412ca1449a4 in __cxa_throw () from /usr/lib/aarch64-linux-gnu/libstdc++.so.6
+#9  0x0000e412ca4670d8 in ggml_hexagon_shared_buffer::mmap() () from /home/user/glymur-npu/lib/libggml-hexagon.so.1
+#10 0x0000e412ca465314 in ggml_hexagon_session::mmap_buffers() () from /home/user/glymur-npu/lib/libggml-hexagon.so.1
+#11 0x0000e412ca464010 in ggml_hexagon_session::flush_batch(unsigned long) () from /home/user/glymur-npu/lib/libggml-hexagon.so.1
+#12 0x0000e412ca4728d4 in ggml_backend_hexagon_get_tensor_async(ggml_backend*, ggml_tensor const*, void*, unsigned long, unsigned long) () from /home/user/glymur-npu/lib/libggml-hexagon.so.1
+#13 0x0000e412ca8ceaa4 in llama_context::decode(llama_batch_ext const&) () from /home/user/glymur-npu/lib/libllama.so.1
+#14 0x0000e412cb0069dc in test_prompt(llama_context*, int, int, int) () from /home/user/glymur-npu/lib/libllama-bench-impl.so
+#15 0x0000e412caffe5d0 in llama_bench(int, char**) () from /home/user/glymur-npu/lib/libllama-bench-impl.so
+#16 0x0000e412c9dd2f5c in __libc_start_call_main (main=main@entry=0xb8eb57c20868 <main>, argc=argc@entry=13, argv=argv@entry=0xffffdef8d118) at ../sysdeps/nptl/libc_start_call_main.h:59
+#17 0x0000e412c9dd309c in __libc_start_main_impl (main=0xb8eb57c20868 <main>, argc=13, argv=0xffffdef8d118, init=<optimized out>, fini=<optimized out>, rtld_fini=<optimized out>, stack_end=<optimized out>) at ../csu/libc-start.c:372
+#18 0x0000b8eb57c20770 in _start ()
+[Inferior 1 (process 46709) detached]
+⚠️ warning: 59	../sysdeps/nptl/libc_start_call_main.h: No such file or directory
+⚠️ warning: 372	../csu/libc-start.c: No such file or directory
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  ggml-hex: fastrpc_mmap failed (see log for details)
+/home/user/check-npu-run.sh: line 34: 46708 Aborted                    (core dumped) timeout -s TERM "$s" "$@"
+[New LWP 47943]
+[New LWP 47942]
+[New LWP 47941]
+[New LWP 47940]
+[New LWP 47939]
+[New LWP 47938]
+[New LWP 47937]
+[New LWP 47936]
+[New LWP 47935]
+[New LWP 47934]
+[New LWP 47933]
+[New LWP 47341]
+[New LWP 47340]
+[New LWP 47339]
+[New LWP 47338]
+[New LWP 47337]
+[New LWP 47336]
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/aarch64-linux-gnu/libthread_db.so.1".
+__syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/aarch64/syscall_cancel.S:50
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/aarch64/syscall_cancel.S:50
+50	in ../sysdeps/unix/sysv/linux/aarch64/syscall_cancel.S
+#1  0x0000f5dbf63b1ca0 in internal_syscall_cancel (a1=<optimized out>, a2=<optimized out>, a3=<optimized out>, a4=<optimized out>, a5=0, a6=0, nr=260) at ../sysdeps/unix/sysv/linux/sysdep-cancel.h:53
+#2  syscall_cancel (a1=<optimized out>, a2=<optimized out>, a3=<optimized out>, a4=<optimized out>, a5=0, a6=0, nr=260) at ../sysdeps/unix/sysv/linux/sysdep-cancel.h:79
+79	in ../sysdeps/unix/sysv/linux/sysdep-cancel.h
+#3  __GI___wait4 (pid=<optimized out>, stat_loc=<optimized out>, options=<optimized out>, usage=<optimized out>) at ../sysdeps/unix/sysv/linux/wait4.c:30
+#4  0x0000f5dbf68907fc in ggml_print_backtrace () from /home/user/glymur-npu/lib/libggml-base.so.1
+#5  0x0000f5dbf68a7914 in ggml_uncaught_exception() () from /home/user/glymur-npu/lib/libggml-base.so.1
+#6  0x0000f5dbf6664610 in ?? () from /usr/lib/aarch64-linux-gnu/libstdc++.so.6
+#7  0x0000f5dbf665a124 in std::terminate() () from /usr/lib/aarch64-linux-gnu/libstdc++.so.6
+#8  0x0000f5dbf66649a4 in __cxa_throw () from /usr/lib/aarch64-linux-gnu/libstdc++.so.6
+#9  0x0000f5dbf69870d8 in ggml_hexagon_shared_buffer::mmap() () from /home/user/glymur-npu/lib/libggml-hexagon.so.1
+#10 0x0000f5dbf6985314 in ggml_hexagon_session::mmap_buffers() () from /home/user/glymur-npu/lib/libggml-hexagon.so.1
+#11 0x0000f5dbf6984010 in ggml_hexagon_session::flush_batch(unsigned long) () from /home/user/glymur-npu/lib/libggml-hexagon.so.1
+#12 0x0000f5dbf69928d4 in ggml_backend_hexagon_get_tensor_async(ggml_backend*, ggml_tensor const*, void*, unsigned long, unsigned long) () from /home/user/glymur-npu/lib/libggml-hexagon.so.1
+#13 0x0000f5dbf6deeaa4 in llama_context::decode(llama_batch_ext const&) () from /home/user/glymur-npu/lib/libllama.so.1
+#14 0x0000f5dbf72502d8 in common_init_from_params(common_params&, bool) () from /home/user/glymur-npu/lib/libllama-common.so.1
+#15 0x0000f5dbf751902c in llama_completion(int, char**) () from /home/user/glymur-npu/lib/libllama-completion-impl.so
+#16 0x0000f5dbf62f2f5c in __libc_start_call_main (main=main@entry=0xad5c23b00868 <main>, argc=argc@entry=14, argv=argv@entry=0xffffee7b8588) at ../sysdeps/nptl/libc_start_call_main.h:59
+#17 0x0000f5dbf62f309c in __libc_start_main_impl (main=0xad5c23b00868 <main>, argc=14, argv=0xffffee7b8588, init=<optimized out>, fini=<optimized out>, rtld_fini=<optimized out>, stack_end=<optimized out>) at ../csu/libc-start.c:372
+#18 0x0000ad5c23b00770 in _start ()
+[Inferior 1 (process 47334) detached]
+
+
+==== afterwards
+cdsp: running  adsp: running  hottest NPU sensor: 47 °C
+
+==== 4. a tiny module of our own
+ask for an unsigned process: 0
+load our module: 0, 22 ms
+1000 echoes: 0, 0 wrong, 315 us each
+state: 0: 2048 vector units, 8192 KiB VTCM, resources 0, matrix unit lock 0x4, 1247 MHz, module for v81
+65536 floats, IEEE: 0, 0 wrong, 2.95 ms
+65536 floats, qf32: 0, 0 wrong, 1.80 ms
+IEEE and qf32 differ in the last bits: 0 of 65536
+unload: 0
+probe: FAILED
+cdsp: running  adsp: running
+RESULT: FAIL: ADD stopped with an error; llama-bench on HTP0; the NPU text is wrong; (probe: failed (exit 1))
+log: /var/log/glymur/npu-run-20261225T064242.txt

@@ -1,0 +1,491 @@
+== /sys/kernel/debug/dri/1/DP-1/dp_debug
+	name = msm_dp
+	drm_dp_link
+		rate = 540000
+		num_lanes = 2
+		capabilities = 1
+	dp_panel_info:
+		active = 3840x2160
+		back_porch = 296x72
+		front_porch = 176x8
+		sync_width = 88x10
+		active_low = 0x0
+		h_skew = 0
+		refresh rate = 30
+		pixel clock khz = 297000
+		bpp = 24
+	dp_link:
+		test_requested = 512
+		num_lanes = 2
+		bw_code = 20
+		lclk = 540000000
+		v_level = 2
+		p_level = 0
+
+== /sys/kernel/debug/dri/1/DP-1/dp_test_active
+0
+== /sys/kernel/debug/dri/1/DP-1/dp_test_data
+0
+== /sys/kernel/debug/dri/1/DP-1/dp_test_type
+0
+== /sys/kernel/debug/dri/1/DP-1/edid_override
+
+== /sys/kernel/debug/dri/1/DP-1/force
+unspecified
+
+== /sys/kernel/debug/dri/1/DP-1/output_bpc
+head: error writing 'standard output': No such device
+
+== /sys/kernel/debug/dri/1/DP-1/vrr_range
+head: error writing 'standard output': No such device
+
+== /sys/kernel/debug/dri/128/DP-1/dp_debug
+	name = msm_dp
+	drm_dp_link
+		rate = 540000
+		num_lanes = 2
+		capabilities = 1
+	dp_panel_info:
+		active = 3840x2160
+		back_porch = 296x72
+		front_porch = 176x8
+		sync_width = 88x10
+		active_low = 0x0
+		h_skew = 0
+		refresh rate = 30
+		pixel clock khz = 297000
+		bpp = 24
+	dp_link:
+		test_requested = 512
+		num_lanes = 2
+		bw_code = 20
+		lclk = 540000000
+		v_level = 2
+		p_level = 0
+
+== /sys/kernel/debug/dri/128/DP-1/dp_test_active
+0
+== /sys/kernel/debug/dri/128/DP-1/dp_test_data
+0
+== /sys/kernel/debug/dri/128/DP-1/dp_test_type
+0
+== /sys/kernel/debug/dri/128/DP-1/edid_override
+
+== /sys/kernel/debug/dri/128/DP-1/force
+unspecified
+
+== /sys/kernel/debug/dri/128/DP-1/output_bpc
+head: error writing 'standard output': No such device
+
+== /sys/kernel/debug/dri/128/DP-1/vrr_range
+head: error writing 'standard output': No such device
+
+== /sys/kernel/debug/dri/ae01000.display-controller/DP-1/dp_debug
+	name = msm_dp
+	drm_dp_link
+		rate = 540000
+		num_lanes = 2
+		capabilities = 1
+	dp_panel_info:
+		active = 3840x2160
+		back_porch = 296x72
+		front_porch = 176x8
+		sync_width = 88x10
+		active_low = 0x0
+		h_skew = 0
+		refresh rate = 30
+		pixel clock khz = 297000
+		bpp = 24
+	dp_link:
+		test_requested = 512
+		num_lanes = 2
+		bw_code = 20
+		lclk = 540000000
+		v_level = 2
+		p_level = 0
+
+== /sys/kernel/debug/dri/ae01000.display-controller/DP-1/dp_test_active
+0
+== /sys/kernel/debug/dri/ae01000.display-controller/DP-1/dp_test_data
+0
+== /sys/kernel/debug/dri/ae01000.display-controller/DP-1/dp_test_type
+0
+== /sys/kernel/debug/dri/ae01000.display-controller/DP-1/edid_override
+
+== /sys/kernel/debug/dri/ae01000.display-controller/DP-1/force
+unspecified
+
+== /sys/kernel/debug/dri/ae01000.display-controller/DP-1/output_bpc
+head: error writing 'standard output': No such device
+
+== /sys/kernel/debug/dri/ae01000.display-controller/DP-1/vrr_range
+head: error writing 'standard output': No such device
+
+== /sys/kernel/debug/dri/1/DP-2/dp_debug
+	name = msm_dp
+	drm_dp_link
+		rate = 0
+		num_lanes = 0
+		capabilities = 0
+	dp_panel_info:
+		active = 0x0
+		back_porch = 0x0
+		front_porch = 0x0
+		sync_width = 0x0
+		active_low = 0x0
+		h_skew = 0
+		refresh rate = 0
+		pixel clock khz = 0
+		bpp = 0
+	dp_link:
+		test_requested = 0
+		num_lanes = 0
+		bw_code = 0
+		lclk = 0
+		v_level = 0
+		p_level = 0
+
+== /sys/kernel/debug/dri/1/DP-2/dp_test_active
+0
+== /sys/kernel/debug/dri/1/DP-2/dp_test_data
+0
+== /sys/kernel/debug/dri/1/DP-2/dp_test_type
+0
+== /sys/kernel/debug/dri/1/DP-2/edid_override
+
+== /sys/kernel/debug/dri/1/DP-2/force
+unspecified
+
+== /sys/kernel/debug/dri/1/DP-2/output_bpc
+head: error writing 'standard output': No such device
+
+== /sys/kernel/debug/dri/1/DP-2/vrr_range
+head: error writing 'standard output': No such device
+
+== /sys/kernel/debug/dri/128/DP-2/dp_debug
+	name = msm_dp
+	drm_dp_link
+		rate = 0
+		num_lanes = 0
+		capabilities = 0
+	dp_panel_info:
+		active = 0x0
+		back_porch = 0x0
+		front_porch = 0x0
+		sync_width = 0x0
+		active_low = 0x0
+		h_skew = 0
+		refresh rate = 0
+		pixel clock khz = 0
+		bpp = 0
+	dp_link:
+		test_requested = 0
+		num_lanes = 0
+		bw_code = 0
+		lclk = 0
+		v_level = 0
+		p_level = 0
+
+== /sys/kernel/debug/dri/128/DP-2/dp_test_active
+0
+== /sys/kernel/debug/dri/128/DP-2/dp_test_data
+0
+== /sys/kernel/debug/dri/128/DP-2/dp_test_type
+0
+== /sys/kernel/debug/dri/128/DP-2/edid_override
+
+== /sys/kernel/debug/dri/128/DP-2/force
+unspecified
+
+== /sys/kernel/debug/dri/128/DP-2/output_bpc
+head: error writing 'standard output': No such device
+
+== /sys/kernel/debug/dri/128/DP-2/vrr_range
+head: error writing 'standard output': No such device
+
+== /sys/kernel/debug/dri/ae01000.display-controller/DP-2/dp_debug
+	name = msm_dp
+	drm_dp_link
+		rate = 0
+		num_lanes = 0
+		capabilities = 0
+	dp_panel_info:
+		active = 0x0
+		back_porch = 0x0
+		front_porch = 0x0
+		sync_width = 0x0
+		active_low = 0x0
+		h_skew = 0
+		refresh rate = 0
+		pixel clock khz = 0
+		bpp = 0
+	dp_link:
+		test_requested = 0
+		num_lanes = 0
+		bw_code = 0
+		lclk = 0
+		v_level = 0
+		p_level = 0
+
+== /sys/kernel/debug/dri/ae01000.display-controller/DP-2/dp_test_active
+0
+== /sys/kernel/debug/dri/ae01000.display-controller/DP-2/dp_test_data
+0
+== /sys/kernel/debug/dri/ae01000.display-controller/DP-2/dp_test_type
+0
+== /sys/kernel/debug/dri/ae01000.display-controller/DP-2/edid_override
+
+== /sys/kernel/debug/dri/ae01000.display-controller/DP-2/force
+unspecified
+
+== /sys/kernel/debug/dri/ae01000.display-controller/DP-2/output_bpc
+head: error writing 'standard output': No such device
+
+== /sys/kernel/debug/dri/ae01000.display-controller/DP-2/vrr_range
+head: error writing 'standard output': No such device
+
+== pm_genpd
+domain                          status          children        performance
+    /device                         runtime status                  managed by
+------------------------------------------------------------------------------
+disp_cc_mdss_core_int2_gdsc     on                              0
+    genpd:1:ae00000.display-subsystem  active                      0           SW
+disp_cc_mdss_core_gdsc          on                              0
+    genpd:0:ae00000.display-subsystem  active                      0           SW
+video_cc_mvs1_gdsc              off-0                           0
+video_cc_mvs0c_gdsc             on                              0
+                                                video_cc_mvs0_gdsc
+    genpd:0:aa00000.video-codec     active                      0           SW
+video_cc_mvs0_gdsc              on                              0
+    genpd:1:aa00000.video-codec     active                      0           HW
+cam_cc_titan_top_gdsc           off-0                           0
+                                                cam_cc_bps_gdsc, cam_cc_ife_0_gdsc, cam_cc_ife_1_gdsc, cam_cc_ipe_0_gdsc
+cam_cc_ipe_0_gdsc               off-0                           0
+cam_cc_ife_1_gdsc               off-0                           0
+cam_cc_ife_0_gdsc               off-0                           0
+cam_cc_bps_gdsc                 off-0                           0
+eva_cc_mvs0c_gdsc               off-0                           0
+                                                eva_cc_mvs0_gdsc
+eva_cc_mvs0_gdsc                off-0                           0
+PDP1_1                          on                              0
+PDP0_0                          on                              0
+gx_clkctl_gx_gdsc               off-0                           0
+    genpd:1:3d6c000.gmu             suspended                   0           SW
+gpu_cc_cx_gdsc                  on                              0
+                                                gx_clkctl_gx_gdsc
+    genpd:2:3d64000.clock-controller  suspended                   0           SW
+    3da0000.iommu                   active                      0           SW
+    genpd:0:3d6c000.gmu             active                      0           SW
+gcc_usb_2_phy_gdsc              on                              0
+    88e1000.phy                     active                      0           SW
+gcc_usb_1_phy_gdsc              on                              0
+    fde000.phy                      active                      0           SW
+    aux_bridge.aux_bridge.1         unsupported                 0           SW
+gcc_usb_0_phy_gdsc              on                              0
+    fd5000.phy                      active                      0           SW
+    aux_bridge.aux_bridge.0         unsupported                 0           SW
+gcc_usb4_2_gdsc                 off-0                           0
+gcc_usb4_1_gdsc                 off-0                           0
+gcc_usb4_0_gdsc                 off-0                           0
+gcc_usb3_mp_ss1_phy_gdsc        off-0                           0
+gcc_usb3_mp_ss0_phy_gdsc        off-0                           0
+gcc_usb30_tert_gdsc             on                              256
+    a000000.usb                     active                      256         SW
+gcc_usb30_sec_gdsc              on                              256
+    a800000.usb                     active                      256         SW
+gcc_usb30_prim_gdsc             on                              256
+    a600000.usb                     active                      256         SW
+gcc_usb30_mp_gdsc               off-0                           0
+gcc_usb20_prim_gdsc             on                              64
+    a200000.usb                     active                      64          SW
+gcc_ufs_phy_gdsc                on                              0
+    1d88000.crypto                  unsupported                 0           SW
+gcc_pcie_6_phy_gdsc             off-0                           0
+gcc_pcie_6_gdsc                 off-0                           0
+gcc_pcie_5_phy_gdsc             on                              0
+    1b50000.phy                     unsupported                 0           SW
+gcc_pcie_5_gdsc                 on                              128
+    1b40000.pcie                    active                      128         SW
+gcc_pcie_4_phy_gdsc             on                              0
+    1bf6000.phy                     unsupported                 0           SW
+gcc_pcie_4_gdsc                 on                              64
+    1bf0000.pcie                    active                      64          SW
+gcc_pcie_3b_phy_gdsc            off-0                           0
+gcc_pcie_3b_gdsc                off-0                           0
+gcc_pcie_3a_phy_gdsc            off-0                           0
+gcc_pcie_3a_gdsc                off-0                           0
+gcc_pcie_2_tunnel_gdsc          off-0                           0
+gcc_pcie_1_tunnel_gdsc          off-0                           0
+gcc_pcie_0_tunnel_gdsc          off-0                           0
+gmxc                            off-0                           0
+                                                gx_clkctl_gx_gdsc
+    genpd:1:3d64000.clock-controller  suspended                   0           SW
+nsp2                            off-0                           0
+nsp                             off-0                           0
+    genpd:2:32300000.remoteproc     suspended                   0           SW
+mss                             off-0                           0
+mxc_ao                          off-0                           0
+mxc                             on                              256
+                                                eva_cc_mvs0c_gdsc, cam_cc_titan_top_gdsc, video_cc_mvs0c_gdsc, video_cc_mvs1_gdsc
+    genpd:1:abf0000.clock-controller  suspended                   0           SW
+    genpd:0:ade0000.clock-controller  suspended                   0           SW
+    genpd:1:aaf0000.clock-controller  active                      64          SW
+    genpd:1:32300000.remoteproc     suspended                   0           SW
+    genpd:2:aa00000.video-codec     active                      256         SW
+mx_ao                           off-0                           0
+mx                              on                              64
+                                                gpu_cc_cx_gdsc
+    genpd:0:3d90000.clock-controller  active                      64          SW
+    genpd:1:d00000.remoteproc       suspended                   0           SW
+    faac00.phy                      unsupported                 0           SW
+mmcx_ao                         off-0                           0
+mmcx                            on                              416
+                                                eva_cc_mvs0c_gdsc, cam_cc_titan_top_gdsc, video_cc_mvs0c_gdsc, video_cc_mvs1_gdsc, disp_cc_mdss_core_gdsc, disp_cc_mdss_core_int2_gdsc
+    genpd:0:abf0000.clock-controller  suspended                   0           SW
+    genpd:1:ade0000.clock-controller  suspended                   0           SW
+    genpd:0:aaf0000.clock-controller  active                      64          SW
+    af00000.clock-controller        active                      64          SW
+    ae01000.display-controller      active                      56          SW
+    af6c000.displayport-controller  active                      64          SW
+    af5c000.displayport-controller  suspended                   0           SW
+    af54000.displayport-controller  active                      128         SW
+    genpd:3:aa00000.video-codec     active                      416         SW
+lmx                             off-0                           0
+    genpd:1:6800000.remoteproc      suspended                   0           SW
+lcx                             off-0                           0
+    genpd:0:6800000.remoteproc      suspended                   0           SW
+gfx                             off-0                           0
+                                                gx_clkctl_gx_gdsc
+    genpd:0:3d64000.clock-controller  suspended                   0           SW
+ebi                             off-0                           0
+cx_ao                           off-0                           0
+cx                              on                              256
+                                                gcc_pcie_0_tunnel_gdsc, gcc_pcie_1_tunnel_gdsc, gcc_pcie_2_tunnel_gdsc, gcc_pcie_3a_gdsc, gcc_pcie_3a_phy_gdsc, gcc_pcie_3b_gdsc, gcc_pcie_3b_phy_gdsc, gcc_pcie_4_gdsc, gcc_pcie_4_phy_gdsc, gcc_pcie_5_gdsc, gcc_pcie_5_phy_gdsc, gcc_pcie_6_gdsc, gcc_pcie_6_phy_gdsc, gcc_ufs_phy_gdsc, gcc_usb20_prim_gdsc, gcc_usb30_mp_gdsc, gcc_usb30_prim_gdsc, gcc_usb30_sec_gdsc, gcc_usb30_tert_gdsc, gcc_usb3_mp_ss0_phy_gdsc, gcc_usb3_mp_ss1_phy_gdsc, gcc_usb4_0_gdsc, gcc_usb4_1_gdsc, gcc_usb4_2_gdsc, gcc_usb_0_phy_gdsc, gcc_usb_1_phy_gdsc, gcc_usb_2_phy_gdsc, gpu_cc_cx_gdsc
+    100000.clock-controller         active                      0           SW
+    genpd:1:3d90000.clock-controller  active                      64          SW
+    genpd:0:d00000.remoteproc       suspended                   0           SW
+    genpd:0:32300000.remoteproc     suspended                   0           SW
+power-domain-system             on                              0
+                                                power-domain-cpu-cluster0, power-domain-cpu-cluster1
+    18900000.rsc                    suspended                   0           SW
+power-domain-cpu-cluster1       on                              0
+                                                power-domain-cpu6, power-domain-cpu7, power-domain-cpu8, power-domain-cpu9, power-domain-cpu10, power-domain-cpu11
+power-domain-cpu-cluster0       on                              0
+                                                power-domain-cpu0, power-domain-cpu1, power-domain-cpu2, power-domain-cpu3, power-domain-cpu4, power-domain-cpu5
+power-domain-cpu11              on                              0
+    genpd:0:cpu11                   active                      0           SW
+power-domain-cpu10              on                              0
+    genpd:0:cpu10                   active                      0           SW
+power-domain-cpu9               on                              0
+    genpd:0:cpu9                    active                      0           SW
+power-domain-cpu8               on                              0
+    genpd:0:cpu8                    active                      0           SW
+power-domain-cpu7               off-0                           0
+    genpd:0:cpu7                    suspended                   0           SW
+power-domain-cpu6               on                              0
+    genpd:0:cpu6                    active                      0           SW
+power-domain-cpu5               off-0                           0
+    genpd:0:cpu5                    suspended                   0           SW
+power-domain-cpu4               on                              0
+    genpd:0:cpu4                    active                      0           SW
+power-domain-cpu3               on                              0
+    genpd:0:cpu3                    active                      0           SW
+power-domain-cpu2               on                              0
+    genpd:0:cpu2                    active                      0           SW
+power-domain-cpu1               on                              0
+    genpd:0:cpu1                    active                      0           SW
+power-domain-cpu0               on                              0
+    genpd:0:cpu0                    active                      0           SW
+== clk
+    disp_cc_mdss_dptx3_pixel0_clk_src 1       1        0        74880000    0          0     50000      Y      deviceless                      no_connection_id         
+       disp_cc_mdss_dptx3_pixel0_clk 1       1        0        74880000    0          0     50000      Y         af6c000.displayport-controller  stream_pixel             
+    disp_cc_mdss_dptx3_link_clk_src  2       2        0        270000000   0          0     50000      Y      deviceless                      no_connection_id         
+       disp_cc_mdss_dptx3_link_dpin_div_clk_src 0       0        0        270000000   0          0     50000      Y         deviceless                      no_connection_id         
+          disp_cc_mdss_dptx3_link_dpin_clk 0       0        0        270000000   0          0     50000      N            deviceless                      no_connection_id         
+       disp_cc_mdss_dptx3_link_div_clk_src 1       1        0        67500000    0          0     50000      Y         deviceless                      no_connection_id         
+          disp_cc_mdss_dptx3_link_intf_clk 1       1        0        67500000    0          0     50000      Y            af6c000.displayport-controller  ctrl_link_iface          
+       disp_cc_mdss_dptx3_link_clk   1       1        0        270000000   0          0     50000      Y         af6c000.displayport-controller  ctrl_link                
+    disp_cc_mdss_dptx1_pixel1_clk_src 0       0        0        0           0          0     50000      N      deviceless                      no_connection_id         
+       disp_cc_mdss_dptx1_pixel1_clk 0       0        0        0           0          0     50000      N         af5c000.displayport-controller  stream_1_pixel           
+    disp_cc_mdss_dptx1_pixel0_clk_src 0       0        0        0           0          0     50000      N      deviceless                      no_connection_id         
+       disp_cc_mdss_dptx1_pixel0_clk 0       0        0        0           0          0     50000      N         af5c000.displayport-controller  stream_pixel             
+    disp_cc_mdss_dptx1_link_clk_src  0       0        0        0           0          0     50000      N      deviceless                      no_connection_id         
+       disp_cc_mdss_dptx1_link_dpin_div_clk_src 0       0        0        0           0          0     50000      Y         deviceless                      no_connection_id         
+          disp_cc_mdss_dptx1_link_dpin_clk 0       0        0        0           0          0     50000      N            deviceless                      no_connection_id         
+       disp_cc_mdss_dptx1_link_div_clk_src 0       0        0        0           0          0     50000      Y         deviceless                      no_connection_id         
+          disp_cc_mdss_dptx1_usb_router_link_intf_clk 0       0        0        0           0          0     50000      N            deviceless                      no_connection_id         
+          disp_cc_mdss_dptx1_link_intf_clk 0       0        0        0           0          0     50000      N            af5c000.displayport-controller  ctrl_link_iface          
+       disp_cc_mdss_dptx1_link_clk   0       0        0        0           0          0     50000      N         af5c000.displayport-controller  ctrl_link                
+    disp_cc_mdss_dptx0_pixel1_clk_src 0       0        0        1350000000  0          0     50000      N      deviceless                      no_connection_id         
+       disp_cc_mdss_dptx0_pixel1_clk 0       0        0        1350000000  0          0     50000      N         af54000.displayport-controller  stream_1_pixel           
+    disp_cc_mdss_dptx0_pixel0_clk_src 0       0        0        148500000   0          0     50000      N      deviceless                      no_connection_id         
+       disp_cc_mdss_dptx0_pixel0_clk 0       0        0        148500000   0          0     50000      N         af54000.displayport-controller  stream_pixel             
+    disp_cc_mdss_dptx0_link_clk_src  0       0        0        540000000   0          0     50000      N      deviceless                      no_connection_id         
+       disp_cc_mdss_dptx0_link_dpin_div_clk_src 0       0        0        540000000   0          0     50000      Y         deviceless                      no_connection_id         
+          disp_cc_mdss_dptx0_link_dpin_clk 0       0        0        540000000   0          0     50000      N            deviceless                      no_connection_id         
+       disp_cc_mdss_dptx0_link_div_clk_src 0       0        0        135000000   0          0     50000      Y         deviceless                      no_connection_id         
+          disp_cc_mdss_dptx0_usb_router_link_intf_clk 0       0        0        135000000   0          0     50000      N            deviceless                      no_connection_id         
+          disp_cc_mdss_dptx0_link_intf_clk 0       0        0        135000000   0          0     50000      N            af54000.displayport-controller  ctrl_link_iface          
+       disp_cc_mdss_dptx0_link_clk   0       0        0        540000000   0          0     50000      N         af54000.displayport-controller  ctrl_link                
+       disp_cc_xo_clk_src            0       0        0        19200000    0          0     50000      ?         deviceless                      no_connection_id         
+          disp_cc_mdss_accu_shift_clk 0       0        0        19200000    0          0     50000      N            deviceless                      no_connection_id         
+       disp_cc_pll1                  0       0        0        600000000   0          0     50000      N         deviceless                      no_connection_id         
+       disp_cc_pll0                  1       1        0        468000000   0          0     50000      Y         deviceless                      no_connection_id         
+          disp_cc_mdss_mdp_clk_src   2       2        0        156000000   0          0     50000      ?            deviceless                      no_connection_id         
+             disp_cc_mdss_mdp_lut_clk 1       1        0        156000000   0          0     50000      N               display-controller@ae01000      no_connection_id         
+             disp_cc_mdss_mdp_lut1_clk 0       0        0        156000000   0          0     50000      N               deviceless                      no_connection_id         
+             disp_cc_mdss_mdp1_clk   0       0        0        156000000   0          0     50000      N               deviceless                      no_connection_id         
+             disp_cc_mdss_mdp_clk    2       2        0        156000000   0          0     50000      Y               display-controller@ae01000      no_connection_id         
+       disp_cc_osc_clk_src           0       0        0        19200000    0          0     50000      ?         deviceless                      no_connection_id         
+          disp_cc_osc_clk            0       0        0        19200000    0          0     50000      N            deviceless                      no_connection_id         
+       disp_cc_mdss_vsync_clk_src    1       1        0        19200000    0          0     50000      ?         deviceless                      no_connection_id         
+          disp_cc_mdss_rscc_vsync_clk 0       0        0        19200000    0          0     50000      Y            deviceless                      no_connection_id         
+          disp_cc_mdss_vsync1_clk    0       0        0        19200000    0          0     50000      N            deviceless                      no_connection_id         
+          disp_cc_mdss_vsync_clk     1       1        0        19200000    0          0     50000      Y            display-controller@ae01000      no_connection_id         
+       disp_cc_mdss_pclk2_clk_src    0       0        0        19200000    0          0     50000      N         deviceless                      no_connection_id         
+          disp_cc_mdss_pclk2_clk     0       0        0        19200000    0          0     50000      N            deviceless                      no_connection_id         
+       disp_cc_mdss_pclk1_clk_src    0       0        0        19200000    0          0     50000      N         deviceless                      no_connection_id         
+          disp_cc_mdss_pclk1_clk     0       0        0        19200000    0          0     50000      N            deviceless                      no_connection_id         
+       disp_cc_mdss_pclk0_clk_src    0       0        0        19200000    0          0     50000      N         deviceless                      no_connection_id         
+          disp_cc_mdss_pclk0_clk     0       0        0        19200000    0          0     50000      N            deviceless                      no_connection_id         
+       disp_cc_mdss_esc1_clk_src     0       0        0        19200000    0          0     50000      ?         deviceless                      no_connection_id         
+          disp_cc_mdss_esc1_clk      0       0        0        19200000    0          0     50000      N            deviceless                      no_connection_id         
+       disp_cc_mdss_esc0_clk_src     0       0        0        19200000    0          0     50000      ?         deviceless                      no_connection_id         
+          disp_cc_mdss_esc0_clk      0       0        0        19200000    0          0     50000      N            deviceless                      no_connection_id         
+       disp_cc_mdss_dptx3_aux_clk_src 1       1        0        19200000    0          0     50000      ?         deviceless                      no_connection_id         
+          disp_cc_mdss_dptx3_aux_clk 2       2        0        19200000    0          0     50000      Y            af6c000.displayport-controller  core_aux                 
+       disp_cc_mdss_dptx2_pixel1_clk_src 0       0        0        19200000    0          0     50000      N         deviceless                      no_connection_id         
+          disp_cc_mdss_dptx2_pixel1_clk 0       0        0        19200000    0          0     50000      N            deviceless                      no_connection_id         
+       disp_cc_mdss_dptx2_pixel0_clk_src 0       0        0        19200000    0          0     50000      N         deviceless                      no_connection_id         
+          disp_cc_mdss_dptx2_pixel0_clk 0       0        0        19200000    0          0     50000      N            deviceless                      no_connection_id         
+       disp_cc_mdss_dptx2_link_clk_src 0       0        0        19200000    0          0     50000      N         deviceless                      no_connection_id         
+          disp_cc_mdss_dptx2_link_dpin_div_clk_src 0       0        0        19200000    0          0     50000      Y            deviceless                      no_connection_id         
+             disp_cc_mdss_dptx2_link_dpin_clk 0       0        0        19200000    0          0     50000      N               deviceless                      no_connection_id         
+          disp_cc_mdss_dptx2_link_div_clk_src 0       0        0        4800000     0          0     50000      Y            deviceless                      no_connection_id         
+             disp_cc_mdss_dptx2_usb_router_link_intf_clk 0       0        0        4800000     0          0     50000      N               deviceless                      no_connection_id         
+             disp_cc_mdss_dptx2_link_intf_clk 0       0        0        4800000     0          0     50000      N               deviceless                      no_connection_id         
+          disp_cc_mdss_dptx2_link_clk 0       0        0        19200000    0          0     50000      N            deviceless                      no_connection_id         
+       disp_cc_mdss_dptx2_aux_clk_src 0       0        0        19200000    0          0     50000      ?         deviceless                      no_connection_id         
+          disp_cc_mdss_dptx2_aux_clk 0       0        0        19200000    0          0     50000      N            deviceless                      no_connection_id         
+       disp_cc_mdss_dptx1_aux_clk_src 0       0        0        19200000    0          0     50000      ?         deviceless                      no_connection_id         
+          disp_cc_mdss_dptx1_aux_clk 0       0        0        19200000    0          0     50000      N            af5c000.displayport-controller  core_aux                 
+       disp_cc_mdss_dptx0_aux_clk_src 1       1        0        19200000    0          0     50000      ?         deviceless                      no_connection_id         
+          disp_cc_mdss_dptx0_aux_clk 1       1        0        19200000    0          0     50000      Y            af54000.displayport-controller  core_aux                 
+       disp_cc_mdss_byte1_clk_src    0       0        0        19200000    0          0     50000      N         deviceless                      no_connection_id         
+          disp_cc_mdss_byte1_div_clk_src 0       0        0        9600000     0          0     50000      Y            deviceless                      no_connection_id         
+             disp_cc_mdss_byte1_intf_clk 0       0        0        9600000     0          0     50000      N               deviceless                      no_connection_id         
+          disp_cc_mdss_byte1_clk     0       0        0        19200000    0          0     50000      N            deviceless                      no_connection_id         
+       disp_cc_mdss_byte0_clk_src    0       0        0        19200000    0          0     50000      N         deviceless                      no_connection_id         
+          disp_cc_mdss_byte0_div_clk_src 0       0        0        9600000     0          0     50000      Y            deviceless                      no_connection_id         
+             disp_cc_mdss_byte0_intf_clk 0       0        0        9600000     0          0     50000      N               deviceless                      no_connection_id         
+          disp_cc_mdss_byte0_clk     0       0        0        19200000    0          0     50000      N            deviceless                      no_connection_id         
+       disp_cc_mdss_ahb_clk_src      1       1        0        19200000    0          0     50000      ?         deviceless                      no_connection_id         
+          disp_cc_mdss_rscc_ahb_clk  0       0        0        19200000    0          0     50000      Y            deviceless                      no_connection_id         
+          disp_cc_mdss_non_gdsc_ahb_clk 0       0        0        19200000    0          0     50000      N            deviceless                      no_connection_id         
+          disp_cc_mdss_ahb1_clk      0       0        0        19200000    0          0     50000      Y            deviceless                      no_connection_id         
+          disp_cc_mdss_ahb_clk       5       5        0        19200000    0          0     50000      Y            af54000.displayport-controller  core_iface               
+       disp_cc_esync1_clk_src        0       0        0        19200000    0          0     50000      ?         deviceless                      no_connection_id         
+          disp_cc_esync1_clk         0       0        0        19200000    0          0     50000      N            deviceless                      no_connection_id         
+       disp_cc_esync0_clk_src        0       0        0        19200000    0          0     50000      ?         deviceless                      no_connection_id         
+          disp_cc_esync0_clk         0       0        0        19200000    0          0     50000      N            deviceless                      no_connection_id         
+    disp_cc_sleep_clk_src            0       0        0        32000       0          0     50000      ?      deviceless                      no_connection_id         

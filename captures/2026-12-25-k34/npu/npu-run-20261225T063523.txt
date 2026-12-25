@@ -1,0 +1,48 @@
+
+==== what is there
+7.4.0-glymur-34
+HP OmniBook 5 Laptop 16-bf1xxx (test)
+cdsp: running  adsp: running  hottest NPU sensor: 41 °C
+llama.cpp b3c478156041f545dc4f36a036e1a283ccac62b2 2026-12-24
+ghcr.io/snapdragon-toolchain/arm64-linux:v0.8@sha256:1cd251b4a1b1b62bafd52857b948daf3d41064934adbd01ab9fa6f0760d69456
+shell: /usr/share/qcom/glymur/HP/omnibook-5-16-bf1xxx/dsp/cdsp/fastrpc_shell_unsigned_3
+libfastrpc1 1.0.6-2
+
+==== 1. a session with our own unsigned module
+ggml-hex: Loading driver libcdsprpc.so
+ggml-hex: Hexagon backend (experimental) : allocating new registry : ndev 1
+ggml-hex: Hexagon Arch version v81, DMA64 enabled
+ggml-hex: device 0: HTP0 (phys=0, virt=0, domain=cdsp:3)
+Available devices:
+  HTP0: Hexagon (0 MiB, 0 MiB free)
+exit 0
+
+==== 2. the same maths on the NPU and the CPU, compared
+ADD        ok 0     fail 0    not supported 0     no summary (exit 134)
+#10 0x0000b0cec8dae338 in main ()
+[Inferior 1 (process 24088) detached]
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  ggml-hex: failed to open session (see log for details)
+/home/user/check-npu-run.sh: line 31: 24087 Aborted                    (core dumped) timeout -s TERM "$s" "$@"
+MUL_MAT    ok 0     fail 0    not supported 0     no summary (exit 134)
+#10 0x0000c5f3e82be338 in main ()
+[Inferior 1 (process 24121) detached]
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  ggml-hex: failed to open session (see log for details)
+/home/user/check-npu-run.sh: line 31: 24120 Aborted                    (core dumped) timeout -s TERM "$s" "$@"
+SOFT_MAX   ok 0     fail 0    not supported 0     no summary (exit 134)
+#10 0x0000b5c51848e338 in main ()
+[Inferior 1 (process 24148) detached]
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  ggml-hex: failed to open session (see log for details)
+/home/user/check-npu-run.sh: line 31: 24147 Aborted                    (core dumped) timeout -s TERM "$s" "$@"
+
+==== afterwards
+cdsp: running  adsp: running  hottest NPU sensor: 41 °C
+
+==== 4. a tiny module of our own
+ask for an unsigned process: 0
+load our module: 0x8000044f, 9 ms
+cdsp: running  adsp: running
+RESULT: FAIL: ADD stopped with an error; MUL_MAT stopped with an error; SOFT_MAX stopped with an error; (probe: failed (exit 1))
+log: /var/log/glymur/npu-run-20261225T063523.txt

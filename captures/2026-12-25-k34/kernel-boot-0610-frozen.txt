@@ -1,0 +1,1254 @@
+Oct 02 23:05:38.513914 glymur kernel: Booting Linux on physical CPU 0x0000000000 [0x512f0021]
+Oct 02 23:05:38.513936 glymur kernel: Linux version 7.4.0-glymur-34 (glymur@glymur-build) (aarch64-linux-gcc (GCC) 15.2.0, GNU ld (GNU Binutils) 2.45) #3 SMP PREEMPT_DYNAMIC Thu Dec 24 21:15:14 IST 2026
+Oct 02 23:05:38.513943 glymur kernel: KASLR enabled
+Oct 02 23:05:38.513948 glymur kernel: Machine model: HP OmniBook 5 Laptop 16-bf1xxx (test)
+Oct 02 23:05:38.513953 glymur kernel: efi: EFI v2.7 by INSYDE Corp.
+Oct 02 23:05:38.513958 glymur kernel: efi: SMBIOS=0xd6770000 SMBIOS 3.0=0xd6750000 TPMFinalLog=0xd6da0000 ACPI 2.0=0xd6ed3018 MEMATTR=0xc08e9018 ESRT=0xc25d8b98 MOKvar=0xd5f50000 TPMEventLog=0xc07d0018 INITRD=0xc1355198 RNG=0xd6e3ff98 MEMRESERVE=0xc1355218 
+Oct 02 23:05:38.513965 glymur kernel: random: crng init done
+Oct 02 23:05:38.513970 glymur kernel: esrt: Reserving ESRT space from 0x00000000c25d8b98 to 0x00000000c25d8c48.
+Oct 02 23:05:38.513975 glymur kernel: Reserved memory: created DMA memory pool at 0x00000000ff400000, size 8192 KiB
+Oct 02 23:05:38.513980 glymur kernel: OF: reserved mem: initialized node adsp-rpc-remote-heap, compatible id shared-dma-pool
+Oct 02 23:05:38.513985 glymur kernel: OF: reserved mem: 0x00000000ff400000..0x00000000ffbfffff (8192 KiB) nomap non-reusable adsp-rpc-remote-heap
+Oct 02 23:05:38.513990 glymur kernel: OF: reserved mem: 0x0000000081400000..0x00000000814fffff (1024 KiB) nomap non-reusable pdp@81400000
+Oct 02 23:05:38.513995 glymur kernel: OF: reserved mem: 0x0000000081c60000..0x0000000081c7ffff (128 KiB) nomap non-reusable aop-cmd-db@81c60000
+Oct 02 23:05:38.514000 glymur kernel: OF: reserved mem: 0x0000000081e00000..0x0000000081ffffff (2048 KiB) nomap non-reusable pdp-ns-shared@81e00000
+Oct 02 23:05:38.514007 glymur kernel: OF: reserved mem: 0x0000000086e10000..0x000000008716ffff (3456 KiB) nomap non-reusable oobdaretag@86e10000
+Oct 02 23:05:38.514011 glymur kernel: OF: reserved mem: 0x0000000087170000..0x0000000087d2ffff (12032 KiB) nomap non-reusable oob-secure@87170000
+Oct 02 23:05:38.514016 glymur kernel: OF: reserved mem: 0x0000000087d30000..0x0000000087d4ffff (128 KiB) nomap non-reusable oobdtbqc@87d30000
+Oct 02 23:05:38.514022 glymur kernel: OF: reserved mem: 0x0000000087d50000..0x0000000087d6ffff (128 KiB) nomap non-reusable oobdtboem@87d50000
+Oct 02 23:05:38.514027 glymur kernel: OF: reserved mem: 0x0000000087e00000..0x00000000889fffff (12288 KiB) nomap non-reusable oob-nonsecure@87e00000
+Oct 02 23:05:38.514032 glymur kernel: OF: reserved mem: 0x0000000088a00000..0x0000000088dfffff (4096 KiB) nomap non-reusable spss@88a00000
+Oct 02 23:05:38.514037 glymur kernel: OF: reserved mem: 0x0000000088e00000..0x00000000891fffff (4096 KiB) nomap non-reusable soccp@88e00000
+Oct 02 23:05:38.514041 glymur kernel: OF: reserved mem: 0x0000000089200000..0x000000008921ffff (128 KiB) nomap non-reusable soccpdtb@89200000
+Oct 02 23:05:38.514046 glymur kernel: OF: reserved mem: 0x0000000089700000..0x0000000089dfffff (7168 KiB) nomap non-reusable cvp@89700000
+Oct 02 23:05:38.514051 glymur kernel: OF: reserved mem: 0x0000000089e00000..0x000000008d7fffff (59392 KiB) nomap non-reusable adspslpi@89e00000
+Oct 02 23:05:38.514056 glymur kernel: OF: reserved mem: 0x000000008d800000..0x000000008d87ffff (512 KiB) nomap non-reusable q6-adsp-dtb@8d800000
+Oct 02 23:05:38.514060 glymur kernel: OF: reserved mem: 0x000000008d900000..0x00000000918fffff (65536 KiB) nomap non-reusable cdsp@8d900000
+Oct 02 23:05:38.514065 glymur kernel: OF: reserved mem: 0x0000000091900000..0x000000009197ffff (512 KiB) nomap non-reusable q6-cdsp-dtb@91900000
+Oct 02 23:05:38.514070 glymur kernel: OF: reserved mem: 0x00000000919fe000..0x00000000919fffff (8 KiB) nomap non-reusable gpu-microcode@919fe000
+Oct 02 23:05:38.514075 glymur kernel: OF: reserved mem: 0x0000000091a00000..0x00000000921fffff (8192 KiB) nomap non-reusable camera@91a00000
+Oct 02 23:05:38.514080 glymur kernel: OF: reserved mem: 0x0000000092200000..0x00000000928fffff (7168 KiB) nomap non-reusable av1-encoder@92200000
+Oct 02 23:05:38.514085 glymur kernel: OF: reserved mem: 0x0000000092900000..0x00000000934fffff (12288 KiB) nomap non-reusable video@92900000
+Oct 02 23:05:38.514090 glymur kernel: OF: reserved mem: 0x00000000ffe00000..0x00000000ffffffff (2048 KiB) nomap non-reusable smem@ffe00000
+Oct 02 23:05:38.514095 glymur kernel: NUMA: Faking a node at [mem 0x0000000081a60000-0x0000000fffffffff]
+Oct 02 23:05:38.514100 glymur kernel: NODE_DATA(0) allocated [mem 0xffbf6dbc0-0xffbf731bf]
+Oct 02 23:05:38.514105 glymur kernel: cma: Reserved 32 MiB at 0x00000000fcc00000
+Oct 02 23:05:38.514109 glymur kernel: psci: probing for conduit method from DT.
+Oct 02 23:05:38.514114 glymur kernel: psci: PSCIv1.1 detected in firmware.
+Oct 02 23:05:38.514119 glymur kernel: psci: Using standard PSCI v0.2 function IDs
+Oct 02 23:05:38.514123 glymur kernel: psci: MIGRATE_INFO_TYPE not supported.
+Oct 02 23:05:38.514128 glymur kernel: psci: SMC Calling Convention v1.1
+Oct 02 23:05:38.514135 glymur kernel: psci: OSI mode supported.
+Oct 02 23:05:38.514139 glymur kernel: psci: [Firmware Bug]: failed to set PC mode: -3
+Oct 02 23:05:38.514144 glymur kernel: Zone ranges:
+Oct 02 23:05:38.514149 glymur kernel:   DMA      [mem 0x0000000081a60000-0x00000000ffdfffff]
+Oct 02 23:05:38.514153 glymur kernel:   DMA32    [mem 0x00000000ffe00000-0x00000000ffffffff]
+Oct 02 23:05:38.514158 glymur kernel:   Normal   [mem 0x0000000100000000-0x0000000fffffffff]
+Oct 02 23:05:38.514162 glymur kernel:   Device   empty
+Oct 02 23:05:38.514167 glymur kernel: Movable zone start for each node
+Oct 02 23:05:38.514171 glymur kernel: Early memory node ranges
+Oct 02 23:05:38.514176 glymur kernel:   node   0: [mem 0x0000000081a60000-0x0000000081bbffff]
+Oct 02 23:05:38.514181 glymur kernel:   node   0: [mem 0x0000000081bc0000-0x0000000081bfffff]
+Oct 02 23:05:38.514186 glymur kernel:   node   0: [mem 0x0000000081d00000-0x0000000081d5ffff]
+Oct 02 23:05:38.514190 glymur kernel:   node   0: [mem 0x0000000081db1000-0x0000000081dfffff]
+Oct 02 23:05:38.514195 glymur kernel:   node   0: [mem 0x0000000082200000-0x000000008239ffff]
+Oct 02 23:05:38.514199 glymur kernel:   node   0: [mem 0x00000000824e0000-0x00000000826fffff]
+Oct 02 23:05:38.514204 glymur kernel:   node   0: [mem 0x0000000082800000-0x00000000829bffff]
+Oct 02 23:05:38.514208 glymur kernel:   node   0: [mem 0x00000000829c0000-0x0000000083efffff]
+Oct 02 23:05:38.514213 glymur kernel:   node   0: [mem 0x0000000083f00000-0x00000000843fffff]
+Oct 02 23:05:38.514218 glymur kernel:   node   0: [mem 0x0000000084400000-0x00000000848fffff]
+Oct 02 23:05:38.514222 glymur kernel:   node   0: [mem 0x0000000085300000-0x000000008536ffff]
+Oct 02 23:05:38.514227 glymur kernel:   node   0: [mem 0x0000000085370000-0x0000000085d8ffff]
+Oct 02 23:05:38.514231 glymur kernel:   node   0: [mem 0x0000000085d90000-0x0000000086e0ffff]
+Oct 02 23:05:38.514236 glymur kernel:   node   0: [mem 0x0000000093f00000-0x00000000a8efffff]
+Oct 02 23:05:38.514240 glymur kernel:   node   0: [mem 0x00000000a8f00000-0x00000000a8f0ffff]
+Oct 02 23:05:38.514245 glymur kernel:   node   0: [mem 0x00000000a8f10000-0x00000000a8ffffff]
+Oct 02 23:05:38.514250 glymur kernel:   node   0: [mem 0x00000000a9000000-0x00000000a90fffff]
+Oct 02 23:05:38.514255 glymur kernel:   node   0: [mem 0x00000000a9100000-0x00000000d4dbffff]
+Oct 02 23:05:38.514260 glymur kernel:   node   0: [mem 0x00000000d4dc0000-0x00000000d596ffff]
+Oct 02 23:05:38.514264 glymur kernel:   node   0: [mem 0x00000000d5970000-0x00000000d5f4ffff]
+Oct 02 23:05:38.514269 glymur kernel:   node   0: [mem 0x00000000d5f50000-0x00000000d6b0ffff]
+Oct 02 23:05:38.514273 glymur kernel:   node   0: [mem 0x00000000d6b10000-0x00000000d6c9ffff]
+Oct 02 23:05:38.514278 glymur kernel:   node   0: [mem 0x00000000d6ca0000-0x00000000d6deffff]
+Oct 02 23:05:38.514282 glymur kernel:   node   0: [mem 0x00000000d6df0000-0x00000000d6efffff]
+Oct 02 23:05:38.514287 glymur kernel:   node   0: [mem 0x00000000d9dc0000-0x00000000f9a1ffff]
+Oct 02 23:05:38.514291 glymur kernel:   node   0: [mem 0x00000000f9a20000-0x00000000fbd1ffff]
+Oct 02 23:05:38.514296 glymur kernel:   node   0: [mem 0x00000000fbd20000-0x00000000febfffff]
+Oct 02 23:05:38.514300 glymur kernel:   node   0: [mem 0x00000000fed80000-0x00000000ff3fffff]
+Oct 02 23:05:38.514305 glymur kernel:   node   0: [mem 0x00000000ff400000-0x00000000ffbfffff]
+Oct 02 23:05:38.514309 glymur kernel:   node   0: [mem 0x00000000ffc00000-0x00000000ffdfffff]
+Oct 02 23:05:38.514314 glymur kernel:   node   0: [mem 0x0000000880000000-0x00000008bedfbfff]
+Oct 02 23:05:38.514318 glymur kernel:   node   0: [mem 0x00000008c0000000-0x0000000fffffffff]
+Oct 02 23:05:38.514323 glymur kernel: Initmem setup node 0 [mem 0x0000000081a60000-0x0000000fffffffff]
+Oct 02 23:05:38.514327 glymur kernel: On node 0, zone DMA: 6752 pages in unavailable ranges
+Oct 02 23:05:38.514333 glymur kernel: On node 0, zone DMA: 256 pages in unavailable ranges
+Oct 02 23:05:38.514337 glymur kernel: On node 0, zone DMA: 81 pages in unavailable ranges
+Oct 02 23:05:38.514342 glymur kernel: On node 0, zone DMA: 1024 pages in unavailable ranges
+Oct 02 23:05:38.514347 glymur kernel: On node 0, zone DMA: 320 pages in unavailable ranges
+Oct 02 23:05:38.514351 glymur kernel: On node 0, zone DMA: 256 pages in unavailable ranges
+Oct 02 23:05:38.514356 glymur kernel: On node 0, zone DMA: 2560 pages in unavailable ranges
+Oct 02 23:05:38.514360 glymur kernel: On node 0, zone DMA: 20720 pages in unavailable ranges
+Oct 02 23:05:38.514365 glymur kernel: On node 0, zone DMA: 11968 pages in unavailable ranges
+Oct 02 23:05:38.514370 glymur kernel: On node 0, zone DMA: 384 pages in unavailable ranges
+Oct 02 23:05:38.514374 glymur kernel: On node 0, zone Normal: 512 pages in unavailable ranges
+Oct 02 23:05:38.514379 glymur kernel: On node 0, zone Normal: 4612 pages in unavailable ranges
+Oct 02 23:05:38.514383 glymur kernel: percpu: Embedded 59 pages/cpu s117464 r8192 d116008 u241664
+Oct 02 23:05:38.514388 glymur kernel: pcpu-alloc: s117464 r8192 d116008 u241664 alloc=59*4096
+Oct 02 23:05:38.514393 glymur kernel: pcpu-alloc: [0] 00 [0] 01 [0] 02 [0] 03 [0] 04 [0] 05 [0] 06 [0] 07 
+Oct 02 23:05:38.514398 glymur kernel: pcpu-alloc: [0] 08 [0] 09 [0] 10 [0] 11 
+Oct 02 23:05:38.514402 glymur kernel: CPU features: SYS_ID_AA64ISAR1_EL1[31:28]: forced to 0
+Oct 02 23:05:38.514408 glymur kernel: CPU features: SYS_ID_AA64ISAR1_EL1[27:24]: forced to 0
+Oct 02 23:05:38.514413 glymur kernel: CPU features: SYS_ID_AA64ISAR1_EL1[11:8]: forced to 0
+Oct 02 23:05:38.514417 glymur kernel: CPU features: SYS_ID_AA64ISAR1_EL1[7:4]: forced to 0
+Oct 02 23:05:38.514422 glymur kernel: CPU features: SYS_ID_AA64ISAR2_EL1[15:12]: forced to 0
+Oct 02 23:05:38.514426 glymur kernel: CPU features: SYS_ID_AA64ISAR2_EL1[11:8]: forced to 0
+Oct 02 23:05:38.514431 glymur kernel: CPU features: detected: GICv3 CPU interface
+Oct 02 23:05:38.514436 glymur kernel: CPU features: detected: HCRX_EL2 register
+Oct 02 23:05:38.514441 glymur kernel: CPU features: detected: Virtualization Host Extensions
+Oct 02 23:05:38.514445 glymur kernel: CPU features: detected: Spectre-v4
+Oct 02 23:05:38.514450 glymur kernel: alternatives: applying boot alternatives
+Oct 02 23:05:38.514455 glymur kernel: Kernel command line: BOOT_IMAGE=(hd2,gpt5)/boot/vmlinuz-glymur root=PARTUUID=<uuid> rootfstype=ext4 ro rootwait clk_ignore_unused pd_ignore_unused arm64.nopauth quiet splash log_buf_len=16M console=tty0 loglevel=4
+Oct 02 23:05:38.514460 glymur kernel: Unknown kernel command line parameters "splash", will be passed to user space.
+Oct 02 23:05:38.514465 glymur kernel: printk: log buffer data + meta data: 16777216 + 71303168 = 88080384 bytes
+Oct 02 23:05:38.514469 glymur kernel: printk: early log buf free: 253672(96%)
+Oct 02 23:05:38.514474 glymur kernel: Dentry cache hash table entries: 4194304 (order: 13, 33554432 bytes, linear)
+Oct 02 23:05:38.514480 glymur kernel: Inode-cache hash table entries: 2097152 (order: 12, 16777216 bytes, linear)
+Oct 02 23:05:38.514484 glymur kernel: software IO TLB: area num 16.
+Oct 02 23:05:38.514489 glymur kernel: software IO TLB: SWIOTLB bounce buffer size roundup to 4MB
+Oct 02 23:05:38.514494 glymur kernel: software IO TLB: mapped [mem 0x00000000ff000000-0x00000000ff400000] (4MB)
+Oct 02 23:05:38.514501 glymur kernel: Fallback order for Node 0: 0 
+Oct 02 23:05:38.514506 glymur kernel: Built 1 zonelists, mobility grouping on.  Total pages: 8306395
+Oct 02 23:05:38.514510 glymur kernel: Policy zone: Normal
+Oct 02 23:05:38.514515 glymur kernel: mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+Oct 02 23:05:38.514520 glymur kernel: SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=12, Nodes=1
+Oct 02 23:05:38.514524 glymur kernel: ftrace: allocating 71118 entries in 280 pages
+Oct 02 23:05:38.514529 glymur kernel: ftrace: allocated 280 pages with 3 groups
+Oct 02 23:05:38.514534 glymur kernel: Dynamic Preempt: lazy
+Oct 02 23:05:38.514539 glymur kernel: rcu: Preemptible hierarchical RCU implementation.
+Oct 02 23:05:38.514545 glymur kernel: rcu:         RCU restricting CPUs from NR_CPUS=512 to nr_cpu_ids=12.
+Oct 02 23:05:38.514549 glymur kernel:         Trampoline variant of Tasks RCU enabled.
+Oct 02 23:05:38.514554 glymur kernel:         Rude variant of Tasks RCU enabled.
+Oct 02 23:05:38.514559 glymur kernel:         Tracing variant of Tasks RCU enabled.
+Oct 02 23:05:38.514564 glymur kernel: rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+Oct 02 23:05:38.514568 glymur kernel: rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=12
+Oct 02 23:05:38.514573 glymur kernel: RCU Tasks: Setting shift to 4 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=12.
+Oct 02 23:05:38.514578 glymur kernel: RCU Tasks Rude: Setting shift to 4 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=12.
+Oct 02 23:05:38.514582 glymur kernel: NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+Oct 02 23:05:38.514587 glymur kernel: GICv3: GIC: Using split EOI/Deactivate mode
+Oct 02 23:05:38.514591 glymur kernel: GIC: enabling workaround for GICv3: ARM64 erratum 2941627
+Oct 02 23:05:38.514597 glymur kernel: GICv3: 960 SPIs implemented
+Oct 02 23:05:38.514602 glymur kernel: GICv3: 1024 Extended SPIs implemented
+Oct 02 23:05:38.514606 glymur kernel: Root IRQ handler: gic_handle_irq
+Oct 02 23:05:38.514611 glymur kernel: GICv3: GICv3 features: 48 PPIs, DirectLPI
+Oct 02 23:05:38.514615 glymur kernel: GICv3: GICv4 features: DirectLPI RVPEID Valid+Dirty 
+Oct 02 23:05:38.514620 glymur kernel: GICv3: GICD_CTLR.DS=0, SCR_EL3.FIQ=1
+Oct 02 23:05:38.514624 glymur kernel: GICv3: CPU0: found redistributor 0 region 0:0x0000000017080000
+Oct 02 23:05:38.514629 glymur kernel: ITS [mem 0x17040000-0x1707ffff]
+Oct 02 23:05:38.514633 glymur kernel: ITS@0x0000000017040000: Single VMOVP capable
+Oct 02 23:05:38.514638 glymur kernel: ITS@0x0000000017040000: Using GICv4.1 mode 00000000 00000001
+Oct 02 23:05:38.514642 glymur kernel: ITS@0x0000000017040000: allocated 8192 Devices @880830000 (indirect, esz 8, psz 64K, shr 1)
+Oct 02 23:05:38.514647 glymur kernel: ITS@0x0000000017040000: allocated 32768 Interrupt Collections @880840000 (flat, esz 2, psz 64K, shr 1)
+Oct 02 23:05:38.514652 glymur kernel: ITS@0x0000000017040000: allocated 8192 Virtual CPUs @880850000 (flat, esz 8, psz 64K, shr 1)
+Oct 02 23:05:38.514656 glymur kernel: GICv3: using LPI property table @0x0000000880860000
+Oct 02 23:05:38.514661 glymur kernel: ITS: Using DirectLPI for VPE invalidation
+Oct 02 23:05:38.514666 glymur kernel: ITS: Enabling GICv4 support
+Oct 02 23:05:38.514671 glymur kernel: GICv3: CPU0: using allocated LPI pending table @0x0000000880870000
+Oct 02 23:05:38.514676 glymur kernel: rcu: srcu_init: Setting srcu_struct sizes based on contention.
+Oct 02 23:05:38.514680 glymur kernel: clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+Oct 02 23:05:38.514685 glymur kernel: arch_timer: cp15 timer running at 19.20MHz (hyp-virt).
+Oct 02 23:05:38.514689 glymur kernel: clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x46d987e47, max_idle_ns: 440795202767 ns
+Oct 02 23:05:38.514694 glymur kernel: sched_clock: 56 bits at 19MHz, resolution 52ns, wraps every 4398046511078ns
+Oct 02 23:05:38.514699 glymur kernel: Console: colour dummy device 80x25
+Oct 02 23:05:38.514704 glymur kernel: printk: legacy console [tty0] enabled
+Oct 02 23:05:38.514709 glymur kernel: Calibrating delay loop (skipped), value calculated using timer frequency.. 38.40 BogoMIPS (lpj=19200)
+Oct 02 23:05:38.514715 glymur kernel: pid_max: default: 32768 minimum: 301
+Oct 02 23:05:38.514720 glymur kernel: landlock: Up and running.
+Oct 02 23:05:38.514725 glymur kernel: Yama: becoming mindful.
+Oct 02 23:05:38.514765 glymur kernel: AppArmor: AppArmor initialized
+Oct 02 23:05:38.514770 glymur kernel: VFS: Disk quotas dquot_6.6.0
+Oct 02 23:05:38.514775 glymur kernel: VFS: Dquot-cache hash table entries: 512 (4096 bytes)
+Oct 02 23:05:38.514780 glymur kernel: Mount-cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+Oct 02 23:05:38.514786 glymur kernel: Mountpoint-cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+Oct 02 23:05:38.514791 glymur kernel: VFS: Finished mounting rootfs on nullfs
+Oct 02 23:05:38.514796 glymur kernel: rcu: Hierarchical SRCU implementation.
+Oct 02 23:05:38.514802 glymur kernel: rcu:         Max phase no-delay instances is 400.
+Oct 02 23:05:38.514807 glymur kernel: Timer migration: 2 hierarchy levels; 8 children per group; 2 crossnode level
+Oct 02 23:05:38.514813 glymur kernel: Remapping and enabling EFI services.
+Oct 02 23:05:38.514819 glymur kernel: smp: Bringing up secondary CPUs ...
+Oct 02 23:05:38.514824 glymur kernel: GICv3: CPU1: found redistributor 100 region 0:0x00000000170c0000
+Oct 02 23:05:38.514829 glymur kernel: GICv3: CPU1: using allocated LPI pending table @0x0000000880880000
+Oct 02 23:05:38.514835 glymur kernel: CPU1: Booted secondary processor 0x0000000100 [0x512f0021]
+Oct 02 23:05:38.514840 glymur kernel: GICv3: CPU2: found redistributor 200 region 0:0x0000000017100000
+Oct 02 23:05:38.514845 glymur kernel: GICv3: CPU2: using allocated LPI pending table @0x0000000880890000
+Oct 02 23:05:38.514850 glymur kernel: CPU2: Booted secondary processor 0x0000000200 [0x512f0021]
+Oct 02 23:05:38.514855 glymur kernel: GICv3: CPU3: found redistributor 300 region 0:0x0000000017140000
+Oct 02 23:05:38.514861 glymur kernel: GICv3: CPU3: using allocated LPI pending table @0x00000008808a0000
+Oct 02 23:05:38.514867 glymur kernel: CPU3: Booted secondary processor 0x0000000300 [0x512f0021]
+Oct 02 23:05:38.514872 glymur kernel: GICv3: CPU4: found redistributor 400 region 0:0x0000000017180000
+Oct 02 23:05:38.514877 glymur kernel: GICv3: CPU4: using allocated LPI pending table @0x00000008808b0000
+Oct 02 23:05:38.514882 glymur kernel: CPU4: Booted secondary processor 0x0000000400 [0x512f0021]
+Oct 02 23:05:38.514887 glymur kernel: GICv3: CPU5: found redistributor 500 region 0:0x00000000171c0000
+Oct 02 23:05:38.514893 glymur kernel: GICv3: CPU5: using allocated LPI pending table @0x00000008808c0000
+Oct 02 23:05:38.514898 glymur kernel: CPU5: Booted secondary processor 0x0000000500 [0x512f0021]
+Oct 02 23:05:38.514903 glymur kernel: GICv3: CPU6: found redistributor 10000 region 0:0x0000000017200000
+Oct 02 23:05:38.514909 glymur kernel: GICv3: CPU6: using allocated LPI pending table @0x00000008808d0000
+Oct 02 23:05:38.514914 glymur kernel: CPU6: Booted secondary processor 0x0000010000 [0x511f0021]
+Oct 02 23:05:38.514920 glymur kernel: GICv3: CPU7: found redistributor 10100 region 0:0x0000000017240000
+Oct 02 23:05:38.514925 glymur kernel: GICv3: CPU7: using allocated LPI pending table @0x00000008808e0000
+Oct 02 23:05:38.514930 glymur kernel: CPU7: Booted secondary processor 0x0000010100 [0x511f0021]
+Oct 02 23:05:38.514936 glymur kernel: GICv3: CPU8: found redistributor 10200 region 0:0x0000000017280000
+Oct 02 23:05:38.514941 glymur kernel: GICv3: CPU8: using allocated LPI pending table @0x00000008808f0000
+Oct 02 23:05:38.514947 glymur kernel: CPU8: Booted secondary processor 0x0000010200 [0x511f0021]
+Oct 02 23:05:38.514953 glymur kernel: GICv3: CPU9: found redistributor 10300 region 0:0x00000000172c0000
+Oct 02 23:05:38.514958 glymur kernel: GICv3: CPU9: using allocated LPI pending table @0x0000000880900000
+Oct 02 23:05:38.514963 glymur kernel: CPU9: Booted secondary processor 0x0000010300 [0x511f0021]
+Oct 02 23:05:38.514969 glymur kernel: GICv3: CPU10: found redistributor 10400 region 0:0x0000000017300000
+Oct 02 23:05:38.514974 glymur kernel: GICv3: CPU10: using allocated LPI pending table @0x0000000880910000
+Oct 02 23:05:38.514980 glymur kernel: CPU10: Booted secondary processor 0x0000010400 [0x511f0021]
+Oct 02 23:05:38.514985 glymur kernel: GICv3: CPU11: found redistributor 10500 region 0:0x0000000017340000
+Oct 02 23:05:38.514991 glymur kernel: GICv3: CPU11: using allocated LPI pending table @0x0000000880920000
+Oct 02 23:05:38.514996 glymur kernel: CPU11: Booted secondary processor 0x0000010500 [0x511f0021]
+Oct 02 23:05:38.515002 glymur kernel: smp: Brought up 1 node, 12 CPUs
+Oct 02 23:05:38.515007 glymur kernel: SMP: Total of 12 processors activated.
+Oct 02 23:05:38.515013 glymur kernel: CPU: All CPU(s) started at EL2
+Oct 02 23:05:38.515018 glymur kernel: CPU features: detected: Branch Target Identification
+Oct 02 23:05:38.515023 glymur kernel: CPU features: detected: ARMv8.4 Translation Table Level
+Oct 02 23:05:38.515029 glymur kernel: CPU features: detected: Instruction cache invalidation not required for I/D coherence
+Oct 02 23:05:38.515035 glymur kernel: CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+Oct 02 23:05:38.515040 glymur kernel: CPU features: detected: Common not Private translations
+Oct 02 23:05:38.515045 glymur kernel: CPU features: detected: CRC32 instructions
+Oct 02 23:05:38.515051 glymur kernel: CPU features: detected: Data cache clean to Point of Deep Persistence
+Oct 02 23:05:38.515057 glymur kernel: CPU features: detected: Data cache clean to Point of Persistence
+Oct 02 23:05:38.515062 glymur kernel: CPU features: detected: Data independent timing control (DIT)
+Oct 02 23:05:38.515067 glymur kernel: CPU features: detected: E0PD
+Oct 02 23:05:38.515073 glymur kernel: CPU features: detected: Enhanced Counter Virtualization
+Oct 02 23:05:38.515078 glymur kernel: CPU features: detected: Enhanced Counter Virtualization (CNTPOFF)
+Oct 02 23:05:38.515083 glymur kernel: CPU features: detected: Enhanced Privileged Access Never
+Oct 02 23:05:38.515088 glymur kernel: CPU features: detected: Enhanced Virtualization Traps
+Oct 02 23:05:38.515094 glymur kernel: CPU features: detected: Fine Grained Traps
+Oct 02 23:05:38.515100 glymur kernel: CPU features: detected: RCpc load-acquire (LDAPR)
+Oct 02 23:05:38.515105 glymur kernel: CPU features: detected: LSE atomic instructions
+Oct 02 23:05:38.515111 glymur kernel: CPU features: detected: Privileged Access Never
+Oct 02 23:05:38.515116 glymur kernel: CPU features: detected: PMUv3
+Oct 02 23:05:38.515122 glymur kernel: CPU features: detected: RAS Extension Support
+Oct 02 23:05:38.515127 glymur kernel: CPU features: detected: RASv1p1 Extension Support
+Oct 02 23:05:38.515132 glymur kernel: CPU features: detected: Random Number Generator
+Oct 02 23:05:38.515137 glymur kernel: CPU features: detected: Speculation barrier (SB)
+Oct 02 23:05:38.515142 glymur kernel: CPU features: detected: Stage-2 Force Write-Back
+Oct 02 23:05:38.515148 glymur kernel: CPU features: detected: TLB range maintenance instructions
+Oct 02 23:05:38.515153 glymur kernel: CPU features: detected: WFx with timeout
+Oct 02 23:05:38.515158 glymur kernel: CPU features: detected: XNX
+Oct 02 23:05:38.515163 glymur kernel: CPU features: detected: Scalable Matrix Extension
+Oct 02 23:05:38.515169 glymur kernel: CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+Oct 02 23:05:38.515174 glymur kernel: CPU features: detected: Scalable Vector Extension
+Oct 02 23:05:38.515179 glymur kernel: alternatives: applying system-wide alternatives
+Oct 02 23:05:38.515184 glymur kernel: CPU features: detected: Activity Monitors Unit (AMU) on CPU0-11
+Oct 02 23:05:38.515189 glymur kernel: CPU features: detected: ICV_DIR_EL1 trapping
+Oct 02 23:05:38.515195 glymur kernel: CPU features: detected: Hardware dirty bit management on CPU0-11
+Oct 02 23:05:38.515201 glymur kernel: SVE: maximum available vector length 16 bytes per vector
+Oct 02 23:05:38.515206 glymur kernel: SVE: default vector length 16 bytes per vector
+Oct 02 23:05:38.515211 glymur kernel: SME: minimum available vector length 64 bytes per vector
+Oct 02 23:05:38.515217 glymur kernel: SME: maximum available vector length 64 bytes per vector
+Oct 02 23:05:38.515222 glymur kernel: SME: default vector length 64 bytes per vector
+Oct 02 23:05:38.515227 glymur kernel: Memory: 29481004K/33225580K available (28800K kernel code, 7078K rwdata, 13676K rodata, 16320K init, 1308K bss, 3691748K reserved, 32768K cma-reserved)
+Oct 02 23:05:38.515233 glymur kernel: devtmpfs: initialized
+Oct 02 23:05:38.515238 glymur kernel: setend instruction emulation is not supported on this system
+Oct 02 23:05:38.515244 glymur kernel: posixtimers hash table entries: 8192 (order: 5, 131072 bytes, linear)
+Oct 02 23:05:38.515250 glymur kernel: futex hash table entries: 4096 (262144 bytes on 1 NUMA nodes, total 256 KiB, linear).
+Oct 02 23:05:38.515255 glymur kernel: 2G module region forced by RANDOMIZE_MODULE_REGION_FULL
+Oct 02 23:05:38.515260 glymur kernel: 0 pages in range for non-PLT usage
+Oct 02 23:05:38.515266 glymur kernel: 507424 pages in range for PLT usage
+Oct 02 23:05:38.515270 glymur kernel: DMI: SMBIOS 3.8.0 present.
+Oct 02 23:05:38.515276 glymur kernel: DMI: HP HP OmniBook 5 Laptop 16-bf1xxx/8F47, BIOS F.06 07/14/2026
+Oct 02 23:05:38.515281 glymur kernel: DMI: Memory slots populated: 1/1
+Oct 02 23:05:38.515286 glymur kernel: NET: Registered PF_NETLINK/PF_ROUTE protocol family
+Oct 02 23:05:38.515292 glymur kernel: DMA: preallocated 4096 KiB GFP_KERNEL pool for atomic allocations
+Oct 02 23:05:38.515298 glymur kernel: DMA: preallocated 4096 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+Oct 02 23:05:38.515303 glymur kernel: audit: initializing netlink subsys (disabled)
+Oct 02 23:05:38.515309 glymur kernel: audit: type=2000 audit(0.019:1): state=initialized audit_enabled=0 res=1
+Oct 02 23:05:38.515314 glymur kernel: thermal_sys: Registered thermal governor 'fair_share'
+Oct 02 23:05:38.515320 glymur kernel: thermal_sys: Registered thermal governor 'bang_bang'
+Oct 02 23:05:38.515325 glymur kernel: thermal_sys: Registered thermal governor 'step_wise'
+Oct 02 23:05:38.515330 glymur kernel: thermal_sys: Registered thermal governor 'user_space'
+Oct 02 23:05:38.515336 glymur kernel: thermal_sys: Registered thermal governor 'power_allocator'
+Oct 02 23:05:38.515342 glymur kernel: cpuidle: using governor ladder
+Oct 02 23:05:38.515347 glymur kernel: cpuidle: using governor teo
+Oct 02 23:05:38.515352 glymur kernel: hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+Oct 02 23:05:38.515358 glymur kernel: ASID allocator initialised with 65536 entries
+Oct 02 23:05:38.515363 glymur kernel: Serial: AMBA PL011 UART driver
+Oct 02 23:05:38.515368 glymur kernel: CPUidle PSCI: Initialized CPU PM domain topology using OSI mode
+Oct 02 23:05:38.515374 glymur kernel: /soc@0/clock-controller@af00000: Fixed dependency cycle(s) with /soc@0/phy@faac00
+Oct 02 23:05:38.515380 glymur kernel: /soc@0/display-subsystem@ae00000/displayport-controller@af6c000: Fixed dependency cycle(s) with /soc@0/phy@faac00
+Oct 02 23:05:38.515385 glymur kernel: /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/displayport-controller@af6c000
+Oct 02 23:05:38.515392 glymur kernel: /soc@0/display-subsystem@ae00000/displayport-controller@af5c000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/display-controller@ae01000
+Oct 02 23:05:38.515397 glymur kernel: /soc@0/phy@fde000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/displayport-controller@af5c000
+Oct 02 23:05:38.515403 glymur kernel: /soc@0/clock-controller@af00000: Fixed dependency cycle(s) with /soc@0/phy@fde000
+Oct 02 23:05:38.515409 glymur kernel: /soc@0/display-subsystem@ae00000/displayport-controller@af54000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/display-controller@ae01000
+Oct 02 23:05:38.515414 glymur kernel: /soc@0/phy@fd5000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/displayport-controller@af54000
+Oct 02 23:05:38.515419 glymur kernel: /soc@0/clock-controller@af00000: Fixed dependency cycle(s) with /soc@0/phy@fd5000
+Oct 02 23:05:38.515425 glymur kernel: /soc@0/phy@faac00: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+Oct 02 23:05:38.515430 glymur kernel: /soc@0/display-subsystem@ae00000/displayport-controller@af6c000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+Oct 02 23:05:38.515437 glymur kernel: /soc@0/display-subsystem@ae00000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+Oct 02 23:05:38.515442 glymur kernel: /soc@0/display-subsystem@ae00000/displayport-controller@af6c000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000
+Oct 02 23:05:38.515448 glymur kernel: /soc@0/display-subsystem@ae00000/displayport-controller@af5c000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+Oct 02 23:05:38.515453 glymur kernel: /soc@0/display-subsystem@ae00000/displayport-controller@af5c000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000
+Oct 02 23:05:38.515459 glymur kernel: /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/displayport-controller@af5c000
+Oct 02 23:05:38.515464 glymur kernel: /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+Oct 02 23:05:38.515470 glymur kernel: /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000
+Oct 02 23:05:38.515476 glymur kernel: /soc@0/display-subsystem@ae00000/displayport-controller@af54000: Fixed dependency cycle(s) with /soc@0/phy@fd5000
+Oct 02 23:05:38.515482 glymur kernel: /soc@0/display-subsystem@ae00000/displayport-controller@af54000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+Oct 02 23:05:38.515488 glymur kernel: /soc@0/display-subsystem@ae00000/displayport-controller@af54000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000
+Oct 02 23:05:38.515493 glymur kernel: /soc@0/usb@a600000: Fixed dependency cycle(s) with /soc@0/phy@fd5000
+Oct 02 23:05:38.515499 glymur kernel: /soc@0/phy@fd5000: Fixed dependency cycle(s) with /soc@0/usb@a600000
+Oct 02 23:05:38.515504 glymur kernel: /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/displayport-controller@af54000
+Oct 02 23:05:38.515509 glymur kernel: /soc@0/display-subsystem@ae00000/displayport-controller@af5c000: Fixed dependency cycle(s) with /soc@0/phy@fde000
+Oct 02 23:05:38.515515 glymur kernel: /soc@0/usb@a800000: Fixed dependency cycle(s) with /soc@0/phy@fde000
+Oct 02 23:05:38.515521 glymur kernel: /soc@0/phy@fde000: Fixed dependency cycle(s) with /soc@0/usb@a800000
+Oct 02 23:05:38.515527 glymur kernel: /soc@0/usb@a000000: Fixed dependency cycle(s) with /soc@0/phy@88e1000
+Oct 02 23:05:38.515533 glymur kernel: /soc@0/phy@88e1000: Fixed dependency cycle(s) with /soc@0/usb@a000000
+Oct 02 23:05:38.515538 glymur kernel: /soc@0/display-subsystem@ae00000/displayport-controller@af6c000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/display-controller@ae01000
+Oct 02 23:05:38.515544 glymur kernel: /soc@0/display-subsystem@ae00000/displayport-controller@af6c000/aux-bus/panel: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/displayport-controller@af6c000
+Oct 02 23:05:38.515550 glymur kernel: /soc@0/display-subsystem@ae00000/displayport-controller@af6c000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/displayport-controller@af6c000/aux-bus/panel
+Oct 02 23:05:38.515555 glymur kernel: /soc@0/tmc@1004f000: Fixed dependency cycle(s) with /soc@0/ctcu@10001000
+Oct 02 23:05:38.515560 glymur kernel: /soc@0/tmc@10048000: Fixed dependency cycle(s) with /soc@0/ctcu@10001000
+Oct 02 23:05:38.515567 glymur kernel: /soc@0/replicator@1004e000: Fixed dependency cycle(s) with /soc@0/tmc@10048000
+Oct 02 23:05:38.515572 glymur kernel: /soc@0/tmc@1004f000: Fixed dependency cycle(s) with /soc@0/replicator@1004e000
+Oct 02 23:05:38.515578 glymur kernel: /soc@0/ctcu@10001000: Fixed dependency cycle(s) with /soc@0/tmc@1004f000
+Oct 02 23:05:38.515583 glymur kernel: /soc@0/replicator@1004e000: Fixed dependency cycle(s) with /soc@0/tmc@1004f000
+Oct 02 23:05:38.515588 glymur kernel: /soc@0/tmc@10048000: Fixed dependency cycle(s) with /soc@0/replicator@1004e000
+Oct 02 23:05:38.515594 glymur kernel: /soc@0/ctcu@10001000: Fixed dependency cycle(s) with /soc@0/tmc@10048000
+Oct 02 23:05:38.515599 glymur kernel: /soc@0/funnel@10041000: Fixed dependency cycle(s) with /soc@0/stm@10002000
+Oct 02 23:05:38.515605 glymur kernel: /soc@0/stm@10002000: Fixed dependency cycle(s) with /soc@0/funnel@10041000
+Oct 02 23:05:38.515610 glymur kernel: /soc@0/funnel@10041000: Fixed dependency cycle(s) with /soc@0/tpda@10004000
+Oct 02 23:05:38.515616 glymur kernel: /soc@0/tpda@10004000: Fixed dependency cycle(s) with /soc@0/funnel@10041000
+Oct 02 23:05:38.515621 glymur kernel: /soc@0/tpdm@1000f000: Fixed dependency cycle(s) with /soc@0/tpda@10004000
+Oct 02 23:05:38.515627 glymur kernel: /soc@0/tpda@10004000: Fixed dependency cycle(s) with /soc@0/tpdm@1000f000
+Oct 02 23:05:38.515632 glymur kernel: /soc@0/funnel@11c04000: Fixed dependency cycle(s) with /soc@0/funnel@10041000
+Oct 02 23:05:38.515638 glymur kernel: /soc@0/funnel@10041000: Fixed dependency cycle(s) with /soc@0/funnel@11c04000
+Oct 02 23:05:38.515643 glymur kernel: /soc@0/tn@11200000: Fixed dependency cycle(s) with /soc@0/funnel@10041000
+Oct 02 23:05:38.515648 glymur kernel: /soc@0/funnel@10041000: Fixed dependency cycle(s) with /soc@0/tn@11200000
+Oct 02 23:05:38.515654 glymur kernel: /soc@0/replicator@1004e000: Fixed dependency cycle(s) with /soc@0/replicator@10046000
+Oct 02 23:05:38.515660 glymur kernel: /soc@0/replicator@10046000: Fixed dependency cycle(s) with /soc@0/replicator@1004e000
+Oct 02 23:05:38.515665 glymur kernel: /soc@0/replicator@11c06000: Fixed dependency cycle(s) with /soc@0/replicator@10046000
+Oct 02 23:05:38.515671 glymur kernel: /soc@0/replicator@10046000: Fixed dependency cycle(s) with /soc@0/replicator@11c06000
+Oct 02 23:05:38.515676 glymur kernel: /soc@0/tn@11200000: Fixed dependency cycle(s) with /soc@0/tpdm@1102c000
+Oct 02 23:05:38.515682 glymur kernel: /soc@0/tpdm@1102c000: Fixed dependency cycle(s) with /soc@0/tn@11200000
+Oct 02 23:05:38.515688 glymur kernel: /soc@0/tpda@11188000: Fixed dependency cycle(s) with /soc@0/tpdm@11180000
+Oct 02 23:05:38.515693 glymur kernel: /soc@0/tpdm@11180000: Fixed dependency cycle(s) with /soc@0/tpda@11188000
+Oct 02 23:05:38.515698 glymur kernel: /soc@0/tpda@11188000: Fixed dependency cycle(s) with /soc@0/tpdm@11185000
+Oct 02 23:05:38.515704 glymur kernel: /soc@0/tpdm@11185000: Fixed dependency cycle(s) with /soc@0/tpda@11188000
+Oct 02 23:05:38.515710 glymur kernel: /soc@0/tpda@11188000: Fixed dependency cycle(s) with /soc@0/tpdm@11186000
+Oct 02 23:05:38.515715 glymur kernel: /soc@0/tpdm@11186000: Fixed dependency cycle(s) with /soc@0/tpda@11188000
+Oct 02 23:05:38.515720 glymur kernel: /soc@0/funnel@11189000: Fixed dependency cycle(s) with /soc@0/tpda@11188000
+Oct 02 23:05:38.515725 glymur kernel: /soc@0/tpda@11188000: Fixed dependency cycle(s) with /soc@0/funnel@11189000
+Oct 02 23:05:38.515733 glymur kernel: /soc@0/tn@11200000: Fixed dependency cycle(s) with /soc@0/funnel@11189000
+Oct 02 23:05:38.515739 glymur kernel: /soc@0/funnel@11189000: Fixed dependency cycle(s) with /soc@0/tn@11200000
+Oct 02 23:05:38.515744 glymur kernel: /soc@0/tn@11200000: Fixed dependency cycle(s) with /soc@0/tpdm@111d0000
+Oct 02 23:05:38.515749 glymur kernel: /soc@0/tpdm@111d0000: Fixed dependency cycle(s) with /soc@0/tn@11200000
+Oct 02 23:05:38.515755 glymur kernel: /soc@0/tpdm@11220000: Fixed dependency cycle(s) with /soc@0/tn@11200000
+Oct 02 23:05:38.515760 glymur kernel: /soc@0/tn@11200000: Fixed dependency cycle(s) with /soc@0/tpdm@11220000
+Oct 02 23:05:38.515765 glymur kernel: /soc@0/tpdm@11228000: Fixed dependency cycle(s) with /soc@0/tn@11200000
+Oct 02 23:05:38.515771 glymur kernel: /soc@0/tn@11200000: Fixed dependency cycle(s) with /soc@0/tpdm@11228000
+Oct 02 23:05:38.515776 glymur kernel: /soc@0/tpdm@11224000: Fixed dependency cycle(s) with /soc@0/tn@11200000
+Oct 02 23:05:38.515786 glymur kernel: /soc@0/tn@11200000: Fixed dependency cycle(s) with /soc@0/tpdm@11224000
+Oct 02 23:05:38.515792 glymur kernel: /soc@0/tpdm@1121f000: Fixed dependency cycle(s) with /soc@0/tn@11200000
+Oct 02 23:05:38.515797 glymur kernel: /soc@0/tn@11200000: Fixed dependency cycle(s) with /soc@0/tpdm@1121f000
+Oct 02 23:05:38.515803 glymur kernel: /soc@0/tpdm@1121e000: Fixed dependency cycle(s) with /soc@0/tn@11200000
+Oct 02 23:05:38.515808 glymur kernel: /soc@0/tn@11200000: Fixed dependency cycle(s) with /soc@0/tpdm@1121e000
+Oct 02 23:05:38.515814 glymur kernel: /soc@0/tpdm@1121d000: Fixed dependency cycle(s) with /soc@0/tn@11200000
+Oct 02 23:05:38.515819 glymur kernel: /soc@0/tn@11200000: Fixed dependency cycle(s) with /soc@0/tpdm@1121d000
+Oct 02 23:05:38.515826 glymur kernel: /soc@0/tpdm@1121c000: Fixed dependency cycle(s) with /soc@0/tn@11200000
+Oct 02 23:05:38.515831 glymur kernel: /soc@0/tn@11200000: Fixed dependency cycle(s) with /soc@0/tpdm@1121c000
+Oct 02 23:05:38.515837 glymur kernel: /soc@0/tpdm@1121b000: Fixed dependency cycle(s) with /soc@0/tn@11200000
+Oct 02 23:05:38.515842 glymur kernel: /soc@0/tn@11200000: Fixed dependency cycle(s) with /soc@0/tpdm@1121b000
+Oct 02 23:05:38.515847 glymur kernel: /soc@0/tpdm@1121a000: Fixed dependency cycle(s) with /soc@0/tn@11200000
+Oct 02 23:05:38.515852 glymur kernel: /soc@0/tn@11200000: Fixed dependency cycle(s) with /soc@0/tpdm@1121a000
+Oct 02 23:05:38.515858 glymur kernel: /soc@0/tpdm@11219000: Fixed dependency cycle(s) with /soc@0/tn@11200000
+Oct 02 23:05:38.515863 glymur kernel: /soc@0/tn@11200000: Fixed dependency cycle(s) with /soc@0/tpdm@11219000
+Oct 02 23:05:38.515870 glymur kernel: /soc@0/tpda@11471000: Fixed dependency cycle(s) with /soc@0/tn@11200000
+Oct 02 23:05:38.515876 glymur kernel: /soc@0/tn@11200000: Fixed dependency cycle(s) with /soc@0/tpda@11471000
+Oct 02 23:05:38.515881 glymur kernel: /soc@0/tpdm@11213000: Fixed dependency cycle(s) with /soc@0/tn@11200000
+Oct 02 23:05:38.515887 glymur kernel: /soc@0/tn@11200000: Fixed dependency cycle(s) with /soc@0/tpdm@11213000
+Oct 02 23:05:38.515893 glymur kernel: /soc@0/tpdm@1120b000: Fixed dependency cycle(s) with /soc@0/tn@11200000
+Oct 02 23:05:38.515898 glymur kernel: /soc@0/tn@11200000: Fixed dependency cycle(s) with /soc@0/tpdm@1120b000
+Oct 02 23:05:38.515903 glymur kernel: /soc@0/tpdm@11207000: Fixed dependency cycle(s) with /soc@0/tn@11200000
+Oct 02 23:05:38.515909 glymur kernel: /soc@0/tn@11200000: Fixed dependency cycle(s) with /soc@0/tpdm@11207000
+Oct 02 23:05:38.515914 glymur kernel: /soc@0/tpda@11471000: Fixed dependency cycle(s) with /soc@0/tpdm@11470000
+Oct 02 23:05:38.515919 glymur kernel: /soc@0/tpdm@11470000: Fixed dependency cycle(s) with /soc@0/tpda@11471000
+Oct 02 23:05:38.515924 glymur kernel: /soc@0/tpda@11c08000: Fixed dependency cycle(s) with /soc@0/tpdm@11c03000
+Oct 02 23:05:38.515929 glymur kernel: /soc@0/tpdm@11c03000: Fixed dependency cycle(s) with /soc@0/tpda@11c08000
+Oct 02 23:05:38.515936 glymur kernel: /soc@0/tmc@11c05000: Fixed dependency cycle(s) with /soc@0/funnel@11c04000
+Oct 02 23:05:38.515941 glymur kernel: /soc@0/funnel@11c04000: Fixed dependency cycle(s) with /soc@0/tmc@11c05000
+Oct 02 23:05:38.515947 glymur kernel: /soc@0/tpda@11c08000: Fixed dependency cycle(s) with /soc@0/funnel@11c04000
+Oct 02 23:05:38.515952 glymur kernel: /soc@0/funnel@11c04000: Fixed dependency cycle(s) with /soc@0/tpda@11c08000
+Oct 02 23:05:38.515957 glymur kernel: /soc@0/replicator@11c06000: Fixed dependency cycle(s) with /soc@0/tmc@11c05000
+Oct 02 23:05:38.515963 glymur kernel: /soc@0/tmc@11c05000: Fixed dependency cycle(s) with /soc@0/replicator@11c06000
+Oct 02 23:05:38.515968 glymur kernel: /dummy-sink: Fixed dependency cycle(s) with /soc@0/replicator@11c06000
+Oct 02 23:05:38.515974 glymur kernel: /soc@0/replicator@11c06000: Fixed dependency cycle(s) with /dummy-sink
+Oct 02 23:05:38.515980 glymur kernel: /soc@0/tpdm@11c0d000: Fixed dependency cycle(s) with /soc@0/tpda@11c08000
+Oct 02 23:05:38.515985 glymur kernel: /soc@0/tpda@11c08000: Fixed dependency cycle(s) with /soc@0/tpdm@11c0d000
+Oct 02 23:05:38.515991 glymur kernel: /soc@0/tpdm@11c0c000: Fixed dependency cycle(s) with /soc@0/tpda@11c08000
+Oct 02 23:05:38.515996 glymur kernel: /soc@0/tpda@11c08000: Fixed dependency cycle(s) with /soc@0/tpdm@11c0c000
+Oct 02 23:05:38.516001 glymur kernel: /soc@0/tpdm@11c0b000: Fixed dependency cycle(s) with /soc@0/tpda@11c08000
+Oct 02 23:05:38.516006 glymur kernel: /soc@0/tpda@11c08000: Fixed dependency cycle(s) with /soc@0/tpdm@11c0b000
+Oct 02 23:05:38.516012 glymur kernel: /soc@0/tpdm@11c0a000: Fixed dependency cycle(s) with /soc@0/tpda@11c08000
+Oct 02 23:05:38.516017 glymur kernel: /soc@0/tpda@11c08000: Fixed dependency cycle(s) with /soc@0/tpdm@11c0a000
+Oct 02 23:05:38.516022 glymur kernel: /soc@0/tpdm@11c09000: Fixed dependency cycle(s) with /soc@0/tpda@11c08000
+Oct 02 23:05:38.516029 glymur kernel: /soc@0/tpda@11c08000: Fixed dependency cycle(s) with /soc@0/tpdm@11c09000
+Oct 02 23:05:38.516034 glymur kernel: /soc@0/interrupt-controller@17000000: Fixed dependency cycle(s) with /soc@0/interrupt-controller@17000000
+Oct 02 23:05:38.516039 glymur kernel: /tpdm-cdsp-llm: Fixed dependency cycle(s) with /soc@0/tpda@11188000
+Oct 02 23:05:38.516045 glymur kernel: /soc@0/tpda@11188000: Fixed dependency cycle(s) with /tpdm-cdsp-llm
+Oct 02 23:05:38.516050 glymur kernel: /tpdm-cdsp-llm2: Fixed dependency cycle(s) with /soc@0/tpda@11188000
+Oct 02 23:05:38.516056 glymur kernel: /soc@0/tpda@11188000: Fixed dependency cycle(s) with /tpdm-cdsp-llm2
+Oct 02 23:05:38.516061 glymur kernel: /tpdm-cdsp-cmsr: Fixed dependency cycle(s) with /soc@0/tpda@11188000
+Oct 02 23:05:38.516066 glymur kernel: /soc@0/tpda@11188000: Fixed dependency cycle(s) with /tpdm-cdsp-cmsr
+Oct 02 23:05:38.516072 glymur kernel: /tpdm-cdsp-cmsr2: Fixed dependency cycle(s) with /soc@0/tpda@11188000
+Oct 02 23:05:38.516078 glymur kernel: /soc@0/tpda@11188000: Fixed dependency cycle(s) with /tpdm-cdsp-cmsr2
+Oct 02 23:05:38.516083 glymur kernel: /soc@0/phy@fd5000: Fixed dependency cycle(s) with /pmic-glink/connector@0
+Oct 02 23:05:38.516088 glymur kernel: /soc@0/usb@a600000: Fixed dependency cycle(s) with /pmic-glink/connector@0
+Oct 02 23:05:38.516094 glymur kernel: /pmic-glink/connector@0: Fixed dependency cycle(s) with /soc@0/phy@fd5000
+Oct 02 23:05:38.516099 glymur kernel: /pmic-glink/connector@0: Fixed dependency cycle(s) with /soc@0/usb@a600000
+Oct 02 23:05:38.516104 glymur kernel: /soc@0/phy@fde000: Fixed dependency cycle(s) with /pmic-glink/connector@1
+Oct 02 23:05:38.516110 glymur kernel: /soc@0/usb@a800000: Fixed dependency cycle(s) with /pmic-glink/connector@1
+Oct 02 23:05:38.516115 glymur kernel: /pmic-glink/connector@1: Fixed dependency cycle(s) with /soc@0/phy@fde000
+Oct 02 23:05:38.516121 glymur kernel: /pmic-glink/connector@1: Fixed dependency cycle(s) with /soc@0/usb@a800000
+Oct 02 23:05:38.516126 glymur kernel: HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+Oct 02 23:05:38.516132 glymur kernel: HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+Oct 02 23:05:38.516137 glymur kernel: HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+Oct 02 23:05:38.516142 glymur kernel: HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+Oct 02 23:05:38.516148 glymur kernel: HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+Oct 02 23:05:38.516153 glymur kernel: HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+Oct 02 23:05:38.516158 glymur kernel: HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+Oct 02 23:05:38.516163 glymur kernel: HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+Oct 02 23:05:38.516169 glymur kernel: ACPI: Interpreter disabled.
+Oct 02 23:05:38.516174 glymur kernel: iommu: Default domain type: Translated
+Oct 02 23:05:38.516179 glymur kernel: iommu: DMA domain TLB invalidation policy: strict mode
+Oct 02 23:05:38.516184 glymur kernel: SCSI subsystem initialized
+Oct 02 23:05:38.516189 glymur kernel: libata version 3.00 loaded.
+Oct 02 23:05:38.516194 glymur kernel: usbcore: registered new interface driver usbfs
+Oct 02 23:05:38.516200 glymur kernel: usbcore: registered new interface driver hub
+Oct 02 23:05:38.516205 glymur kernel: usbcore: registered new device driver usb
+Oct 02 23:05:38.516210 glymur kernel: pps_core: LinuxPPS API ver. 1 registered
+Oct 02 23:05:38.516216 glymur kernel: pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <<email>>
+Oct 02 23:05:38.516222 glymur kernel: PTP clock support registered
+Oct 02 23:05:38.516227 glymur kernel: EDAC MC: Ver: 3.0.0
+Oct 02 23:05:38.516232 glymur kernel: scmi_core: SCMI protocol bus registered
+Oct 02 23:05:38.516238 glymur kernel: Advanced Linux Sound Architecture Driver Initialized.
+Oct 02 23:05:38.516243 glymur kernel: NetLabel: Initializing
+Oct 02 23:05:38.516248 glymur kernel: NetLabel:  domain hash size = 128
+Oct 02 23:05:38.516253 glymur kernel: NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+Oct 02 23:05:38.516259 glymur kernel: NetLabel:  unlabeled traffic allowed by default
+Oct 02 23:05:38.516264 glymur kernel: mctp: management component transport protocol core
+Oct 02 23:05:38.516270 glymur kernel: NET: Registered PF_MCTP protocol family
+Oct 02 23:05:38.516276 glymur kernel: vgaarb: loaded
+Oct 02 23:05:38.516281 glymur kernel: clocksource: Switched to clocksource arch_sys_counter
+Oct 02 23:05:38.516286 glymur kernel: AppArmor: AppArmor Filesystem Enabled
+Oct 02 23:05:38.516291 glymur kernel: pnp: PnP ACPI: disabled
+Oct 02 23:05:38.516296 glymur kernel: NET: Registered PF_INET protocol family
+Oct 02 23:05:38.516302 glymur kernel: IP idents hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+Oct 02 23:05:38.516307 glymur kernel: tcp_listen_portaddr_hash hash table entries: 16384 (order: 6, 262144 bytes, linear)
+Oct 02 23:05:38.516313 glymur kernel: TCP established hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+Oct 02 23:05:38.516318 glymur kernel: TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+Oct 02 23:05:38.516324 glymur kernel: TCP: Hash tables configured (established 262144 bind 65536)
+Oct 02 23:05:38.516329 glymur kernel: MPTCP token hash table entries: 32768 (order: 8, 786432 bytes, linear)
+Oct 02 23:05:38.516335 glymur kernel: UDP hash table entries: 16384 (order: 8, 1048576 bytes, linear)
+Oct 02 23:05:38.516340 glymur kernel: NET: Registered PF_UNIX/PF_LOCAL protocol family
+Oct 02 23:05:38.516345 glymur kernel: NET: Registered PF_XDP protocol family
+Oct 02 23:05:38.516351 glymur kernel: PCI: CLS 0 bytes, default 64
+Oct 02 23:05:38.516356 glymur kernel: NET: Registered PF_INET6 protocol family
+Oct 02 23:05:38.516361 glymur kernel: Segment Routing with IPv6
+Oct 02 23:05:38.516367 glymur kernel: In-situ OAM (IOAM) with IPv6
+Oct 02 23:05:38.516372 glymur kernel: Trying to unpack rootfs image as initramfs...
+Oct 02 23:05:38.516378 glymur kernel: kvm [1]: nv: 576 coarse grained trap handlers
+Oct 02 23:05:38.516383 glymur kernel: kvm [1]: nv: 710 fine grained trap handlers
+Oct 02 23:05:38.516388 glymur kernel: kvm [1]: IPA Size Limit: 44 bits
+Oct 02 23:05:38.516393 glymur kernel: kvm [1]: GICv4 support disabled
+Oct 02 23:05:38.516398 glymur kernel: kvm [1]: GICv3: no GICV resource entry
+Oct 02 23:05:38.516404 glymur kernel: kvm [1]: disabling GICv2 emulation
+Oct 02 23:05:38.516409 glymur kernel: kvm [1]: GIC system register CPU interface enabled
+Oct 02 23:05:38.516415 glymur kernel: kvm [1]: vgic interrupt IRQ9
+Oct 02 23:05:38.516420 glymur kernel: kvm [1]: VHE mode initialized successfully
+Oct 02 23:05:38.516426 glymur kernel: Initialise system trusted keyrings
+Oct 02 23:05:38.516431 glymur kernel: Key type blacklist registered
+Oct 02 23:05:38.516437 glymur kernel: workingset: timestamp_bits=40 (anon: 35) max_order=23 bucket_order=0 (anon: 0)
+Oct 02 23:05:38.516442 glymur kernel: squashfs: version 4.0 (2009/01/31) Phillip Lougher
+Oct 02 23:05:38.516447 glymur kernel: fuse: init (API version 7.47)
+Oct 02 23:05:38.516453 glymur kernel: integrity: Platform Keyring initialized
+Oct 02 23:05:38.516458 glymur kernel: integrity: Machine keyring initialized
+Oct 02 23:05:38.516464 glymur kernel: NET: Registered PF_ALG protocol family
+Oct 02 23:05:38.516469 glymur kernel: Key type asymmetric registered
+Oct 02 23:05:38.516474 glymur kernel: Asymmetric key parser 'x509' registered
+Oct 02 23:05:38.516480 glymur kernel: Block layer SCSI generic (bsg) driver version 0.4 loaded (major 240)
+Oct 02 23:05:38.516485 glymur kernel: io scheduler mq-deadline registered
+Oct 02 23:05:38.516490 glymur kernel: ledtrig-cpu: registered to indicate activity on CPUs
+Oct 02 23:05:38.516495 glymur kernel: Serial: 8250/16550 driver, 32 ports, IRQ sharing enabled
+Oct 02 23:05:38.516500 glymur kernel: msm_serial: driver initialized
+Oct 02 23:05:38.516506 glymur kernel: SuperH (H)SCI(F) driver initialized
+Oct 02 23:05:38.516648 glymur kernel: arm-smmu-v3 15480000.iommu: oas 40-bit (features 0x001c1fcf)
+Oct 02 23:05:38.516734 glymur kernel: arm-smmu-v3 15480000.iommu: allocated 65536 entries for cmdq
+Oct 02 23:05:38.516812 glymur kernel: arm-smmu-v3 15480000.iommu: allocated 32768 entries for evtq
+Oct 02 23:05:38.516890 glymur kernel: arm-smmu-v3 15480000.iommu: SMMU currently enabled! Resetting...
+Oct 02 23:05:38.516969 glymur kernel: arm-smmu-v3 15480000.iommu: msi_domain absent - falling back to wired irqs
+Oct 02 23:05:38.516975 glymur kernel: loop: module loaded
+Oct 02 23:05:38.516980 glymur kernel: zram: Added device: zram0
+Oct 02 23:05:38.516987 glymur kernel: Key type psk registered
+Oct 02 23:05:38.516992 glymur kernel: tun: Universal TUN/TAP device driver, 1.6
+Oct 02 23:05:38.516998 glymur kernel: CAN device driver interface
+Oct 02 23:05:38.517003 glymur kernel: Intel(R) 2.5G Ethernet Linux Driver
+Oct 02 23:05:38.517008 glymur kernel: Copyright(c) 2018 Intel Corporation.
+Oct 02 23:05:38.517013 glymur kernel: PPP generic driver version 2.4.2
+Oct 02 23:05:38.517018 glymur kernel: mousedev: PS/2 mouse device common for all mice
+Oct 02 23:05:38.517023 glymur kernel: i2c_dev: i2c /dev entries driver
+Oct 02 23:05:38.517029 glymur kernel: device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+Oct 02 23:05:38.517035 glymur kernel: device-mapper: uevent: version 1.0.3
+Oct 02 23:05:38.517041 glymur kernel: device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: <email>
+Oct 02 23:05:38.517120 glymur kernel: simple-framebuffer simple-framebuffer.0: [drm] Registered 1 planes with drm panic
+Oct 02 23:05:38.517128 glymur kernel: [drm] Initialized simpledrm 1.0.0 for simple-framebuffer.0 on minor 0
+Oct 02 23:05:38.517133 glymur kernel: fbcon: Deferring console take-over
+Oct 02 23:05:38.517199 glymur kernel: simple-framebuffer simple-framebuffer.0: [drm] fb0: simpledrmdrmfb frame buffer device
+Oct 02 23:05:38.517205 glymur kernel: clocksource: arch_mmio_counter: mask: 0xffffffffffffff max_cycles: 0x46d987e47, max_idle_ns: 440795202767 ns
+Oct 02 23:05:38.517288 glymur kernel: arch-timer-mmio 17810000.timer: mmio timer running at 19.20MHz (virt)
+Oct 02 23:05:38.517297 glymur kernel: hw perfevents: enabled with armv8_pmuv3 PMU driver, 13 (0,80000fff) counters available
+Oct 02 23:05:38.517302 glymur kernel: watchdog: NMI not fully supported
+Oct 02 23:05:38.517307 glymur kernel: watchdog: Hard watchdog permanently disabled
+Oct 02 23:05:38.517313 glymur kernel: drop_monitor: Initializing network drop monitor service
+Oct 02 23:05:38.517318 glymur kernel: NET: Registered PF_PACKET protocol family
+Oct 02 23:05:38.517323 glymur kernel: can: controller area network core
+Oct 02 23:05:38.517329 glymur kernel: NET: Registered PF_CAN protocol family
+Oct 02 23:05:38.517334 glymur kernel: Key type dns_resolver registered
+Oct 02 23:05:38.517339 glymur kernel: NET: Registered PF_VSOCK protocol family
+Oct 02 23:05:38.517345 glymur kernel: registered taskstats version 1
+Oct 02 23:05:38.517351 glymur kernel: Loading compiled-in X.509 certificates
+Oct 02 23:05:38.517356 glymur kernel: Loaded X.509 cert 'Build time autogenerated kernel key: b620677a2b13ebba971f825d455b90a75d380d7b'
+Oct 02 23:05:38.517362 glymur kernel: Demotion targets for Node 0: null
+Oct 02 23:05:38.517367 glymur kernel: Key type .fscrypt registered
+Oct 02 23:05:38.517372 glymur kernel: Key type fscrypt-provisioning registered
+Oct 02 23:05:38.517377 glymur kernel: Key type big_key registered
+Oct 02 23:05:38.517382 glymur kernel: Key type encrypted registered
+Oct 02 23:05:38.517387 glymur kernel: AppArmor: AppArmor sha256 policy hashing enabled
+Oct 02 23:05:38.517393 glymur kernel: integrity: secureboot mode unknown
+Oct 02 23:05:38.517399 glymur kernel: ima: No TPM chip found, activating TPM-bypass!
+Oct 02 23:05:38.517404 glymur kernel: Loading compiled-in module X.509 certificates
+Oct 02 23:05:38.517410 glymur kernel: Loaded X.509 cert 'Build time autogenerated kernel key: b620677a2b13ebba971f825d455b90a75d380d7b'
+Oct 02 23:05:38.517415 glymur kernel: ima: Allocated hash algorithm: sha256
+Oct 02 23:05:38.517420 glymur kernel: ima: No architecture policies found
+Oct 02 23:05:38.517426 glymur kernel: evm: Initialising EVM extended attributes:
+Oct 02 23:05:38.517431 glymur kernel: evm: security.selinux
+Oct 02 23:05:38.517436 glymur kernel: evm: security.SMACK64
+Oct 02 23:05:38.517442 glymur kernel: evm: security.SMACK64EXEC
+Oct 02 23:05:38.517447 glymur kernel: evm: security.SMACK64TRANSMUTE
+Oct 02 23:05:38.517453 glymur kernel: evm: security.SMACK64MMAP
+Oct 02 23:05:38.517457 glymur kernel: evm: security.apparmor
+Oct 02 23:05:38.517462 glymur kernel: evm: security.ima
+Oct 02 23:05:38.517467 glymur kernel: evm: security.capability
+Oct 02 23:05:38.517472 glymur kernel: evm: HMAC attrs: 0x1
+Oct 02 23:05:38.517477 glymur kernel: integrity: Couldn't get size: 0x8000000000000003
+Oct 02 23:05:38.517483 glymur kernel: fbcon: Taking over console
+Oct 02 23:05:38.517488 glymur kernel: integrity: MODSIGN: Couldn't get UEFI db list
+Oct 02 23:05:38.517493 glymur kernel: Console: switching to colour frame buffer device 240x75
+Oct 02 23:05:38.517499 glymur kernel: integrity: Couldn't get size: 0x8000000000000003
+Oct 02 23:05:38.517505 glymur kernel: integrity: Couldn't get UEFI dbx list
+Oct 02 23:05:38.517510 glymur kernel: qcom_scm: convention: smc arm 64
+Oct 02 23:05:38.517592 glymur kernel: qcom_scm firmware:scm: qseecom: found qseecom with version 0x1402000
+Oct 02 23:05:38.517672 glymur kernel: qcom_qseecom qcom_qseecom: setting up client for qcom.tz.uefisecapp
+Oct 02 23:05:38.517679 glymur kernel: efivars: Registered efivars operations
+Oct 02 23:05:38.517768 glymur kernel: qcom-ice 1d88000.crypto: Found QC Inline Crypto Engine (ICE) v4.0.3
+Oct 02 23:05:38.517859 glymur kernel: qcom-pcie 1bf0000.pcie: supply vdda not found, using dummy regulator
+Oct 02 23:05:38.517943 glymur kernel: qcom-ice 1d88000.crypto: QC Hardware Key Manager (HWKM) version v2
+Oct 02 23:05:38.518025 glymur kernel: qcom-pcie 1bf0000.pcie: supply vddpe-3v3 not found, using dummy regulator
+Oct 02 23:05:38.518107 glymur kernel: qcom-ice 1d88000.crypto: Not using HWKM. Supporting raw keys only.
+Oct 02 23:05:38.518195 glymur kernel: qcom-pcie 1b40000.pcie: supply vdda not found, using dummy regulator
+Oct 02 23:05:38.518272 glymur kernel: qcom-pcie 1b40000.pcie: supply vddpe-3v3 not found, using dummy regulator
+Oct 02 23:05:38.518364 glymur kernel: arm-smmu 3da0000.iommu: probing hardware configuration...
+Oct 02 23:05:38.518447 glymur kernel: arm-smmu 3da0000.iommu: SMMUv2 with:
+Oct 02 23:05:38.518530 glymur kernel: arm-smmu 3da0000.iommu:         stage 1 translation
+Oct 02 23:05:38.518611 glymur kernel: arm-smmu 3da0000.iommu:         stage 2 translation
+Oct 02 23:05:38.518691 glymur kernel: arm-smmu 3da0000.iommu:         nested translation
+Oct 02 23:05:38.518773 glymur kernel: arm-smmu 3da0000.iommu:         coherent table walk
+Oct 02 23:05:38.518855 glymur kernel: arm-smmu 3da0000.iommu:         stream matching with 25 register groups
+Oct 02 23:05:38.518937 glymur kernel: arm-smmu 3da0000.iommu:         25 context banks (0 stage-2 only)
+Oct 02 23:05:38.519021 glymur kernel: arm-smmu 3da0000.iommu:         Supported page sizes: 0x61311000
+Oct 02 23:05:38.519104 glymur kernel: arm-smmu 3da0000.iommu:         Stage-1: 48-bit VA -> 40-bit IPA
+Oct 02 23:05:38.519187 glymur kernel: arm-smmu 3da0000.iommu:         Stage-2: 40-bit IPA -> 40-bit PA
+Oct 02 23:05:38.519270 glymur kernel: arm-smmu 3da0000.iommu:         preserved 0 boot mappings
+Oct 02 23:05:38.519353 glymur kernel: platform 3d00000.gpu: Adding to iommu group 0
+Oct 02 23:05:38.519438 glymur kernel: platform 3d6c000.gmu: Adding to iommu group 1
+Oct 02 23:05:38.519530 glymur kernel: arm-smmu 15000000.iommu: probing hardware configuration...
+Oct 02 23:05:38.519613 glymur kernel: arm-smmu 15000000.iommu: SMMUv2 with:
+Oct 02 23:05:38.519694 glymur kernel: arm-smmu 15000000.iommu:         stage 1 translation
+Oct 02 23:05:38.519777 glymur kernel: arm-smmu 15000000.iommu:         stage 2 translation
+Oct 02 23:05:38.519855 glymur kernel: arm-smmu 15000000.iommu:         nested translation
+Oct 02 23:05:38.519932 glymur kernel: arm-smmu 15000000.iommu:         coherent table walk
+Oct 02 23:05:38.520011 glymur kernel: arm-smmu 15000000.iommu:         stream matching with 186 register groups
+Oct 02 23:05:38.520091 glymur kernel: arm-smmu 15000000.iommu:         111 context banks (0 stage-2 only)
+Oct 02 23:05:38.520173 glymur kernel: arm-smmu 15000000.iommu:         Supported page sizes: 0x61311000
+Oct 02 23:05:38.520253 glymur kernel: arm-smmu 15000000.iommu:         Stage-1: 40-bit VA -> 40-bit IPA
+Oct 02 23:05:38.520332 glymur kernel: arm-smmu 15000000.iommu:         Stage-2: 40-bit IPA -> 40-bit PA
+Oct 02 23:05:38.520412 glymur kernel: arm-smmu 15000000.iommu:         preserved 0 boot mappings
+Oct 02 23:05:38.520501 glymur kernel: platform 800000.dma-controller: Adding to iommu group 2
+Oct 02 23:05:38.520585 glymur kernel: platform 8c0000.geniqup: Adding to iommu group 3
+Oct 02 23:05:38.520674 glymur kernel: platform a00000.dma-controller: Adding to iommu group 4
+Oct 02 23:05:38.520762 glymur kernel: platform ac0000.geniqup: Adding to iommu group 5
+Oct 02 23:05:38.520848 glymur kernel: platform b00000.dma-controller: Adding to iommu group 6
+Oct 02 23:05:38.520934 glymur kernel: platform bc0000.geniqup: Adding to iommu group 7
+Oct 02 23:05:38.521019 glymur kernel: platform 1dc4000.dma-controller: Adding to iommu group 8
+Oct 02 23:05:38.521108 glymur kernel: platform 1dfa000.crypto: Adding to iommu group 8
+Oct 02 23:05:38.521197 glymur kernel: platform 6800000.remoteproc: Adding to iommu group 9
+Oct 02 23:05:38.521285 glymur kernel: platform a600000.usb: Adding to iommu group 10
+Oct 02 23:05:38.521371 glymur kernel: platform a800000.usb: Adding to iommu group 11
+Oct 02 23:05:38.521455 glymur kernel: platform a000000.usb: Adding to iommu group 12
+Oct 02 23:05:38.521540 glymur kernel: platform a200000.usb: Adding to iommu group 13
+Oct 02 23:05:38.521624 glymur kernel: platform ae00000.display-subsystem: Adding to iommu group 14
+Oct 02 23:05:38.521714 glymur kernel: platform 32300000.remoteproc: Adding to iommu group 15
+Oct 02 23:05:38.521813 glymur kernel: amba 10048000.tmc: Adding to iommu group 16
+Oct 02 23:05:38.521900 glymur kernel: amba 1004f000.tmc: Adding to iommu group 17
+Oct 02 23:05:38.521908 glymur kernel: a98000.serial: ttyHS1 MMIO:0x0000000000a98000 (irq = 162, base_baud = 0) is a MSM
+Oct 02 23:05:38.522013 glymur kernel: serial serial0: tty port ttyHS1 registered
+Oct 02 23:05:38.522093 glymur kernel: qcom-pcie 1bf0000.pcie: supply vdda not found, using dummy regulator
+Oct 02 23:05:38.522169 glymur kernel: qcom-pcie 1bf0000.pcie: supply vddpe-3v3 not found, using dummy regulator
+Oct 02 23:05:38.522247 glymur kernel: qcom-pcie 1b40000.pcie: supply vdda not found, using dummy regulator
+Oct 02 23:05:38.522323 glymur kernel: qcom-pcie 1b40000.pcie: supply vddpe-3v3 not found, using dummy regulator
+Oct 02 23:05:38.522400 glymur kernel: qcom-pcie 1bf0000.pcie: supply vdda not found, using dummy regulator
+Oct 02 23:05:38.522480 glymur kernel: qcom-pcie 1bf0000.pcie: supply vddpe-3v3 not found, using dummy regulator
+Oct 02 23:05:38.522487 glymur kernel: clk: Not disabling unused clocks
+Oct 02 23:05:38.522492 glymur kernel: PM: genpd: Not disabling unused power domains
+Oct 02 23:05:38.522497 glymur kernel: ALSA device list:
+Oct 02 23:05:38.522503 glymur kernel:   No soundcards found.
+Oct 02 23:05:38.522582 glymur kernel: qcom-pcie 1b40000.pcie: supply vdda not found, using dummy regulator
+Oct 02 23:05:38.522660 glymur kernel: qcom-pcie 1b40000.pcie: supply vddpe-3v3 not found, using dummy regulator
+Oct 02 23:05:38.522667 glymur kernel: Freeing initrd memory: 56036K
+Oct 02 23:05:38.522672 glymur kernel: Freeing unused kernel memory: 16320K
+Oct 02 23:05:38.522678 glymur kernel: Checked W+X mappings: passed, no W+X pages found
+Oct 02 23:05:38.522684 glymur kernel: Run /init as init process
+Oct 02 23:05:38.522689 glymur kernel:   with arguments:
+Oct 02 23:05:38.522694 glymur kernel:     /init
+Oct 02 23:05:38.522700 glymur kernel:     splash
+Oct 02 23:05:38.522705 glymur kernel:   with environment:
+Oct 02 23:05:38.522710 glymur kernel:     HOME=/
+Oct 02 23:05:38.522715 glymur kernel:     TERM=linux
+Oct 02 23:05:38.522721 glymur systemd[1]: System time advanced to built-in epoch: Fri 2026-10-02 17:35:38 UTC
+Oct 02 23:05:38.522731 glymur systemd[1]: Inserted module 'autofs4'
+Oct 02 23:05:38.522738 glymur systemd[1]: Successfully made /usr/ read-only.
+Oct 02 23:05:38.522745 glymur systemd[1]: systemd 261.3-0ubuntu3 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +LIBARCHIVE)
+Oct 02 23:05:38.522751 glymur systemd[1]: Detected architecture arm64.
+Oct 02 23:05:38.522757 glymur systemd[1]: Running in initrd.
+Oct 02 23:05:38.522763 glymur systemd[1]: Hostname set to <glymur>.
+Oct 02 23:05:38.522769 glymur systemd[1]: bpf-restrict-fs: BPF LSM hook not enabled in the kernel, BPF LSM not supported.
+Oct 02 23:05:38.522775 glymur systemd[1]: Queued start job for default target initrd.target.
+Oct 02 23:05:38.522782 glymur systemd[1]: Expecting device dev-disk-by\x2dpartuuid-<uuid>.device - /dev/disk/by-partuuid/<uuid>...
+Oct 02 23:05:38.522789 glymur systemd[1]: Reached target initrd-usr-fs.target - Initrd /usr File System.
+Oct 02 23:05:38.522795 glymur systemd[1]: Reached target slices.target - Slice Units.
+Oct 02 23:05:38.522801 glymur systemd[1]: Reached target swap.target - Swaps.
+Oct 02 23:05:38.522806 glymur systemd[1]: Reached target timers.target - Timer Units.
+Oct 02 23:05:38.522813 glymur systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+Oct 02 23:05:38.522819 glymur systemd[1]: Listening on systemd-journald.socket - Journal Sockets.
+Oct 02 23:05:38.522825 glymur systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+Oct 02 23:05:38.522831 glymur systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+Oct 02 23:05:38.522837 glymur systemd[1]: Listening on systemd-udevd-varlink.socket - udev Varlink Socket.
+Oct 02 23:05:38.522843 glymur systemd[1]: Reached target sockets.target - Socket Units.
+Oct 02 23:05:38.522849 glymur systemd[1]: Starting dracut-cmdline-ask.service - dracut ask for additional cmdline parameters...
+Oct 02 23:05:38.522856 glymur systemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...
+Oct 02 23:05:38.522862 glymur systemd[1]: Starting systemd-journald.service - Journal Service...
+Oct 02 23:05:38.522868 glymur systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+Oct 02 23:05:38.522874 glymur systemd[1]: systemd-pcrnvdone.service - TPM PCR NvPCR Initialization Separator skipped, unmet condition check ConditionSecurity=measured-os
+Oct 02 23:05:38.522880 glymur systemd[1]: systemd-pcrosseparator.service - TPM PCR OS Separator skipped, unmet condition check ConditionSecurity=measured-os
+Oct 02 23:05:38.522886 glymur systemd[1]: systemd-pcrphase-initrd.service - TPM PCR Barrier (initrd) skipped, unmet condition check ConditionSecurity=measured-os
+Oct 02 23:05:38.522892 glymur systemd[1]: Finished kmod-static-nodes.service - Create List of Static Device Nodes.
+Oct 02 23:05:38.522899 glymur systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+Oct 02 23:05:38.522905 glymur systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+Oct 02 23:05:38.522911 glymur systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+Oct 02 23:05:38.522917 glymur systemd[1]: Finished systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+Oct 02 23:05:38.522923 glymur systemd[1]: Starting systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev...
+Oct 02 23:05:38.522929 glymur systemd[1]: Finished dracut-cmdline-ask.service - dracut ask for additional cmdline parameters.
+Oct 02 23:05:38.522936 glymur systemd[1]: Starting dracut-cmdline.service - dracut cmdline hook...
+Oct 02 23:05:38.522941 glymur systemd[1]: Finished systemd-sysctl.service - Apply Kernel Variables.
+Oct 02 23:05:38.522957 glymur systemd-journald[222]: Collecting audit messages is disabled.
+Oct 02 23:05:38.522974 glymur systemd[1]: Finished systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev.
+Oct 02 23:05:38.522981 glymur systemd[1]: Reached target local-fs-pre.target - Preparation for Local File Systems.
+Oct 02 23:05:38.522987 glymur systemd[1]: Reached target local-fs.target - Local File Systems.
+Oct 02 23:05:38.523734 glymur systemd[1]: Started systemd-journald.service - Journal Service.
+Oct 02 23:05:38.779750 glymur kernel: GICv3: SPI 4115 out of range (use ESPI?)
+Oct 02 23:05:38.779778 glymur kernel: input: gpio-keys as /devices/platform/gpio-keys/input/input0
+Oct 02 23:05:38.781781 glymur kernel: qcom-pcie 1bf0000.pcie: supply vdda not found, using dummy regulator
+Oct 02 23:05:38.787668 glymur kernel: qcom-pcie 1bf0000.pcie: supply vddpe-3v3 not found, using dummy regulator
+Oct 02 23:05:38.790324 glymur kernel: qcom-pcie 1b40000.pcie: supply vdda not found, using dummy regulator
+Oct 02 23:05:38.790395 glymur kernel: qcom-pcie 1b40000.pcie: supply vddpe-3v3 not found, using dummy regulator
+Oct 02 23:05:38.791739 glymur kernel: arm-scmi arm-scmi.0.auto: Using scmi_mailbox_transport
+Oct 02 23:05:38.791827 glymur kernel: arm-scmi arm-scmi.0.auto: SCMI max-rx-timeout: 30ms / max-msg-size: 104bytes / max-msg: 20
+Oct 02 23:05:38.791882 glymur kernel: scmi_protocol scmi_dev.1: Enabled polling mode TX channel - prot_id:16
+Oct 02 23:05:38.791949 glymur kernel: arm-scmi arm-scmi.0.auto: SCMI RAW Mode initialized for instance 0
+Oct 02 23:05:38.792001 glymur kernel: arm-scmi arm-scmi.0.auto: SCMI RAW Mode COEX enabled !
+Oct 02 23:05:38.792052 glymur kernel: arm-scmi arm-scmi.0.auto: SCMI Notifications - Core Enabled.
+Oct 02 23:05:38.792269 glymur kernel: arm-scmi arm-scmi.0.auto: SCMI Protocol v2.0 'Qualcomm:PDP0' Firmware version 0x0
+Oct 02 23:05:38.792422 glymur kernel: arm-scmi arm-scmi.0.auto: Enabling SCMI Quirk [quirk_clock_rates_triplet_out_of_spec]
+Oct 02 23:05:38.792524 glymur kernel: arm-scmi arm-scmi.0.auto: Failed to query supported version for protocol 0x13.
+Oct 02 23:05:38.792616 glymur kernel: arm-scmi arm-scmi.0.auto: Trying version 0x40000. Backward compatibility is NOT assured.
+Oct 02 23:05:38.792741 glymur kernel: arm-scmi arm-scmi.0.auto: Failed to get FC for protocol 13 [MSG_ID:6 / RES_ID:0] - ret:-22. Using regular messaging.
+Oct 02 23:05:38.792835 glymur kernel: arm-scmi arm-scmi.0.auto: Failed to get FC for protocol 13 [MSG_ID:5 / RES_ID:0] - ret:-22. Using regular messaging.
+Oct 02 23:05:38.792929 glymur kernel: arm-scmi arm-scmi.0.auto: Failed to get FC for protocol 13 [MSG_ID:6 / RES_ID:1] - ret:-22. Using regular messaging.
+Oct 02 23:05:38.793061 glymur kernel: arm-scmi arm-scmi.0.auto: Failed to get FC for protocol 13 [MSG_ID:5 / RES_ID:1] - ret:-22. Using regular messaging.
+Oct 02 23:05:38.793150 glymur kernel: scmi-perf-domain scmi_dev.3: Initialized 2 performance domains
+Oct 02 23:05:38.797734 glymur kernel: NET: Registered PF_QIPCRTR protocol family
+Oct 02 23:05:38.804734 glymur kernel: cpu cpu0: EM: OPP:355200 is inefficient
+Oct 02 23:05:38.804839 glymur kernel: cpu cpu0: EM: created perf domain
+Oct 02 23:05:38.804909 glymur kernel: vreg_l1c1: Setting 912000-912000uV
+Oct 02 23:05:38.804914 glymur kernel: vreg_l2f0: Setting 936000-936000uV
+Oct 02 23:05:38.805822 glymur kernel: cpu cpu6: EM: created perf domain
+Oct 02 23:05:38.805991 glymur kernel: energy_model: updating cpu0 cpu_cap=553 old capacity=764
+Oct 02 23:05:38.806042 glymur kernel: cpu cpu0: EM: OPP:355200 is inefficient
+Oct 02 23:05:38.806168 glymur kernel: vreg_l7b_e0_3p07: Setting 3072000-3072000uV
+Oct 02 23:05:38.806194 glymur kernel: vreg_l2c1: Bringing 1200000uV into 1216000-1216000uV
+Oct 02 23:05:38.806219 glymur kernel: vreg_l4f1: Setting 1200000-1200000uV
+Oct 02 23:05:38.806245 glymur kernel: vreg_l3f0: Setting 912000-912000uV
+Oct 02 23:05:38.806275 glymur kernel: vreg_l3c1: Setting 952000-952000uV
+Oct 02 23:05:38.806299 glymur kernel: arm-scmi arm-scmi.1.auto: Using scmi_mailbox_transport
+Oct 02 23:05:38.806405 glymur kernel: arm-scmi arm-scmi.1.auto: SCMI max-rx-timeout: 30ms / max-msg-size: 104bytes / max-msg: 20
+Oct 02 23:05:38.806519 glymur kernel: vreg_l10b0: Setting 1800000-1800000uV
+Oct 02 23:05:38.806528 glymur kernel: vreg_l11b0: Setting 1200000-1200000uV
+Oct 02 23:05:38.806536 glymur kernel: arm-scmi arm-scmi.1.auto: SCMI RAW Mode initialized for instance 1
+Oct 02 23:05:38.806627 glymur kernel: arm-scmi arm-scmi.1.auto: SCMI RAW Mode COEX enabled !
+Oct 02 23:05:38.806723 glymur kernel: arm-scmi arm-scmi.1.auto: SCMI Notifications - Core Enabled.
+Oct 02 23:05:38.806832 glymur kernel: vreg_s9f0: Setting 1904000-1904000uV
+Oct 02 23:05:38.806839 glymur kernel: arm-scmi arm-scmi.1.auto: SCMI Protocol v2.0 'Qualcomm:' Firmware version 0x20000
+Oct 02 23:05:38.806926 glymur kernel: arm-scmi arm-scmi.1.auto: Enabling SCMI Quirk [quirk_perf_level_get_fc_force]
+Oct 02 23:05:38.807011 glymur kernel: vreg_l15b_e0_1p8: Setting 1800000-1800000uV
+Oct 02 23:05:38.807018 glymur kernel: scmi_module: Loaded SCMI Vendor Protocol 0x80 - Qualcomm  0
+Oct 02 23:05:38.807024 glymur kernel: vreg_l3h0: Setting 1800000-1800000uV
+Oct 02 23:05:38.819140 glymur kernel: qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier fd5000.phy for /pmic-glink/connector@0
+Oct 02 23:05:38.823755 glymur kernel: spmi_pmic_arb c400000.arbiter: PMIC arbiter version v8 (0x80000002)
+Oct 02 23:05:38.847781 glymur kernel: qcom-pcie 1bf0000.pcie: supply vdda not found, using dummy regulator
+Oct 02 23:05:38.847922 glymur kernel: qcom-pcie 1bf0000.pcie: supply vddpe-3v3 not found, using dummy regulator
+Oct 02 23:05:38.848035 glymur kernel: qcom-pcie 1bf0000.pcie: host bridge /soc@0/pcie@1bf0000 ranges:
+Oct 02 23:05:38.848140 glymur kernel: qcom-pcie 1bf0000.pcie:       IO 0x0078105000..0x0078204fff -> 0x0000000000
+Oct 02 23:05:38.848244 glymur kernel: qcom-pcie 1bf0000.pcie:      MEM 0x0078205000..0x0079ffffff -> 0x0078205000
+Oct 02 23:05:38.848342 glymur kernel: qcom-pcie 1bf0000.pcie:      MEM 0x0780000000..0x079fffffff -> 0x0780000000
+Oct 02 23:05:38.848443 glymur kernel: qcom-pcie 1b40000.pcie: supply vdda not found, using dummy regulator
+Oct 02 23:05:38.848536 glymur kernel: qcom-pcie 1b40000.pcie: supply vddpe-3v3 not found, using dummy regulator
+Oct 02 23:05:38.848655 glymur kernel: qcom-pcie 1b40000.pcie: host bridge /soc@0/pcie@1b40000 ranges:
+Oct 02 23:05:38.848746 glymur kernel: qcom-pcie 1b40000.pcie:       IO 0x007a200000..0x007a2fffff -> 0x0000000000
+Oct 02 23:05:38.848851 glymur kernel: qcom-pcie 1b40000.pcie:      MEM 0x007a300000..0x007dffffff -> 0x007a300000
+Oct 02 23:05:38.848953 glymur kernel: qcom-pcie 1b40000.pcie:      MEM 0x07a0000000..0x07dfffffff -> 0x07a0000000
+Oct 02 23:05:38.849051 glymur kernel: qcom_q6v5_pas d00000.remoteproc: failed to get shutdown_state: -22
+Oct 02 23:05:38.849158 glymur kernel: remoteproc remoteproc0: soccp is available
+Oct 02 23:05:38.849387 glymur kernel: remoteproc remoteproc0: attaching to soccp
+Oct 02 23:05:38.850505 glymur kernel: remoteproc remoteproc0: remote processor soccp is now attached
+Oct 02 23:05:38.851030 glymur kernel: remoteproc remoteproc1: adsp is available
+Oct 02 23:05:38.851734 glymur kernel: remoteproc remoteproc1: powering up adsp
+Oct 02 23:05:38.854740 glymur kernel: remoteproc remoteproc2: cdsp is available
+Oct 02 23:05:38.856091 glymur kernel: hid: raw HID events driver (C) Jiri Kosina
+Oct 02 23:05:38.856100 glymur kernel: remoteproc remoteproc2: powering up cdsp
+Oct 02 23:05:38.856174 glymur kernel: remoteproc remoteproc2: Booting fw image qcom/glymur/hp/omnibook-5-16-bf1xxx/qccdsp8480.mbn, size 3252504
+Oct 02 23:05:38.858748 glymur kernel: qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier fde000.phy for /pmic-glink/connector@1
+Oct 02 23:05:38.858889 glymur kernel: aux_bridge.aux_bridge aux_bridge.aux_bridge.2: error -ENODEV: failed to acquire drm_bridge
+Oct 02 23:05:38.860879 glymur kernel: remoteproc remoteproc1: Booting fw image qcom/glymur/hp/omnibook-5-16-bf1xxx/qcadsp8480.mbn, size 21432280
+Oct 02 23:05:38.861740 glymur kernel: qcom-qmp-combo-phy 88e1000.phy: USB3 lane A 0x158 = 0xa0 (read back 0xa0a0a0a0)
+Oct 02 23:05:38.861871 glymur kernel: qcom-qmp-combo-phy 88e1000.phy: USB3 lane A 0x178 = 0x90 (read back 0x90909090)
+Oct 02 23:05:38.887732 glymur kernel: xhci-hcd xhci-hcd.2.auto: xHCI Host Controller
+Oct 02 23:05:38.887854 glymur kernel: xhci-hcd xhci-hcd.2.auto: new USB bus registered, assigned bus number 1
+Oct 02 23:05:38.888733 glymur kernel: xhci-hcd xhci-hcd.3.auto: xHCI Host Controller
+Oct 02 23:05:38.888819 glymur kernel: xhci-hcd xhci-hcd.3.auto: new USB bus registered, assigned bus number 2
+Oct 02 23:05:38.889731 glymur kernel: xhci-hcd xhci-hcd.3.auto: USB0 root hub has no ports
+Oct 02 23:05:38.889814 glymur kernel: xhci-hcd xhci-hcd.3.auto: hcc params 0x0220fe65 hci version 0x110 quirks 0x000080a000000890
+Oct 02 23:05:38.889900 glymur kernel: xhci-hcd xhci-hcd.3.auto: irq 223, io mem 0x0a200000
+Oct 02 23:05:38.889983 glymur kernel: usb usb2: New USB device found: idVendor=1d6b, idProduct=0002, bcdDevice=7.04
+Oct 02 23:05:38.890100 glymur kernel: usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+Oct 02 23:05:38.890194 glymur kernel: usb usb2: Product: xHCI Host Controller
+Oct 02 23:05:38.890274 glymur kernel: usb usb2: Manufacturer: Linux 7.4.0-glymur-34 xhci-hcd
+Oct 02 23:05:38.890359 glymur kernel: usb usb2: SerialNumber: <serial>
+Oct 02 23:05:38.890443 glymur kernel: hub 2-0:1.0: USB hub found
+Oct 02 23:05:38.890554 glymur kernel: hub 2-0:1.0: 1 port detected
+Oct 02 23:05:38.890660 glymur kernel: xhci-hcd xhci-hcd.2.auto: hcc params 0x0118ffc5 hci version 0x120 quirks 0x000080a000000890
+Oct 02 23:05:38.890754 glymur kernel: xhci-hcd xhci-hcd.2.auto: irq 220, io mem 0x0a000000
+Oct 02 23:05:38.890837 glymur kernel: xhci-hcd xhci-hcd.2.auto: xHCI Host Controller
+Oct 02 23:05:38.890916 glymur kernel: xhci-hcd xhci-hcd.2.auto: new USB bus registered, assigned bus number 3
+Oct 02 23:05:38.890996 glymur kernel: xhci-hcd xhci-hcd.2.auto: Host supports USB 3.1 Enhanced SuperSpeed
+Oct 02 23:05:38.891075 glymur kernel: usb usb1: New USB device found: idVendor=1d6b, idProduct=0002, bcdDevice=7.04
+Oct 02 23:05:38.891185 glymur kernel: usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+Oct 02 23:05:38.891265 glymur kernel: usb usb1: Product: xHCI Host Controller
+Oct 02 23:05:38.891343 glymur kernel: usb usb1: Manufacturer: Linux 7.4.0-glymur-34 xhci-hcd
+Oct 02 23:05:38.891419 glymur kernel: usb usb1: SerialNumber: <serial>
+Oct 02 23:05:38.891494 glymur kernel: hub 1-0:1.0: USB hub found
+Oct 02 23:05:38.891595 glymur kernel: hub 1-0:1.0: 1 port detected
+Oct 02 23:05:38.891686 glymur kernel: usb usb3: New USB device found: idVendor=1d6b, idProduct=0003, bcdDevice=7.04
+Oct 02 23:05:38.891789 glymur kernel: usb usb3: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+Oct 02 23:05:38.891878 glymur kernel: usb usb3: Product: xHCI Host Controller
+Oct 02 23:05:38.891957 glymur kernel: usb usb3: Manufacturer: Linux 7.4.0-glymur-34 xhci-hcd
+Oct 02 23:05:38.892039 glymur kernel: usb usb3: SerialNumber: <serial>
+Oct 02 23:05:38.892115 glymur kernel: hub 3-0:1.0: USB hub found
+Oct 02 23:05:38.892215 glymur kernel: hub 3-0:1.0: 1 port detected
+Oct 02 23:05:38.958772 glymur kernel: qcom-pcie 1bf0000.pcie: iATU: unroll T, 32 ob, 8 ib, align 4K, limit 1024G
+Oct 02 23:05:38.958913 glymur kernel: qcom-pcie 1b40000.pcie: iATU: unroll T, 32 ob, 8 ib, align 4K, limit 1024G
+Oct 02 23:05:39.006738 glymur kernel: remoteproc remoteproc2: remote processor cdsp is now up
+Oct 02 23:05:39.124781 glymur kernel: usb 2-1: new high-speed USB device number 2 using xhci-hcd
+Oct 02 23:05:39.156779 glymur kernel: qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+Oct 02 23:05:39.157129 glymur kernel: qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+Oct 02 23:05:39.157378 glymur kernel: qcom-pcie 1b40000.pcie: PCI host bridge to bus 0005:00
+Oct 02 23:05:39.157546 glymur kernel: pci_bus 0005:00: root bus resource [bus 00-ff]
+Oct 02 23:05:39.157624 glymur kernel: pci_bus 0005:00: root bus resource [io  0x100000-0x1fffff] (bus address [0x0000-0xfffff])
+Oct 02 23:05:39.157696 glymur kernel: pci_bus 0005:00: root bus resource [mem 0x7a300000-0x7dffffff]
+Oct 02 23:05:39.157762 glymur kernel: pci_bus 0005:00: root bus resource [mem 0x7a0000000-0x7dfffffff]
+Oct 02 23:05:39.157819 glymur kernel: pci 0005:00:00.0: [17cb:0120] type 01 class 0x060400 PCIe Root Port
+Oct 02 23:05:39.157897 glymur kernel: pci 0005:00:00.0: BAR 0 [mem 0x00000000-0x000fffff]
+Oct 02 23:05:39.157973 glymur kernel: pci 0005:00:00.0: PCI bridge to [bus 01-ff]
+Oct 02 23:05:39.158046 glymur kernel: pci 0005:00:00.0:   bridge window [io  0x100000-0x100fff]
+Oct 02 23:05:39.158114 glymur kernel: pci 0005:00:00.0:   bridge window [mem 0x00000000-0x000fffff]
+Oct 02 23:05:39.158175 glymur kernel: pci 0005:00:00.0:   bridge window [mem 0x00000000-0x000fffff 64bit pref]
+Oct 02 23:05:39.158239 glymur kernel: pci 0005:00:00.0: PME# supported from D0 D3hot D3cold
+Oct 02 23:05:39.158303 glymur kernel: pci 0005:00:00.0: Adding to iommu group 18
+Oct 02 23:05:39.158364 glymur kernel: pci 0005:01:00.0: [144d:a80f] type 00 class 0x010802 PCIe Endpoint
+Oct 02 23:05:39.158384 glymur kernel: pci 0005:01:00.0: BAR 0 [mem 0x00000000-0x00003fff 64bit]
+Oct 02 23:05:39.158403 glymur kernel: pci 0005:01:00.0: Max Payload Size set to 256 (was 128, max 512)
+Oct 02 23:05:39.159768 glymur kernel: pci 0005:01:00.0: Adding to iommu group 19
+Oct 02 23:05:39.161770 glymur kernel: pci 0005:01:00.0: ASPM: default states L1
+Oct 02 23:05:39.161835 glymur kernel: pci 0005:00:00.0: BAR 0 [mem 0x7a300000-0x7a3fffff]: assigned
+Oct 02 23:05:39.162324 glymur kernel: pci 0005:00:00.0: bridge window [mem 0x7a400000-0x7a4fffff]: assigned
+Oct 02 23:05:39.162902 glymur kernel: pci 0005:01:00.0: BAR 0 [mem 0x7a400000-0x7a403fff 64bit]: assigned
+Oct 02 23:05:39.162969 glymur kernel: pci 0005:00:00.0: PCI bridge to [bus 01-ff]
+Oct 02 23:05:39.163075 glymur kernel: pci 0005:00:00.0:   bridge window [mem 0x7a400000-0x7a4fffff]
+Oct 02 23:05:39.163139 glymur kernel: pci_bus 0005:00: resource 4 [io  0x100000-0x1fffff]
+Oct 02 23:05:39.163201 glymur kernel: pci_bus 0005:00: resource 5 [mem 0x7a300000-0x7dffffff]
+Oct 02 23:05:39.163269 glymur kernel: pci_bus 0005:00: resource 6 [mem 0x7a0000000-0x7dfffffff]
+Oct 02 23:05:39.163333 glymur kernel: pci_bus 0005:01: resource 1 [mem 0x7a400000-0x7a4fffff]
+Oct 02 23:05:39.163398 glymur kernel: qcom-pcie 1bf0000.pcie: PCI host bridge to bus 0004:00
+Oct 02 23:05:39.163455 glymur kernel: pci_bus 0004:00: root bus resource [bus 00-ff]
+Oct 02 23:05:39.163513 glymur kernel: pci_bus 0004:00: root bus resource [io  0x0000-0xfffff]
+Oct 02 23:05:39.163568 glymur kernel: pci_bus 0004:00: root bus resource [mem 0x78205000-0x79ffffff]
+Oct 02 23:05:39.163621 glymur kernel: pci_bus 0004:00: root bus resource [mem 0x780000000-0x79fffffff]
+Oct 02 23:05:39.163674 glymur kernel: pci 0004:00:00.0: [17cb:0120] type 01 class 0x060400 PCIe Root Port
+Oct 02 23:05:39.163745 glymur kernel: pci 0004:00:00.0: BAR 0 [mem 0x00000000-0x00000fff]
+Oct 02 23:05:39.163809 glymur kernel: pci 0004:00:00.0: PCI bridge to [bus 01-ff]
+Oct 02 23:05:39.163871 glymur kernel: pci 0004:00:00.0:   bridge window [io  0x0000-0x0fff]
+Oct 02 23:05:39.163934 glymur kernel: pci 0004:00:00.0:   bridge window [mem 0x00000000-0x000fffff]
+Oct 02 23:05:39.163995 glymur kernel: pci 0004:00:00.0:   bridge window [mem 0x00000000-0x000fffff 64bit pref]
+Oct 02 23:05:39.164057 glymur kernel: pci 0004:00:00.0: PME# supported from D0 D3hot D3cold
+Oct 02 23:05:39.164118 glymur kernel: pci 0004:00:00.0: Adding to iommu group 20
+Oct 02 23:05:39.164180 glymur kernel: pci 0004:01:00.0: [17cb:1112] type 00 class 0x028000 PCIe Endpoint
+Oct 02 23:05:39.164199 glymur kernel: pci 0004:01:00.0: BAR 0 [mem 0x00000000-0x001fffff 64bit]
+Oct 02 23:05:39.164219 glymur kernel: pci 0004:01:00.0: BAR 2 [mem 0x00000000-0x00007fff 64bit]
+Oct 02 23:05:39.164237 glymur kernel: pci 0004:01:00.0: Max Payload Size set to 256 (was 128, max 256)
+Oct 02 23:05:39.164255 glymur kernel: pci 0004:01:00.0: PME# supported from D0 D3hot D3cold
+Oct 02 23:05:39.164731 glymur kernel: pci 0004:01:00.0: Adding to iommu group 21
+Oct 02 23:05:39.166732 glymur kernel: pci 0004:01:00.0: ASPM: default states L1
+Oct 02 23:05:39.166839 glymur kernel: pci 0004:00:00.0: bridge window [io  0x1000-0x0fff] to [bus 01-ff] add_size 1000
+Oct 02 23:05:39.166938 glymur kernel: pci 0004:00:00.0: bridge window [mem 0x00100000-0x000fffff 64bit pref] to [bus 01-ff] add_size 200000 add_align 100000
+Oct 02 23:05:39.167020 glymur kernel: pci 0004:00:00.0: bridge window [mem 0x78300000-0x785fffff]: assigned
+Oct 02 23:05:39.167082 glymur kernel: pci 0004:00:00.0: bridge window [mem 0x780000000-0x7801fffff 64bit pref]: assigned
+Oct 02 23:05:39.167148 glymur kernel: pci 0004:00:00.0: BAR 0 [mem 0x78205000-0x78205fff]: assigned
+Oct 02 23:05:39.167213 glymur kernel: pci 0004:00:00.0: bridge window [io  0x1000-0x1fff]: assigned
+Oct 02 23:05:39.167291 glymur kernel: pci 0004:01:00.0: BAR 0 [mem 0x78400000-0x785fffff 64bit]: assigned
+Oct 02 23:05:39.167370 glymur kernel: pci 0004:01:00.0: BAR 2 [mem 0x78300000-0x78307fff 64bit]: assigned
+Oct 02 23:05:39.167450 glymur kernel: pci 0004:00:00.0: PCI bridge to [bus 01-ff]
+Oct 02 23:05:39.167563 glymur kernel: pci 0004:00:00.0:   bridge window [io  0x1000-0x1fff]
+Oct 02 23:05:39.167647 glymur kernel: pci 0004:00:00.0:   bridge window [mem 0x78300000-0x785fffff]
+Oct 02 23:05:39.167741 glymur kernel: pci 0004:00:00.0:   bridge window [mem 0x780000000-0x7801fffff 64bit pref]
+Oct 02 23:05:39.167819 glymur kernel: pci_bus 0004:00: resource 4 [io  0x0000-0xfffff]
+Oct 02 23:05:39.167914 glymur kernel: pci_bus 0004:00: resource 5 [mem 0x78205000-0x79ffffff]
+Oct 02 23:05:39.168002 glymur kernel: pci_bus 0004:00: resource 6 [mem 0x780000000-0x79fffffff]
+Oct 02 23:05:39.168068 glymur kernel: pci_bus 0004:01: resource 0 [io  0x1000-0x1fff]
+Oct 02 23:05:39.168130 glymur kernel: pci_bus 0004:01: resource 1 [mem 0x78300000-0x785fffff]
+Oct 02 23:05:39.168202 glymur kernel: pci_bus 0004:01: resource 2 [mem 0x780000000-0x7801fffff 64bit pref]
+Oct 02 23:05:39.168292 glymur kernel: pcieport 0005:00:00.0: PME: Signaling with IRQ 238
+Oct 02 23:05:39.168376 glymur kernel: pcieport 0005:00:00.0: AER: enabled with IRQ 233
+Oct 02 23:05:39.168452 glymur kernel: nvme nvme0: pci function 0005:01:00.0
+Oct 02 23:05:39.168513 glymur kernel: nvme 0005:01:00.0: enabling device (0000 -> 0002)
+Oct 02 23:05:39.169733 glymur kernel: pcieport 0004:00:00.0: PME: Signaling with IRQ 246
+Oct 02 23:05:39.169948 glymur kernel: pcieport 0004:00:00.0: AER: enabled with IRQ 241
+Oct 02 23:05:39.170069 glymur kernel: pcieport 0004:00:00.0: pciehp: Slot #0 AttnBtn- PwrCtrl+ MRL+ AttnInd+ PwrInd+ HotPlug+ Surprise+ Interlock+ NoCompl+ IbPresDis- LLActRep+
+Oct 02 23:05:39.172736 glymur kernel: nvme nvme0: D3 entry latency set to 10 seconds
+Oct 02 23:05:39.181731 glymur kernel: hwmon hwmon4: temp1_input not attached to any thermal zone
+Oct 02 23:05:39.181887 glymur kernel: hwmon hwmon4: temp2_input not attached to any thermal zone
+Oct 02 23:05:39.182021 glymur kernel: hwmon hwmon4: temp3_input not attached to any thermal zone
+Oct 02 23:05:39.182112 glymur kernel: nvme nvme0: passthrough uses implicit buffer lengths
+Oct 02 23:05:39.182190 glymur kernel: nvme nvme0: allocated 64 MiB host memory buffer (1 segment).
+Oct 02 23:05:39.211732 glymur kernel: nvme nvme0: 12/0/0 default/read/poll queues
+Oct 02 23:05:39.218733 glymur kernel:  nvme0n1: p1 p2 p3 p4 p5 p6
+Oct 02 23:05:39.227735 glymur kernel: qcom-eusb2-repeater c448000.spmi:pmic@9:phy@fd00: parent PMIC subtype 0x5f v2.0
+Oct 02 23:05:39.227897 glymur kernel: qcom-eusb2-repeater c448000.spmi:pmic@a:phy@fd00: parent PMIC subtype 0x5f v2.0
+Oct 02 23:05:39.229790 glymur kernel: i2c_hid_of 0-003a: supply vdd not found, using dummy regulator
+Oct 02 23:05:39.230010 glymur kernel: i2c_hid_of 0-003a: supply vddl not found, using dummy regulator
+Oct 02 23:05:39.230839 glymur kernel: i2c_hid_of 8-0010: supply vdd not found, using dummy regulator
+Oct 02 23:05:39.231103 glymur kernel: i2c_hid_of 8-0010: supply vddl not found, using dummy regulator
+Oct 02 23:05:39.231212 glymur kernel: i2c_hid_of 4-0015: supply vdd not found, using dummy regulator
+Oct 02 23:05:39.231323 glymur kernel: i2c_hid_of 4-0015: supply vddl not found, using dummy regulator
+Dec 25 06:10:17.500861 glymur kernel: rtc-pm8xxx c426000.spmi:pmic@0:rtc@6100: registered as rtc0
+Dec 25 06:10:17.502746 glymur kernel: rtc-pm8xxx c426000.spmi:pmic@0:rtc@6100: setting system clock to 2026-12-25T00:40:17 UTC (1798159217)
+Dec 25 06:10:17.517851 glymur kernel: usb 2-1: New USB device found: idVendor=30c9, idProduct=00d9, bcdDevice=0.07
+Dec 25 06:10:17.520891 glymur kernel: usb 2-1: New USB device strings: Mfr=3, Product=1, SerialNumber=2
+Dec 25 06:10:17.520981 glymur kernel: usb 2-1: Product: HP True Vision FHD Camera
+Dec 25 06:10:17.521042 glymur kernel: usb 2-1: Manufacturer: <id>
+Dec 25 06:10:17.521095 glymur kernel: usb 2-1: SerialNumber: <serial>
+Dec 25 06:10:17.522359 glymur kernel: qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier a600000.usb for /pmic-glink/connector@0
+Dec 25 06:10:17.542850 glymur kernel: remoteproc remoteproc1: remote processor adsp is now up
+Dec 25 06:10:17.547397 glymur kernel: qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier a800000.usb for /pmic-glink/connector@1
+Dec 25 06:10:17.551850 glymur kernel: msm_dpu ae01000.display-controller: bound af54000.displayport-controller (ops msm_dp_display_comp_ops [msm])
+Dec 25 06:10:17.552850 glymur kernel: msm_dpu ae01000.display-controller: bound af5c000.displayport-controller (ops msm_dp_display_comp_ops [msm])
+Dec 25 06:10:17.552923 glymur kernel: msm_dpu ae01000.display-controller: bound af6c000.displayport-controller (ops msm_dp_display_comp_ops [msm])
+Dec 25 06:10:17.553850 glymur kernel: adreno 3d00000.gpu: supply vdd not found, using dummy regulator
+Dec 25 06:10:17.553914 glymur kernel: adreno 3d00000.gpu: supply vddcx not found, using dummy regulator
+Dec 25 06:10:17.567850 glymur kernel: msm_dpu ae01000.display-controller: bound 3d00000.gpu (ops a3xx_ops [msm])
+Dec 25 06:10:17.571097 glymur kernel: msm_dpu ae01000.display-controller: bound 3d6c000.gmu (ops a6xx_gmu_bind_ops [msm])
+Dec 25 06:10:17.571164 glymur kernel: msm_dpu ae01000.display-controller: [drm] Using Transparent Hugepage
+Dec 25 06:10:17.577851 glymur kernel: i2c_hid_of 8-0010: i2c_hid_get_input: IRQ triggered but there's no data
+Dec 25 06:10:17.579849 glymur kernel: PDR: Indication received from msm/adsp/audio_pd, state: 0x1fffffff, trans-id: 1
+Dec 25 06:10:17.579854 glymur kernel: qcom,apr 6800000.remoteproc:glink-edge.adsp_apps.-1.-1: Adding APR/GPR dev: gprsvc:service:2:1
+Dec 25 06:10:17.579882 glymur kernel: qcom,apr 6800000.remoteproc:glink-edge.adsp_apps.-1.-1: Adding APR/GPR dev: gprsvc:service:2:2
+Dec 25 06:10:17.596887 glymur kernel: Console: switching to colour dummy device 80x25
+Dec 25 06:10:17.596899 glymur kernel: [drm:dpu_kms_hw_init:1345] dpu hardware revision:0xc0020000
+Dec 25 06:10:17.607889 glymur kernel: [drm] Initialized msm 1.13.0 for ae01000.display-controller on minor 1
+Dec 25 06:10:17.607900 glymur kernel: msm_dpu ae01000.display-controller: Direct firmware load for qcom/gen80100_sqe.fw failed with error -2
+Dec 25 06:10:17.607987 glymur kernel: msm_dpu ae01000.display-controller: [drm:adreno_request_fw [msm]] failed to load gen80100_sqe.fw (will try again later)
+Dec 25 06:10:17.608054 glymur kernel: msm_dpu ae01000.display-controller: Direct firmware load for qcom/gen80100_sqe.fw failed with error -2
+Dec 25 06:10:17.608114 glymur kernel: msm_dpu ae01000.display-controller: [drm:adreno_request_fw [msm]] failed to load gen80100_sqe.fw (will try again later)
+Dec 25 06:10:17.611913 glymur kernel: usb 3-1: new SuperSpeed USB device number 2 using xhci-hcd
+Dec 25 06:10:17.622864 glymur kernel: usb 3-1: New USB device found: idVendor=0781, idProduct=558a, bcdDevice=1.00
+Dec 25 06:10:17.622965 glymur kernel: usb 3-1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+Dec 25 06:10:17.623030 glymur kernel: usb 3-1: Product: Ultra
+Dec 25 06:10:17.623084 glymur kernel: usb 3-1: Manufacturer: SanDisk
+Dec 25 06:10:17.623135 glymur kernel: usb 3-1: SerialNumber: <serial>
+Dec 25 06:10:17.627850 glymur kernel: usb-storage 3-1:1.0: USB Mass Storage device detected
+Dec 25 06:10:17.627936 glymur kernel: scsi host0: usb-storage 3-1:1.0
+Dec 25 06:10:17.628005 glymur kernel: usbcore: registered new interface driver usb-storage
+Dec 25 06:10:17.630856 glymur kernel: usbcore: registered new interface driver uas
+Dec 25 06:10:17.634853 glymur kernel: input: hid-over-i2c 04F3:44BF Touchscreen as /devices/platform/soc@0/ac0000.geniqup/a80000.i2c/i2c-8/8-0010/0018:04F3:44BF.0001/input/input1
+Dec 25 06:10:17.634874 glymur kernel: input: hid-over-i2c 04F3:44BF as /devices/platform/soc@0/ac0000.geniqup/a80000.i2c/i2c-8/8-0010/0018:04F3:44BF.0001/input/input2
+Dec 25 06:10:17.634882 glymur kernel: input: hid-over-i2c 04F3:44BF as /devices/platform/soc@0/ac0000.geniqup/a80000.i2c/i2c-8/8-0010/0018:04F3:44BF.0001/input/input3
+Dec 25 06:10:17.634889 glymur kernel: hid-generic 0018:04F3:44BF.0001: input,hidraw0: I2C HID v1.00 Device [hid-over-i2c 04F3:44BF] on 8-0010
+Dec 25 06:10:17.635071 glymur kernel: input: hid-over-i2c 04F3:32EF Mouse as /devices/platform/soc@0/bc0000.geniqup/b90000.i2c/i2c-4/4-0015/0018:04F3:32EF.0002/input/input5
+Dec 25 06:10:17.635079 glymur kernel: input: hid-over-i2c 04F3:32EF Touchpad as /devices/platform/soc@0/bc0000.geniqup/b90000.i2c/i2c-4/4-0015/0018:04F3:32EF.0002/input/input7
+Dec 25 06:10:17.635086 glymur kernel: input: hid-over-i2c 04F3:32EF Consumer Control as /devices/platform/soc@0/bc0000.geniqup/b90000.i2c/i2c-4/4-0015/0018:04F3:32EF.0002/input/input8
+Dec 25 06:10:17.635860 glymur kernel: hid-generic 0018:04F3:32EF.0002: input,hidraw1: I2C HID v1.00 Mouse [hid-over-i2c 04F3:32EF] on 4-0015
+Dec 25 06:10:17.635990 glymur kernel: hid-generic 0018:0416:C300.0003: ignoring exceeding usage max
+Dec 25 06:10:17.636098 glymur kernel: input: hid-over-i2c 0416:C300 Keyboard as /devices/platform/soc@0/bc0000.geniqup/b80000.i2c/i2c-0/0-003a/0018:0416:C300.0003/input/input9
+Dec 25 06:10:17.636107 glymur kernel: hid-generic 0018:0416:C300.0003: input,hidraw2: I2C HID v1.00 Keyboard [hid-over-i2c 0416:C300] on 0-003a
+Dec 25 06:10:17.668878 glymur kernel: xhci-hcd xhci-hcd.6.auto: xHCI Host Controller
+Dec 25 06:10:17.668997 glymur kernel: xhci-hcd xhci-hcd.6.auto: new USB bus registered, assigned bus number 4
+Dec 25 06:10:17.671852 glymur kernel: xhci-hcd xhci-hcd.6.auto: hcc params 0x0118ffc5 hci version 0x120 quirks 0x000080a000000890
+Dec 25 06:10:17.671935 glymur kernel: xhci-hcd xhci-hcd.6.auto: irq 277, io mem 0x0a600000
+Dec 25 06:10:17.672014 glymur kernel: xhci-hcd xhci-hcd.6.auto: xHCI Host Controller
+Dec 25 06:10:17.672092 glymur kernel: xhci-hcd xhci-hcd.6.auto: new USB bus registered, assigned bus number 5
+Dec 25 06:10:17.672172 glymur kernel: xhci-hcd xhci-hcd.6.auto: Host supports USB 3.1 Enhanced SuperSpeed
+Dec 25 06:10:17.672249 glymur kernel: usb usb4: New USB device found: idVendor=1d6b, idProduct=0002, bcdDevice=7.04
+Dec 25 06:10:17.672363 glymur kernel: usb usb4: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+Dec 25 06:10:17.672447 glymur kernel: usb usb4: Product: xHCI Host Controller
+Dec 25 06:10:17.672525 glymur kernel: usb usb4: Manufacturer: Linux 7.4.0-glymur-34 xhci-hcd
+Dec 25 06:10:17.672604 glymur kernel: usb usb4: SerialNumber: <serial>
+Dec 25 06:10:17.672683 glymur kernel: hub 4-0:1.0: USB hub found
+Dec 25 06:10:17.672806 glymur kernel: hub 4-0:1.0: 1 port detected
+Dec 25 06:10:17.672927 glymur kernel: Console: switching to colour frame buffer device 240x75
+Dec 25 06:10:17.672934 glymur kernel: msm_dpu ae01000.display-controller: [drm] fb0: msmdrmfb frame buffer device
+Dec 25 06:10:17.673035 glymur kernel: usb usb5: New USB device found: idVendor=1d6b, idProduct=0003, bcdDevice=7.04
+Dec 25 06:10:17.673140 glymur kernel: usb usb5: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+Dec 25 06:10:17.673222 glymur kernel: usb usb5: Product: xHCI Host Controller
+Dec 25 06:10:17.673298 glymur kernel: usb usb5: Manufacturer: Linux 7.4.0-glymur-34 xhci-hcd
+Dec 25 06:10:17.673377 glymur kernel: usb usb5: SerialNumber: <serial>
+Dec 25 06:10:17.673456 glymur kernel: hub 5-0:1.0: USB hub found
+Dec 25 06:10:17.673573 glymur kernel: hub 5-0:1.0: 1 port detected
+Dec 25 06:10:17.683850 glymur kernel: input: hid-over-i2c 04F3:44BF as /devices/platform/soc@0/ac0000.geniqup/a80000.i2c/i2c-8/8-0010/0018:04F3:44BF.0001/input/input10
+Dec 25 06:10:17.683858 glymur kernel: input: hid-over-i2c 04F3:44BF UNKNOWN as /devices/platform/soc@0/ac0000.geniqup/a80000.i2c/i2c-8/8-0010/0018:04F3:44BF.0001/input/input11
+Dec 25 06:10:17.683865 glymur kernel: input: hid-over-i2c 04F3:44BF UNKNOWN as /devices/platform/soc@0/ac0000.geniqup/a80000.i2c/i2c-8/8-0010/0018:04F3:44BF.0001/input/input12
+Dec 25 06:10:17.683872 glymur kernel: hid-multitouch 0018:04F3:44BF.0001: input,hidraw0: I2C HID v1.00 Device [hid-over-i2c 04F3:44BF] on 8-0010
+Dec 25 06:10:17.689848 glymur kernel: ucsi_glink.pmic_glink_ucsi pmic_glink.ucsi.0: PPM init succeeded after 3 attempts
+Dec 25 06:10:17.741891 glymur kernel: input: hid-over-i2c 04F3:32EF Mouse as /devices/platform/soc@0/bc0000.geniqup/b90000.i2c/i2c-4/4-0015/0018:04F3:32EF.0002/input/input14
+Dec 25 06:10:17.741906 glymur kernel: input: hid-over-i2c 04F3:32EF Touchpad as /devices/platform/soc@0/bc0000.geniqup/b90000.i2c/i2c-4/4-0015/0018:04F3:32EF.0002/input/input16
+Dec 25 06:10:17.741913 glymur kernel: input: hid-over-i2c 04F3:32EF Consumer Control as /devices/platform/soc@0/bc0000.geniqup/b90000.i2c/i2c-4/4-0015/0018:04F3:32EF.0002/input/input17
+Dec 25 06:10:17.743889 glymur kernel: hid-multitouch 0018:04F3:32EF.0002: input,hidraw1: I2C HID v1.00 Mouse [hid-over-i2c 04F3:32EF] on 4-0015
+Dec 25 06:10:17.873851 glymur kernel: EXT4-fs (nvme0n1p5): mounted filesystem <uuid> ro with ordered data mode. Quota mode: none.
+Dec 25 06:10:17.914888 glymur kernel: usb 4-1: new high-speed USB device number 2 using xhci-hcd
+Dec 25 06:10:19.195150 glymur systemd-journald[222]: Received SIGTERM from PID 1 (systemd).
+Dec 25 06:10:19.195301 glymur kernel: usb 4-1: New USB device found: idVendor=14cd, idProduct=8601, bcdDevice=0.00
+Dec 25 06:10:19.195384 glymur kernel: usb 4-1: New USB device strings: Mfr=1, Product=3, SerialNumber=0
+Dec 25 06:10:19.195448 glymur kernel: usb 4-1: Product: USB 2.0 Hub            
+Dec 25 06:10:19.195509 glymur kernel: usb 4-1: Manufacturer: USB Device  
+Dec 25 06:10:19.195595 glymur kernel: hub 4-1:1.0: USB hub found
+Dec 25 06:10:19.195672 glymur kernel: hub 4-1:1.0: 4 ports detected
+Dec 25 06:10:19.195756 glymur kernel: usb 4-1.1: new high-speed USB device number 3 using xhci-hcd
+Dec 25 06:10:19.195833 glymur kernel: usb 4-1.1: New USB device found: idVendor=14cd, idProduct=1212, bcdDevice=1.00
+Dec 25 06:10:19.195920 glymur kernel: usb 4-1.1: New USB device strings: Mfr=1, Product=3, SerialNumber=2
+Dec 25 06:10:19.195986 glymur kernel: usb 4-1.1: Product: Mass Storage Device
+Dec 25 06:10:19.196046 glymur kernel: usb 4-1.1: Manufacturer: Generic
+Dec 25 06:10:19.196111 glymur kernel: usb 4-1.1: SerialNumber: <serial>
+Dec 25 06:10:19.196194 glymur kernel: usb-storage 4-1.1:1.0: USB Mass Storage device detected
+Dec 25 06:10:19.196280 glymur kernel: scsi host1: usb-storage 4-1.1:1.0
+Dec 25 06:10:19.196362 glymur kernel: usb 4-1.2: new full-speed USB device number 4 using xhci-hcd
+Dec 25 06:10:19.196438 glymur kernel: usb 4-1.2: New USB device found: idVendor=413c, idProduct=301b, bcdDevice=11.23
+Dec 25 06:10:19.196502 glymur kernel: usb 4-1.2: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+Dec 25 06:10:19.196564 glymur kernel: usb 4-1.2: Product: Dell Universal Receiver
+Dec 25 06:10:19.196626 glymur kernel: usb 4-1.2: Manufacturer: Dell
+Dec 25 06:10:19.196717 glymur kernel: scsi 0:0:0:0: Direct-Access     SanDisk  Ultra            1.00 PQ: 0 ANSI: 6
+Dec 25 06:10:19.196788 glymur kernel: sd 0:0:0:0: [sda] 120176640 512-byte logical blocks: (61.5 GB/57.3 GiB)
+Dec 25 06:10:19.196867 glymur kernel: sd 0:0:0:0: [sda] Write Protect is off
+Dec 25 06:10:19.196942 glymur kernel: sd 0:0:0:0: [sda] Mode Sense: 43 00 00 00
+Dec 25 06:10:19.197019 glymur kernel: sd 0:0:0:0: [sda] Write cache: disabled, read cache: enabled, doesn't support DPO or FUA
+Dec 25 06:10:19.197024 glymur kernel:  sda: sda1 sda2 sda3 < sda5 > sda4
+Dec 25 06:10:19.197098 glymur kernel: sd 0:0:0:0: [sda] Attached SCSI removable disk
+Dec 25 06:10:19.197105 glymur systemd[1]: systemd 261.3-0ubuntu3 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +LIBARCHIVE)
+Dec 25 06:10:19.197111 glymur systemd[1]: Detected architecture arm64.
+Dec 25 06:10:19.197116 glymur systemd[1]: bpf-restrict-fs: BPF LSM hook not enabled in the kernel, BPF LSM not supported.
+Dec 25 06:10:19.197199 glymur kernel: usb 4-1.4: new high-speed USB device number 5 using xhci-hcd
+Dec 25 06:10:19.197273 glymur kernel: usb 4-1.4: New USB device found: idVendor=0e55, idProduct=1110, bcdDevice=0.01
+Dec 25 06:10:19.197334 glymur kernel: usb 4-1.4: New USB device strings: Mfr=1, Product=3, SerialNumber=2
+Dec 25 06:10:19.197390 glymur kernel: usb 4-1.4: Product: Hi-Res DAC Pro
+Dec 25 06:10:19.197450 glymur kernel: usb 4-1.4: Manufacturer: SD
+Dec 25 06:10:19.197509 glymur kernel: usb 4-1.4: SerialNumber: <serial>
+Dec 25 06:10:19.197515 glymur systemd[1]: initrd-switch-root.service: Deactivated successfully.
+Dec 25 06:10:19.197520 glymur systemd[1]: Stopped initrd-switch-root.service - Switch Root.
+Dec 25 06:10:19.197524 glymur systemd[1]: systemd-journald.service: Scheduled restart job, restart counter is at 1.
+Dec 25 06:10:19.197529 glymur systemd[1]: Created slice system-cups.slice - CUPS Slice.
+Dec 25 06:10:19.197533 glymur systemd[1]: Created slice user.slice - User and Session Slice.
+Dec 25 06:10:19.197538 glymur systemd[1]: systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPathExists=!/run/plymouth/pid
+Dec 25 06:10:19.197543 glymur systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+Dec 25 06:10:19.197548 glymur systemd[1]: Set up automount proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point.
+Dec 25 06:10:19.197553 glymur systemd[1]: Reached target imports.target - Image Downloads.
+Dec 25 06:10:19.197558 glymur systemd[1]: Stopped target initrd-switch-root.target - Switch Root.
+Dec 25 06:10:19.197562 glymur systemd[1]: Stopped target initrd-fs.target - Initrd File Systems.
+Dec 25 06:10:19.197567 glymur systemd[1]: Stopped target initrd-root-fs.target - Initrd Root File System.
+Dec 25 06:10:19.197571 glymur systemd[1]: Reached target integritysetup.target - Local Integrity Protected Volumes.
+Dec 25 06:10:19.197576 glymur systemd[1]: Reached target remote-fs.target - Remote File Systems.
+Dec 25 06:10:19.197580 glymur systemd[1]: Reached target slices.target - Slice Units.
+Dec 25 06:10:19.197585 glymur systemd[1]: Reached target snapd.mounts-pre.target - Mounting snaps.
+Dec 25 06:10:19.197590 glymur systemd[1]: Reached target swap.target - Swaps.
+Dec 25 06:10:19.197596 glymur systemd[1]: Reached target time-set.target - System Time Set.
+Dec 25 06:10:19.197600 glymur systemd[1]: Reached target veritysetup.target - Local Verity Protected Volumes.
+Dec 25 06:10:19.197605 glymur systemd[1]: Listening on syslog.socket - Syslog Socket.
+Dec 25 06:10:19.197609 glymur systemd[1]: Listening on systemd-ask-password.socket - Query the User Interactively for a Password.
+Dec 25 06:10:19.197614 glymur systemd[1]: Listening on systemd-creds.socket - Credential Encryption/Decryption.
+Dec 25 06:10:19.197618 glymur systemd[1]: Listening on systemd-factory-reset.socket - Factory Reset Management.
+Dec 25 06:10:19.197623 glymur systemd[1]: Listening on systemd-hostnamed.socket - Hostname Service Socket.
+Dec 25 06:10:19.197628 glymur systemd[1]: Listening on systemd-mute-console.socket - Console Output Muting Service Socket.
+Dec 25 06:10:19.197632 glymur systemd[1]: Listening on systemd-oomd.socket - Userspace Out-Of-Memory (OOM) Killer Socket.
+Dec 25 06:10:19.197636 glymur systemd[1]: systemd-pcrextend.socket - TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-os
+Dec 25 06:10:19.197641 glymur systemd[1]: systemd-pcrlock.socket - Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+Dec 25 06:10:19.197646 glymur systemd[1]: Listening on systemd-resolved-monitor.socket - Resolve Monitor Varlink Socket.
+Dec 25 06:10:19.197650 glymur systemd[1]: Listening on systemd-resolved-varlink.socket - Resolve Service Varlink Socket.
+Dec 25 06:10:19.197654 glymur systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+Dec 25 06:10:19.197659 glymur systemd[1]: Listening on systemd-udevd-varlink.socket - udev Varlink Socket.
+Dec 25 06:10:19.197664 glymur systemd[1]: Mounting dev-hugepages.mount - Huge Pages File System...
+Dec 25 06:10:19.197668 glymur systemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...
+Dec 25 06:10:19.197673 glymur systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+Dec 25 06:10:19.197677 glymur systemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...
+Dec 25 06:10:19.197682 glymur systemd[1]: tmp.mount: Directory /tmp to mount over is not empty, mounting anyway.
+Dec 25 06:10:19.197686 glymur systemd[1]: Mounting tmp.mount - Temporary Directory /tmp...
+Dec 25 06:10:19.197692 glymur systemd[1]: Starting systemd-journald.service - Journal Service...
+Dec 25 06:10:19.197696 glymur systemd[1]: Starting keyboard-setup.service - Set the console keyboard layout...
+Dec 25 06:10:19.197700 glymur systemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...
+Dec 25 06:10:19.197705 glymur systemd[1]: <email> - Load Kernel Module configfs skipped, unmet condition check ConditionKernelModuleLoaded=!configfs
+Dec 25 06:10:19.197709 glymur systemd[1]: <email> - Load Kernel Module drm skipped, unmet condition check ConditionKernelModuleLoaded=!drm
+Dec 25 06:10:19.197714 glymur systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+Dec 25 06:10:19.197719 glymur systemd[1]: <email> - Load Kernel Module fuse skipped, unmet condition check ConditionKernelModuleLoaded=!fuse
+Dec 25 06:10:19.197724 glymur systemd[1]: Mounting sys-fs-fuse-connections.mount - FUSE Control File System...
+Dec 25 06:10:19.197728 glymur systemd[1]: plymouth-switch-root.service: Deactivated successfully.
+Dec 25 06:10:19.197733 glymur systemd[1]: Stopped plymouth-switch-root.service - Plymouth switch root service.
+Dec 25 06:10:19.197737 glymur systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-<uuid>
+Dec 25 06:10:19.197742 glymur systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+Dec 25 06:10:19.197747 glymur systemd[1]: systemd-pcrmachine.service - TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-os
+Dec 25 06:10:19.197751 glymur systemd[1]: systemd-pcrosseparator.service - TPM PCR OS Separator skipped, unmet condition check ConditionSecurity=measured-os
+Dec 25 06:10:19.197756 glymur systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+Dec 25 06:10:19.197761 glymur systemd[1]: systemd-tpm2-setup-early.service - Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-os
+Dec 25 06:10:19.197765 glymur systemd[1]: systemd-pcrnvdone.service - TPM PCR NvPCR Initialization Separator skipped, unmet condition check ConditionPathExists=/etc/initrd-release
+Dec 25 06:10:19.197770 glymur systemd[1]: Reached target cryptsetup.target - Local Encrypted Volumes.
+Dec 25 06:10:19.197774 glymur systemd[1]: systemd-pcrproduct.service - TPM NvPCR Product ID Measurement skipped, unmet condition check ConditionSecurity=measured-os
+Dec 25 06:10:19.197779 glymur systemd[1]: Starting systemd-udev-load-credentials.service - Load udev Rules from Credentials...
+Dec 25 06:10:19.197821 glymur systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+Dec 25 06:10:19.197825 glymur systemd[1]: Mounted dev-hugepages.mount - Huge Pages File System.
+Dec 25 06:10:19.197830 glymur systemd[1]: Mounted dev-mqueue.mount - POSIX Message Queue File System.
+Dec 25 06:10:19.197835 glymur systemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.
+Dec 25 06:10:19.197839 glymur systemd[1]: Mounted sys-kernel-tracing.mount - Kernel Trace File System.
+Dec 25 06:10:19.197844 glymur systemd[1]: Mounted tmp.mount - Temporary Directory /tmp.
+Dec 25 06:10:19.197850 glymur systemd[1]: Finished kmod-static-nodes.service - Create List of Static Device Nodes.
+Dec 25 06:10:19.197855 glymur systemd[1]: Mounted sys-fs-fuse-connections.mount - FUSE Control File System.
+Dec 25 06:10:19.197859 glymur systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+Dec 25 06:10:19.197863 glymur systemd[1]: Finished systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+Dec 25 06:10:19.197877 glymur systemd-journald[614]: Collecting audit messages is disabled.
+Dec 25 06:10:19.197887 glymur systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+Dec 25 06:10:19.197891 glymur systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+Dec 25 06:10:19.198911 glymur systemd[1]: Started systemd-journald.service - Journal Service.
+Dec 25 06:10:19.199851 glymur kernel: EXT4-fs (nvme0n1p5): re-mounted <uuid> r/w.
+Dec 25 06:10:19.200996 glymur kernel: pstore: Using crash dump compression: deflate
+Dec 25 06:10:19.285510 glymur systemd-journald[614]: Received client request to flush runtime journal.
+Dec 25 06:10:19.285643 glymur systemd-journald[614]: /var/log/journal/<machine-id>/system.journal: Realtime clock jumped backwards relative to last journal entry, rotating.
+Dec 25 06:10:19.285740 glymur systemd-journald[614]: Rotating system journal.
+Dec 25 06:10:19.285816 glymur kernel: pstore: Registered efi_pstore as persistent store backend
+Dec 25 06:10:19.298852 glymur kernel: sd 0:0:0:0: Attached scsi generic sg0 type 0
+Dec 25 06:10:19.324851 glymur kernel: input: Dell Dell Universal Receiver as /devices/platform/soc@0/a600000.usb/xhci-hcd.6.auto/usb4/4-1/4-1.2/4-1.2:1.0/0003:413C:301B.0004/input/input18
+Dec 25 06:10:19.326494 glymur kernel: mc: Linux media interface: v0.10
+Dec 25 06:10:19.376857 glymur kernel: hid-generic 0003:413C:301B.0004: input,hidraw3: USB HID v1.11 Keyboard [Dell Dell Universal Receiver] on usb-xhci-hcd.6.auto-1.2/input0
+Dec 25 06:10:19.378850 glymur kernel: input: Dell Dell Universal Receiver Mouse as /devices/platform/soc@0/a600000.usb/xhci-hcd.6.auto/usb4/4-1/4-1.2/4-1.2:1.1/0003:413C:301B.0005/input/input19
+Dec 25 06:10:19.378869 glymur kernel: input: Dell Dell Universal Receiver Consumer Control as /devices/platform/soc@0/a600000.usb/xhci-hcd.6.auto/usb4/4-1/4-1.2/4-1.2:1.1/0003:413C:301B.0005/input/input20
+Dec 25 06:10:19.429852 glymur kernel: input: Dell Dell Universal Receiver System Control as /devices/platform/soc@0/a600000.usb/xhci-hcd.6.auto/usb4/4-1/4-1.2/4-1.2:1.1/0003:413C:301B.0005/input/input21
+Dec 25 06:10:19.429874 glymur kernel: hid-generic 0003:413C:301B.0005: input,hidraw4: USB HID v1.11 Mouse [Dell Dell Universal Receiver] on usb-xhci-hcd.6.auto-1.2/input1
+Dec 25 06:10:19.430851 glymur kernel: hid-generic 0003:413C:301B.0006: hiddev0,hidraw5: USB HID v1.11 Device [Dell Dell Universal Receiver] on usb-xhci-hcd.6.auto-1.2/input2
+Dec 25 06:10:19.512343 glymur kernel: scsi 1:0:0:0: Direct-Access     Mass     Storage Device   1.00 PQ: 0 ANSI: 0 CCS
+Dec 25 06:10:19.512533 glymur kernel: sd 1:0:0:0: Attached scsi generic sg1 type 0
+Dec 25 06:10:19.515850 glymur kernel: sd 1:0:0:0: [sdb] 249737216 512-byte logical blocks: (128 GB/119 GiB)
+Dec 25 06:10:19.516010 glymur kernel: sd 1:0:0:0: [sdb] Write Protect is off
+Dec 25 06:10:19.516158 glymur kernel: sd 1:0:0:0: [sdb] Mode Sense: 03 00 00 00
+Dec 25 06:10:19.516301 glymur kernel: sd 1:0:0:0: [sdb] No Caching mode page found
+Dec 25 06:10:19.516435 glymur kernel: sd 1:0:0:0: [sdb] Assuming drive cache: write through
+Dec 25 06:10:19.527850 glymur kernel: usbcore: registered new interface driver snd-usb-audio
+Dec 25 06:10:19.528850 glymur kernel: input: SD Hi-Res DAC Pro as /devices/platform/soc@0/a600000.usb/xhci-hcd.6.auto/usb4/4-1/4-1.4/4-1.4:1.2/0003:0E55:1110.0007/input/input22
+Dec 25 06:10:19.539852 glymur kernel:  sdb: sdb1
+Dec 25 06:10:19.539883 glymur kernel: sd 1:0:0:0: [sdb] Attached SCSI removable disk
+Dec 25 06:10:19.580857 glymur kernel: hid-generic 0003:0E55:1110.0007: input,hidraw6: USB HID v1.11 Device [SD Hi-Res DAC Pro] on usb-xhci-hcd.6.auto-1.4/input2
+Dec 25 06:10:19.581033 glymur kernel: usbcore: registered new interface driver usbhid
+Dec 25 06:10:19.581042 glymur kernel: usbhid: USB HID core driver
+Dec 25 06:10:19.927859 glymur kernel: qcomtee: QTEE version 5.2.0
+Dec 25 06:10:19.942857 glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@1: Adding to iommu group 22
+Dec 25 06:10:19.943303 glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@2: Adding to iommu group 23
+Dec 25 06:10:19.943341 glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@3: Adding to iommu group 24
+Dec 25 06:10:19.944887 glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@4: Adding to iommu group 25
+Dec 25 06:10:19.956852 glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@5: Adding to iommu group 26
+Dec 25 06:10:19.962853 glymur kernel: videodev: Linux video capture interface: v2.00
+Dec 25 06:10:19.964853 glymur kernel: platform 6800000.remoteproc:glink-edge:gpr:service@1:dais: Adding to iommu group 27
+Dec 25 06:10:19.969856 glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@6: Adding to iommu group 28
+Dec 25 06:10:19.969948 glymur kernel: cfg80211: Loading compiled-in X.509 certificates for regulatory database
+Dec 25 06:10:19.969961 glymur kernel: Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+Dec 25 06:10:19.969973 glymur kernel: Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+Dec 25 06:10:19.971853 glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@7: Adding to iommu group 29
+Dec 25 06:10:19.972853 glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@8: Adding to iommu group 30
+Dec 25 06:10:19.979854 glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@c: Adding to iommu group 31
+Dec 25 06:10:19.982857 glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@d: Adding to iommu group 32
+Dec 25 06:10:19.984205 glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@e: Adding to iommu group 33
+Dec 25 06:10:19.991824 glymur kernel: qcom,fastrpc 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1: reserved memory is beyond device's set DMA address range
+Dec 25 06:10:19.992987 glymur kernel: qcom,fastrpc 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1: assigned reserved memory node adsp-rpc-remote-heap
+Dec 25 06:10:19.993022 glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@3: Adding to iommu group 34
+Dec 25 06:10:19.993692 glymur kernel: Bluetooth: Core ver 2.22
+Dec 25 06:10:19.993707 glymur kernel: NET: Registered PF_BLUETOOTH protocol family
+Dec 25 06:10:19.993716 glymur kernel: Bluetooth: HCI device and connection manager initialized
+Dec 25 06:10:19.993722 glymur kernel: Bluetooth: HCI socket layer initialized
+Dec 25 06:10:19.993731 glymur kernel: Bluetooth: L2CAP socket layer initialized
+Dec 25 06:10:19.993737 glymur kernel: Bluetooth: SCO socket layer initialized
+Dec 25 06:10:19.996955 glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@4: Adding to iommu group 35
+Dec 25 06:10:20.006851 glymur kernel: input: HP OmniBook 5 EC hotkeys as /devices/platform/soc@0/ac0000.geniqup/a84000.i2c/i2c-9/9-0076/input/input23
+Dec 25 06:10:20.007859 glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@5: Adding to iommu group 36
+Dec 25 06:10:20.009851 glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@6: Adding to iommu group 37
+Dec 25 06:10:20.010849 glymur kernel: platform non-pixel.7.auto: Adding to iommu group 38
+Dec 25 06:10:20.011211 glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@7: Adding to iommu group 39
+Dec 25 06:10:20.012870 glymur kernel: platform pixel.8.auto: Adding to iommu group 40
+Dec 25 06:10:20.013457 glymur kernel: ath12k_wifi7_pci 0004:01:00.0: BAR 0 [mem 0x78400000-0x785fffff 64bit]: assigned
+Dec 25 06:10:20.014314 glymur kernel: ath12k_wifi7_pci 0004:01:00.0: enabling device (0000 -> 0002)
+Dec 25 06:10:20.015565 glymur kernel: ath12k_wifi7_pci 0004:01:00.0: Wi-Fi 7 Hardware name: qcc2072 hw1.0
+Dec 25 06:10:20.015915 glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@8: Adding to iommu group 41
+Dec 25 06:10:20.016116 glymur kernel: platform video-firmware.9.auto: Adding to iommu group 42
+Dec 25 06:10:20.017860 glymur kernel: ath12k_wifi7_pci 0004:01:00.0: MSI vectors: 16
+Dec 25 06:10:20.019857 glymur kernel: Bluetooth: HCI UART driver ver 2.3
+Dec 25 06:10:20.019885 glymur kernel: Bluetooth: HCI UART protocol H4 registered
+Dec 25 06:10:20.019899 glymur kernel: Bluetooth: HCI UART protocol BCSP registered
+Dec 25 06:10:20.019909 glymur kernel: Bluetooth: HCI UART protocol LL registered
+Dec 25 06:10:20.019927 glymur kernel: Bluetooth: HCI UART protocol ATH3K registered
+Dec 25 06:10:20.019939 glymur kernel: Bluetooth: HCI UART protocol Three-wire (H5) registered
+Dec 25 06:10:20.020852 glymur kernel: Bluetooth: HCI UART protocol Intel registered
+Dec 25 06:10:20.021859 glymur kernel: input: pmic_pwrkey as /devices/platform/soc@0/c400000.arbiter/spmi-0/0-00/c426000.spmi:pmic@0:pon@1300/c426000.spmi:pmic@0:pon@1300:pwrkey/input/input24
+Dec 25 06:10:20.022852 glymur kernel: ERROR: could not get IIO channel /soc@0/arbiter@c400000/spmi@c426000/pmic@7/temp-alarm@a00:thermal(0)
+Dec 25 06:10:20.023852 glymur kernel: Bluetooth: HCI UART protocol Broadcom registered
+Dec 25 06:10:20.023867 glymur kernel: Bluetooth: HCI UART protocol QCA registered
+Dec 25 06:10:20.023874 glymur kernel: Bluetooth: HCI UART protocol AG6XX registered
+Dec 25 06:10:20.023884 glymur kernel: Bluetooth: HCI UART protocol Marvell registered
+Dec 25 06:10:20.023891 glymur kernel: Bluetooth: HCI UART protocol AML registered
+Dec 25 06:10:20.026856 glymur kernel: Bluetooth: hci0: setting up qcc2072
+Dec 25 06:10:20.026870 glymur kernel: uvcvideo 2-1:1.0: Found UVC 1.10 device HP True Vision FHD Camera (30c9:00d9)
+Dec 25 06:10:20.037857 glymur kernel: uvcvideo 2-1:1.2: Found UVC 1.50 device HP True Vision FHD Camera (30c9:00d9)
+Dec 25 06:10:20.042856 glymur kernel: usbcore: registered new interface driver uvcvideo
+Dec 25 06:10:20.089892 glymur kernel: mhi mhi0: Requested to power ON
+Dec 25 06:10:20.091372 glymur kernel: mhi mhi0: Power on setup success
+Dec 25 06:10:20.132915 glymur kernel: Bluetooth: hci0: QCA Product ID   :0x00000020
+Dec 25 06:10:20.132939 glymur kernel: Bluetooth: hci0: QCA SOC Version  :0x40292100
+Dec 25 06:10:20.132947 glymur kernel: Bluetooth: hci0: QCA ROM Version  :0x00000101
+Dec 25 06:10:20.132957 glymur kernel: Bluetooth: hci0: QCA Patch Version:0x00007b40
+Dec 25 06:10:20.143046 glymur kernel: Bluetooth: hci0: QCA controller version 0x21000101
+Dec 25 06:10:20.143081 glymur kernel: Bluetooth: hci0: QCA Downloading qca/ornbtfw11.tlv
+Dec 25 06:10:20.175946 glymur kernel: loop0: detected capacity change from 0 to 8
+Dec 25 06:10:20.176853 glymur kernel: loop1: detected capacity change from 0 to 126832
+Dec 25 06:10:20.179227 glymur kernel: loop2: detected capacity change from 0 to 126640
+Dec 25 06:10:20.183852 glymur kernel: mhi mhi0: Wait for device to enter SBL or Mission mode
+Dec 25 06:10:20.192860 glymur kernel: loop3: detected capacity change from 0 to 506936
+Dec 25 06:10:20.199855 glymur kernel: loop4: detected capacity change from 0 to 185848
+Dec 25 06:10:20.206305 glymur kernel: loop5: detected capacity change from 0 to 155512
+Dec 25 06:10:20.209851 glymur kernel: loop6: detected capacity change from 0 to 186224
+Dec 25 06:10:20.211867 glymur kernel: loop7: detected capacity change from 0 to 187776
+Dec 25 06:10:20.212857 glymur kernel: loop16: detected capacity change from 0 to 150952
+Dec 25 06:10:20.212897 glymur kernel: loop15: detected capacity change from 0 to 89112
+Dec 25 06:10:20.220380 glymur kernel: tx_macro 6a90000.codec: Driver needs fixing: Unsorted reg_defaults, sorting the copy
+Dec 25 06:10:20.224851 glymur kernel: soundwire sdw:1:0:0217:0204:00:0: no matching ACPI device found, ignoring peripheral
+Dec 25 06:10:20.225067 glymur kernel: soundwire sdw:1:0:0217:0204:00:1: no matching ACPI device found, ignoring peripheral
+Dec 25 06:10:20.308004 glymur kernel: audit: type=1400 audit(1798159220.305:2): apparmor="STATUS" operation="profile_load" profile="unconfined" name="balena-etcher" pid=1285 comm="apparmor_parser"
+Dec 25 06:10:20.308024 glymur kernel: audit: type=1400 audit(1798159220.305:3): apparmor="STATUS" operation="profile_load" profile="unconfined" name="brave" pid=1288 comm="apparmor_parser"
+Dec 25 06:10:20.308037 glymur kernel: audit: type=1400 audit(1798159220.305:4): apparmor="STATUS" operation="profile_load" profile="unconfined" name=4D6F6E676F444220436F6D70617373 pid=1278 comm="apparmor_parser"
+Dec 25 06:10:20.308048 glymur kernel: audit: type=1400 audit(1798159220.306:5): apparmor="STATUS" operation="profile_load" profile="unconfined" name="buildah" pid=1289 comm="apparmor_parser"
+Dec 25 06:10:20.308054 glymur kernel: audit: type=1400 audit(1798159220.306:6): apparmor="STATUS" operation="profile_load" profile="unconfined" name="Discord" pid=1277 comm="apparmor_parser"
+Dec 25 06:10:20.308068 glymur kernel: audit: type=1400 audit(1798159220.306:7): apparmor="STATUS" operation="profile_load" profile="unconfined" name="1password" pid=1276 comm="apparmor_parser"
+Dec 25 06:10:20.308074 glymur kernel: audit: type=1400 audit(1798159220.306:8): apparmor="STATUS" operation="profile_load" profile="unconfined" name="QtWebEngineProcess" pid=1280 comm="apparmor_parser"
+Dec 25 06:10:20.310192 glymur kernel: audit: type=1400 audit(1798159220.308:9): apparmor="STATUS" operation="profile_load" profile="unconfined" name="bwrap" pid=1294 comm="apparmor_parser"
+Dec 25 06:10:20.310205 glymur kernel: audit: type=1400 audit(1798159220.308:10): apparmor="STATUS" operation="profile_load" profile="unconfined" name="unpriv_bwrap" pid=1294 comm="apparmor_parser"
+Dec 25 06:10:20.329859 glymur kernel: soundwire sdw:3:0:0217:0110:00:3: no matching ACPI device found, ignoring peripheral
+Dec 25 06:10:20.338031 glymur kernel: wcd9378 sdw:3:0:0217:0110:00:3: supply vdd-mic-bias not found, using dummy regulator
+Dec 25 06:10:20.382851 glymur kernel: qcom-soundwire 6a80000.soundwire: swrm_wait_for_frame_gen_enabled: link status not disconnected
+Dec 25 06:10:20.385850 glymur kernel: wcd9378 sdw:3:0:0217:0110:00:3: SWFT not available
+Dec 25 06:10:20.402855 glymur kernel: snd-x1e80100 sound: ASoC: Parent card not yet available, widget card binding deferred
+Dec 25 06:10:20.405854 glymur kernel: ALSA: Control name 'stream0.vol_ctrl0 MultiMedia1 Playback Volume' truncated to 'stream0.vol_ctrl0 MultiMedia1 Playback Volu'
+Dec 25 06:10:20.406850 glymur kernel: input: MAHUA-HP-OmniBook-5-16-bf1xxx Headset Jack as /devices/platform/sound/sound/card0/input25
+Dec 25 06:10:20.569853 glymur kernel: ath12k_wifi7_pci 0004:01:00.0: chip_id 0x21 chip_family 0x4 board_id 0xff soc_id 0x40292100
+Dec 25 06:10:20.570028 glymur kernel: ath12k_wifi7_pci 0004:01:00.0: fw_version 0x100581de fw_build_timestamp 2024-09-11 23:52 fw_build_id QC_IMAGE_VERSION_STRING=WLAN.COL.1.0.c2-00277-QCACOLSWPL_V1_TO_SILICONZ-1
+Dec 25 06:10:21.402537 glymur kernel: Bluetooth: hci0: QCA Downloading qca/ornnv11.b17
+Dec 25 06:10:21.417549 glymur kernel: bluetooth hci0: Direct firmware load for qca/ornbcscal11.b17 failed with error -2
+Dec 25 06:10:21.417719 glymur kernel: Bluetooth: hci0: QCA Downloading qca/ornbcscal11.bin
+Dec 25 06:10:21.621467 glymur kernel: kauditd_printk_skb: 194 callbacks suppressed
+Dec 25 06:10:21.621509 glymur kernel: audit: type=1400 audit(1798159221.619:205): apparmor="STATUS" operation="profile_load" profile="unconfined" name="snap-update-ns.mesa-2404" pid=1503 comm="apparmor_parser"
+Dec 25 06:10:21.622458 glymur kernel: audit: type=1400 audit(1798159221.620:206): apparmor="STATUS" operation="profile_load" profile="unconfined" name="/snap/snapd/28255/usr/lib/snapd/snap-confine" pid=1500 comm="apparmor_parser"
+Dec 25 06:10:21.625458 glymur kernel: audit: type=1400 audit(1798159221.623:207): apparmor="STATUS" operation="profile_load" profile="unconfined" name="/snap/snapd/27740/usr/lib/snapd/snap-confine" pid=1499 comm="apparmor_parser"
+Dec 25 06:10:21.626460 glymur kernel: audit: type=1400 audit(1798159221.624:208): apparmor="STATUS" operation="profile_load" profile="unconfined" name="snap.desktop-security-center.hook.configure" pid=1509 comm="apparmor_parser"
+Dec 25 06:10:21.630465 glymur kernel: audit: type=1400 audit(1798159221.628:209): apparmor="STATUS" operation="profile_load" profile="unconfined" name="snap-update-ns.desktop-security-center" pid=1501 comm="apparmor_parser"
+Dec 25 06:10:21.630499 glymur kernel: audit: type=1400 audit(1798159221.628:210): apparmor="STATUS" operation="profile_load" profile="unconfined" name="snap-update-ns.firefox" pid=1502 comm="apparmor_parser"
+Dec 25 06:10:21.630521 glymur kernel: audit: type=1400 audit(1798159221.628:211): apparmor="STATUS" operation="profile_load" profile="unconfined" name="snap-update-ns.prompting-client" pid=1504 comm="apparmor_parser"
+Dec 25 06:10:21.630534 glymur kernel: audit: type=1400 audit(1798159221.628:212): apparmor="STATUS" operation="profile_load" profile="unconfined" name="snap.desktop-security-center.desktop-security-center" pid=1508 comm="apparmor_parser"
+Dec 25 06:10:21.630546 glymur kernel: audit: type=1400 audit(1798159221.629:213): apparmor="STATUS" operation="profile_load" profile="unconfined" name="snap-update-ns.snap-store" pid=1505 comm="apparmor_parser"
+Dec 25 06:10:21.630557 glymur kernel: audit: type=1400 audit(1798159221.629:214): apparmor="STATUS" operation="profile_load" profile="unconfined" name="snap-update-ns.snapd-desktop-integration" pid=1506 comm="apparmor_parser"
+Dec 25 06:10:21.708460 glymur kernel: Bluetooth: hci0: QCA FW build version: BTFW.ORNE.1.1.0-00206-PATCHZ-1_DEF NVM_LABEL:BTFW.ORNE.1.1.0-00206-PATCHZ-1_DEFCSCAL_MTP_260210
+Dec 25 06:10:21.709475 glymur kernel: Bluetooth: hci0: QCA setup on UART is completed
+Dec 25 06:10:21.738461 glymur kernel: Bluetooth: hci0: AOSP extensions version v1.05
+Dec 25 06:10:21.738477 glymur kernel: Bluetooth: hci0: AOSP quality report is supported
+Dec 25 06:10:21.758469 glymur kernel: ath12k_wifi7_pci 0004:01:00.0 wlo1: renamed from wlan0
+Dec 25 06:10:21.779488 glymur kernel: Bluetooth: BNEP (Ethernet Emulation) ver 1.3
+Dec 25 06:10:21.779518 glymur kernel: Bluetooth: BNEP filters: protocol multicast
+Dec 25 06:10:21.779529 glymur kernel: Bluetooth: BNEP socket layer initialized
+Dec 25 06:10:21.781463 glymur kernel: Bluetooth: MGMT ver 1.23
+Dec 25 06:10:22.737772 glymur kernel: Bluetooth: RFCOMM TTY layer initialized
+Dec 25 06:10:22.737803 glymur kernel: Bluetooth: RFCOMM socket layer initialized
+Dec 25 06:10:22.737812 glymur kernel: Bluetooth: RFCOMM ver 1.11
+Dec 25 06:10:22.857489 glymur kernel: msm_dpu ae01000.display-controller: [drm:adreno_request_fw [msm]] loaded qcom/gen80100_sqe.fw from new location
+Dec 25 06:10:22.857619 glymur kernel: msm_dpu ae01000.display-controller: [drm:adreno_request_fw [msm]] loaded qcom/gen80100_gmu.bin from new location
+Dec 25 06:10:22.858460 glymur kernel: msm_dpu ae01000.display-controller: [drm:adreno_request_fw [msm]] loaded qcom/gen80100_aqe.fw from new location
+Dec 25 06:10:22.860462 glymur kernel: [drm] Loaded GMU firmware v5.2.38
+Dec 25 06:10:22.898464 glymur kernel: msm_dpu ae01000.display-controller: Zap shader not enabled - using SECVID_TRUST_CNTL instead
+Dec 25 06:10:23.894508 glymur kernel: rfkill: input handler disabled
+Dec 25 06:10:26.292590 glymur kernel: qcom-soundwire 7630000.soundwire: link failed to disconnect
+Dec 25 06:10:28.357464 glymur kernel: wlo1: authenticate with xx:xx:xx:xx:xx:xx (local address=xx:xx:xx:xx:xx:xx)
+Dec 25 06:10:28.357484 glymur kernel: wlo1: send auth to xx:xx:xx:xx:xx:xx (try 1/3)
+Dec 25 06:10:28.363463 glymur kernel: wlo1: authenticated
+Dec 25 06:10:28.365513 glymur kernel: wlo1: associate with xx:xx:xx:xx:xx:xx (try 1/3)
+Dec 25 06:10:28.374545 glymur kernel: wlo1: RX AssocResp from xx:xx:xx:xx:xx:xx (capab=0x1511 status=0 aid=1)
+Dec 25 06:10:28.392461 glymur kernel: wlo1: associated
+Dec 25 06:10:28.453510 glymur kernel: wlo1: Limiting TX power to 24 (24 - 0) dBm as advertised by xx:xx:xx:xx:xx:xx
+Dec 25 06:10:29.865461 glymur kernel: kauditd_printk_skb: 40 callbacks suppressed
+Dec 25 06:10:29.865486 glymur kernel: audit: type=1400 audit(1798159229.864:255): apparmor="DENIED" operation="capable" class="cap" profile="fusermount3" pid=3829 comm="fusermount3" capability=1  capname="dac_override"
+Dec 25 06:10:29.865497 glymur kernel: audit: type=1400 audit(1798159229.864:256): apparmor="DENIED" operation="capable" class="cap" profile="fusermount3" pid=3829 comm="fusermount3" capability=7  capname="setuid"
+Dec 25 06:10:29.865506 glymur kernel: audit: type=1400 audit(1798159229.864:257): apparmor="DENIED" operation="capable" class="cap" profile="fusermount3" pid=3830 comm="fusermount3" capability=7  capname="setuid"
+Dec 25 06:10:29.871485 glymur kernel: audit: type=1400 audit(1798159229.870:258): apparmor="DENIED" operation="mount" class="mount" profile="/usr/lib/snapd/snap-confine" pid=3746 comm="snap-confine" flags="rw, rbind"
+Dec 25 06:10:30.091492 glymur kernel: rfkill: input handler enabled
+Dec 25 06:10:30.105682 glymur kernel: qcom-iris aa00000.video-codec: <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(999): QC_IMAGE_VERSION_STRING=video-firmware.3.6-aeb98f00ce9fd019d4902f480bfe2f73a56f7c4d
+Dec 25 06:10:30.105865 glymur kernel: qcom-iris aa00000.video-codec: <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(1001): IMAGE_VARIANT_STRING=PROD
+Dec 25 06:10:30.105967 glymur kernel: qcom-iris aa00000.video-codec: <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(1003): OEM_IMAGE_VERSION_STRING=hyd-lablnx446
+Dec 25 06:10:30.106069 glymur kernel: qcom-iris aa00000.video-codec: <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(1005): BUILD_TIME: Jan  5 2026 14:07:39
+Dec 25 06:10:30.170470 glymur kernel: audit: type=1400 audit(1798159230.169:259): apparmor="DENIED" operation="capable" class="cap" profile="fusermount3" pid=4090 comm="fusermount3" capability=1  capname="dac_override"
+Dec 25 06:10:30.170493 glymur kernel: audit: type=1400 audit(1798159230.169:260): apparmor="DENIED" operation="capable" class="cap" profile="fusermount3" pid=4091 comm="fusermount3" capability=7  capname="setuid"
+Dec 25 06:10:30.840484 glymur kernel: rfkill: input handler disabled
+Dec 25 06:10:31.110533 glymur kernel: FAT-fs (sda2): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+Dec 25 06:10:31.112469 glymur kernel: ntfs3: Enabled Linux POSIX ACLs support
+Dec 25 06:10:31.112519 glymur kernel: ntfs3: Read-only LZX/Xpress compression included
+Dec 25 06:10:31.113460 glymur kernel: FAT-fs (sda5): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+Dec 25 06:10:31.114464 glymur kernel: FAT-fs (sda1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+Dec 25 06:10:31.691468 glymur kernel: audit: type=1400 audit(1798159231.690:261): apparmor="DENIED" operation="capable" class="cap" profile="fusermount3" pid=5147 comm="fusermount3" capability=1  capname="dac_override"
+Dec 25 06:10:31.691523 glymur kernel: audit: type=1400 audit(1798159231.690:262): apparmor="DENIED" operation="capable" class="cap" profile="fusermount3" pid=5147 comm="fusermount3" capability=7  capname="setuid"
+Dec 25 06:10:31.691556 glymur kernel: audit: type=1400 audit(1798159231.690:263): apparmor="DENIED" operation="capable" class="cap" profile="fusermount3" pid=5150 comm="fusermount3" capability=7  capname="setuid"
+Dec 25 06:10:31.695504 glymur kernel: audit: type=1400 audit(1798159231.694:264): apparmor="DENIED" operation="mount" class="mount" info="failed mntpnt match" error=-13 profile="fusermount3" name="/" pid=5154 comm="fusermount3" flags="rw, rprivate"
+Dec 25 06:10:34.211510 glymur kernel: qcom-soundwire 7630000.soundwire: link failed to disconnect
+Dec 25 06:10:50.106472 glymur kernel: glymur_hwkey: loading out-of-tree module taints kernel.

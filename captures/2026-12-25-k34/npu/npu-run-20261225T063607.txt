@@ -1,0 +1,43 @@
+
+==== what is there
+7.4.0-glymur-34
+HP OmniBook 5 Laptop 16-bf1xxx (test)
+cdsp: running  adsp: running  hottest NPU sensor: 41 °C
+llama.cpp b3c478156041f545dc4f36a036e1a283ccac62b2 2026-12-24
+ghcr.io/snapdragon-toolchain/arm64-linux:v0.8@sha256:1cd251b4a1b1b62bafd52857b948daf3d41064934adbd01ab9fa6f0760d69456
+shell: /usr/share/qcom/glymur/HP/omnibook-5-16-bf1xxx/dsp/cdsp/fastrpc_shell_unsigned_3
+libfastrpc1 1.0.6-2
+
+==== 1. a session with our own unsigned module
+ggml-hex: Loading driver libcdsprpc.so
+ggml-hex: Hexagon backend (experimental) : allocating new registry : ndev 1
+ggml-hex: Hexagon Arch version v81, DMA64 enabled
+ggml-hex: device 0: HTP0 (phys=0, virt=0, domain=cdsp:3)
+Available devices:
+  HTP0: Hexagon (0 MiB, 0 MiB free)
+exit 0
+
+==== 2. the same maths on the NPU and the CPU, compared
+ADD        ok 0     fail 0    not supported 2     no summary (exit 124)
+  stopped after 15 s, as planned
+MUL_MAT    ok 0     fail 0    not supported 0     no summary (exit 124)
+  stopped after 15 s, as planned
+SOFT_MAX   ok 0     fail 0    not supported 0     no summary (exit 124)
+  stopped after 15 s, as planned
+
+==== afterwards
+cdsp: running  adsp: running  hottest NPU sensor: 42 °C
+
+==== 4. a tiny module of our own
+ask for an unsigned process: 0
+load our module: 0, 57 ms
+1000 echoes: 0, 0 wrong, 315 us each
+state: 0: 2048 vector units, 8192 KiB VTCM, resources 0, matrix unit lock 0x4, 1247 MHz, module for v81
+65536 floats, IEEE: 0, 0 wrong, 3.29 ms
+65536 floats, qf32: 0, 0 wrong, 2.07 ms
+IEEE and qf32 differ in the last bits: 0 of 65536
+unload: 0
+probe: FAILED
+cdsp: running  adsp: running
+RESULT: FAIL: ADD hung; MUL_MAT hung; SOFT_MAX hung; (probe: failed (exit 1))
+log: /var/log/glymur/npu-run-20261225T063607.txt

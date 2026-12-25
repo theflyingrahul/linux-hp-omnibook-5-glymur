@@ -1,0 +1,194 @@
+
+### kernel
+Linux glymur 7.4.0-glymur-34 #3 SMP PREEMPT_DYNAMIC Thu Dec 24 21:15:14 IST 2026 aarch64 GNU/Linux
+BOOT_IMAGE=(hd2,gpt5)/boot/vmlinuz-glymur root=PARTUUID=<uuid> rootfstype=ext4 ro rootwait clk_ignore_unused pd_ignore_unused arm64.nopauth quiet splash log_buf_len=16M console=tty0 loglevel=4
+ 06:11:28 up 1 min,  1 user,  load average: 9.59, 2.41, 0.81
+
+### ACPI overrides and _OSC
+Oct 02 23:05:38 glymur kernel: cpuidle: using governor ladder
+Oct 02 23:05:38 glymur kernel: cpuidle: using governor teo
+
+### bring-up drivers (ACPI ID -> driver)
+
+### module parameters
+/sys/module/i2c_qcom_geni/parameters/acpi_buses = 
+
+### I2C adapters and clients
+0-003a         hid-over-i2c             i2c_hid_of
+4-0015         hid-over-i2c             i2c_hid_of
+8-0010         hid-over-i2c             i2c_hid_of
+9-0076         omnibook-5-16-bf1xx      hp-omnibook-5-ec
+i2c-0          Geni-I2C                 
+i2c-10         dpu_dp_aux               
+i2c-11         dpu_dp_aux               
+i2c-12         dpu_dp_aux               
+i2c-4          Geni-I2C                 
+i2c-8          Geni-I2C                 
+i2c-9          Geni-I2C                 
+
+### input devices
+N: Name="gpio-keys"
+H: Handlers=event0 
+N: Name="hid-over-i2c 0416:C300 Keyboard"
+H: Handlers=sysrq kbd event7 leds 
+N: Name="hid-over-i2c 04F3:44BF"
+H: Handlers=mouse0 event1 
+N: Name="hid-over-i2c 04F3:44BF UNKNOWN"
+H: Handlers=event2 
+N: Name="hid-over-i2c 04F3:44BF UNKNOWN"
+H: Handlers=event3 
+N: Name="hid-over-i2c 04F3:32EF Mouse"
+H: Handlers=mouse1 event4 
+N: Name="hid-over-i2c 04F3:32EF Touchpad"
+H: Handlers=mouse2 event5 
+N: Name="hid-over-i2c 04F3:32EF Consumer Control"
+H: Handlers=kbd event6 
+N: Name="Dell Dell Universal Receiver"
+H: Handlers=sysrq kbd event8 leds 
+N: Name="Dell Dell Universal Receiver Mouse"
+H: Handlers=mouse3 event9 
+N: Name="Dell Dell Universal Receiver Consumer Control"
+H: Handlers=kbd event10 
+N: Name="Dell Dell Universal Receiver System Control"
+H: Handlers=kbd event11 
+N: Name="SD Hi-Res DAC Pro"
+H: Handlers=kbd event12 
+N: Name="HP OmniBook 5 EC hotkeys"
+H: Handlers=kbd event13 
+N: Name="pmic_pwrkey"
+H: Handlers=kbd event14 
+N: Name="MAHUA-HP-OmniBook-5-16-bf1xxx Headset Jack"
+H: Handlers=kbd event15 
+
+### lid, fan, thermal
+thermal_zone0 qcom-battmgr-bat  30700
+thermal_zone1 aoss-0-thermal  44600
+thermal_zone10 cpu-0-4-0-thermal  45700
+thermal_zone11 cpu-0-4-1-thermal  46100
+thermal_zone12 cpu-0-5-0-thermal  44900
+thermal_zone13 cpu-0-5-1-thermal  48000
+thermal_zone14 ec-therm1-thermal  43000
+thermal_zone15 aoss-1-thermal  44900
+thermal_zone16 pmcx0102-c0-thermal  37000
+thermal_zone17 cpullc-0-0-thermal  45700
+thermal_zone18 cpullc-0-1-thermal  45700
+thermal_zone19 pmh0101-thermal  37000
+thermal_zone2 cpu-0-0-0-thermal  45700
+thermal_zone20 qmx-0-0-thermal  44900
+thermal_zone21 pmh0110-f0-thermal  37000
+thermal_zone22 qmx-0-1-thermal  45300
+thermal_zone23 pmh0110-h0-thermal  37000
+thermal_zone24 ec-therm2-thermal  45000
+thermal_zone25 qmx-0-2-thermal  45300
+thermal_zone26 ddr-0-thermal  46100
+thermal_zone27 ddr-1-thermal  45300
+thermal_zone28 video-0-thermal  44900
+thermal_zone29 pmcx0102-c1-thermal  37000
+thermal_zone3 cpu-0-0-1-thermal  46100
+thermal_zone30 aoss-2-thermal  44200
+thermal_zone31 cpu-1-0-0-thermal  46100
+thermal_zone32 cpu-1-0-1-thermal  45700
+thermal_zone33 pmcx0102-d1-thermal  37000
+thermal_zone34 cpu-1-1-0-thermal  44900
+thermal_zone35 ec-therm3-thermal  44000
+thermal_zone36 cpu-1-1-1-thermal  44900
+thermal_zone37 cpu-1-2-0-thermal  45300
+thermal_zone38 cpu-1-2-1-thermal  46100
+thermal_zone39 cpu-1-3-0-thermal  44900
+thermal_zone4 cpu-0-1-0-thermal  46100
+thermal_zone40 cpu-1-3-1-thermal  46100
+thermal_zone41 cpu-1-4-0-thermal  45700
+thermal_zone42 cpu-1-4-1-thermal  46500
+thermal_zone43 pmh0110-f1-thermal  37000
+thermal_zone44 cpu-1-5-0-thermal  44900
+thermal_zone45 pmh0104-l1-thermal  37000
+thermal_zone46 ec-therm4-thermal  36000
+thermal_zone47 cpu-1-5-1-thermal  45700
+thermal_zone48 aoss-3-thermal  45100
+thermal_zone49 cpullc-1-0-thermal  46700
+thermal_zone5 cpu-0-1-1-thermal  45700
+thermal_zone50 cpullc-1-1-thermal  46300
+thermal_zone51 qmx-1-0-thermal  45900
+thermal_zone52 qmx-1-1-thermal  45900
+thermal_zone53 qmx-1-2-thermal  45900
+thermal_zone54 qmx-1-3-thermal  45500
+thermal_zone55 qmx-1-4-thermal  45500
+thermal_zone56 aoss-4-thermal  45100
+thermal_zone57 nsphvx-0-thermal  45100
+thermal_zone58 nsphvx-1-thermal  45500
+thermal_zone59 nsphvx-2-thermal  45100
+thermal_zone6 cpu-0-2-0-thermal  45700
+thermal_zone60 nsphvx-3-thermal  45100
+thermal_zone61 nsphmx-0-thermal  44800
+thermal_zone62 nsphmx-1-thermal  45100
+thermal_zone63 nsphmx-2-thermal  44800
+thermal_zone64 nsphmx-3-thermal  44800
+thermal_zone65 camera-0-thermal  45100
+thermal_zone66 camera-1-thermal  45100
+thermal_zone67 aoss-5-thermal  45100
+thermal_zone68 gpu-0-0-thermal  44400
+thermal_zone69 gpu-0-1-thermal  44800
+thermal_zone7 cpu-0-2-1-thermal  48000
+thermal_zone70 gpu-0-2-thermal  44400
+thermal_zone71 gpu-1-0-thermal  44400
+thermal_zone72 gpu-1-1-thermal  45100
+thermal_zone73 gpu-1-2-thermal  44800
+thermal_zone74 gpu-2-0-thermal  44800
+thermal_zone75 gpu-2-1-thermal  44800
+thermal_zone76 gpu-2-2-thermal  45100
+thermal_zone77 gpuss-0-thermal  45100
+thermal_zone78 gpuss-1-thermal  45100
+thermal_zone79 gpuss-2-thermal  44800
+thermal_zone8 cpu-0-3-0-thermal  45700
+thermal_zone80 gpuss-3-thermal  44800
+thermal_zone81 gpuss-4-thermal  44800
+thermal_zone9 cpu-0-3-1-thermal  45700
+
+### cpuidle
+state0 WFI usage=192728
+state1 cpu-sleep-0 usage=156
+Oct 02 23:05:38 glymur kernel: psci: PSCIv1.1 detected in firmware.
+Oct 02 23:05:38 glymur kernel: psci: OSI mode supported.
+Oct 02 23:05:38 glymur kernel: CPUidle PSCI: Initialized CPU PM domain topology using OSI mode
+power-domain-cpu-cluster0:
+  State  Time(ms)       Usage      Rejected   Above      Below      S2idle
+  S0     765            138        1          132        0          0
+  active 72833 ms ms, idle 765 ms ms
+power-domain-cpu-cluster1:
+  State  Time(ms)       Usage      Rejected   Above      Below      S2idle
+  S0     3495           214        3          116        0          0
+  active 70108 ms ms, idle 3495 ms ms
+power-domain-system:
+  State  Time(ms)       Usage      Rejected   Above      Below      S2idle
+  S0     308            6          7          1          0          0
+  active 73299 ms ms, idle 308 ms ms
+
+### network
+$ ip -br link
+lo               UNKNOWN        xx:xx:xx:xx:xx:xx <LOOPBACK,UP,LOWER_UP> 
+wlo1             UP             xx:xx:xx:xx:xx:xx <BROADCAST,MULTICAST,UP,LOWER_UP> 
+$ rfkill list
+0: hci0: Bluetooth
+	Soft blocked: no
+	Hard blocked: no
+1: phy0: Wireless LAN
+	Soft blocked: no
+	Hard blocked: no
+$ nmcli -t -f DEVICE,TYPE,STATE device
+wlo1:wifi:connected
+lo:loopback:connected (externally)
+p2p-dev-wlo1:wifi-p2p:disconnected
+
+### display
+card1
+card1-DP-1
+card1-DP-2
+card1-Writeback-1
+card1-eDP-1
+renderD128
+version
+
+### clock
+$ timedatectl show
+Failed to parse bus message: Connection timed out
+rtc0 name=rtc-pm8xxx c426000.spmi:pmic@0:rtc@6100 driver=rtc-pm8xxx hctosys=1 since_epoch=1798159315

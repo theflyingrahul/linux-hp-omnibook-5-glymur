@@ -1,0 +1,13 @@
+<ip> W common_get_device_memory_data_impl: device HTP0 did not report memory; --fit will not use it
+<ip> W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort
+<ip> W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+<ip> I cmn          init: llama threadpool init, n_threads = 12
+<ip> I 
+<ip> I system_info: n_threads = 12 (n_threads_batch = 12) / 12 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | DOTPROD = 1 | REPACK = 1 | 
+<ip> I perplexity: tokenizing the input ..
+<ip> I perplexity: tokenization took 6.178 ms
+<ip> I perplexity: calculating perplexity over 8 chunks, n_ctx=512, batch_size=512, n_seq=1
+<ip> I perplexity: 0.06 seconds per pass - ETA 0.00 minutes
+[1]20.9525,[2]15.9946,[3]16.8488,[4]17.0668,[5]15.9429,[6]15.5024,[7]15.3315,[8]15.3346,
+<ip> I Final estimate: PPL = 15.3346 +/- 1.10521
+

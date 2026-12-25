@@ -1,0 +1,14 @@
+Dec 25 06:10:50.022866 glymur sudo[5837]: pam_unix(sudo:session): session opened for user root(uid=0) by user(uid=1000)
+Dec 25 06:10:50.022876 glymur systemd-journald[614]: Forwarding to syslog missed 37 messages.
+Dec 25 06:10:50.022954 glymur sudo[5837]: user : TTY=/dev/pts/0 ; PWD=/home/user ; USER=root ; COMMAND=/usr/bin/bash test-34.sh
+Dec 25 06:10:50.106472 glymur kernel: glymur_hwkey: loading out-of-tree module taints kernel.
+Dec 25 06:10:56.131264 glymur gnome-shell[4106]: Error calling StartServiceByName for org.freedesktop.GeoClue2: Timeout was reached
+Dec 25 06:11:31.418480 glymur upowerd[2181]: no valid voltage value found for device /sys/devices/platform/pmic-glink/pmic_glink.power-supply.0/power_supply/qcom-battmgr-bat, assuming 10V
+Dec 25 06:11:38.586497 glymur upowerd[2181]: Battery unit type changed, assuming the old unit is still valid. This is likely a firmware or driver issue, please report!
+Dec 25 06:11:43.706472 glymur upowerd[2181]: value "nan" of type 'gdouble' is invalid or out of range for property 'percentage' of type 'gdouble'
+Dec 25 06:11:53.253589 glymur NetworkManager[1540]: <info>  [1798159313.2535] device (wlo1): ip:dhcp4: restarting
+Dec 25 06:11:53.253608 glymur NetworkManager[1540]: <info>  [1798159313.2536] dhcp4 (wlo1): canceled DHCP transaction
+Dec 25 06:11:53.253611 glymur NetworkManager[1540]: <info>  [1798159313.2536] dhcp4 (wlo1): activation: beginning transaction (timeout in 45 seconds)
+Dec 25 06:11:53.253615 glymur NetworkManager[1540]: <info>  [1798159313.2536] dhcp4 (wlo1): state changed no lease
+Dec 25 06:11:53.253637 glymur NetworkManager[1540]: <info>  [1798159313.2536] dhcp4 (wlo1): activation: beginning transaction (timeout in 45 seconds)
+Dec 25 06:11:54.327853 glymur systemd[1]: geoclue.service: start operation timed out. Terminating.

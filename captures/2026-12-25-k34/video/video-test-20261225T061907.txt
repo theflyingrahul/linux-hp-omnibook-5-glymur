@@ -1,0 +1,305 @@
+
+==== system
+7.4.0-glymur-34
+HP OmniBook 5 Laptop 16-bf1xxx (test)
+-rw-r--r-- 1 root root 2503368 Dec 25 06:08 /usr/lib/firmware/updates/qcom/glymur/hp/omnibook-5-16-bf1xxx/qcvss8480.mbn
+fbb439d77b977a2dc29a52d3771b7925c8af278d5ce55374d331ef2178b8b758  /usr/lib/firmware/updates/qcom/glymur/hp/omnibook-5-16-bf1xxx/qcvss8480.mbn
+
+==== kernel log: iris, videocc
+Dec 25 06:13:27 glymur kernel: qcom-iris aa00000.video-codec: <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(999): QC_IMAGE_VERSION_STRING=video-firmware.3.6-aeb98f00ce9fd019d4902f480bfe2f73a56f7c4d
+Dec 25 06:13:27 glymur kernel: qcom-iris aa00000.video-codec: <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(1001): IMAGE_VARIANT_STRING=PROD
+Dec 25 06:13:27 glymur kernel: qcom-iris aa00000.video-codec: <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(1003): OEM_IMAGE_VERSION_STRING=hyd-lablnx446
+Dec 25 06:13:27 glymur kernel: qcom-iris aa00000.video-codec: <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(1005): BUILD_TIME: Jan  5 2026 14:07:39
+Dec 25 06:13:33 glymur kernel: qcom-iris aa00000.video-codec: <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(999): QC_IMAGE_VERSION_STRING=video-firmware.3.6-aeb98f00ce9fd019d4902f480bfe2f73a56f7c4d
+Dec 25 06:13:33 glymur kernel: qcom-iris aa00000.video-codec: <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(1001): IMAGE_VARIANT_STRING=PROD
+Dec 25 06:13:33 glymur kernel: qcom-iris aa00000.video-codec: <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(1003): OEM_IMAGE_VERSION_STRING=hyd-lablnx446
+Dec 25 06:13:33 glymur kernel: qcom-iris aa00000.video-codec: <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(1005): BUILD_TIME: Jan  5 2026 14:07:39
+Dec 25 06:14:27 glymur kernel: qcom-iris aa00000.video-codec: <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(999): QC_IMAGE_VERSION_STRING=video-firmware.3.6-aeb98f00ce9fd019d4902f480bfe2f73a56f7c4d
+Dec 25 06:14:27 glymur kernel: qcom-iris aa00000.video-codec: <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(1001): IMAGE_VARIANT_STRING=PROD
+Dec 25 06:14:27 glymur kernel: qcom-iris aa00000.video-codec: <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(1003): OEM_IMAGE_VERSION_STRING=hyd-lablnx446
+Dec 25 06:14:27 glymur kernel: qcom-iris aa00000.video-codec: <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(1005): BUILD_TIME: Jan  5 2026 14:07:39
+Dec 25 06:14:30 glymur kernel: qcom-iris aa00000.video-codec: <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(999): QC_IMAGE_VERSION_STRING=video-firmware.3.6-aeb98f00ce9fd019d4902f480bfe2f73a56f7c4d
+Dec 25 06:14:30 glymur kernel: qcom-iris aa00000.video-codec: <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(1001): IMAGE_VARIANT_STRING=PROD
+Dec 25 06:14:30 glymur kernel: qcom-iris aa00000.video-codec: <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(1003): OEM_IMAGE_VERSION_STRING=hyd-lablnx446
+Dec 25 06:14:30 glymur kernel: qcom-iris aa00000.video-codec: <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(1005): BUILD_TIME: Jan  5 2026 14:07:39
+Dec 25 06:14:44 glymur kernel: qcom-iris aa00000.video-codec: <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(999): QC_IMAGE_VERSION_STRING=video-firmware.3.6-aeb98f00ce9fd019d4902f480bfe2f73a56f7c4d
+Dec 25 06:14:44 glymur kernel: qcom-iris aa00000.video-codec: <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(1001): IMAGE_VARIANT_STRING=PROD
+Dec 25 06:14:44 glymur kernel: qcom-iris aa00000.video-codec: <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(1003): OEM_IMAGE_VERSION_STRING=hyd-lablnx446
+Dec 25 06:14:44 glymur kernel: qcom-iris aa00000.video-codec: <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(1005): BUILD_TIME: Jan  5 2026 14:07:39
+qcom_iris             286720  0
+v4l2_mem2mem           53248  1 qcom_iris
+videobuf2_dma_contig    24576  1 qcom_iris
+videobuf2_v4l2         36864  3 qcom_iris,uvcvideo,v4l2_mem2mem
+videobuf2_common       86016  7 qcom_iris,videobuf2_vmalloc,videobuf2_dma_contig,videobuf2_v4l2,uvcvideo,v4l2_mem2mem,videobuf2_memops
+videodev              376832  4 qcom_iris,videobuf2_v4l2,uvcvideo,v4l2_mem2mem
+ubwc_config            24576  2 qcom_iris,msm
+mdt_loader             12288  4 qcom_iris,ath12k,msm,qcom_q6v5_pas
+videocc_glymur         20480  8
+
+==== V4L2 devices
+Iris Decoder (platform:aa00000.video-codec:de):
+	/dev/video4
+
+Iris Encoder (platform:aa00000.video-codec:en):
+	/dev/video5
+
+HP True Vision FHD Camera: HP T (usb-xhci-hcd.3.auto-1):
+	/dev/video0
+	/dev/video1
+	/dev/video2
+	/dev/video3
+	/dev/media0
+	/dev/media1
+-- /dev/video4 (iris_driver)
+Driver Info:
+	Driver name      : iris_driver
+	Card type        : Iris Decoder
+	Bus info         : platform:aa00000.video-codec:de
+	Driver version   : 7.4.0
+	Capabilities     : 0x84204000
+		Video Memory-to-Memory Multiplanar
+		Streaming
+		Extended Pix Format
+		Device Capabilities
+	Device Caps      : 0x04204000
+		Video Memory-to-Memory Multiplanar
+		Streaming
+		Extended Pix Format
+ioctl: VIDIOC_ENUM_FMT
+	Type: Video Capture Multiplanar
+
+	[0]: 'NV12' (Y/UV 4:2:0)
+	[1]: 'Q08C' (QCOM Compressed 8-bit Format, compressed)
+	[2]: 'P010' (10-bit Y/UV 4:2:0)
+	[3]: 'Q10C' (QCOM Compressed 10-bit Format, compressed)
+ioctl: VIDIOC_ENUM_FMT
+	Type: Video Output Multiplanar
+
+	[0]: 'H264' (H.264, compressed, dyn-resolution)
+	[1]: 'HEVC' (HEVC, compressed, dyn-resolution)
+	[2]: 'VP90' (VP9, compressed, dyn-resolution)
+	[3]: 'AV01' (AV1 OBU Stream, compressed, dyn-resolution)
+-- /dev/video5 (iris_driver)
+Driver Info:
+	Driver name      : iris_driver
+	Card type        : Iris Encoder
+	Bus info         : platform:aa00000.video-codec:en
+	Driver version   : 7.4.0
+	Capabilities     : 0x84204000
+		Video Memory-to-Memory Multiplanar
+		Streaming
+		Extended Pix Format
+		Device Capabilities
+	Device Caps      : 0x04204000
+		Video Memory-to-Memory Multiplanar
+		Streaming
+		Extended Pix Format
+ioctl: VIDIOC_ENUM_FMT
+	Type: Video Capture Multiplanar
+
+	[0]: 'H264' (H.264, compressed, enc-cap-frame-interval)
+	[1]: 'HEVC' (HEVC, compressed, enc-cap-frame-interval)
+ioctl: VIDIOC_ENUM_FMT
+	Type: Video Output Multiplanar
+
+	[0]: 'NV12' (Y/UV 4:2:0)
+	[1]: 'Q08C' (QCOM Compressed 8-bit Format, compressed)
+
+==== trial 1: core ID 4, while starting 2 (0: the same), partial buffer AV1 only N
+h264: ffmpeg exit 0; frames: software 60, hardware 1, identical 0
+-- kernel log
+2 <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(999): QC_IMAGE_VERSION_STRING=video-firmware.3.6-aeb98f00ce9fd019d4902f480bfe2f73a56f7c4d
+2 <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(1001): IMAGE_VARIANT_STRING=PROD
+1 <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(1003): OEM_IMAGE_VERSION_STRING=hyd-lablnx446
+1 <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(1005): BUILD_TIME: Jan  5 2026 14:07:39
+3 <VFW_H:HostDr:unkn:--------:--> Current cmd contains 1 packet(s)
+4 diag: HFI_PROP_CORE_ID 4 instead of 1
+1 <VFW_H:HostDr:unkn:--------:--> HostDriver: Codec 1 Session Created
+84 <VFW_H:HostDr:264d:7bf0e008:00> Current cmd contains 1 packet(s)
+1 <VFW_H:CmdDec:264d:7bf0e008:00> HFI_PROP_BITSTREAM_RESOLUTION 50002d0 port 1
+1 <VFW_H:CmdDec:264d:7bf0e008:00> HFI_PROP_CROP_OFFSETS 0 0 port 1
+1 <VFW_H:CmdDec:264d:7bf0e008:00> HFI_PROP_LUMA_CHROMA_BIT_DEPTH 80008 port 1
+1 <VFW_H:CmdDec:264d:7bf0e008:00> HFI_PROP_CODED_FRAMES 1 port 1
+1 <VFW_H:CmdDec:264d:7bf0e008:00> HFI_PROP_BUFFER_FW_MIN_OUTPUT_COUNT 4 port 1
+1 <VFW_H:CmdDec:264d:7bf0e008:00> HFI_PROP_PIC_ORDER_CNT_TYPE 0 port 1
+1 <VFW_H:CmdDec:264d:7bf0e008:00> HFI_PROP_PROFILE 4 port 1
+1 <VFW_H:CmdDec:264d:7bf0e008:00> HFI_PROP_LEVEL 12 port 1
+1 <VFW_H:CmdDec:264d:7bf0e008:00> HFI_PROP_SIGNAL_COLOR_INFO 14000003 port 1
+2 <VFW_H:CmdDec:264d:7bf0e008:00> HFI_PROP_PROFILE 4 port 2
+3 <VFW_H:CmdDec:264d:7bf0e008:00> HFI_PROP_PROFILE 0 port 2
+2 <VFW_H:CmdDec:264d:7bf0e008:00> HFI_PROP_LEVEL 12 port 2
+2 <VFW_H:CmdDec:264d:7bf0e008:00> HFI_PROP_LEVEL b port 2
+1 <VFW_H:CmdDec:264d:7bf0e008:00> HFI_PROP_LEVEL 11 port 2
+1 <VFW_H:CmdDec:264d:7bf0e008:00> HFI_PROP_TIER 1 port 2
+1 <VFW_H:CmdDec:264d:7bf0e008:00> Setting internal buffer c addr f7780000 size 79a00
+1 <VFW_H:CmdDec:264d:7bf0e008:00> Setting internal buffer 7 addr f7000000 size 564000
+1 <VFW_H:CmdDec:264d:7bf0e008:00> Setting internal buffer a addr f6e00000 size 1db200
+1 <VFW_H:CmdDec:264d:7bf0e008:00> Setting internal buffer b addr f6c00000 size 129400
+1 <VFW_H:CmdDec:264d:7bf0e008:00> Setting internal buffer 8 addr f6800000 size 290900
+1 <VFW_H:CmdDec:264d:7bf0e008:00> Setting internal buffer 5 addr ffc00000 size 1e1000
+1 <VFW_H:CmdDec:264d:7bf0e008:00> HFI_CMD_SUBSCRIBE_MODE mode 1 port 1 nlist 10
+1 <VFW_H:CmdDec:264d:7bf0e008:00> HFI_CMD_SUBSCRIBE_MODE mode 2 port 1 nlist 1
+2 <VFW_H:CmdDec:264d:7bf0e008:00> work mode 2 set for small res (1280x720), bin may overflow!
+1 <VFW_H:CmdDec:264d:7bf0e008:00> Start port 1
+2 <VFW_H:CmdDec:264d:7bf0e008:00> Session Partition 0
+1 <VFW_H:CmdDec:264d:7bf0e008:00> Increased input queue length to 64
+1 <VFW_H:CmdDec:264d:7bf0e008:00> Attach internal buffer type 8
+1 <VFW_H:CmdDec:264d:7bf0e008:00> Attach internal buffer type a
+1 <VFW_H:CmdDec:264d:7bf0e008:00> Attach internal buffer type b
+1 <VFW_H:CmdDec:264d:7bf0e008:00> Attach internal buffer type 5
+1 <VFW_H:CmdDec:264d:7bf0e008:00> Attach internal buffer type 7
+1 <VFW_H:CmdDec:264d:7bf0e008:00> ETB cmd addr ff000000 fLen 24438 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:CmdDec:264d:7bf0e008:00> VPSS enabled
+1 <VFW_H:CmdDec:264d:7bf0e008:00> HFI_CMD_SUBSCRIBE_MODE mode 1 port 2 nlist 10
+1 <VFW_H:CmdDec:264d:7bf0e008:00> HFI_PROP_BITSTREAM_RESOLUTION 50002d0 port 2
+1 <VFW_H:CmdDec:264d:7bf0e008:00> HFI_PROP_CROP_OFFSETS 0 0 port 2
+1 <VFW_H:CmdDec:264d:7bf0e008:00> HFI_PROP_LUMA_CHROMA_BIT_DEPTH 80008 port 2
+1 <VFW_H:CmdDec:264d:7bf0e008:00> HFI_PROP_CODED_FRAMES 1 port 2
+1 <VFW_H:CmdDec:264d:7bf0e008:00> HFI_PROP_BUFFER_FW_MIN_OUTPUT_COUNT 4 port 2
+1 <VFW_H:CmdDec:264d:7bf0e008:00> HFI_PROP_PIC_ORDER_CNT_TYPE 0 port 2
+1 <VFW_H:CmdDec:264d:7bf0e008:00> HFI_PROP_SIGNAL_COLOR_INFO 14000003 port 2
+1 <VFW_H:CmdDec:264d:7bf0e008:00> HFI_CMD_SUBSCRIBE_MODE mode 2 port 2 nlist 2
+1 <VFW_H:CmdDec:264d:7bf0e008:00> Start port 2
+1 <VFW_H:CmdDec:264d:7bf0e008:00> FTB cmd 0 addr fd200000 aLen 1445888 meta 0 flags 200
+1 <VFW_H:CmdDec:264d:7bf0e008:00> FTB cmd 0 addr fd000000 aLen 1445888 meta 0 flags 200
+1 <VFW_H:CmdDec:264d:7bf0e008:00> FTB cmd 0 addr fce00000 aLen 1445888 meta 0 flags 200
+1 <VFW_H:CmdDec:264d:7bf0e008:00> FTB cmd 0 addr fcc00000 aLen 1445888 meta 0 flags 200
+1 <VFW_H:CmdDec:264d:7bf0e008:00> FTB cmd 1 addr ffa00000 aLen 1413120 meta 0 flags 200
+1 <VFW_H:CmdDec:264d:7bf0e008:00> FTB cmd 1 addr ff800000 aLen 1413120 meta 0 flags 200
+1 <VFW_H:CmdDec:264d:7bf0e008:00> FTB cmd 1 addr ff600000 aLen 1413120 meta 0 flags 200
+1 <VFW_H:CmdDec:264d:7bf0e008:00> FTB cmd 1 addr ff400000 aLen 1413120 meta 0 flags 200
+
+==== trial 2: core ID 4, while starting 2 (0: the same), partial buffer AV1 only Y
+h264: ffmpeg exit 0; frames: software 60, hardware 1, identical 0
+-- kernel log
+1 <VFW_H:HostDr:264d:7bf0e008:00> Current cmd contains 2 packet(s)
+3 <VFW_H:HostDr:264d:7bf0e008:00> Current cmd contains 1 packet(s)
+4 diag: HFI_PROP_CORE_ID 4 instead of 1
+1 <VFW_H:HostDr:264d:7bf0e008:00> HostDriver: Codec 1 Session Created
+83 <VFW_H:HostDr:264d:cab58008:00> Current cmd contains 1 packet(s)
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_BITSTREAM_RESOLUTION 50002d0 port 1
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_CROP_OFFSETS 0 0 port 1
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_LUMA_CHROMA_BIT_DEPTH 80008 port 1
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_CODED_FRAMES 1 port 1
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_BUFFER_FW_MIN_OUTPUT_COUNT 4 port 1
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_PIC_ORDER_CNT_TYPE 0 port 1
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_PROFILE 4 port 1
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_LEVEL 12 port 1
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_SIGNAL_COLOR_INFO 14000003 port 1
+2 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_PROFILE 4 port 2
+3 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_PROFILE 0 port 2
+2 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_LEVEL 12 port 2
+2 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_LEVEL b port 2
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_LEVEL 11 port 2
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_TIER 1 port 2
+1 <VFW_H:CmdDec:264d:cab58008:00> Setting internal buffer c addr f7780000 size 79a00
+1 <VFW_H:CmdDec:264d:cab58008:00> Setting internal buffer 7 addr f7000000 size 564000
+1 <VFW_H:CmdDec:264d:cab58008:00> Setting internal buffer a addr f6e00000 size 1db200
+1 <VFW_H:CmdDec:264d:cab58008:00> Setting internal buffer b addr f6c00000 size 129400
+1 <VFW_H:CmdDec:264d:cab58008:00> Setting internal buffer 8 addr f6800000 size 290900
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_CMD_SUBSCRIBE_MODE mode 1 port 1 nlist 10
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_CMD_SUBSCRIBE_MODE mode 2 port 1 nlist 1
+2 <VFW_H:CmdDec:264d:cab58008:00> work mode 2 set for small res (1280x720), bin may overflow!
+1 <VFW_H:CmdDec:264d:cab58008:00> Start port 1
+2 <VFW_H:CmdDec:264d:cab58008:00> Session Partition 0
+1 <VFW_H:CmdDec:264d:cab58008:00> Increased input queue length to 64
+1 <VFW_H:CmdDec:264d:cab58008:00> Attach internal buffer type 8
+1 <VFW_H:CmdDec:264d:cab58008:00> Attach internal buffer type a
+1 <VFW_H:CmdDec:264d:cab58008:00> Attach internal buffer type b
+1 <VFW_H:CmdDec:264d:cab58008:00> Attach internal buffer type 5 skipped
+1 <VFW_H:CmdDec:264d:cab58008:00> Attach internal buffer type 7
+1 <VFW_H:CmdDec:264d:cab58008:00> ETB cmd addr ff000000 fLen 24438 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:CmdDec:264d:cab58008:00> VPSS enabled
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_CMD_SUBSCRIBE_MODE mode 1 port 2 nlist 10
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_BITSTREAM_RESOLUTION 50002d0 port 2
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_CROP_OFFSETS 0 0 port 2
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_LUMA_CHROMA_BIT_DEPTH 80008 port 2
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_CODED_FRAMES 1 port 2
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_BUFFER_FW_MIN_OUTPUT_COUNT 4 port 2
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_PIC_ORDER_CNT_TYPE 0 port 2
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_SIGNAL_COLOR_INFO 14000003 port 2
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_CMD_SUBSCRIBE_MODE mode 2 port 2 nlist 2
+1 <VFW_H:CmdDec:264d:cab58008:00> Start port 2
+1 <VFW_H:CmdDec:264d:cab58008:00> FTB cmd 0 addr fd400000 aLen 1445888 meta 0 flags 200
+1 <VFW_H:CmdDec:264d:cab58008:00> FTB cmd 0 addr fd200000 aLen 1445888 meta 0 flags 200
+1 <VFW_H:CmdDec:264d:cab58008:00> FTB cmd 0 addr fd000000 aLen 1445888 meta 0 flags 200
+1 <VFW_H:CmdDec:264d:cab58008:00> FTB cmd 0 addr fce00000 aLen 1445888 meta 0 flags 200
+1 <VFW_H:CmdDec:264d:cab58008:00> FTB cmd 1 addr ffc00000 aLen 1413120 meta 0 flags 200
+1 <VFW_H:CmdDec:264d:cab58008:00> FTB cmd 1 addr ffa00000 aLen 1413120 meta 0 flags 200
+1 <VFW_H:CmdDec:264d:cab58008:00> FTB cmd 1 addr ff800000 aLen 1413120 meta 0 flags 200
+1 <VFW_H:CmdDec:264d:cab58008:00> FTB cmd 1 addr ff600000 aLen 1413120 meta 0 flags 200
+1 <VFW_H:CmdDec:264d:cab58008:00> FTB cmd 1 addr ff400000 aLen 1413120 meta 0 flags 200
+1 <VFW_H:CmdDec:264d:cab58008:00> FTB cmd 1 addr ff200000 aLen 1413120 meta 0 flags 200
+1 <VFW_H:CmdDec:264d:cab58008:00> FTB cmd 1 addr ff000000 aLen 1413120 meta 0 flags 200
+1 <VFW_H:CmdDec:264d:cab58008:00> FTB cmd 1 addr fee00000 aLen 1413120 meta 0 flags 200
+
+==== trial 3: core ID 4, while starting 0 (0: the same), partial buffer AV1 only N
+/home/user/check-video.sh: line 142:  9583 Aborted                    (core dumped) timeout -k 5 20 ffmpeg -nostdin -hide_banner -loglevel warning -y -c:v "$1_v4l2m2m" -i "$2" -pix_fmt yuv420p -f framemd5 "$TMP/hw.md5" > "$TMP/ff.log" 2>&1
+[h264_v4l2m2m @ 0xaf54be68fab0] output POLLERR
+[vist#0:0/h264 @ 0xaf54be68ddf0] [dec:h264_v4l2m2m @ 0xaf54be68dcb0] Error submitting packet to decoder: Input/output error
+[h264_v4l2m2m @ 0xaf54be68fab0] capture POLLERR
+    Last message repeated 20 times
+Assertion pkt failed at src/fftools/ffmpeg_dec.c:760
+h264: ffmpeg exit 134; frames: software 60, hardware 0, identical 0
+-- kernel log
+1 <VFW_H:HostDr:264d:cab58008:00> Current cmd contains 2 packet(s)
+1 iris_hfi_gen2_flush_debug_queue: 11 callbacks suppressed
+1 <VFW_E:HostDr:264d:cab58008:00> VenusHostDriver_ParseC2SysPacket(999): QC_IMAGE_VERSION_STRING=video-firmware.3.6-aeb98f00ce9fd019d4902f480bfe2f73a56f7c4d
+1 <VFW_E:HostDr:264d:cab58008:00> VenusHostDriver_ParseC2SysPacket(1001): IMAGE_VARIANT_STRING=PROD
+1 <VFW_E:HostDr:264d:cab58008:00> VenusHostDriver_ParseC2SysPacket(1003): OEM_IMAGE_VERSION_STRING=hyd-lablnx446
+1 <VFW_E:HostDr:264d:cab58008:00> VenusHostDriver_ParseC2SysPacket(1005): BUILD_TIME: Jan  5 2026 14:07:39
+83 <VFW_H:HostDr:264d:cab58008:00> Current cmd contains 1 packet(s)
+2 diag: HFI_PROP_CORE_ID 4 instead of 1
+1 <VFW_H:HostDr:264d:cab58008:00> HostDriver: Codec 1 Session Created
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_BITSTREAM_RESOLUTION 50002d0 port 1
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_CROP_OFFSETS 0 0 port 1
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_LUMA_CHROMA_BIT_DEPTH 80008 port 1
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_CODED_FRAMES 1 port 1
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_BUFFER_FW_MIN_OUTPUT_COUNT 4 port 1
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_PIC_ORDER_CNT_TYPE 0 port 1
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_PROFILE 4 port 1
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_LEVEL 12 port 1
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_SIGNAL_COLOR_INFO 14000003 port 1
+2 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_PROFILE 4 port 2
+3 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_PROFILE 0 port 2
+2 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_LEVEL 12 port 2
+2 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_LEVEL b port 2
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_LEVEL 11 port 2
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_TIER 1 port 2
+1 <VFW_H:CmdDec:264d:cab58008:00> Setting internal buffer c addr f7780000 size 79a00
+1 <VFW_H:CmdDec:264d:cab58008:00> Setting internal buffer 7 addr f7000000 size 564000
+1 <VFW_H:CmdDec:264d:cab58008:00> Setting internal buffer a addr f6e00000 size 1db200
+1 <VFW_H:CmdDec:264d:cab58008:00> Setting internal buffer b addr f6c00000 size 129400
+1 <VFW_H:CmdDec:264d:cab58008:00> Setting internal buffer 8 addr f6800000 size 290900
+1 <VFW_H:CmdDec:264d:cab58008:00> Setting internal buffer 5 addr ffc00000 size 1e1000
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_CMD_SUBSCRIBE_MODE mode 1 port 1 nlist 10
+2 <VFW_E:CmdDec:264d:cab58008:00> vDec_MapPortSettings(4643): Unsupported port settings type
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_CMD_SUBSCRIBE_MODE mode 2 port 1 nlist 1
+2 <VFW_H:CmdDec:264d:cab58008:00> work mode 2 set for small res (1280x720), bin may overflow!
+1 <VFW_H:CmdDec:264d:cab58008:00> Start port 1
+2 <VFW_H:CmdDec:264d:cab58008:00> Session Partition 0
+10 session error received 0x4000003: fatal error
+2 <VFW_E:CmdDec:264d:cab58008:00> vDec_Start(2951): Configured core 0 is not supported, Monitor=88000800. 
+100 session error received 0x1000009: unknown
+140 session error received 0x4000004: invalid operation for current state
+1 <VFW_E:CmdDec:264d:cab58008:00> vDec_QBuf(4320): BUFFER port 1 type 1 error 4000004
+1 <VFW_H:CmdDec:264d:cab58008:00> VPSS enabled
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_CMD_SUBSCRIBE_MODE mode 1 port 2 nlist 10
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_BITSTREAM_RESOLUTION 50002d0 port 2
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_CROP_OFFSETS 0 0 port 2
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_LUMA_CHROMA_BIT_DEPTH 80008 port 2
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_CODED_FRAMES 1 port 2
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_BUFFER_FW_MIN_OUTPUT_COUNT 4 port 2
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_PIC_ORDER_CNT_TYPE 0 port 2
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_PROP_SIGNAL_COLOR_INFO 14000003 port 2
+1 <VFW_H:CmdDec:264d:cab58008:00> HFI_CMD_SUBSCRIBE_MODE mode 2 port 2 nlist 2
+1 <VFW_H:CmdDec:264d:cab58008:00> Start port 2
+1 <VFW_E:CmdDec:264d:cab58008:00> vDec_QBuf(4320): BUFFER port 2 type 6 error 4000004
+4 session error received 0x1000007: unknown
+8 session error received 0x1000006: unknown
+1 <VFW_H:CmdDec:264d:cab58008:00> Stop port 2
+1 <VFW_H:CmdDec:264d:cab58008:00> Stop port 1
+
+RESULT: no trial decoded the clip
+The video core hung in or after trial 3. Reboot before anything else with video; if trials are left, go on with: --late-core 4
+Saved to /var/log/glymur/video-test-20261225T061907.txt

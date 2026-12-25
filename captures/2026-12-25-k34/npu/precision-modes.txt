@@ -1,0 +1,9 @@
+
+default (W8A8)                     PPL = 15.3346  read/write 11006.78±16.00 200.81±1.56 
+FWHT 2                             PPL = 14.3299  read/write 9526.45±23.04 210.05±0.93 
+FWHT 2, FP32 between               PPL = 14.5211  read/write 8143.53±58.81 203.94±5.63 
+FP16 matmul                        PPL = 14.5097  read/write 8812.73±111.66 204.02±4.58 
+FP16 matmul, FP32 between          PPL = 14.5035  read/write 7955.03±48.46 205.81±5.96 
+no matrix unit                     PPL = 14.4587  read/write 666.20±3.28 209.65±0.01 
+
+[exited with code 0]
