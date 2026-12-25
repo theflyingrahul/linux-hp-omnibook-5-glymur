@@ -27,6 +27,11 @@ user:
 
 "Ubuntu on SSD: previous kernel" then boots `-34`.
 
+If you installed before the evening of December 25, run it again: the test
+scripts were corrected, and it now also makes the touchpad ignore your palms
+while you type, from the next login on. The kernel is not installed twice. The
+check for the touchpad is in `docs/camera-shutter-presence-2026-12-15.md`.
+
 ## Test
 
 The same command on every boot. It knows the tree, does what is left there and

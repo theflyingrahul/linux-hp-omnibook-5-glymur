@@ -159,6 +159,16 @@ if [ ! -f "$SLEEP_CONF" ]; then
     printf '[Sleep]\nMemorySleepMode=s2idle\n' | sudo tee "$SLEEP_CONF" >/dev/null
 fi
 
+# libinput before 1.33 has no rule for I2C keyboards, so it does not ignore
+# the touchpad while typing (docs/camera-shutter-presence-2026-12-15.md).
+QUIRKS=/etc/libinput/local-overrides.quirks
+if ! grep -qsxF '[I2C Keyboards]' "$QUIRKS"; then
+    echo "== touchpad: ignored while typing, from the next login on"
+    sudo install -d "$(dirname "$QUIRKS")"
+    printf '\n[I2C Keyboards]\nMatchUdevType=keyboard\nMatchBus=i2c\nAttrKeyboardIntegration=internal\n' |
+        sudo tee -a "$QUIRKS" >/dev/null
+fi
+
 if [ -d "$K/boot-logo" ]; then
     echo "== the firmware's boot logo for plymouth"
     sudo bash "$K/install-boot-logo.sh"
@@ -233,8 +243,8 @@ if [ -d "$K/gnome-shell/$EXT" ]; then
     echo "enabled from the next login: $(gsettings get org.gnome.shell enabled-extensions 2>/dev/null)"
 fi
 
-echo "== test tools from Ubuntu (glxinfo/eglinfo, vulkaninfo/vkcube, glmark2, kmscube, i2c-tools)"
-sudo apt-get install -y mesa-utils mesa-utils-bin vulkan-tools glmark2-es2-wayland kmscube i2c-tools ||
+echo "== test tools from Ubuntu (glxinfo/eglinfo, vulkaninfo/vkcube, glmark2, kmscube, i2c-tools, libinput-tools)"
+sudo apt-get install -y mesa-utils mesa-utils-bin vulkan-tools glmark2-es2-wayland kmscube i2c-tools libinput-tools ||
     echo 'apt failed (offline?); install them later, check-mesa.sh names them'
 
 for f in check-gpu-test.sh check-mesa.sh charging-watch.sh check-usb.sh check-ec.sh gpu-corruption-test.sh \

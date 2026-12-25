@@ -87,8 +87,9 @@ What is known:
   (`04F3:32EF`, 4151×2606 at 31 units/mm, about 134×84 mm) also creates a
   separate "Mouse" input device. Motion there would bypass libinput's
   touchpad palm handling.
-- udev tags the keyboard, touchpad and touchscreen `ID_INTEGRATION=internal`,
-  so libinput pairs the keyboard and touchpad for disable-while-typing.
+- udev tags the keyboard, touchpad and touchscreen `ID_INTEGRATION=internal`.
+  **Corrected 2026-12-25:** this note concluded from it that libinput pairs
+  the keyboard and touchpad for disable-while-typing. It does not; see below.
 - The kernel log has no I²C HID error apart from one touchscreen
   `i2c_hid_get_input: IRQ triggered but there's no data` at boot.
 - A 1.5-minute event recording (touchpad contacts and large steps, the
@@ -105,3 +106,30 @@ touchscreen contacts the owner did not make, and single-frame touchpad
 steps over about 15 mm. `libinput-tools` (`libinput record`) is the
 fallback, but it records key codes, so it suits only short, deliberate
 sessions.
+
+### Correction, December 25: the touchpad most likely stays on while typing
+
+The owner's jumps are the text cursor moving while typing with resting palms;
+the arrow stays. Measured on this laptop under macOS: palms make taps, because
+the touchpad reports "not a finger" late or not at all, and it has no contact
+size or pressure to judge by.
+
+Linux should block this with disable-while-typing, but libinput 1.31.3 (the
+version in the November 10 log, and Ubuntu 26.10's package) pairs a touchpad
+only with a keyboard that a quirk marks as internal. Its quirks cover PS/2 and
+some named devices, not I²C or `0416:C300`, and it does not read
+`ID_INTEGRATION` for keyboards. 1.32.0 reads it; 1.33.0 also has a quirk for
+I²C keyboards, added for the same fault on another arm64 laptop. This is from
+libinput's source, not from a test on this laptop.
+
+`install-from-usb.sh` adds the same quirk to
+`/etc/libinput/local-overrides.quirks`; it applies from the next login on. To
+check, with a line `dwt activated` expected within a few seconds:
+
+    sudo libinput debug-events --verbose | grep --line-buffered 'dwt activated'
+
+`libinput list-devices` and GNOME's switch show the option as on even without
+a paired keyboard, so they prove nothing.
+
+Open: libinput also logged `Touch jump detected and discarded` for this
+touchpad on `-17` and `-21`. It drops those; their cause is not known.
