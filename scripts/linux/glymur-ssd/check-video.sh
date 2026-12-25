@@ -140,8 +140,8 @@ if [ "${1:-}" = --late-core ]; then
     fi
     sums() { grep -v '^#' "$1" 2>/dev/null | awk -F', *' '{print $NF}'; }
     # decode CODEC FILE: 0 all frames right, 1 wrong or failed, 2 hung
-    # v4l2-ctl, not ffmpeg: ffmpeg takes the empty buffer that ends a format
-    # change for the end of the video and stops before the first frame
+    # v4l2-ctl, not ffmpeg: iris sends an end-of-stream event with a format
+    # change, and ffmpeg may stop on it before the first frame
     # (docs/video-late-core-2026-12-25.md).
     decode() {
         local n h same rc dev fmt
