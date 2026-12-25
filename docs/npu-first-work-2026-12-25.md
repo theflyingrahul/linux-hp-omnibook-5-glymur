@@ -133,8 +133,8 @@ the CPU:
 
 Qwen3 0.6B in 4 bits (`npu-run-20261225T064242.txt`). On the CPU the
 answer was right (its speed was spoiled by the interrupt storm above). On the NPU the same refused mapping
-stopped it (368 MB, flag `0x12`), so **there is no speed or text from the NPU
-yet**.
+stopped it (368 MB, flag `0x12`), so this run gave no speed or text from the
+NPU. The next one did.
 
 `0x12` is `FASTRPC_MAP_FD_DELAYED_EXTENDED`, new in FastRPC 1.0.10. llama.cpp
 uses it only with 64-bit DMA, its default on v81. `GGML_HEXAGON_DMA64=0` avoids

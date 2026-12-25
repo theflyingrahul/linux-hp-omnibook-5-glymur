@@ -38,34 +38,33 @@ by a test:
 
 A leak without a storm would still keep DP0 powered after an unplug.
 
-## Proposed change (not built, not tested)
+## Fix (written and compiled on December 25, not booted)
 
-```diff
---- a/drivers/gpu/drm/msm/dp/dp_display.c
-+++ b/drivers/gpu/drm/msm/dp/dp_display.c
-@@ msm_dp_bridge_detect()
- 	guard(mutex)(&priv->plugged_lock);
-+	was_plugged = priv->plugged;
-@@ end:
- 	/*
- 	 * If we detected the DPRX, leave the controller on so that it doesn't
--	 * lose the state.
-+	 * lose the state. One reference is enough: drop this one if the sink
-+	 * was known already.
- 	 */
- 	if (!priv->plugged) {
- 		...
- 		pm_runtime_put_sync(&dp->pdev->dev);
-+	} else if (was_plugged) {
-+		pm_runtime_put_sync(&dp->pdev->dev);
- 	}
-```
+`patches/kernel/upstream/qcom-next/0016`. The leak has three ways in, all read
+in the source:
 
-Check at the same time: a sink that was known and then fails to answer sets
-`plugged` to false and gives back only the reference of this call, so the one of
-the plug handler leaks too. As a second line of defence, mask `STATUS2` in
-`msm_dp_ctrl_off_link()`. Compare with drm-msm and with the posted series
-182542 ("power down the sink before turning off the link") first.
+- `msm_dp_bridge_detect()` keeps a reference on every call that finds a sink,
+  also one that was known already (step 1 above);
+- `msm_dp_hpd_plug_handle()` returns early only if the sink is plugged **and**
+  MST is active, so a second plug event of an ordinary monitor takes another
+  reference. That check comes from the MST series in qcom-next, probably because
+  detect can see an MST sink first and the handler still has to turn MST on;
+  mainline returns for any known sink;
+- if a known sink stops answering, detect clears `plugged`, and the unplug
+  handler then returns without giving anything back.
+
+The change first proposed here covered only the first. The patch notes in a new
+flag whether the sink's reference is held, takes it once and gives it back on
+unplug, also for a sink that no longer answered. Mainline and linux-next
+(December 24 and 21) have the same code in detect; no posted fix was found.
+
+**It also touches the internal panel.** Its unplug handler runs whenever the
+display is disabled, so its controller (`af6c000`) can now suspend while the
+screen is blank, where the leak used to keep it on. Resume is the path that
+system sleep already uses, but a blank and wake has to be checked.
+
+Masking `STATUS2` in `msm_dp_ctrl_off_link()`, as a second line of defence, is
+left out until a test shows that it is needed.
 
 ## Test
 
@@ -73,6 +72,9 @@ Note `usage` in `/sys/devices/platform/soc@0/ae00000.*/af54000.*/power/` and
 line `dp_display_isr` in `/proc/interrupts`: with the monitor connected, after
 opening the display settings a few times (each may call detect), and after
 unplugging. Expected without the fix: `usage` grows and does not return to 0.
+With it: 0 and `suspended` a moment after unplugging, and the interrupt count
+stands still. Then blank and wake the internal panel a few times, reading
+`af6c000.*/power/runtime_status`; the picture has to come back at 24 bpp.
 
 Until it is fixed: restart after unplugging a hub or dock with a monitor.
 Whether plugging the monitor in again stops the storm is not tested.

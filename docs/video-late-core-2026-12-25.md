@@ -97,10 +97,10 @@ the clip" and "the video core hung". Both lines mislead.
 ## Why no frame came
 
 The firmware ends the format change with an empty buffer flagged
-`HFI_BUF_FW_FLAG_PSC_LAST`. The driver passes it on as `V4L2_BUF_FLAG_LAST`.
-`ffmpeg` most likely takes that for the end of the video: it returned one
-frame, exited with 0 and closed the session (inferred from the order of
-events, not from its source). So no frame reached the decoding hardware. The
+`HFI_BUF_FW_FLAG_PSC_LAST`. The driver passes it on as `V4L2_BUF_FLAG_LAST`
+and sends `V4L2_EVENT_EOS` with it. `ffmpeg` takes the event, not the buffer,
+for the end of the video (corrected, see the top): it returned one frame,
+exited with 0 and closed the session. So no frame reached the decoding hardware. The
 second run, without `ffmpeg`, got past this point with the same settings.
 
 ## Changed

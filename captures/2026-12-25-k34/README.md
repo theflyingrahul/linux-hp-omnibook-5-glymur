@@ -20,7 +20,10 @@ and battery numbers after that are not valid.
 | `reports/` | audio, GPU and display, power, suspend and Wi-Fi, video: written by AI subagents from this laptop's state and public sources. They mark what is inferred; check before relying on it |
 
 Not in here: the 23 decode cases of `check-video-formats.py` (only in
-`docs/video-late-core-2026-12-25.md`), crash dumps (private memory).
+`docs/video-late-core-2026-12-25.md`), crash dumps (private memory), the
+function-key test, the boot reports of the daily tree, the 07:38 NPU run and the
+CPU and NPU speeds measured again without the storm (only in
+`docs/npu-first-work-2026-12-25.md`). `test-34-summary.txt` ends at 06:22.
 
 Write-ups: `docs/hardware-wrapped-keys-hang-2026-12-25.md`,
 `docs/video-late-core-2026-12-25.md`, `docs/npu-first-work-2026-12-25.md`.

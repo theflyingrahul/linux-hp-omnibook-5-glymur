@@ -107,7 +107,7 @@ interface for it is `qcom_spel`: `sys` and `soc` each offer four limits
 limits, only energy counters. Whether the firmware obeys a written limit is
 unknown; none was written.
 
-## Power counters: Wi-Fi reads high
+## Power counters: `wlan` is not only Wi-Fi
 
 Averages from `energy_uj`, three windows of 10 s, desktop idle to lightly
 used:
@@ -122,16 +122,20 @@ used:
 | `usb2` | 1.0 |
 
 The battery reported 7.6 to 10.4 W over the same time (single readings, so
-only roughly comparable). If `wlan` really is the Wi-Fi card, it uses more
-than the whole SoC. That is not established: the domain names are the
-driver's, and nothing here checked them against this board.
+only roughly comparable).
 
-The usual causes are not it: Wi-Fi power save is on, all PCIe link power
+**Corrected the same day:** an earlier version asked whether the Wi-Fi card
+uses more than the whole SoC. It is not a clean Wi-Fi reading. With the GPU
+loaded and almost no Wi-Fi traffic, `wlan` rose by about 2 W, twice
+(`captures/2026-12-25-k34/reports/gpu.md`, section 5), so the counter more
+likely covers another rail, or a shared one. The domain names are the driver's.
+
+Nothing points at the card either: Wi-Fi power save is on, all PCIe link power
 states are enabled, the signal is strong (-47 dBm) and traffic was about
 14 kB/s when checked a few minutes later.
 
 **Next:** a repeatable comparison with Wi-Fi on and off, in alternating
-windows, watching `wlan` and the battery together.
+windows, watching `wlan` and the battery together, to find the card's share.
 
 ## Headset: what the logs add up to
 

@@ -29,6 +29,19 @@ the wait short, their first run on hardware, but do not repair Wi-Fi:
    command to the firmware times out (`wmi command 16387 timeout`). This wait
    is most of the 27 s.
 
+**Likely cause of the second, found on Windows the same day:** our own `0128`.
+A normal start writes the QRTR node ID to a chip register after each reset, and
+the driver looks for the firmware's QMI service under that ID. The retry resets
+the chip again but does not write the ID. For it: the firmware file has the
+feature (flags `0x03`; the same version as in the log), no `chip_id` line
+follows the second try, and in round 2 the later recovery, which goes through
+the full start, did get QMI. Not proven: that the reset clears the register.
+`backports/0130` writes it again; compiled, not booted.
+
+In exactly these two resumes the EC's first I2C transfer failed as well
+(`geni_i2c a84000.i2c: DMA txn failed:3`, `GPI transfer failed: -5`). Whether
+the two are related is open.
+
 ## The freeze
 
 Not explained: kernel messages of a sleep reach the disk only after it. What was
@@ -52,8 +65,8 @@ again. Stick or port is not decided.
 
 ## Next
 
-1. `0128`: after a second try that works, run the restart as after a firmware
-   crash, or tell the core that none will come; do not wait 20 s. Open the
+1. Boot `backports/0130`. If a second try that works still ends in the 20 s
+   wait, the cause is another one. Still to do for round 2's fault: open the
    interface again after a late recovery. Compare with Julius Bairaktaris' two
    posted patches first.
 2. `ramoops` and `PSTORE_CONSOLE`, to see where a freeze stops.
