@@ -55,7 +55,9 @@ if [ "${NPU_RPC:-0}" = 1 ]; then
     # That library cannot map into the extended address space, which 64-bit
     # DMA uses. Without it a session is limited to about 3.5 GB.
     export GGML_HEXAGON_DMA64="${GGML_HEXAGON_DMA64:-0}"
-    # As accurate as the CPU; the default loses about 6% in perplexity.
+    # For the model: as accurate as the CPU, the default loses about 6% in
+    # perplexity. The single operations run in the default mode, as this one
+    # spreads small errors over every value and misses their tight limit.
     export GGML_HEXAGON_MM_FWHT="${GGML_HEXAGON_MM_FWHT:-2}"
     echo "64-bit DMA: $GGML_HEXAGON_DMA64, FWHT: $GGML_HEXAGON_MM_FWHT"
 fi
@@ -73,7 +75,7 @@ grep -q 'HTP0' "$TMP/dev" || bad="$bad no NPU session;"
 if [ -z "$bad" ]; then
     sect '2. the same maths on the NPU and the CPU, compared'
     while read -r op params; do
-        run 15 "$KIT/bin/test-backend-ops" test -b HTP0 -o "$op" ${params:+-p "$params"} > "$TMP/op" 2>&1; rc=$?
+        run 15 env GGML_HEXAGON_MM_FWHT=1 "$KIT/bin/test-backend-ops" test -b HTP0 -o "$op" ${params:+-p "$params"} > "$TMP/op" 2>&1; rc=$?
         sum=$(grep -oE '[0-9]+/[0-9]+ tests passed' "$TMP/op" | tail -1)
         ran=$(grep -c '(.*OK' "$TMP/op"); fail=$(grep -c '(.*FAIL' "$TMP/op"); skip=$(grep -c 'not supported' "$TMP/op")
         printf '%-10s ok %-5s fail %-4s not supported %-5s %s (exit %s)\n' "$op" "$ran" "$fail" "$skip" "${sum:-no summary}" "$rc"

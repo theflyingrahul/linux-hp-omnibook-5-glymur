@@ -133,6 +133,8 @@ fi
 if [ "$TREE" = daily ] && ! done_ npu && done_ suspend && done_ keys && done_ video && done_ hwkey-poweroff; then
     title 'the NPU, one to two minutes'
     echo "$BOOT" > "$S/risky"
+    # llama.cpp hangs with Ubuntu's FastRPC library: use the patched one if it is there.
+    [ -f "$HERE/glymur-npu/rpc/libcdsprpc.so.1.0.0" ] && export NPU_RPC=1
     start npu; part check-npu-run.sh; finish npu "$(ran)"
 fi
 if [ "$TREE" = daily ] && ! done_ suspend; then

@@ -38,7 +38,9 @@ stage() {
     echo "check-tpm-read: $mark" > /dev/kmsg; journalctl --sync 2>/dev/null; sync
     insmod "$K" stage="$1" 2>/dev/null
     sleep 1; journalctl --sync 2>/dev/null
-    log=$(journalctl -k -b -o cat --no-pager | sed -n "/check-tpm-read: $mark/,\$p" | grep -v 'check-tpm-read:')
+    # From the kernel itself: on 2026-12-25 the journal did not have the lines
+    # yet, and a stage that had passed was taken for a failure.
+    log=$(dmesg | sed -n "/$mark/,\$p" | grep -vF "$mark")
     echo "$log" | tee -a "$OUT"; sync
     echo "$log" | grep -qE 'WARNING:|Internal error|SError' && { say 'The kernel reported a fault.'; return 1; }
     echo "$log" | grep -q "glymur_tpm_read: stage $1: done"
