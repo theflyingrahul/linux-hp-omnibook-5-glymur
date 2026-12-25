@@ -237,6 +237,17 @@ with an EDID and the device tree's compatible to `chid-*.txt`. The kit
 carries `hwids.py` as `stubble-hwids.py`, pinned to ubuntu/stubble
 `14963a6` (LGPL-2.1); it is not in this repository.
 
+### `test-36.sh`
+
+    sudo bash test-36.sh [--keep-ram | --status | --again STEP]
+
+What `-35` and `-36` changed, one command on every boot. The daily tree has
+`panel`, `monitor` and `ramlog`, the test tree `speakers`, `jack`, `suspend`,
+`video` and `hwkey`, the pin-test tree `pins`; the command ends with what to boot
+next. `speakers` plays nothing if the volume cap is missing. Summary:
+`/var/log/glymur/test-36-summary.txt`; state: `/var/lib/glymur-test-36`.
+Steps: `docs/linux-runbook-36-2026-12-25.md`.
+
 ### `test-35.sh`
 
     sudo bash test-35.sh [--keep-ram | --status | --again STEP]
