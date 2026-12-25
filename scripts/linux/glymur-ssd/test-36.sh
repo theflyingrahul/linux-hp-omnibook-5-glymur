@@ -4,7 +4,7 @@ set -u
 # What kernels -35 and -36 changed, with one command on every boot:
 #   sudo bash test-36.sh [--keep-ram]   do what is left for this device tree
 #   sudo bash test-36.sh --status       what is done and what is left
-#   sudo bash test-36.sh --again STEP
+#   sudo bash test-36.sh --again STEP [--keep-ram]
 # Daily tree: panel (its controller may now suspend while the screen is blank),
 # monitor (the interrupt storm after unplugging), ramlog (does the kernel log
 # in RAM outlive a restart).
@@ -34,10 +34,11 @@ case "${1:-}" in
     --status) status; exit 0 ;;
     --again)
         case " $STEPS " in *" ${2:-?} "*) ;; *) echo "steps: $STEPS"; exit 1 ;; esac
-        rm -f -- "${S:?}/$2.done" "${S:?}/$2.started" ;;
+        rm -f -- "${S:?}/$2.done" "${S:?}/$2.started"
+        [ "${3:-}" = --keep-ram ] && KEEP=--keep-ram ;;
     --keep-ram) KEEP=--keep-ram ;;
     '') ;;
-    *) echo 'usage: test-36.sh [--keep-ram | --status | --again STEP]'; exit 1 ;;
+    *) echo 'usage: test-36.sh [--keep-ram | --status | --again STEP [--keep-ram]]'; exit 1 ;;
 esac
 [ "$(uname -r)" = "$KREL" ] || { echo "this is $(uname -r); boot $KREL first"; exit 1; }
 case "$(tr -d '\0' < /sys/firmware/devicetree/base/model)" in
@@ -116,7 +117,7 @@ speakers() {
     grep -q '^result: 0 of 10' "$S/cycle.txt" || bad="$bad bad tries;"
     klog | grep -iE 'CMD timeout|6c80000.*(clsh|overflow|fail)|wsa.*(fail|error)|audioreach.*(fail|error)|ASoC.*error' | sort | uniq -c | tail -8 | grep . && bad="$bad errors above;"
     read -r -p 'Did you hear the short tone at the end, clean, on both sides? y/n ' n
-    [ "$n" = y ] || bad="$bad tone not right;"
+    echo; [ "$n" = y ] || bad="$bad tone not right;"
     echo "RESULT: ${bad:+FAIL:}${bad:-PASS}"
 }
 jackval() { amixer -D "hw:$1" contents 2>/dev/null | awk -v k="$2" 'index($0, "name=") {on = index($0, k)} on && /: values=/ {sub(/.*values=/, ""); print; exit}'; }

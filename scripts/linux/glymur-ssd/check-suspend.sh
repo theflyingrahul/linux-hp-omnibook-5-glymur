@@ -201,17 +201,19 @@ if [ "$RAMLOG" = 1 ]; then
     echo "earlier logs: $(ls /var/lib/systemd/pstore 2>/dev/null | wc -l) entries in /var/lib/systemd/pstore"
     # Four bytes of attributes, then the value: 1 clears the RAM.
     MOR=/sys/firmware/efi/efivars/MemoryOverwriteRequestControl-e20939be-32d4-41be-a150-897f85d49829
-    mor() { od -An -tu1 -j4 -N1 "$MOR" 2>/dev/null | tr -d ' '; }
+    # efivarfs cannot seek: read and write the five bytes in one go.
+    mor() { cat "$MOR" 2>/dev/null | od -An -tu1 | awk '{print $5}'; }
     if [ ! -e "$MOR" ]; then
         echo "the firmware has no request to clear the RAM"
     else
         if [ "$KEEPRAM" = 1 ]; then
             chattr -i "$MOR" 2>/dev/null
             { head -c 4 "$MOR"; printf '\0'; } > /run/glymur-mor &&
-                dd if=/run/glymur-mor of="$MOR" bs=5 count=1 conv=notrunc status=none
+                cat /run/glymur-mor > "$MOR"
             rm -f /run/glymur-mor
         fi
         case "$(mor)" in
+            '') echo "cannot read the firmware's request to clear the RAM" ;;
             0) echo "RAM is kept over a reset (until the next boot)" ;;
             *) echo "the firmware clears the RAM after a reset (request $(mor)): the log is lost; see --keep-ram" ;;
         esac
@@ -294,19 +296,26 @@ judge() {
     RES[$name]=${bad:-pass}
     echo "$name: ${RES[$name]} (drivers resumed in $ms ms, Wi-Fi back after $w s)"
 }
+failcount() { cat /sys/power/suspend_stats/fail 2>/dev/null || echo 0; }
+lastfail() { echo "$(cat /sys/power/suspend_stats/last_failed_dev 2>/dev/null) ($(cat /sys/power/suspend_stats/last_failed_errno 2>/dev/null))"; }
 # Every driver's suspend and resume without sleeping; back after 5 s.
 pmtest() {
-    local n=$1 t0 usb0
+    local n=$1 t0 usb0 rc
     sect "round $n without sleep (pm_test platform)"
     grep -qw platform /sys/power/pm_test 2>/dev/null || { echo "pm_test has no platform level"; RES[round$n]="not run"; return; }
     usb0=$(usbcount)
     echo platform > /sys/power/pm_test
     mark "pm_test platform $n: suspending"
     t0=$(date +%s)
-    echo mem > /sys/power/state 2>&1; echo "rc=$?"
+    echo mem > /sys/power/state 2>&1; rc=$?; echo "rc=$rc"
     echo none > /sys/power/pm_test
     mark "pm_test platform $n: back"
     judge "round$n" "$t0" "$usb0"
+    if [ "$rc" != 0 ]; then
+        [ "${RES[round$n]}" = pass ] && RES[round$n]=
+        RES[round$n]="${RES[round$n]} suspend refused by $(lastfail);"
+        echo "round$n:${RES[round$n]}"
+    fi
 }
 # qcom-next's adaptive NVMe link-rate switching retrains the link from a
 # timer with no suspend hook, and failed every few seconds on -21; the
@@ -321,24 +330,30 @@ done
 for n in 1 2 3 4 5; do pmtest "$n"; done
 
 cycle() {
-    local name=$1 maxwait=$2 t0 before after s c a el e0 e1 w usb0 z0 z min=5 self=
+    local name=$1 maxwait=$2 fail0 t0 before after s c a el e0 e1 w usb0 z0 z min=5 self=
     local -A c0 a0
     sect "sleep: $name"
     before=$(cat /sys/power/suspend_stats/success 2>/dev/null || echo 0)
     for s in cxsd aosd ddr; do read -r c0[$s] a0[$s] < <(aop $s); done
     e0=$(energy); usb0=$(usbcount); z0=$(asleep)
-    t0=$(date +%s)
+    t0=$(date +%s); fail0=$(failcount)
     mark "cycle $name: suspending now"
     case "$name" in key*) sleep 4; systemctl suspend ;; esac
     after=$before
     for _ in $(seq 1 "$maxwait"); do
         after=$(cat /sys/power/suspend_stats/success 2>/dev/null || echo 0)
         [ "$after" -gt "$before" ] && break
+        [ "$(failcount)" -gt "$fail0" ] && break
         sleep 1
     done
     el=$(( $(date +%s) - t0 ))
     mark "cycle $name: resumed after $el s"
-    if [ "$after" -le "$before" ]; then echo "$name: it never slept"; RES[$name]="did not sleep"; return; fi
+    if [ "$after" -le "$before" ]; then
+        RES[$name]="did not sleep"
+        [ "$(failcount)" -gt "$fail0" ] && RES[$name]="did not sleep: refused by $(lastfail)"
+        echo "$name: ${RES[$name]}"
+        return
+    fi
     z=$(( $(asleep) - z0 ))
     echo "resumed after $el s, $(( z / 1000 )).$(( z % 1000 / 100 )) s of them asleep"
     # AOP counters: how deep the SoC went (19.2 MHz ticks).
