@@ -13,6 +13,8 @@ this directory.
 
 **2026-12-24, late: the TPM does not seem to need Windows for its storage.** A trace on Windows shows nine TPM commands that ask the driver for no file or RPMB access, and the secure world's files on C: are too old to hold the TPM's state. The message format was read from Windows' driver, and a read-only test for `-34` is built and staged (`check-tpm-read.sh`), not run. Notes: `docs/tpm-2026-12-24.md`.
 
+**2026-12-25: a language model runs on the NPU.** A small module of our own runs on it and its vector results equal the CPU's. llama.cpp hangs with Ubuntu's FastRPC library because of a queue mode in the DSP firmware; with a patched private copy its operations match the CPU, and Qwen3 0.6B reads about 100 times and writes about 8 times as fast as on the CPU. Accuracy over longer text is not measured yet. Notes: `docs/npu-first-work-2026-12-25.md`.
+
 **2026-12-25: hardware video decoding works for the first time.** On `-34` with the test device tree, H.264, HEVC, VP9 and AV1 decode up to 4K, the last three also in 10-bit, with every frame identical to software. The driver names another core only while a port starts, which gets past the firmware's check. Encoding still fails, and daily use needs a kernel change. Notes: `docs/video-late-core-2026-12-25.md`.
 
 **2026-12-25: the wrapped-key test hangs the laptop.** The firmware call that should make a key most likely never returns. No key was made, and `test-34.sh` no longer repeats the step. The display, Wi-Fi, EC and suspend tests of `-34` have not run yet. Notes: `docs/hardware-wrapped-keys-hang-2026-12-25.md`.
