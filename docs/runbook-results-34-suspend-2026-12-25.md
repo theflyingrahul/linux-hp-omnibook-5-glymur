@@ -22,7 +22,10 @@ the wait short, their first run on hardware, but do not repair Wi-Fi:
 
 1. **Round 2, both tries fail.** The later recovery starts the chip, but
    mac80211 has already failed its resume (`-108`) and closed the interface.
-   Nothing opened it again.
+   Nothing opened it again. This round suspends without telling
+   NetworkManager, so that may be the test and not the driver: after sleep 2,
+   a real one, Wi-Fi starts repeat in the log. From `-35` on,
+   `check-suspend.sh` turns Wi-Fi off and on once in this case.
 2. **Sleep 2, the second try works.** The firmware reaches mission mode, but
    `ath12k_core_resume()` then waits 20 s for a restart that never completes
    (`timeout while waiting for restart complete`, `-110`). After that every
@@ -65,11 +68,11 @@ again. Stick or port is not decided.
 
 ## Next
 
-1. Boot `backports/0130`. If a second try that works still ends in the 20 s
-   wait, the cause is another one. Still to do for round 2's fault: open the
-   interface again after a late recovery. Compare with Julius Bairaktaris' two
-   posted patches first.
-2. `ramoops` and `PSTORE_CONSOLE`, to see where a freeze stops.
+1. Boot `backports/0130` (in `-35`). If a second try that works still ends in
+   the 20 s wait, the cause is another one. Compare with Julius Bairaktaris'
+   two posted patches then.
+2. `ramoops` and `PSTORE_CONSOLE`, to see where a freeze stops (in `-35`; its
+   limits: `docs/linux-runbook-35-2026-12-25.md`).
 3. A sleep test with Wi-Fi's driver unloaded and nothing on USB-C. If it does
    not freeze over several sleeps, Wi-Fi is the suspect.
 4. The stick in another port, or another stick in this port.
