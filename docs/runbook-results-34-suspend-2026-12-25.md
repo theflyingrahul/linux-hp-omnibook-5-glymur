@@ -47,6 +47,14 @@ the two are related is open.
 
 ## The freeze
 
+The owner waited about 2 to 3 minutes (from memory) before switching off. The
+known Wi-Fi waits add up to about 30 s in one resume (27 s in sleep 2), so this
+was most likely a real freeze and not a slow wake. That also speaks against the
+idea in `suspend-review-2026-12-25.md`, section 3, that the freezes were only
+the long Wi-Fi wait; a wait without a limit in the broken driver is not ruled
+out. The LED still breathed, so the laptop probably hung on the way into sleep
+or before the resume was finished; which of the two is not known.
+
 Not explained: kernel messages of a sleep reach the disk only after it. What was
 different from the two sleeps that worked:
 
