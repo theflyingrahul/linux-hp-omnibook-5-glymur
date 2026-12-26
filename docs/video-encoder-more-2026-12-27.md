@@ -103,16 +103,28 @@ firmware reports itself idle but refuses to power down ("skip power collapse", e
 
 **Way around it now:** `ffmpeg -num_capture_buffers 32`. It only makes it unlikely.
 
-**For the driver** (`-38`, nothing drafted yet):
+**For the driver** (`-38`), drafted in `patches/kernel/drafts/`:
 
-1. **Recover.** After the timeout the driver only marks the session as failed; its full
-   restart (`iris_sys_error_handler`) runs only when the firmware reports an error
-   itself. A stop without an answer must start it too. Covers every case, but ends the
-   other video sessions as well and costs the 1 s timeout.
-2. **Avoid.** Keep the drain in the driver until all packets are out and an output
-   buffer is free, then send it; a stop before that simply drops it. In the table that
-   never locked up. **Not enough alone:** with B-frames or frame skipping fewer packets
-   than pictures come out before the drain, so those need another rule or number 1.
+1. **Recover, `0007`.** After the timeout the driver only marked the session as failed;
+   its full restart (`iris_sys_error_handler`) ran only when the firmware reported an
+   error itself. Now a stop without an answer starts it too. It covers every case, but
+   costs the 1 s timeout and ends the other video sessions as well.
+2. **Avoid, `0008`, Mahua only.** The driver keeps the drain until all input is back,
+   an output buffer is free and nothing has moved for 50 ms, then sends it. A stop
+   before that simply drops it. The end of each encode comes 50 ms later. It does not
+   count packets, because with B-frames or frame skipping fewer come out before the
+   drain than pictures went in; for B-frames a small window stays, which `0007` covers.
+
+Both apply after `0006` on the `-37` series and passed a syntax check against the
+7.0 headers. **Not built, not run.** To test on `-38`:
+
+- `iris-stop-test /dev/video1 4 0 1 o 0` and `4 1 1 o 30`: quick stops, exit 0, and
+  the next encode works. Also with `HEVC=1` and order `c`.
+- With B-frames (`v4l2-ctl` or GStreamer, `video_b_frames=1`), stopped during the drain:
+  at worst 1 s, then "restarting it" in the kernel log, and the next encode works.
+- `ffmpeg` at real-time speed, 10 times, without `-num_capture_buffers`.
+- `check-video-formats.py` and `check-video-options.py` as on `-37`: the same results,
+  no frame missing at the end.
 
 Not known: whether other Iris chips do it, or whether the core ID trick plays a part
 (without it nothing encodes here); whether the decoder has the same fault.
@@ -198,7 +210,8 @@ the fuse has bit 27 set and bit 28 clear, send ID 2 while a port starts and 4
 otherwise. It stays our own patch: it goes around a check in the firmware.
 
 **The rule is drafted:** `patches/kernel/drafts/0006`, checked against the `-37` series
-and with `checkpatch`, **not compiled and not run**.
+and with `checkpatch`, **not built and not run**. A syntax check found a missing include in
+its first version; fixed.
 
 Not tested: a real sleep during an encode, HDR metadata, screen recording, hardware decode
 into encode in one pipeline (GStreamer's `h264parse` is not installed).

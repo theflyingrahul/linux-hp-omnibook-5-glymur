@@ -1,0 +1,104 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Rahul Pon <theflyingrahul@gmail.com>
+Date: Sun, 27 Dec 2026 02:12:29 +0530
+Subject: [PATCH] media: iris: restart the firmware if a stop gets no answer
+
+When the firmware does not answer HFI_CMD_STOP within a second, the
+driver marks only that session as failed. The full restart runs only when
+the firmware reports a system error or the watchdog fires, and firmware
+that has stopped answering does neither. Every later session then hangs,
+and the core refuses to power down ("skip power collapse"), until the
+module is reloaded.
+
+Seen on a Mahua laptop (HP OmniBook 5 16, video-firmware.3.6) whenever an
+encoder is stopped before its drain has finished, for instance by ffmpeg
+at real-time speed.
+
+Start the same restart from there. All sessions of the core fail with it,
+but they are lost already. Do not do it for a session that had failed
+before: after a restart the firmware does not know it, and would be
+restarted again for nothing.
+
+Only a syntax check so far, no build and no run.
+---
+ drivers/media/platform/qcom/iris/iris_core.c  | 21 +++++++++++++++++++
+ drivers/media/platform/qcom/iris/iris_core.h  |  1 +
+ .../qcom/iris/iris_hfi_gen2_command.c         |  5 +++++
+ 3 files changed, 27 insertions(+)
+
+diff --git a/drivers/media/platform/qcom/iris/iris_core.c b/drivers/media/platform/qcom/iris/iris_core.c
+index 7ff74f1..8c54919 100644
+--- a/drivers/media/platform/qcom/iris/iris_core.c
++++ b/drivers/media/platform/qcom/iris/iris_core.c
+@@ -9,6 +9,7 @@
+ #include "iris_ctrls.h"
+ #include "iris_diag.h"
+ #include "iris_firmware.h"
++#include "iris_instance.h"
+ #include "iris_state.h"
+ #include "iris_vpu_common.h"
+ #include "iris_vpu_register_defines.h"
+@@ -35,6 +36,26 @@ void iris_core_deinit(struct iris_core *core)
+ 		pm_runtime_put_sync(core->dev);
+ }
+ 
++/* The firmware stopped answering: fail all sessions and start it afresh */
++void iris_core_recover(struct iris_core *core)
++{
++	struct iris_inst *instance;
++
++	mutex_lock(&core->lock);
++	if (core->state != IRIS_CORE_INIT) {
++		mutex_unlock(&core->lock);
++		return;
++	}
++
++	core->state = IRIS_CORE_ERROR;
++	list_for_each_entry(instance, &core->instances, list)
++		iris_inst_change_state(instance, IRIS_INST_ERROR);
++	mutex_unlock(&core->lock);
++
++	dev_err(core->dev, "no answer from the firmware, restarting it\n");
++	schedule_delayed_work(&core->sys_error_handler, msecs_to_jiffies(10));
++}
++
+ static int iris_wait_for_system_response(struct iris_core *core)
+ {
+ 	int ret;
+diff --git a/drivers/media/platform/qcom/iris/iris_core.h b/drivers/media/platform/qcom/iris/iris_core.h
+index ae6ee00..ba41491 100644
+--- a/drivers/media/platform/qcom/iris/iris_core.h
++++ b/drivers/media/platform/qcom/iris/iris_core.h
+@@ -172,5 +172,6 @@ struct iris_core {
+ 
+ int iris_core_init(struct iris_core *core);
+ void iris_core_deinit(struct iris_core *core);
++void iris_core_recover(struct iris_core *core);
+ 
+ #endif
+diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c b/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c
+index 45e945a..3852ee6 100644
+--- a/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c
++++ b/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c
+@@ -1194,6 +1194,7 @@ static int iris_hfi_gen2_session_start(struct iris_inst *inst, u32 plane)
+ static int iris_hfi_gen2_session_stop(struct iris_inst *inst, u32 plane)
+ {
+ 	struct iris_inst_hfi_gen2 *inst_hfi_gen2 = to_iris_inst_hfi_gen2(inst);
++	bool failed_before = inst->state == IRIS_INST_ERROR;
+ 	int ret = 0;
+ 
+ 	if (!inst_hfi_gen2->packet)
+@@ -1226,6 +1227,10 @@ static int iris_hfi_gen2_session_stop(struct iris_inst *inst, u32 plane)
+ 	if (plane == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE)
+ 		inst_hfi_gen2->output_stopping = false;
+ 
++	/* A session that failed before may be unknown to a restarted firmware */
++	if (ret == -ETIMEDOUT && !failed_before)
++		iris_core_recover(inst->core);
++
+ 	return ret;
+ }
+ 
+-- 
+2.55.0
+

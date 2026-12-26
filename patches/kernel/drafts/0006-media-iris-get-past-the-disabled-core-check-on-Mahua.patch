@@ -23,17 +23,16 @@ This goes around a check of the firmware; the fix belongs there.
 Tested on -37 with the debug options qcom_iris.diag_core_id=4 and
 diag_start_core_id=2, which send the same IDs: H.264, HEVC, VP9 and AV1
 decode up to 8K identical to software, H.264 and HEVC encode up to 4K.
-This patch itself has not been compiled or run.
-
+This patch itself has only had a syntax check, no build and no run.
 ---
  drivers/media/platform/qcom/iris/iris_common.c      |  6 +++++-
  drivers/media/platform/qcom/iris/iris_core.c        | 13 +++++++++++++
  drivers/media/platform/qcom/iris/iris_core.h        |  4 ++++
- .../platform/qcom/iris/iris_hfi_gen2_command.c      |  7 ++++++-
+ .../platform/qcom/iris/iris_hfi_gen2_command.c      |  8 +++++++-
  .../media/platform/qcom/iris/iris_platform_common.h |  2 ++
  .../media/platform/qcom/iris/iris_platform_vpu3x.c  |  1 +
  .../platform/qcom/iris/iris_vpu_register_defines.h  |  2 ++
- 7 files changed, 33 insertions(+), 2 deletions(-)
+ 7 files changed, 34 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/media/platform/qcom/iris/iris_common.c b/drivers/media/platform/qcom/iris/iris_common.c
 index 72726b2..003547e 100644
@@ -121,18 +120,20 @@ index a0d649c..ae6ee00 100644
  };
  
 diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c b/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c
-index 6d4aec1..a9f1d7d 100644
+index 6d4aec1..45e945a 100644
 --- a/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c
 +++ b/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c
-@@ -5,6 +5,7 @@
+@@ -4,7 +4,9 @@
+  */
  
  #include <linux/bitfield.h>
++#include <media/v4l2-mem2mem.h>
  
 +#include "iris_common.h"
  #include "iris_diag.h"
  #include "iris_hfi_gen2.h"
  #include "iris_hfi_gen2_packet.h"
-@@ -1161,6 +1162,10 @@ static int iris_hfi_gen2_session_start(struct iris_inst *inst, u32 plane)
+@@ -1161,6 +1163,10 @@ static int iris_hfi_gen2_session_start(struct iris_inst *inst, u32 plane)
  	if (ret)
  		return ret;
  
@@ -143,7 +144,7 @@ index 6d4aec1..a9f1d7d 100644
  	if (start_id) {
  		ret = iris_hfi_gen2_set_core_id(inst, start_id);
  		if (ret)
-@@ -1182,7 +1187,7 @@ static int iris_hfi_gen2_session_start(struct iris_inst *inst, u32 plane)
+@@ -1182,7 +1188,7 @@ static int iris_hfi_gen2_session_start(struct iris_inst *inst, u32 plane)
  	if (ret || !start_id)
  		return ret;
  

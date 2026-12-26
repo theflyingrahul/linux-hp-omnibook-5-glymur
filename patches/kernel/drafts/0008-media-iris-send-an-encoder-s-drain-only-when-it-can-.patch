@@ -1,0 +1,307 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Rahul Pon <theflyingrahul@gmail.com>
+Date: Sun, 27 Dec 2026 02:12:29 +0530
+Subject: [PATCH] media: iris: send an encoder's drain only when it can finish,
+ on Mahua
+
+HP's Mahua firmware (video-firmware.3.6) locks up if a port of an encoder
+is stopped while a drain is unfinished: HFI_CMD_STOP is never answered.
+V4L2 lets a program stop at any time. ffmpeg does so with its four capture
+buffers in use, and hits this in most runs at real-time speed.
+
+Measured from user space, four runs each: a stop in the middle of a drain
+locks up every time, in either order of the queues, for H.264 and HEVC,
+right away or a second later. A stop without a drain never does, even if
+packets are waiting for a buffer. Nor does a drain that is requested once
+all packets are out and a capture buffer is queued.
+
+So keep the drain in the driver until all input is back, a capture buffer
+is queued and nothing has moved for 50 ms. The number of packets cannot be
+counted instead: with B-frames or frame skipping fewer come out before the
+drain than pictures went in. If the stream stops first, drop the drain. If
+another frame is queued first, send it at once to keep the order.
+
+With B-frames the last pictures still come out during the drain, so a stop
+can still meet an unfinished one. The restart after an unanswered stop
+covers that.
+
+The end of each encode comes 50 ms later. Only for Mahua; other chips
+were not tested.
+
+Only a syntax check so far, no build and no run.
+---
+ .../media/platform/qcom/iris/iris_common.c    |  3 +
+ .../qcom/iris/iris_hfi_gen2_response.c        |  5 +-
+ .../media/platform/qcom/iris/iris_instance.h  |  5 +
+ .../platform/qcom/iris/iris_platform_common.h |  2 +
+ .../platform/qcom/iris/iris_platform_vpu3x.c  |  1 +
+ drivers/media/platform/qcom/iris/iris_venc.c  | 94 ++++++++++++++++++-
+ drivers/media/platform/qcom/iris/iris_venc.h  |  3 +
+ drivers/media/platform/qcom/iris/iris_vidc.c  |  5 +
+ 8 files changed, 116 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/media/platform/qcom/iris/iris_common.c b/drivers/media/platform/qcom/iris/iris_common.c
+index 003547e..c32b0cf 100644
+--- a/drivers/media/platform/qcom/iris/iris_common.c
++++ b/drivers/media/platform/qcom/iris/iris_common.c
+@@ -10,6 +10,7 @@
+ #include "iris_diag.h"
+ #include "iris_instance.h"
+ #include "iris_power.h"
++#include "iris_venc.h"
+ 
+ int iris_vb2_buffer_to_driver(struct vb2_buffer *vb2, struct iris_buffer *buf)
+ {
+@@ -231,6 +232,8 @@ int iris_session_streamoff(struct iris_inst *inst, u32 plane)
+ 		return -EINVAL;
+ 	}
+ 
++	iris_venc_drop_drain(inst);
++
+ 	ret = hfi_ops->session_stop(inst, plane);
+ 	if (ret)
+ 		goto error;
+diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c b/drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c
+index cff1bcf..5eaf2d9 100644
+--- a/drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c
++++ b/drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c
+@@ -9,6 +9,7 @@
+ #include "iris_hfi_gen2_defines.h"
+ #include "iris_hfi_gen2_packet.h"
+ #include "iris_vdec.h"
++#include "iris_venc.h"
+ #include "iris_vpu_buffer.h"
+ #include "iris_vpu_common.h"
+ 
+@@ -1006,8 +1007,10 @@ static int iris_hfi_gen2_handle_session_response(struct iris_core *core,
+ 		}
+ 	}
+ 
+-	if (dequeue)
++	if (dequeue) {
+ 		iris_hfi_gen2_handle_dequeue_buffers(inst);
++		iris_venc_update_drain(inst);
++	}
+ 
+ 	mutex_unlock(&inst->lock);
+ 	iris_inst_put(inst);
+diff --git a/drivers/media/platform/qcom/iris/iris_instance.h b/drivers/media/platform/qcom/iris/iris_instance.h
+index d851ab6..86f0414 100644
+--- a/drivers/media/platform/qcom/iris/iris_instance.h
++++ b/drivers/media/platform/qcom/iris/iris_instance.h
+@@ -7,6 +7,7 @@
+ #define __IRIS_INSTANCE_H__
+ 
+ #include <linux/kref.h>
++#include <linux/workqueue.h>
+ 
+ #include <media/v4l2-ctrls.h>
+ 
+@@ -68,6 +69,8 @@ struct iris_hfi_session_ops;
+  * @enc_scale_height: scale height for encoder instance
+  * @hfi_layer_type: hierarchical coding layer type
+  * @hfi_layer_count: hierarchical coding layer count
++ * @drain_deferred: encoder drain requested, not yet sent to the firmware
++ * @drain_work: sends the deferred drain once the encoder has gone quiet
+  */
+ 
+ struct iris_inst {
+@@ -117,6 +120,8 @@ struct iris_inst {
+ 	u32				enc_scale_height;
+ 	u32				hfi_layer_type;
+ 	u32				hfi_layer_count;
++	bool				drain_deferred;
++	struct delayed_work		drain_work;
+ };
+ 
+ #endif
+diff --git a/drivers/media/platform/qcom/iris/iris_platform_common.h b/drivers/media/platform/qcom/iris/iris_platform_common.h
+index 400eaa5..033c57d 100644
+--- a/drivers/media/platform/qcom/iris/iris_platform_common.h
++++ b/drivers/media/platform/qcom/iris/iris_platform_common.h
+@@ -348,6 +348,8 @@ struct iris_platform_data {
+ 	bool no_rpmh;
+ 	/* the firmware may take the only core for a disabled one */
+ 	bool check_core0_fuse;
++	/* the firmware locks up if an encoder is stopped while it drains */
++	bool defer_enc_drain;
+ 	u32 wd_intr_mask;
+ 	u32 icc_ib_multiplier;
+ 	u32 max_session_count;
+diff --git a/drivers/media/platform/qcom/iris/iris_platform_vpu3x.c b/drivers/media/platform/qcom/iris/iris_platform_vpu3x.c
+index aefd8da..51d9339 100644
+--- a/drivers/media/platform/qcom/iris/iris_platform_vpu3x.c
++++ b/drivers/media/platform/qcom/iris/iris_platform_vpu3x.c
+@@ -128,6 +128,7 @@ const struct iris_platform_data mahua_data = {
+ 	.num_vpp_pipe = 4,
+ 	.max_session_count = 16,
+ 	.check_core0_fuse = true,
++	.defer_enc_drain = true,
+ 	.num_cores = 1,
+ 	.max_core_mbpf = NUM_MBS_8K * 2,
+ 	.max_core_mbps = ((7680 * 4320) / 256) * 60,
+diff --git a/drivers/media/platform/qcom/iris/iris_venc.c b/drivers/media/platform/qcom/iris/iris_venc.c
+index 2f2c56b..31bfdd8 100644
+--- a/drivers/media/platform/qcom/iris/iris_venc.c
++++ b/drivers/media/platform/qcom/iris/iris_venc.c
+@@ -15,6 +15,9 @@
+ #include "iris_venc.h"
+ #include "iris_vpu_buffer.h"
+ 
++/* No buffer moved for this long: the encoder has written all it can */
++#define IRIS_ENC_DRAIN_QUIET_MS		50
++
+ int iris_venc_inst_init(struct iris_inst *inst)
+ {
+ 	struct iris_core *core = inst->core;
+@@ -545,6 +548,71 @@ error:
+ 	return ret;
+ }
+ 
++static int iris_venc_send_drain(struct iris_inst *inst)
++{
++	inst->drain_deferred = false;
++	cancel_delayed_work(&inst->drain_work);
++
++	return inst->hfi_session_ops->session_drain(inst, V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
++}
++
++/* All input is back and there is a buffer for the last packet */
++static bool iris_venc_can_drain(struct iris_inst *inst)
++{
++	struct v4l2_m2m_ctx *m2m_ctx = inst->m2m_ctx;
++	struct v4l2_m2m_buffer *buffer;
++
++	v4l2_m2m_for_each_src_buf(m2m_ctx, buffer) {
++		if (to_iris_buffer(&buffer->vb)->attr & BUF_ATTR_QUEUED)
++			return false;
++	}
++
++	v4l2_m2m_for_each_dst_buf(m2m_ctx, buffer) {
++		if (to_iris_buffer(&buffer->vb)->attr & BUF_ATTR_QUEUED)
++			return true;
++	}
++
++	return false;
++}
++
++/*
++ * Packets may still be on their way when the input is back, and with B-frames
++ * their number is not known. So wait until nothing has moved for a while.
++ */
++void iris_venc_update_drain(struct iris_inst *inst)
++{
++	if (!inst->drain_deferred)
++		return;
++
++	if (iris_venc_can_drain(inst))
++		mod_delayed_work(system_percpu_wq, &inst->drain_work,
++				 msecs_to_jiffies(IRIS_ENC_DRAIN_QUIET_MS));
++	else
++		cancel_delayed_work(&inst->drain_work);
++}
++
++/* The stream stops before the drain was sent: the firmware need not know */
++void iris_venc_drop_drain(struct iris_inst *inst)
++{
++	if (!inst->drain_deferred)
++		return;
++
++	inst->drain_deferred = false;
++	cancel_delayed_work(&inst->drain_work);
++	iris_inst_change_sub_state(inst, IRIS_INST_SUB_DRAIN, 0);
++}
++
++void iris_venc_drain_work(struct work_struct *work)
++{
++	struct iris_inst *inst = container_of(work, struct iris_inst, drain_work.work);
++
++	mutex_lock(&inst->lock);
++	if (inst->drain_deferred && inst->state != IRIS_INST_ERROR &&
++	    iris_venc_can_drain(inst) && iris_venc_send_drain(inst))
++		iris_inst_change_state(inst, IRIS_INST_ERROR);
++	mutex_unlock(&inst->lock);
++}
++
+ int iris_venc_qbuf(struct iris_inst *inst, struct vb2_v4l2_buffer *vbuf)
+ {
+ 	struct iris_buffer *buf = to_iris_buffer(vbuf);
+@@ -567,7 +635,20 @@ int iris_venc_qbuf(struct iris_inst *inst, struct vb2_v4l2_buffer *vbuf)
+ 
+ 	iris_scale_power(inst);
+ 
+-	return iris_queue_buffer(inst, buf);
++	/* This frame comes after the drain: keep the order */
++	if (buf->type == BUF_INPUT && inst->drain_deferred) {
++		ret = iris_venc_send_drain(inst);
++		if (ret)
++			return ret;
++	}
++
++	ret = iris_queue_buffer(inst, buf);
++	if (ret)
++		return ret;
++
++	iris_venc_update_drain(inst);
++
++	return 0;
+ }
+ 
+ int iris_venc_start_cmd(struct iris_inst *inst)
+@@ -617,6 +698,17 @@ int iris_venc_stop_cmd(struct iris_inst *inst)
+ 	const struct iris_hfi_session_ops *hfi_ops = inst->hfi_session_ops;
+ 	int ret;
+ 
++	if (inst->core->iris_platform_data->defer_enc_drain) {
++		ret = iris_inst_change_sub_state(inst, 0, IRIS_INST_SUB_DRAIN);
++		if (ret)
++			return ret;
++
++		inst->drain_deferred = true;
++		iris_venc_update_drain(inst);
++
++		return 0;
++	}
++
+ 	ret = hfi_ops->session_drain(inst, V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
+ 	if (ret)
+ 		return ret;
+diff --git a/drivers/media/platform/qcom/iris/iris_venc.h b/drivers/media/platform/qcom/iris/iris_venc.h
+index 00c1716..62a2f17 100644
+--- a/drivers/media/platform/qcom/iris/iris_venc.h
++++ b/drivers/media/platform/qcom/iris/iris_venc.h
+@@ -22,5 +22,8 @@ int iris_venc_streamon_output(struct iris_inst *inst);
+ int iris_venc_qbuf(struct iris_inst *inst, struct vb2_v4l2_buffer *vbuf);
+ int iris_venc_start_cmd(struct iris_inst *inst);
+ int iris_venc_stop_cmd(struct iris_inst *inst);
++void iris_venc_update_drain(struct iris_inst *inst);
++void iris_venc_drop_drain(struct iris_inst *inst);
++void iris_venc_drain_work(struct work_struct *work);
+ 
+ #endif
+diff --git a/drivers/media/platform/qcom/iris/iris_vidc.c b/drivers/media/platform/qcom/iris/iris_vidc.c
+index 0d3d914..66e39a9 100644
+--- a/drivers/media/platform/qcom/iris/iris_vidc.c
++++ b/drivers/media/platform/qcom/iris/iris_vidc.c
+@@ -208,6 +208,7 @@ int iris_open(struct file *filp)
+ 	INIT_LIST_HEAD(&inst->buffers[BUF_PARTIAL].list);
+ 	init_completion(&inst->completion);
+ 	init_completion(&inst->flush_completion);
++	INIT_DELAYED_WORK(&inst->drain_work, iris_venc_drain_work);
+ 
+ 	iris_v4l2_fh_init(inst, filp);
+ 
+@@ -318,6 +319,10 @@ int iris_close(struct file *filp)
+ 	struct iris_inst *inst = iris_get_inst(filp);
+ 
+ 	v4l2_ctrl_handler_free(&inst->ctrl_handler);
++	mutex_lock(&inst->lock);
++	iris_venc_drop_drain(inst);
++	mutex_unlock(&inst->lock);
++	cancel_delayed_work_sync(&inst->drain_work);
+ 	v4l2_m2m_ctx_release(inst->m2m_ctx);
+ 	v4l2_m2m_release(inst->m2m_dev);
+ 	mutex_lock(&inst->lock);
+-- 
+2.55.0
+
