@@ -99,10 +99,11 @@
  *   stays here: the headset codec and Iris.
  *
  * In test from kernel -36 (docs/windows-firmware-study-2026-12-25.md):
- * - the lid line keeps both edges armed in suspend, as HP's ACPI declares it.
  * - speaker protection, first step: the amplifiers' voltage and current
  *   feedback runs with the speakers. No protection in the DSP yet, so the
  *   volume cap stays (docs/speaker-protection-2026-11-10.md).
+ * The lid's wake-up on both edges, tried there too, is in the common .dtsi
+ * from -37.
  */
 /dts-v1/;
 
@@ -112,19 +113,6 @@
 
 / {
 	model = "HP OmniBook 5 Laptop 16-bf1xxx (test)";
-
-	/*
-	 * HP's ACPI (LIGE) has the lid as a wake interrupt on both edges, and
-	 * Windows does not change that for sleep. With wakeup-event-action,
-	 * gpio-keys changes it to "lid opened" only, and with the lid open the
-	 * laptop then wakes itself after 1 to 2 s. Not proven to be the cause.
-	 * The price: closing the lid of a sleeping laptop wakes it too.
-	 */
-	gpio-keys {
-		switch-lid {
-			/delete-property/ wakeup-event-action;
-		};
-	};
 
 	/*
 	 * Headset additions to the daily device tree's sound card (from -19):

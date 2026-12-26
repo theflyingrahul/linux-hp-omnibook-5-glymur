@@ -43,13 +43,20 @@
 		pinctrl-0 = <&hall_int_n_default>;
 		pinctrl-names = "default";
 
+		/*
+		 * Both edges stay armed in suspend, as HP's ACPI (LIGE)
+		 * declares them. With wakeup-event-action, gpio-keys changes
+		 * the line to "lid opened" only, and the laptop then woke
+		 * itself after 1 to 2 s with the lid open (-26 to -33); without
+		 * it no sleep of -36 did. The price: closing the lid of a
+		 * sleeping laptop wakes it for a moment.
+		 */
 		switch-lid {
 			label = "lid";
 			gpios = <&tlmm 92 GPIO_ACTIVE_LOW>;
 			linux,input-type = <EV_SW>;
 			linux,code = <SW_LID>;
 			wakeup-source;
-			wakeup-event-action = <EV_ACT_DEASSERTED>;
 		};
 	};
 
