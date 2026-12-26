@@ -187,8 +187,17 @@ good, every wake 2.1 s in the drivers, the keyboard 3 of 3.
   before and after each round, and the DSP had died closing a stream. The rounds
   most likely never did that. `check-dsp-stall.sh --silence` keeps a silent
   stream open while the drivers suspend, and closes it right after the resume;
-  about 5 s a round instead of 14. Not run yet.
-- **Wi-Fi firmware:** the first start failed in 4 of the 100 rounds, all between
+  about 5 s a round instead of 14.
+- **With `--silence`, 20:29 to 20:36: 60 of 60 rounds, no stall.** A stream was
+  open in every suspend and closed twice a round, in 80 to 90 ms. So closing a
+  stream around a resume is not enough. Today's count is one stall in about 180
+  practice rounds and sleeps with audio on.
+- **Wi-Fi in that run:** the first start failed in 9 of the 60 rounds, and in two
+  of them the second as well. Over both loops the first start failed in 13 of 75
+  rounds with the interface open and in none of the 85 with it closed. Closing it
+  before a suspend may avoid the fault; not tried on purpose yet, and two of ten
+  real sleeps on battery failed too, where NetworkManager disconnects first.
+- **Wi-Fi firmware, first loop:** the first start failed in 4 of the 100 rounds, all between
   19:46 and 19:49. The second start repaired three. In the fourth it failed too;
   the driver recovered 17 s later, but left the interface closed (`ENETDOWN` on
   every scan) and Wi-Fi stayed off for the rest of the loop, 23 minutes. Turning
@@ -209,11 +218,12 @@ Battery readings on an idle desktop; the reading lags by about 15 s.
 | State | Power |
 | --- | --- |
 | nothing plugged in, brightness 628 of 2047 | **3.1 W** |
+| nothing plugged in, brightness 2047 | 6.7 W |
 | iPhone and hub (card reader, Dell receiver), brightness 2047 | about 20 W |
 
 The CPU was 0.5 % busy in the second case. The iPhone charges from the laptop,
-which most likely is the larger part; brightness changed too, so the parts are
-not separated. `check-power-devices.sh` measures them one by one.
+which most likely is the larger part of the 13 W for the two devices.
+`check-power-devices.sh` measures them one by one; not done yet.
 
 `adrenotop`, first run (`check-adrenotop.py`): load, clock, temperature and power
 agree with the kernel at rest (208 and 203 mW) and under `glmark2` (82 %,
@@ -257,11 +267,15 @@ crash: `docs/video-encoder-works-2026-12-26.md`.
 
 ## Next
 
-1. The DSP stall: many practice rounds in a row, with audio on, until it comes.
-   They need nobody at the laptop: `sudo bash ~/check-dsp-stall.sh --silence`.
-   If it stalls, on a fresh boot the same number with `--no-audio`.
-2. "Ubuntu on SSD": `sudo bash ~/test-36.sh --again ramlog --keep-ram`
-3. "Ubuntu on SSD: pin test".
+1. The DSP stall is too rare to wait for in loops. Make it harmless instead:
+   after the first command without an answer, `q6prm` should refuse further clock
+   requests at once, not after 5 s each with the clock lock held. That loses
+   the sound but not the desktop. Drafted as `patches/kernel/drafts/0005`: one
+   wait of 5 s, then refusals, and a new try each minute. Not compiled.
+2. Wi-Fi closed before the suspend: `sudo bash ~/check-dsp-stall.sh 30 --wifi-off`
+   (about 4 minutes) counts the failed first starts; 13 of 75 without it.
+3. "Ubuntu on SSD": `sudo bash ~/test-36.sh --again ramlog --keep-ram`
+4. "Ubuntu on SSD: pin test".
 
 For the next kernel: the larger ARP buffer (`patches/kernel/drafts/0004`), the
 headset alert, and an error in the headset driver must not refuse a sleep; reset
