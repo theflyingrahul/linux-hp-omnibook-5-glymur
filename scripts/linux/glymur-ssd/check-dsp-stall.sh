@@ -195,7 +195,8 @@ for n in $(seq "$ROUNDS"); do
     [ "$inrow" -lt 3 ] || { result="stopped: three rounds in a row refused"; klog | grep -E 'failed to (suspend|resume)' | tail -5; break; }
 done
 result=${result:-no stall in $done_ rounds}
-result="$result; Wi-Fi first start failed in $(klog | grep -c 'failed to start mhi in resume')"
+# From -37 on a resume tries three times; count the rounds, and all failed starts.
+result="$result; Wi-Fi first start failed in $(klog | grep 'failed to start mhi in resume' | grep -vc 'try [2-9]'), failed starts $(klog | grep -c 'no mission mode in resume'), full resets $(klog | grep -c 'failed to power up hif during resume')"
 [ "$refused" -eq 0 ] || result="$result, $refused refused"
 printf '%s  %-16s %s, battery %s, %s\n' "$(date '+%m-%d %H:%M')" "$MODE" "$(uname -r)" "$(cat $BAT/status 2>/dev/null)" "$result" | tee -a "$SUM"
 echo "log: $OUT"

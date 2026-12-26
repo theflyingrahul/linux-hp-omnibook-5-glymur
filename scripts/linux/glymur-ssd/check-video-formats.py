@@ -2,9 +2,9 @@
 """Decode and encode test of every format the Iris video core offers.
 
 Needs the late core ID (docs/video-late-core-2026-12-25.md) for real results:
-qcom_iris.diag_core_id=4, diag_start_core_id=2, and for encoding
-diag_enc_arp_size=409600 (docs/video-encoder-arp-2026-12-25.md). The parameters are not changed
-here. Runs without root if the user may open the video devices and read the
+qcom_iris.diag_core_id=4, diag_start_core_id=2, and for encoding on -36
+diag_enc_arp_size=360448 (docs/video-encoder-works-2026-12-26.md; -37 needs no
+option for it). The parameters are not changed here. Runs without root if the user may open the video devices and read the
 kernel log. Stops at the first fault or hang.
 
     check-video-formats.py [--list] [--prepare] [NAME...]
@@ -238,7 +238,8 @@ def main():
         return
     p = "/sys/module/qcom_iris/parameters/"
     print("settings: " + ", ".join(f"{x}={open(p + x).read().strip()}" for x in
-                                   ("diag_core_id", "diag_start_core_id", "diag_partial_av1_only", "diag_enc_arp_size")))
+                                   ("diag_core_id", "diag_start_core_id", "diag_partial_av1_only", "diag_enc_arp_size")
+                                   if os.path.exists(p + x)))
     began = time.clock_gettime(time.CLOCK_MONOTONIC)
     results = [one(name) for name in names]
     # The power-down comes a few seconds later and can fail too.

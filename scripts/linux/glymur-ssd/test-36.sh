@@ -9,8 +9,8 @@ set -u
 # monitor (the interrupt storm after unplugging), ramlog (does the kernel log
 # in RAM outlive a restart).
 # Test tree: speakers (with the amplifiers' feedback running), jack (headset
-# plug detection), suspend (lid trigger, Wi-Fi), video (the encoder), hwkey
-# (reads the key manager's status; HUNG the laptop on -36, do not repeat).
+# plug detection), suspend (lid trigger, Wi-Fi), video (the encoder). The hwkey
+# step is gone: it hung the laptop.
 # Pin-test tree: pins (does the short list of reserved GPIOs boot).
 # --keep-ram is passed on to check-suspend.sh; see there what it gives up.
 # docs/linux-runbook-36-2026-12-25.md
@@ -21,7 +21,7 @@ HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 S=/var/lib/glymur-test-36
 LOG=/var/log/glymur
 SUM=$LOG/test-36-summary.txt
-STEPS="panel monitor ramlog speakers jack suspend video hwkey pins"
+STEPS="panel monitor ramlog speakers jack suspend video pins"
 mkdir -p "$S" "$LOG"
 BOOT=$(cat /proc/sys/kernel/random/boot_id)
 KEEP=
@@ -194,11 +194,6 @@ elif [ "$TREE" = test ]; then
         klog | grep -E 'no event from the boot loader|Late event for SBL|boot status: pbl|(pbl|sbl) log at|no mission mode|failed to start mhi' | tee "$LOG/test-36-wifi.txt"
     fi
     done_ video || { title 'the video encoder'; run video encoder; }
-    if ! done_ hwkey; then
-        title 'the key manager, read-only (this HUNG the laptop on -36: skip it)'
-        read -r -p 'Enter to start, or Ctrl+C and run this again later. ' _
-        run hwkey bash "$HERE/check-hwkey.sh" status
-    fi
 else
     done_ pins || { title 'the short list of reserved pins'; run pins pins; }
 fi
@@ -214,6 +209,6 @@ fi
 left() { local s; for s in $1; do done_ "$s" || return 0; done; return 1; }
 echo
 if left 'panel monitor ramlog'; then echo 'Next: "Ubuntu on SSD", then this command.'
-elif left 'speakers jack suspend video hwkey'; then echo 'Next: "Ubuntu on SSD: test device tree", then this command.'
+elif left 'speakers jack suspend video'; then echo 'Next: "Ubuntu on SSD: test device tree", then this command.'
 elif left pins; then echo 'Next: "Ubuntu on SSD: pin test", then this command. If it does not start, go back to "Ubuntu on SSD".'
 else echo "All done. Results: $SUM and the logs in $LOG."; fi

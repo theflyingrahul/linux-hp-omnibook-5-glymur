@@ -68,7 +68,7 @@ def energy_zone():
 
 
 def clients():
-    """Each DRM client of msm once: its process, busy time in ns, resident bytes"""
+    """Each DRM client of msm once: the processes that hold it, busy time in ns, resident bytes"""
     found = {}
     for path in glob.glob("/proc/[0-9]*/fdinfo/*"):
         text = read(path) or ""
@@ -77,7 +77,8 @@ def clients():
         values = dict(re.findall(r"^(drm-[a-z-]+):\s*(.*)$", text, re.M))
         unit = {"": 1, "KiB": 1024, "MiB": 1024 ** 2}
         size, _, scale = values.get("drm-resident-memory", "0").partition(" ")
-        found[values.get("drm-client-id")] = (int(path.split("/")[2]), int(values.get("drm-engine-gpu", "0 ns").split()[0]),
+        holders = found.get(values.get("drm-client-id"), (set(),))[0] | {int(path.split("/")[2])}
+        found[values.get("drm-client-id")] = (holders, int(values.get("drm-engine-gpu", "0 ns").split()[0]),
                                               int(size) * unit[scale])
     return found
 
@@ -99,13 +100,15 @@ class Kernel(threading.Thread):
             time.sleep(0.1)
         last, gone = clients(), time.monotonic() - began
         after = number(f"{self.zone}/energy_uj")
-        self.busy = {}
-        for key, (pid, now, _) in last.items():
-            self.busy[pid] = self.busy.get(pid, 0) + 100 * max(0, now - first.get(key, (0, now, 0))[1]) / 1e9 / gone
-        self.load = min(100, sum(self.busy.values()))
-        self.memory = {}
-        for pid, _, size in last.values():
-            self.memory[pid] = self.memory.get(pid, 0) + size
+        busy = [100 * max(0, now - first.get(key, (0, now, 0))[1]) / 1e9 / gone for key, (_, now, _) in last.items()]
+        self.load = min(100, sum(busy))
+        # What each process holds alone, and with the clients it shares (as
+        # systemd does for logind): a shared one may be shown at any holder.
+        self.alone, self.held, self.total = {}, {}, sum(size for _, _, size in last.values())
+        for holders, _, size in last.values():
+            for pid in holders:
+                self.held[pid] = self.held.get(pid, 0) + size
+                self.alone[pid] = self.alone.get(pid, 0) + (size if len(holders) == 1 else 0)
         self.power = None if energy is None or after is None or after < energy else (after - energy) / gone / 1000
 
     def finish(self):
@@ -174,10 +177,14 @@ def compare(phase, devices, kernel):
         judge(f"{phase}: power", power is not None and abs(power - kernel.power) <= max(300, kernel.power / 4),
               f"adrenotop {power and round(power)}, counter {kernel.power:.0f} mW")
     shown = {process["pid"]: process.get("gpu_mem_bytes_alloc") for process in devices[-1].get("processes", [])} if devices else {}
-    wrong = [pid for pid, size in kernel.memory.items() if size > 32 << 20 and abs((shown.get(pid) or 0) - size) > size / 5]
+    slack = 32 << 20
+    wrong = [pid for pid, size in kernel.held.items()
+             if not kernel.alone[pid] * 0.8 - slack <= (shown.get(pid) or 0) <= size * 1.2 + slack]
+    listed = sum(shown.get(pid) or 0 for pid in kernel.held)
     total = devices[-1].get("mem_used", 0) if devices else 0
-    judge(f"{phase}: memory", not wrong and total <= sum(kernel.memory.values()) * 1.2 + (32 << 20),
-          f"{len(kernel.memory)} processes, {len(wrong)} differ; in total {total >> 20} MiB, their sum {sum(kernel.memory.values()) >> 20} MiB")
+    # The total counts shared buffers once, so it may be lower than the sum.
+    judge(f"{phase}: memory", not wrong and total <= kernel.total * 1.2 + slack and abs(listed - kernel.total) <= kernel.total / 5 + slack,
+          f"{len(kernel.held)} processes, {len(wrong)} differ; in total {total >> 20} MiB, listed {listed >> 20} MiB, clients {kernel.total >> 20} MiB")
     return load, power
 
 

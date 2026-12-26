@@ -204,10 +204,9 @@ if [ "${1:-}" = --late-core ]; then
         done
         if [ "$hung" -eq 0 ]; then
             sect "H.264 encode"
-            # The firmware sets the encoder up for two cores and needs a larger
-            # ARP buffer (docs/video-encoder-arp-2026-12-25.md).
-            if [ -w "$P/diag_enc_arp_size" ]; then echo 409600 > "$P/diag_enc_arp_size"; echo "ARP buffer: $(cat "$P/diag_enc_arp_size") bytes"
-            else echo 'no diag_enc_arp_size in this kernel: the encoder will most likely fail'; fi
+            # The firmware sets the encoder up twice and needs a larger ARP
+            # buffer: the driver's own from -37 on, an option of -36 before.
+            if [ -w "$P/diag_enc_arp_size" ]; then echo 360448 > "$P/diag_enc_arp_size"; echo "ARP buffer: $(cat "$P/diag_enc_arp_size") bytes"; fi
             # v4l2-ctl, not ffmpeg: ffmpeg reads past the end of a 720-line
             # frame here and crashes (docs/video-encoder-works-2026-12-26.md).
             # It reads whole driver buffers, which iris pads to 736 lines.

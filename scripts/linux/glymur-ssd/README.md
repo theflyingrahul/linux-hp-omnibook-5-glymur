@@ -240,14 +240,32 @@ with an EDID and the device tree's compatible to `chid-*.txt`. The kit
 carries `hwids.py` as `stubble-hwids.py`, pinned to ubuntu/stubble
 `14963a6` (LGPL-2.1); it is not in this repository.
 
+### `collect-logs.sh`
+
+    sudo bash collect-logs.sh [RELEASE PATTERN]
+
+Packs the test logs and the journals of the last boots of `-36` and `-37` into one
+archive in `glymur-logs/` on the boot stick, or in the home folder. Addresses and
+network names are replaced, but the archive is private: do not publish it.
+
+### `test-37.sh`
+
+    sudo bash test-37.sh [--status | --again STEP]
+
+What `-37` changed, one command on every boot. The daily tree has `clock` (fresh
+boot only), `touchpad`, `rounds`, `sleep` and `ec`, the test tree `headset` and
+`video`, the pin-test tree `pins`; the command ends with what to boot next. Summary:
+`/var/log/glymur/test-37-summary.txt`; state: `/var/lib/glymur-test-37`. Steps:
+`docs/linux-runbook-37-2026-12-26.md`.
+
 ### `test-36.sh`
 
     sudo bash test-36.sh [--keep-ram | --status | --again STEP]
 
 What `-35` and `-36` changed, one command on every boot. The daily tree has
-`panel`, `monitor` and `ramlog`, the test tree `speakers`, `jack`, `suspend`,
-`video` and `hwkey`, the pin-test tree `pins`; the command ends with what to boot
-next. `speakers` plays nothing if the volume cap is missing. Summary:
+`panel`, `monitor` and `ramlog`, the test tree `speakers`, `jack`, `suspend` and
+`video`, the pin-test tree `pins`; the command ends with what to boot next. Its
+`hwkey` step is gone: it hung the laptop. `speakers` plays nothing if the volume cap is missing. Summary:
 `/var/log/glymur/test-36-summary.txt`; state: `/var/lib/glymur-test-36`.
 Steps: `docs/linux-runbook-36-2026-12-25.md`.
 
@@ -782,7 +800,7 @@ how often the Wi-Fi firmware did not start at first. One line per run goes to
 
 ### `check-suspend.sh`
 
-    sudo bash check-suspend.sh [--drain] [--blockers] [--sync-state] [--deep] [--console] [--keep-ram]
+    sudo bash check-suspend.sh [--drain] [--blockers] [--sync-state] [--deep] [--console] [--keep-ram] [--no-audio]
 
 From `-34` it asks nothing. First five rounds with `pm_test` at `platform`:
 every driver's suspend and resume runs, the Wi-Fi firmware's restart included,

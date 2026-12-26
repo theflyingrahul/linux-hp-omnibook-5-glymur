@@ -12,6 +12,8 @@ set -u
 #   sudo bash check-hwkey.sh --unpowered  last of all, work saved: may hang
 #   sudo bash check-hwkey.sh --new        first run again, with a new key
 
+# Making a key hung the laptop on -34, reading the status on -36.
+[ "${GLYMUR_HWKEY_HANGS:-}" = yes ] || { echo 'not run: every mode of this test hangs the laptop (docs/runbook-results-36-2026-12-26.md)'; exit 1; }
 [ "$(id -u)" -eq 0 ] || { echo 'run with sudo' >&2; exit 1; }
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 MODE="${1:-first}"

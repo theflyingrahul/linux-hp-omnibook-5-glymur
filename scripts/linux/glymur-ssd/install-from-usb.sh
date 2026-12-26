@@ -7,7 +7,7 @@ set -euo pipefail
 
 SYSTEM_MESA=1
 if [ "${1:-}" = --keep-ubuntu-mesa ]; then SYSTEM_MESA=0; shift; fi
-KREL="${1:-7.4.0-glymur-36}"
+KREL="${1:-7.4.0-glymur-37}"
 K="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 [ "$(id -u)" -ne 0 ] || { echo 'run as your normal user, not with sudo' >&2; exit 1; }
 [ "$(findmnt -n -o LABEL /)" = glymur-root ] || { echo 'not booted from the SSD install (glymur-root); refusing' >&2; exit 1; }
@@ -258,8 +258,8 @@ for f in check-gpu-test.sh check-mesa.sh charging-watch.sh check-usb.sh check-ec
          check-audio.sh check-headset.sh watch-audio.sh check-battmgr-notify.sh check-video.sh video-frames.py check-video-formats.py \
          check-display.sh check-hotkeys.sh ec-event-capture.sh dump-efivars.sh          check-suspend.sh check-dsp-stall.sh check-power-devices.sh check-cpu-clock.sh check-rtc.sh check-efivars-write.sh check-npu.sh setup-npu.sh npu-caps.c \
          check-chid.sh stubble-hwids.py check-dt-audit.sh check-scmi-raw.sh check-memlat-power.sh check-speaker-cycle.sh \
-         check-hwkey.sh glymur_hwkey.ko check-tpm-read.sh glymur_tpm_read.ko \
-         check-npu-run.sh check-devices.sh check-adrenotop.py test-34.sh test-35.sh test-36.sh; do
+         check-tpm-read.sh glymur_tpm_read.ko \
+         check-npu-run.sh check-devices.sh check-adrenotop.py test-34.sh test-35.sh test-36.sh test-37.sh collect-logs.sh; do
     if [ -f "$K/$f" ]; then cp "$K/$f" "$HOME/$f"; fi
 done
 # The WirePlumber rule for a boot with Iris on: kept aside, never installed.
@@ -270,9 +270,9 @@ fi
 sync
 echo
 echo "Done. Reboot into \"Ubuntu on SSD\", log in, connect Wi-Fi and run"
-echo "  sudo bash ~/test-36.sh --keep-ram"
+echo "  sudo bash ~/test-37.sh"
 echo "It does everything this kernel needs and says what to boot next."
-echo "docs/linux-runbook-36-2026-12-25.md has the details, and what --keep-ram gives up."
+echo "docs/linux-runbook-37-2026-12-26.md has the details."
 [ ! -x /usr/local/bin/adrenotop ] || echo "The GPU monitor is adrenotop; its check, any time: sudo python3 ~/check-adrenotop.py"
 echo "If the desktop is still corrupted, press Ctrl+Alt+F3, log in, and run"
 echo "  bash ~/gpu-corruption-test.sh"
