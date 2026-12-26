@@ -3,16 +3,16 @@ set -u
 
 # Repeats a suspend and resume of all drivers, without sleeping, until the
 # audio DSP stops answering (seen on -17 and, in one of 22 rounds, on -36).
-#   sudo bash check-dsp-stall.sh [ROUNDS]              audio as usual; default 100
+#   sudo bash check-dsp-stall.sh [ROUNDS]              audio as usual; default 60
 #   sudo bash check-dsp-stall.sh [ROUNDS] --silence    a silent stream is open in each round
 #   sudo bash check-dsp-stall.sh [ROUNDS] --no-audio   audio services stopped
 # --silence is the hard test: the DSP died while a stream was closed after a
 # resume, and in 100 rounds without it no stream was seen open.
-# About 14 s a round (20 s with --silence); nobody is needed. Save everything first: a stall can
+# About 5 s a round; nobody is needed. Save everything first: a stall can
 # freeze the laptop. Ctrl+C ends it cleanly between rounds.
 # docs/runbook-results-36-2026-12-26.md
 
-ROUNDS=100
+ROUNDS=60
 NOAUDIO=0
 SILENCE=0
 for a in "$@"; do
@@ -62,13 +62,26 @@ streams() {
     done
 }
 
-# Two seconds of silence into the default sink, so the stream is open when the
-# drivers suspend and the desktop closes it after the resume.
-ZERO=$(mktemp /tmp/dsp-stall-XXXXXX.wav); chmod 644 "$ZERO"
-silence() {
-    timeout 20 sudo -u "$SUDO_USER" XDG_RUNTIME_DIR="/run/user/$(id -u "$SUDO_USER")" pw-play "$ZERO" >/dev/null 2>&1 &
-    sleep 1
+# Silence straight to the sound card: opens in 0.03 s and closes in 0.1 s,
+# where PipeWire would keep the stream for another 5 s.
+PLAY=
+play() {
+    local i
+    aplay -q -D plughw:0,0 -t raw -f S16_LE -r 48000 -c 2 /dev/zero >/dev/null 2>&1 & PLAY=$!
+    for i in $(seq 20); do case "$(streams)" in *p=RUNNING*) return 0 ;; esac; sleep 0.05; done
+    return 1
 }
+# Uptime, not the clock: that is set again after a resume.
+ms() { local u; read -r u _ < /proc/uptime; echo $(( ${u/./} * 10 )); }
+# Closing is where the DSP died: more than 2 s means it does not answer.
+unplay() {
+    local t
+    [ -n "$PLAY" ] || return 0
+    t=$(ms); kill "$PLAY" 2>/dev/null; wait "$PLAY" 2>/dev/null; PLAY=
+    CLOSE=$(( $(ms) - t ))
+    [ "$CLOSE" -lt 2000 ]
+}
+CLOSE=0
 # After a failed firmware start the driver leaves the interface closed. A real
 # sleep has NetworkManager open it again; a practice round does not.
 WIFI=$(nmcli -t -f DEVICE,TYPE device 2>/dev/null | awk -F: '$2 == "wifi" {print $1; exit}')
@@ -82,13 +95,17 @@ wifi_fix() {
     if wifi_is_up; then echo "round $1: Wi-Fi was left off; on again"; else echo "round $1: Wi-Fi is off and did not come back"; fi
 }
 
+# The kernel waits 5 s in every test round unless told otherwise.
+DELAY=/sys/module/suspend/parameters/pm_test_delay
+DELAYWAS=$(cat "$DELAY" 2>/dev/null)
 MEMWAS=$(sed -n 's/.*\[\(.*\)\].*/\1/p' "$PWR/mem_sleep")
 STOP=0 STOPPED=0 STALL=0
 cleanup() {
     # Left on, pm_test would turn every later sleep into a practice round.
     echo none > "$PWR/pm_test"
     [ -n "$MEMWAS" ] && echo "$MEMWAS" > "$PWR/mem_sleep"
-    rm -f -- "$ZERO"
+    [ -n "$PLAY" ] && kill "$PLAY" 2>/dev/null
+    [ -n "$DELAYWAS" ] && echo "$DELAYWAS" > "$DELAY"
     [ "$STOPPED" = 1 ] && [ "$STALL" = 0 ] && audio start && echo 'audio services on again'
     sync
 }
@@ -123,11 +140,10 @@ if [ "$NOAUDIO" = 1 ]; then
     sleep 6
 fi
 if [ "$SILENCE" = 1 ]; then
-    python3 -c 'import sys, wave; w = wave.open(sys.argv[1], "wb"); w.setparams((2, 2, 48000, 0, "NONE", "")); w.writeframes(bytes(4 * 96000)); w.close()' "$ZERO"
-    silence
-    case "$(streams)" in *p=RUNNING*) ;; *) echo 'the silent stream did not start; is the sound working?'; exit 1 ;; esac
-    sleep 8
+    play || { unplay; echo 'the silent stream did not start; is something else playing?'; exit 1; }
+    unplay
 fi
+[ -n "$DELAYWAS" ] && echo 1 > "$DELAY"
 echo s2idle > "$PWR/mem_sleep"
 echo 'Leave the laptop alone; the screen goes dark in every round.'
 
@@ -137,18 +153,25 @@ for n in $(seq "$ROUNDS"); do
     if [ "$(cat $BAT/status 2>/dev/null)" = Discharging ] && [ "$(cat $BAT/capacity 2>/dev/null || echo 100)" -lt 20 ]; then
         echo 'battery below 20 %'; break
     fi
-    [ "$SILENCE" = 1 ] && silence
+    [ "$SILENCE" = 1 ] && { play || echo "round $n: no silent stream"; }
     before=$(streams); t0=$(date +%s)
     mark "round $n: suspending"
     echo platform > "$PWR/pm_test"
     if echo mem > "$PWR/state"; then rc=ok; inrow=0; else rc=refused; refused=$((refused + 1)); inrow=$((inrow + 1)); fi
     echo none > "$PWR/pm_test"
     mark "round $n: back"
-    # A command that gets no answer is reported after 5 s. An idle stream is
-    # closed after about 5 s, so a stall then shows in the next round.
-    sleep 6; [ "$SILENCE" = 1 ] && sleep 5
+    # Close the stream that was open in the suspend, then once more afresh.
+    slow=
+    if [ "$SILENCE" = 1 ]; then
+        unplay || slow=1
+        [ -n "$slow" ] || { sleep 0.3; play; unplay || slow=1; }
+    fi
+    # A missing answer is reported after 5 s; without a hint, a later round
+    # or the wait at the end finds it.
+    if [ -n "$slow" ]; then sleep 5; else sleep 0.5; fi
     done_=$n
-    echo "$(date +%T) round $n $rc, $(cat $BAT/status 2>/dev/null); streams before: ${before:-none}; after: $(streams)"
+    echo "$(date +%T) round $n $rc, $(cat $BAT/status 2>/dev/null); streams: ${before:-none}; close $CLOSE ms"
+    [ "$n" = "$ROUNDS" ] && sleep 6
     if klog | grep -qE "$TIMEOUT"; then
         STALL=1; result="STALL in round $n"
         echo ">>> The audio DSP stopped answering in round $n. Do not use the laptop yet."

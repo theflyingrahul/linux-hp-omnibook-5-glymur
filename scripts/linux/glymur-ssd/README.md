@@ -748,13 +748,21 @@ power supplies, TEE services, watchdog, video, accelerators, and what UPower,
 PipeWire, BlueZ and fwupd see. The runtime side of
 `docs/hardware-gaps-2026-12-25.md`. Log: `/var/log/glymur/devices-*.txt`.
 
+### `check-power-devices.sh`
+
+    bash check-power-devices.sh [SECONDS]
+
+Battery power by what is plugged in, on battery and without root. Plug devices
+in one after another, 30 s apart; it ends with a table by set of devices and
+brightness.
+
 ### `check-dsp-stall.sh`
 
     sudo bash check-dsp-stall.sh [ROUNDS] [--silence | --no-audio]
 
-Suspends and resumes all drivers without sleeping (`pm_test`), 100 times unless
+Suspends and resumes all drivers without sleeping (`pm_test`), 60 times unless
 told otherwise, until the audio DSP stops answering, which can freeze the
-laptop. About 14 s a round, and nobody is needed; save everything first. It
+laptop. About 5 s a round, and nobody is needed; save everything first. It
 notes the open sound streams of each round, and on a stall the kernel log, the
 audio services' messages and the blocked tasks. `--silence` plays silence into
 each round, so that a stream is open while the drivers suspend; without it none
