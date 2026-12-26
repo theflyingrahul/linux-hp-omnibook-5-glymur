@@ -9,7 +9,7 @@ laptop: `/var/log/glymur/test-36-*`, not yet copied to `captures/`.
 | monitor | pass: suspended after unplugging, 0 interrupts in 5 s; errors while unplugging, see below |
 | speakers | 10 of 10 tries clean, 2 feedback inputs; the answer about the tone was not recorded as "y" |
 | jack | fail: plugging in is detected (mode 3), unplugging is not, the jack stays "off", 2247 alert retries |
-| suspend | **not tested**: refused by the headset driver on December 25 |
+| suspend | **4 of 4 sleeps came back on the charger; on battery the audio DSP stopped after practice round 3 and the laptop froze; on battery without audio 5 of 5 came back, 12 minutes among them** |
 | video | **the H.264 encoder works** (second run, `v4l2-ctl`); decoding still works |
 | hwkey | **froze the laptop** |
 | ramlog | not decided |
@@ -37,6 +37,115 @@ The summary says so, but the laptop shut down cleanly on December 25 after the
 refused sleeps. `test-36.sh` took every unfinished step of an earlier boot for a
 hang, and saved the log of an unrelated boot with it. It now looks for a clean
 shutdown in the boot the step started in, and repeats the step in that case.
+
+## Sleep works on the charger
+
+Second run, 18:32, a fresh boot, headset and USB-C unplugged, battery charging,
+boot stick plugged in (`suspend-test-20261226T183237.txt`).
+
+| Sleep | Asleep | CX, AOSS and DDR sleep | Woken by | Wi-Fi back after |
+| --- | --- | --- | --- | --- |
+| 1 | 41.8 s | 36 s | keyboard | 2 s |
+| 2 | 50.1 s | 42 s | touchpad | 2 s |
+| 3 | 37.3 s | 32 s | touchpad | 4 s |
+| lid closed | 481.4 s | 414 s | lid | 4 s |
+
+- No sleep ended by itself, the three with the lid open included.
+- **The keyboard woke it only in the first sleep.** In the second and third it
+  did not react, and the owner used the touchpad. The keyboard's interrupt can
+  wake the laptop, as the first shows. Two suspects, neither tested: `i2c-hid`
+  puts the keyboard to sleep on suspend (the driver has a quirk against that,
+  `I2C_HID_QUIRK_NO_SLEEP_ON_SUSPEND`), and the EC enters its own standby.
+- The Wi-Fi firmware started at the first try in all nine rounds. So the repair
+  for a failed first try (`backports/0130`) was not exercised.
+- **The two failures** are the SanDisk boot stick: `error -71` after practice
+  rounds 2 and 3. It came back each time. This is the known fault of the stick or
+  its port.
+- **The open question is the battery.** The freezes on `-21`, `-26`, `-31` and
+  `-34` were all on battery; this run was not. Suspend stays masked.
+- During the lid sleep the clock ran again briefly about every 42 s, and the SoC
+  left its deepest state 187 times. What does it is not known; the battery was
+  charging.
+
+## On battery: the audio DSP stopped, and the laptop froze
+
+18:47, the same boot, battery at 89 %, no charger, no boot stick
+(`suspend-test-20261226T184734.txt`). It never came to a real sleep.
+
+| Time | Event |
+| --- | --- |
+| 18:47:36 to 18:48:12 | practice rounds 1 to 3 pass |
+| 18:48:13 | about 0.6 s after round 3: "close the audio stream" (`APM_CMD_GRAPH_CLOSE`, `1001004`) goes to the DSP and is never answered |
+| 18:48:16 | the first release of an audio clock (`1001010`) is not answered either |
+| 18:49:03 | round 4: refused by the headset driver, which needs those clocks (`-16`) |
+| 18:49:08 | round 5: stops at `PM: suspend entry`, before programs are frozen |
+| 18:50:14 | last message; 26 DSP timeouts by then; switched off |
+
+The times of the commands are the times of the messages minus the 5 s wait.
+
+- **This is the freeze of `-17`** (`docs/runbook-results-17-2026-10-23.md`): the
+  same two commands fail first, in the same order. Everything that needs the
+  DSP's clocks then blocks, which reaches the keyboard and the display.
+- Not known: why the DSP stops. The stream was closed right after a resume, but
+  in the rounds before nothing happened.
+- **Not shown: that the older freezes at `PM: suspend entry` (`-21`, `-26`,
+  `-31`, `-34`) are the same.** Their journals end there and have no DSP
+  timeout; messages of a sleep reach the disk only after it. It would fit.
+- Nor is it shown that the battery matters: one run on each.
+- **RAM log:** empty again, with "uncorrectable error in header", although the
+  firmware had been told to keep the RAM. Holding the power button most likely
+  cuts the RAM's power, so the log cannot help after such a freeze.
+
+`check-suspend.sh` now ends the test when the DSP stops answering, and
+`--no-audio` stops the audio services first. The check finds the stall in this
+boot's log and nothing in the run on the charger; the new mode has not run yet.
+
+## On battery without audio: every sleep came back
+
+18:55, a fresh boot, on battery, audio services stopped
+(`suspend-test-20261226T185537.txt`). **The first long sleep on battery that
+did not freeze** since `-21`. No DSP timeout.
+
+| Sleep | Asleep | Deepest state | Average power | Woken by | Driver resume |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 49.8 s | 46 s | 1.8 W | keyboard | 2.1 s |
+| 2 | 41.4 s | 38 s | 1.4 W | keyboard | 2.1 s |
+| 3 | 52.0 s | 48 s | 1.6 W | keyboard | **8.6 s** |
+| lid | 197.4 s | 184 s | 0.7 W | lid | 2.1 s |
+| 10 minutes, lid | 717.9 s | 670 s | 0.6 W | lid | **8.5 s** |
+
+- This fits audio as the cause of the freeze, but it is one run with audio (froze)
+  and one without (passed). The older freezes are still not explained for certain.
+- The keyboard worked in all three; on the charger in one of three.
+- The script's "FAIL" is the slow Wi-Fi start in the two marked sleeps.
+
+### Why waking is slow
+
+| Part | Time |
+| --- | --- |
+| PCIe links of Wi-Fi and SSD, one after the other | 0.6 s |
+| Wi-Fi firmware loaded again | 0.5 s |
+| Wi-Fi driver started again, other drivers beside it | 0.9 s |
+| programs running again until GNOME reacts | about 0.3 s |
+| **extra, if the Wi-Fi firmware does not start** | **about 6.5 s** |
+
+- Nothing on the screen can change before the drivers are done, so a good wake
+  takes about 2.5 s and a bad one about 9 s. Wi-Fi has the largest part in both.
+- The failed starts are the fault of `-34` (now 2 of 5 real sleeps in this run, 0
+  of 4 on the charger): the boot loader's event does not come.
+- **Wi-Fi came back both times,** without the 20 s wait of `-34`. In sleep 3 the
+  second start succeeded, the repair as intended (`backports/0130`). In the long
+  sleep the second start failed too, this time with an error from the firmware
+  (`SYS_ERROR`), and the driver's full reset brought it back at the third.
+- **Going on without the event does not help** (`backports/0131`): both times the
+  firmware did not start either, and that wait is 5 s. Resetting at once when the
+  event is missing would save them.
+- As on `-34`, the EC's first I2C transfer failed in exactly these two resumes
+  (`GPI transfer failed: -5`).
+- That full reset ran while the repair was still going on, and the kernel warned
+  four times about an interrupt enabled twice (`__enable_irq`, from
+  `ath12k_core_reset`). The two recoveries should not overlap.
+- Not measured: the time from the key press to the wake-up interrupt.
 
 ## The H.264 encoder works
 
@@ -72,10 +181,12 @@ crash: `docs/video-encoder-works-2026-12-26.md`.
 
 ## Next
 
-1. Test device tree, headset and USB-C unplugged:
-   `sudo bash ~/test-36.sh --again suspend --keep-ram`
+1. The same battery test with audio once more, to see whether the DSP stops
+   again: `sudo bash ~/check-suspend.sh --drain`. It ends by itself if so.
 2. "Ubuntu on SSD": `sudo bash ~/test-36.sh --again ramlog --keep-ram`
 3. "Ubuntu on SSD: pin test".
 
 For the next kernel: the larger ARP buffer (`patches/kernel/drafts/0004`), the
-headset alert, and an error in the headset driver must not refuse a sleep.
+headset alert, and an error in the headset driver must not refuse a sleep; reset
+the Wi-Fi chip at once when the boot loader's event is missing; the Wi-Fi start
+outside the resume, or the chip kept running as Windows does.
