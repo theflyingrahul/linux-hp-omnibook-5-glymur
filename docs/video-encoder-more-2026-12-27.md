@@ -1,7 +1,8 @@
 # Video: Speed, Every Encoder Option, More Kinds of Decoding, December 27, 2026
 
 Kernel `-37`, test tree, `diag_core_id=4 diag_start_core_id=2`, no buffer option. After
-`docs/video-encoder-works-2026-12-26.md`. **No fault, no lost frame in any of these.**
+`docs/video-encoder-works-2026-12-26.md`. **No fault, no lost frame in the tests of this first part; a
+fault was found later, below.**
 Source: 1080p and 4K test pictures with added noise, 8-bit NV12.
 
 | Test | Result |
@@ -71,6 +72,76 @@ The decoder has no picture options: its controls only state profile, level and t
 `display_delay` can only be 0. Not tested: size changes in mid-stream (passed on
 `-34`), damaged streams again, the official conformance streams, HDR metadata.
 
+## A fault: the firmware locks up at the end of an encode
+
+**`ffmpeg` at real-time speed locks up the video core most of the time.** Every later
+video session then hangs until `qcom_iris` is reloaded; the rest of the laptop is not
+affected. It was missed before because every test ran flat out.
+
+| Encode, 1 s of 1080p unless noted | Locked up |
+| --- | --- |
+| `ffmpeg` H.264, real time | 6 of 8; again 9 of 10 with 4 buffers named |
+| `ffmpeg` HEVC, real time | 4 of 8 |
+| `ffmpeg` H.264, 1280x736, real time | 7 of 8 |
+| `ffmpeg` H.264, flat out | 0 of 8 |
+| GStreamer H.264 and HEVC, live | 0 of 16; 0 of 42 with pauses and bursts before the end |
+| **`ffmpeg`, real time, 16 or 32 output buffers** | **0 of 30** |
+
+- **What happens** (function trace of one good and one bad end): `ffmpeg` gives the
+  encoder only 4 output buffers. In the bad run it did not hand them back while the
+  encoder was draining. The encoder had none left for the last picture, `ffmpeg` then
+  stopped the stream, and the firmware never answered `HFI_CMD_STOP`. In the good run
+  the buffers came back within 0.1 ms and the drain finished before the stop.
+- **Afterwards** the firmware reports itself idle but refuses to power down ("skip
+  power collapse", "failed to suspend", every 1.5 s) and answers nothing.
+- **Way around it now:** `-num_capture_buffers 32`.
+- **The driver should recover.** After a timeout it only marks the session as failed;
+  its full restart (`iris_sys_error_handler`) runs only when the firmware reports an
+  error itself. For `-38`: start it when a stop gets no answer. Also to look at: a stop
+  during an unfinished drain without output buffers. Not drafted yet.
+- Any program that stops at such a moment could trigger it. Not known: whether the core
+  ID trick plays a part; without it nothing encodes here.
+
+## Settings changed during a stream
+
+With GStreamer, both codecs, 150 frames: the bit rate (8 to 1 and back to 8 Mbit/s:
+about 0.8 and 8.3 measured) and the key frame distance follow at once.
+`force_key_frame` works each time when set as a control; of GStreamer's own key frame
+events only the first had an effect. A distance of 10 gives a key frame every 11
+pictures: the driver counts the pictures between them. Long-term references are
+accepted and the stream decodes; whether they are used was not checked. The six
+controls the sweep had missed give valid video too, and the bit rate of layer 0 works
+without layers, as the total.
+
+## Official test videos
+
+From FFmpeg's test suite, compared with `ffmpeg` frame by frame:
+
+| Set | Identical | Not offered by the driver or not judged | Open |
+| --- | --- | --- | --- |
+| HEVC, 173 | 155 | 6 other colour formats, 1 more 4:4:4, 2 below 96 pixels, 2 above 8192, 1 cropped with an offset | 6, see below |
+| H.264, 116 | 63 | interlaced, extended profiles, FMO, 1 cropped with an offset, 3 other | |
+| VP9, 226 | 149 | 65 below 96 pixels, 10 other formats | 2: `resize`, `intra-only` |
+| AV1, 10 | 6 | 2 change size, 2 have spatial layers | |
+
+- **`NUT_A` (two versions) and `RPS_D` (two): the hardware is right.** All 34 and 68
+  pictures match the MD5 sums in the stream (one version of each checked); `ffmpeg`
+  puts out only 32 and 33.
+- **Open:** `RAP_B_Bossen_1` gives no picture at all, and `DELTAQP_A_BRCM_4` one of 39
+  too few. Size changes were not judged: `v4l2-ctl` does not follow them (they passed
+  on `-34`).
+- The files the driver does not support end with an error message and no harm.
+
+## Programs and power
+
+- **Firefox decodes in software.** The snap package finds no GPU ("no DRM device"), so
+  it never tries the video core. Not a driver fault.
+- **Power: no valid result yet.** The battery's reading changes only every 10 s and
+  was still falling 30 s after the last job, so runs of 9 to 14 s carry over into
+  each other: "nothing running" read 5.5 and 8.3 W. Needs a
+  minute or more for each case, with the laptop untouched. CPU load is clear: 2 to 3 %
+  of one core in hardware, against 80 to 87 % for x264 and 176 % for x265.
+
 ## The core ID
 
 Still the only thing that keeps hardware video out of the daily tree. No answer or
@@ -96,6 +167,9 @@ it does not power up on Linux. Not proven. One core does 4K at 230 frames a seco
 the fuse has bit 27 set and bit 28 clear, send ID 2 while a port starts and 4
 otherwise. It stays our own patch: it goes around a check in the firmware.
 
-Encoder, not tested: options changed during the stream, a suspend during an encode, screen recording, browsers, hardware decode
+**The rule is drafted:** `patches/kernel/drafts/0006`, checked against the `-37` series
+and with `checkpatch`, **not compiled and not run**.
+
+Not tested: a suspend during an encode, screen recording, hardware decode
 into encode in one pipeline (GStreamer's `h264parse` is not installed), battery
 power against software encoding.
