@@ -1,8 +1,8 @@
 # Results of Kernel -37, December 27, 2026
 
-Runbook: `docs/linux-runbook-37-2026-12-26.md`. One boot so far, in the **pin-test
+Runbook: `docs/linux-runbook-37-2026-12-26.md`. First boot: the **pin-test
 tree** (the daily tree with a short list of reserved GPIOs), on battery, 0 sleeps at
-the start.
+the start. Second boot: the test tree, for `video`.
 
 | Step | Result |
 | --- | --- |
@@ -11,7 +11,8 @@ the start.
 | `clock` | **FAIL:** 4 of 6 speeds not followed, 100 s after a fresh boot and on the charger |
 | `rounds` | 30 of 30, no DSP stall, none refused. **Speakers pass in a second run**, see below |
 | EC, `--auto` | **PASS** after the 30 practice rounds, not after real sleeps |
-| `sleep`, `ec`, `headset`, `video` | to do; Iris is off in this tree |
+| `video` (test tree) | **PASS:** the encoder needs no buffer option any more, see below |
+| `sleep`, `ec`, `headset` | to do |
 
 **Wi-Fi in resume:** the first start failed in 12 of 65 rounds (5 of 30, 0 of 5, 7 of
 30), about as often as on `-36` (13 of 75). A second or third start always worked:
@@ -92,3 +93,20 @@ HP's Windows drivers: `docs/windows-speaker-pop-brief-2026-12-27.md`. Logs:
   Read in `wsa884x.c`: the amplifier is switched on and off when the stream starts and
   stops, with no wait for it to settle. A suspect only.
 - **Not tested:** the headset, and the speakers after real sleeps.
+
+## Video, test tree
+
+`check-video-formats.py`, with core ID 4 and 2 as on `-36` but **without**
+`diag_enc_arp_size`: 35 of 36 pass, no fault.
+
+- **Decoding:** 23 of 23 identical to software: H.264, HEVC, VP9 and AV1, 720p to 4K,
+  the last three also in 10-bit.
+- **Encoding:** 12 of 13. H.264 and HEVC from 720p to 4K, constant bit rate, B-frames
+  and baseline, 41.5 to 53.5 dB. So the driver's own buffer size
+  (`upstream/qcom-next/0018`) works.
+- **The failure, 320x240,** is the test's known fault from `-36`
+  (`docs/video-encoder-works-2026-12-26.md`). Fixed; it passes now.
+- `check-video.sh` first gave 24.4 dB. It compared a 25 fps stream with a 30 fps one
+  and so the wrong frames; with one rate the same file has 52.5 dB. Fixed.
+- With the default core ID every session still fails, as before.
+- Speed, bit rate, programs and long runs: `docs/video-encoder-more-2026-12-27.md`.

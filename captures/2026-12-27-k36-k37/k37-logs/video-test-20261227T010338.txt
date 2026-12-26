@@ -1,0 +1,531 @@
+
+==== system
+7.4.0-glymur-37
+HP OmniBook 5 Laptop 16-bf1xxx (test)
+-rw-r--r-- 1 root root 2503368 Dec 27 00:32 /usr/lib/firmware/updates/qcom/glymur/hp/omnibook-5-16-bf1xxx/qcvss8480.mbn
+fbb439d77b977a2dc29a52d3771b7925c8af278d5ce55374d331ef2178b8b758  /usr/lib/firmware/updates/qcom/glymur/hp/omnibook-5-16-bf1xxx/qcvss8480.mbn
+
+==== kernel log: iris, videocc
+Dec 27 01:03:06 glymur kernel: qcom-iris aa00000.video-codec: <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(999): QC_IMAGE_VERSION_STRING=video-firmware.3.6-aeb98f00ce9fd019d4902f480bfe2f73a56f7c4d
+Dec 27 01:03:06 glymur kernel: qcom-iris aa00000.video-codec: <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(1001): IMAGE_VARIANT_STRING=PROD
+Dec 27 01:03:06 glymur kernel: qcom-iris aa00000.video-codec: <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(1003): OEM_IMAGE_VERSION_STRING=hyd-lablnx446
+Dec 27 01:03:06 glymur kernel: qcom-iris aa00000.video-codec: <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(1005): BUILD_TIME: Jan  5 2026 14:07:39
+Dec 27 01:03:06 glymur kernel: qcom-iris aa00000.video-codec: <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(999): QC_IMAGE_VERSION_STRING=video-firmware.3.6-aeb98f00ce9fd019d4902f480bfe2f73a56f7c4d
+Dec 27 01:03:06 glymur kernel: qcom-iris aa00000.video-codec: <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(1001): IMAGE_VARIANT_STRING=PROD
+Dec 27 01:03:06 glymur kernel: qcom-iris aa00000.video-codec: <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(1003): OEM_IMAGE_VERSION_STRING=hyd-lablnx446
+Dec 27 01:03:06 glymur kernel: qcom-iris aa00000.video-codec: <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(1005): BUILD_TIME: Jan  5 2026 14:07:39
+qcom_iris             286720  0
+v4l2_mem2mem           53248  1 qcom_iris
+videobuf2_dma_contig    24576  1 qcom_iris
+videobuf2_v4l2         36864  3 qcom_iris,uvcvideo,v4l2_mem2mem
+videobuf2_common       86016  7 qcom_iris,videobuf2_vmalloc,videobuf2_dma_contig,videobuf2_v4l2,uvcvideo,v4l2_mem2mem,videobuf2_memops
+videodev              376832  4 qcom_iris,videobuf2_v4l2,uvcvideo,v4l2_mem2mem
+ubwc_config            24576  2 qcom_iris,msm
+mdt_loader             12288  4 qcom_iris,ath12k,msm,qcom_q6v5_pas
+videocc_glymur         20480  8
+
+==== V4L2 devices
+Iris Decoder (platform:aa00000.video-codec:de):
+	/dev/video0
+
+Iris Encoder (platform:aa00000.video-codec:en):
+	/dev/video1
+
+HP True Vision FHD Camera: HP T (usb-xhci-hcd.3.auto-1):
+	/dev/video2
+	/dev/video3
+	/dev/video4
+	/dev/video5
+	/dev/media0
+	/dev/media1
+-- /dev/video0 (iris_driver)
+Driver Info:
+	Driver name      : iris_driver
+	Card type        : Iris Decoder
+	Bus info         : platform:aa00000.video-codec:de
+	Driver version   : 7.4.0
+	Capabilities     : 0x84204000
+		Video Memory-to-Memory Multiplanar
+		Streaming
+		Extended Pix Format
+		Device Capabilities
+	Device Caps      : 0x04204000
+		Video Memory-to-Memory Multiplanar
+		Streaming
+		Extended Pix Format
+ioctl: VIDIOC_ENUM_FMT
+	Type: Video Capture Multiplanar
+
+	[0]: 'NV12' (Y/UV 4:2:0)
+	[1]: 'Q08C' (QCOM Compressed 8-bit Format, compressed)
+	[2]: 'P010' (10-bit Y/UV 4:2:0)
+	[3]: 'Q10C' (QCOM Compressed 10-bit Format, compressed)
+ioctl: VIDIOC_ENUM_FMT
+	Type: Video Output Multiplanar
+
+	[0]: 'H264' (H.264, compressed, dyn-resolution)
+	[1]: 'HEVC' (HEVC, compressed, dyn-resolution)
+	[2]: 'VP90' (VP9, compressed, dyn-resolution)
+	[3]: 'AV01' (AV1 OBU Stream, compressed, dyn-resolution)
+-- /dev/video1 (iris_driver)
+Driver Info:
+	Driver name      : iris_driver
+	Card type        : Iris Encoder
+	Bus info         : platform:aa00000.video-codec:en
+	Driver version   : 7.4.0
+	Capabilities     : 0x84204000
+		Video Memory-to-Memory Multiplanar
+		Streaming
+		Extended Pix Format
+		Device Capabilities
+	Device Caps      : 0x04204000
+		Video Memory-to-Memory Multiplanar
+		Streaming
+		Extended Pix Format
+ioctl: VIDIOC_ENUM_FMT
+	Type: Video Capture Multiplanar
+
+	[0]: 'H264' (H.264, compressed, enc-cap-frame-interval)
+	[1]: 'HEVC' (HEVC, compressed, enc-cap-frame-interval)
+ioctl: VIDIOC_ENUM_FMT
+	Type: Video Output Multiplanar
+
+	[0]: 'NV12' (Y/UV 4:2:0)
+	[1]: 'Q08C' (QCOM Compressed 8-bit Format, compressed)
+
+==== trial 1: core ID 4, while starting 2 (0: the same), partial buffer AV1 only N
+>>>>K>B>B>PB>>P>P>P>B>PB>>P>BB>>P>B>BB>>P>B>B>B>PB>>P>B>B>B>PB>>P>B>B>PB>>P>B>B>B>P>B>PB>>P>B>BB>>P>B>B>B>PB>
+STOP DECODER
+PBBB
+EOS EVENT
+PBP<
+h264: v4l2-ctl exit 0; frames: software 60, hardware 60 (82944000 bytes), identical 60
+-- kernel log
+1 <VFW_H:HostDr:unkn:--------:--> HostDriver: Codec 1 Session Created
+1 <VFW_H:CmdDec:264d:f7bc2008:00> HFI_CMD_SUBSCRIBE_MODE mode 1 port 1 nlist 10
+1 <VFW_E:CmdDec:264d:f7bc2008:00> vDec_MapPortSettings(4643): Unsupported port settings type
+1 <VFW_H:CmdDec:264d:f7bc2008:00> HFI_CMD_SUBSCRIBE_MODE mode 2 port 1 nlist 1
+2 <VFW_H:CmdDec:264d:f7bc2008:00> work mode 2 set for small res (1280x720), bin may overflow!
+1 <VFW_H:CmdDec:264d:f7bc2008:00> Start port 1
+2 <VFW_H:CmdDec:264d:f7bc2008:00> Session Partition 0
+1 <VFW_H:CmdDec:264d:f7bc2008:00> Increased input queue length to 64
+1 <VFW_E:CmdDec:264d:f7bc2008:00> vDec_AttachInternalBuffers(862): Buffer type 5 should be used for AV1 only
+1 <VFW_H:CmdDec:264d:f7bc2008:00> ETB cmd addr ff000000 fLen 24437 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:CmdDec:264d:f7bc2008:00> ETB cmd addr fe800000 fLen 15871 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:CmdDec:264d:f7bc2008:00> ETB cmd addr fe000000 fLen 11433 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:CmdDec:264d:f7bc2008:00> ETB cmd addr fd800000 fLen 10621 nFlags 0 aLen 7077888 meta 0
+2 <VFW_H:WrkDec:264d:f7bc2008:00> Processing input 0 addr 0xff000000, len 24437, flag 0x0, offset 0 
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL type = 7 bytes_parsed = 5 input_len 24437 next_nal 0xff000000
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL type = 8 bytes_parsed = 5 input_len 24407 next_nal 0xff000000
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL type = 6 bytes_parsed = 4 input_len 24397 next_nal 0xff000000
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL type = 5 bytes_parsed = 5 input_len 23722 next_nal 0xff000028
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL result newpic 1, input_used 0, new_seq 1, length 23713, hw_pic 0x0, hdr 0
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Input port setting changed
+11 <VFW_H:WrkDec:264d:f7bc2008:00> Waiting for input resume
+1 <VFW_H:CmdDec:264d:f7bc2008:00> VPSS enabled
+1 <VFW_H:CmdDec:264d:f7bc2008:00> HFI_CMD_SUBSCRIBE_MODE mode 1 port 2 nlist 10
+1 <VFW_H:CmdDec:264d:f7bc2008:00> HFI_CMD_SUBSCRIBE_MODE mode 2 port 2 nlist 2
+1 <VFW_H:CmdDec:264d:f7bc2008:00> Start port 2
+1 <VFW_H:VppDec:264d:f7bc2008:00> 			HW driver 0 discard frame 0
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL type = 5 bytes_parsed = 5 input_len 23722 next_nal 0xff0002cb
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL result newpic 1, input_used 0, new_seq 0, length 23713, hw_pic 0x0, hdr 0
+13 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL result newpic 0, input_used 1, new_seq 0, length 0, hw_pic 0x1a6180, hdr 0
+60 <VFW_H:WrkDec:264d:f7bc2008:00> is_sync:0 is_eos 0, is_sec_fld 0, is frame 3 discard_pic:0x0
+60 <VFW_H:WrkDec:264d:f7bc2008:00> is_sync:0 come to fw_finish, fw_state:0
+60 <VFW_H:SdeDec:264d:f7bc2008:00> is_llc_set_vsp 0 SCID[1] 0 core_id 0 
+60 <VFW_H:SdeDec:264d:f7bc2008:00> decoder VCODEC_DMA_BSE0_SYS_CACHE 0
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing input 1 addr 0xfe800000, len 15871, flag 0x0, offset 0 
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL type = 1 bytes_parsed = 5 input_len 15871 next_nal 0xfe800000
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL result newpic 1, input_used 0, new_seq 0, length 15862, hw_pic 0x0, hdr 0
+12 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL result newpic 0, input_used 1, new_seq 0, length 0, hw_pic 0x1a6940, hdr 0
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing input 2 addr 0xfe000000, len 11433, flag 0x0, offset 0 
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL type = 1 bytes_parsed = 5 input_len 11433 next_nal 0xfe000000
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL result newpic 1, input_used 0, new_seq 0, length 11423, hw_pic 0x0, hdr 0
+12 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL result newpic 0, input_used 1, new_seq 0, length 0, hw_pic 0x1a7100, hdr 0
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing input 3 addr 0xfd800000, len 10621, flag 0x0, offset 0 
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL type = 1 bytes_parsed = 5 input_len 10621 next_nal 0xfd800000
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL result newpic 1, input_used 0, new_seq 0, length 10611, hw_pic 0x0, hdr 0
+12 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL result newpic 0, input_used 1, new_seq 0, length 0, hw_pic 0x1a78c0, hdr 0
+1 <VFW_H:SdeDec:264d:f7bc2008:00> EBD msg time 24af1b16 addr ff000000 meta 0 err 0
+60 <VFW_H:VppDec:264d:f7bc2008:00> is_llc_set_vpp 0 SCID[0] 0 core_id 0 
+1 <VFW_H:CmdDec:264d:f7bc2008:00> ETB cmd addr ff000000 fLen 13455 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing input 4 addr 0xff000000, len 13455, flag 0x0, offset 0 
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL type = 1 bytes_parsed = 5 input_len 13455 next_nal 0xff000000
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL result newpic 1, input_used 0, new_seq 0, length 13439, hw_pic 0x0, hdr 0
+11 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL result newpic 0, input_used 1, new_seq 0, length 0, hw_pic 0x1a8080, hdr 0
+1 <VFW_H:VppDec:264d:f7bc2008:00> UBWC CR DPB 1206 119 70 42 82 44 81
+1 <VFW_H:VppDec:264d:f7bc2008:00> Cache miss: luma 0 chroma 0
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[0] DPB/OPB 47535f5f, f83902ce, 23a7f9cc, f83902ce
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[1] DPB/OPB 53014e3b, 12dde6d2, 57108428, 12dde6d2
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[2] DPB/OPB c89176ed, cb40cf81, 72d937dd, cb40cf81
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[3] DPB/OPB b4e64668, c3b09efd, 7e735600, c3b09efd
+25 <VFW_H:WrkDec:264d:f7bc2008:00> 			Forward queue is empty.
+1 <VFW_H:SdeDec:264d:f7bc2008:00> EBD msg time 24b79eec addr fe800000 meta 0 err 0
+1 <VFW_H:CmdDec:264d:f7bc2008:00> ETB cmd addr fe800000 fLen 10726 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing input 5 addr 0xfe800000, len 10726, flag 0x0, offset 0 
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL type = 1 bytes_parsed = 5 input_len 10726 next_nal 0xfe800000
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL result newpic 1, input_used 0, new_seq 0, length 10716, hw_pic 0x0, hdr 0
+1 <VFW_H:VppDec:264d:f7bc2008:00> UBWC CR DPB 11de 130 6e 4a 7c 4e 88
+1 <VFW_H:VppDec:264d:f7bc2008:00> Cache miss: luma 130f chroma a81
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[0] DPB/OPB 142140de, 9c98b76a, bdd90a8f, 9c98b76a
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[1] DPB/OPB 50ab44b0, a76f74ef, 76df28fa, a76f74ef
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[2] DPB/OPB 4d959217, b4200786, 944b378a, b4200786
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[3] DPB/OPB 336180e5, 83a12d45, 6fb41299, 83a12d45
+1 <VFW_H:SdeDec:264d:f7bc2008:00> EBD msg time 24c08792 addr fe000000 meta 0 err 0
+1 <VFW_H:CmdDec:264d:f7bc2008:00> ETB cmd addr fe000000 fLen 13264 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing input 6 addr 0xfe000000, len 13264, flag 0x0, offset 0 
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL type = 1 bytes_parsed = 5 input_len 13264 next_nal 0xfe000000
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL result newpic 1, input_used 0, new_seq 0, length 13249, hw_pic 0x0, hdr 0
+1 <VFW_H:VppDec:264d:f7bc2008:00> UBWC CR DPB 11f0 128 74 42 6f 66 75
+1 <VFW_H:VppDec:264d:f7bc2008:00> Cache miss: luma 1c11 chroma 103f
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[0] DPB/OPB 73777964, d3f55be9, f82a9884, d3f55be9
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[1] DPB/OPB a188984e, ec052094, 2c09756f, ec052094
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[2] DPB/OPB ec50f381, 55e92a3b, 85761683, 55e92a3b
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[3] DPB/OPB c80188b1, 3e2ec68d, 6a032f54, 3e2ec68d
+1 <VFW_H:SdeDec:264d:f7bc2008:00> EBD msg time 24c958bd addr fd800000 meta 0 err 0
+1 <VFW_H:CmdDec:264d:f7bc2008:00> ETB cmd addr fd800000 fLen 13746 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing input 7 addr 0xfd800000, len 13746, flag 0x0, offset 0 
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL type = 1 bytes_parsed = 5 input_len 13746 next_nal 0xfd800000
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL result newpic 1, input_used 0, new_seq 0, length 13732, hw_pic 0x0, hdr 0
+1 <VFW_H:VppDec:264d:f7bc2008:00> UBWC CR DPB 11ee 11f 7b 47 64 6f 76
+1 <VFW_H:VppDec:264d:f7bc2008:00> Cache miss: luma 21b2 chroma 12ba
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[0] DPB/OPB 13ee0790, df3ebdea, 712e0b3a, df3ebdea
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[1] DPB/OPB e552c038, 4cb45cc0, 8b085c85, 4cb45cc0
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[2] DPB/OPB b1a2cacc, 218067a0, 18e9bc8c, 218067a0
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[3] DPB/OPB cf27a9b6, d9d0d4a4, 68059b8c, d9d0d4a4
+1 <VFW_H:RrdDec:264d:f7bc2008:00> FBD 1 time 24d0752e addr ffa00000 meta 0 flags 0 filledLen 1413120
+1 <VFW_H:SdeDec:264d:f7bc2008:00> EBD msg time 24d13378 addr ff000000 meta 0 err 0
+1 <VFW_H:CmdDec:264d:f7bc2008:00> ETB cmd addr ff000000 fLen 14144 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing input 8 addr 0xff000000, len 14144, flag 0x0, offset 0 
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL type = 1 bytes_parsed = 5 input_len 14144 next_nal 0xff000000
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL result newpic 1, input_used 0, new_seq 0, length 14128, hw_pic 0x0, hdr 0
+1 <VFW_H:VppDec:264d:f7bc2008:00> UBWC CR DPB 11cf 13e 71 4b 72 5d 80
+1 <VFW_H:VppDec:264d:f7bc2008:00> Cache miss: luma 13ff chroma d59
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[0] DPB/OPB cd12a2be, 915b9b59, a87b095c, 915b9b59
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[1] DPB/OPB 02cc0c61, 866b28ba, adccb14d, 866b28ba
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[2] DPB/OPB 742023f8, ba713d53, 4afb34f4, ba713d53
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[3] DPB/OPB 8de9dcf7, 3e80b4e1, 91d130f9, 3e80b4e1
+1 <VFW_H:RrdDec:264d:f7bc2008:00> FBD 1 time 24d835e4 addr ff600000 meta 0 flags 0 filledLen 1413120
+1 <VFW_H:SdeDec:264d:f7bc2008:00> EBD msg time 24da0efa addr fe800000 meta 0 err 0
+1 <VFW_H:CmdDec:264d:f7bc2008:00> ETB cmd addr fe800000 fLen 10374 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing input 9 addr 0xfe800000, len 10374, flag 0x0, offset 0 
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL type = 1 bytes_parsed = 5 input_len 10374 next_nal 0xfe800000
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL result newpic 1, input_used 0, new_seq 0, length 10364, hw_pic 0x0, hdr 0
+1 <VFW_H:VppDec:264d:f7bc2008:00> UBWC CR DPB 11d0 138 80 42 65 77 72
+1 <VFW_H:VppDec:264d:f7bc2008:00> Cache miss: luma 236e chroma 1480
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[0] DPB/OPB 7208748d, 37377e28, 5f0a67b3, 37377e28
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[1] DPB/OPB 10dab1e8, 1cb647f1, 18d83ed2, 1cb647f1
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[2] DPB/OPB c3c21a70, 0cbbd8de, 8b37cec7, 0cbbd8de
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[3] DPB/OPB f64b68c0, c3d6289c, 14b159e5, c3d6289c
+1 <VFW_H:RrdDec:264d:f7bc2008:00> FBD 1 time 24e11fae addr ff400000 meta 0 flags 0 filledLen 1413120
+1 <VFW_H:SdeDec:264d:f7bc2008:00> EBD msg time 24e1c57b addr fe000000 meta 0 err 0
+1 <VFW_H:CmdDec:264d:f7bc2008:00> ETB cmd addr fe000000 fLen 14757 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing input 10 addr 0xfe000000, len 14757, flag 0x0, offset 0 
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL type = 1 bytes_parsed = 5 input_len 14757 next_nal 0xfe000000
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL result newpic 1, input_used 0, new_seq 0, length 14742, hw_pic 0x0, hdr 0
+1 <VFW_H:VppDec:264d:f7bc2008:00> UBWC CR DPB 11d4 130 80 4e 75 54 7d
+1 <VFW_H:VppDec:264d:f7bc2008:00> Cache miss: luma 15da chroma cfc
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[0] DPB/OPB 9d9a0929, 192d1b00, f4ecd520, 192d1b00
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[1] DPB/OPB d167a1a4, cf1e7412, 97d21fa0, cf1e7412
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[2] DPB/OPB ea43e501, 3c2d5f91, 4e41ab2e, 3c2d5f91
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[3] DPB/OPB 9c8419e2, 11a771e6, 0af17082, 11a771e6
+1 <VFW_H:RrdDec:264d:f7bc2008:00> FBD 1 time 24e8c49e addr ff800000 meta 0 flags 0 filledLen 1413120
+1 <VFW_H:RrdDec:264d:f7bc2008:00> FBD 1 time 24e91c3d addr ff000000 meta 0 flags 0 filledLen 1413120
+1 <VFW_H:SdeDec:264d:f7bc2008:00> EBD msg time 24e9ac07 addr fd800000 meta 0 err 0
+1 <VFW_H:CmdDec:264d:f7bc2008:00> ETB cmd addr fd800000 fLen 10264 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:VppDec:264d:f7bc2008:00> UBWC CR DPB 11cd 136 80 4a 76 57 7e
+1 <VFW_H:VppDec:264d:f7bc2008:00> Cache miss: luma 1622 chroma d20
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[0] DPB/OPB a5430621, 0b76f159, 5749e6b2, 0b76f159
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[1] DPB/OPB d0cb3f53, 74bba65b, cb700dcb, 74bba65b
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[2] DPB/OPB c47e5627, 381369a8, 861f6388, 381369a8
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[3] DPB/OPB 27822c95, 58d3d595, 9a699a8d, 58d3d595
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing input 11 addr 0xfd800000, len 10264, flag 0x0, offset 0 
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL type = 1 bytes_parsed = 5 input_len 10264 next_nal 0xfd800000
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL result newpic 1, input_used 0, new_seq 0, length 10254, hw_pic 0x0, hdr 0
+1 <VFW_H:SdeDec:264d:f7bc2008:00> EBD msg time 24f338f0 addr ff000000 meta 0 err 0
+1 <VFW_H:CmdDec:264d:f7bc2008:00> ETB cmd addr ff000000 fLen 14731 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing input 12 addr 0xff000000, len 14731, flag 0x0, offset 0 
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL type = 1 bytes_parsed = 5 input_len 14731 next_nal 0xff000000
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL result newpic 1, input_used 0, new_seq 0, length 14717, hw_pic 0x0, hdr 0
+1 <VFW_H:VppDec:264d:f7bc2008:00> UBWC CR DPB 11c6 13c 82 49 76 58 7d
+1 <VFW_H:VppDec:264d:f7bc2008:00> Cache miss: luma 1381 chroma c74
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[0] DPB/OPB d2c26179, 20733238, 136ff29c, 20733238
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[1] DPB/OPB 03e0a774, 7de8233d, b64336bf, 7de8233d
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[2] DPB/OPB 0b4ea572, 0173e3b8, 8f96fbcb, 0173e3b8
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[3] DPB/OPB 2e1093db, a16da61f, 1b5a9b9f, a16da61f
+1 <VFW_H:RrdDec:264d:f7bc2008:00> FBD 1 time 24fa5024 addr ff200000 meta 0 flags 0 filledLen 1413120
+1 <VFW_H:SdeDec:264d:f7bc2008:00> EBD msg time 24fc082c addr fe800000 meta 0 err 0
+1 <VFW_H:CmdDec:264d:f7bc2008:00> ETB cmd addr fe800000 fLen 10491 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing input 13 addr 0xfe800000, len 10491, flag 0x0, offset 0 
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL type = 1 bytes_parsed = 5 input_len 10491 next_nal 0xfe800000
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL result newpic 1, input_used 0, new_seq 0, length 10479, hw_pic 0x0, hdr 0
+1 <VFW_H:VppDec:264d:f7bc2008:00> UBWC CR DPB 11ce 12f 90 44 62 70 75
+1 <VFW_H:VppDec:264d:f7bc2008:00> Cache miss: luma 233c chroma 14ab
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[0] DPB/OPB d1f63805, c359fd06, da9ed545, c359fd06
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[1] DPB/OPB 968ca6ab, b07a2569, f4b8178d, b07a2569
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[2] DPB/OPB 712effdc, 63869fe2, 5bcdb113, 63869fe2
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[3] DPB/OPB 92ed08d9, 88dc5e87, a28ba0ee, 88dc5e87
+1 <VFW_H:RrdDec:264d:f7bc2008:00> FBD 1 time 25031e86 addr ffa00000 meta 0 flags 0 filledLen 1413120
+1 <VFW_H:SdeDec:264d:f7bc2008:00> EBD msg time 25043d01 addr fe000000 meta 0 err 0
+1 <VFW_H:CmdDec:264d:f7bc2008:00> ETB cmd addr fe000000 fLen 10724 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing input 14 addr 0xfe000000, len 10724, flag 0x0, offset 0 
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL type = 1 bytes_parsed = 5 input_len 10724 next_nal 0xfe000000
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL result newpic 1, input_used 0, new_seq 0, length 10714, hw_pic 0x0, hdr 0
+1 <VFW_H:VppDec:264d:f7bc2008:00> UBWC CR DPB 11c3 140 7e 4c 77 52 82
+1 <VFW_H:VppDec:264d:f7bc2008:00> Cache miss: luma 14cd chroma c86
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[0] DPB/OPB d9b8a4f4, 57796e74, 0d48bc9f, 57796e74
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[1] DPB/OPB 6ff2b3b0, cd030f72, 8c1e1e50, cd030f72
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[2] DPB/OPB 63832710, 48fe19fe, 73be7cbb, 48fe19fe
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[3] DPB/OPB 4653631a, 64289303, 1f59b750, 64289303
+1 <VFW_H:RrdDec:264d:f7bc2008:00> FBD 1 time 250b4885 addr ff600000 meta 0 flags 0 filledLen 1413120
+1 <VFW_H:SdeDec:264d:f7bc2008:00> EBD msg time 250cfeb9 addr fd800000 meta 0 err 0
+1 <VFW_H:CmdDec:264d:f7bc2008:00> ETB cmd addr fd800000 fLen 15081 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing input 15 addr 0xfd800000, len 15081, flag 0x0, offset 0 
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL type = 1 bytes_parsed = 5 input_len 15081 next_nal 0xfd800000
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL result newpic 1, input_used 0, new_seq 0, length 15066, hw_pic 0x0, hdr 0
+1 <VFW_H:VppDec:264d:f7bc2008:00> UBWC CR DPB 11c8 138 82 4f 62 73 72
+1 <VFW_H:VppDec:264d:f7bc2008:00> Cache miss: luma 2186 chroma 124a
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[0] DPB/OPB c4100483, 16f71dda, cf7c3b5b, 16f71dda
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[1] DPB/OPB c3e4b0ed, 7b92b3bb, 09caebe1, 7b92b3bb
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[2] DPB/OPB 0c11cad6, 161f223e, 56eed56a, 161f223e
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[3] DPB/OPB c2c09924, d0dd0ff2, f0764ff8, d0dd0ff2
+1 <VFW_H:RrdDec:264d:f7bc2008:00> FBD 1 time 25141ebf addr ff400000 meta 0 flags 0 filledLen 1413120
+1 <VFW_H:SdeDec:264d:f7bc2008:00> EBD msg time 25151f74 addr ff000000 meta 0 err 0
+1 <VFW_H:CmdDec:264d:f7bc2008:00> ETB cmd addr ff000000 fLen 12002 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing input 16 addr 0xff000000, len 12002, flag 0x0, offset 0 
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL type = 1 bytes_parsed = 5 input_len 12002 next_nal 0xff000000
+1 <VFW_H:WrkDec:264d:f7bc2008:00> Processing NAL result newpic 1, input_used 0, new_seq 0, length 11990, hw_pic 0x0, hdr 0
+1 <VFW_H:VppDec:264d:f7bc2008:00> UBWC CR DPB 11ca 137 80 4c 6b 59 87
+1 <VFW_H:VppDec:264d:f7bc2008:00> Cache miss: luma 15c0 chroma c32
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[0] DPB/OPB d556f805, 667f0bc3, 27123a9c, 667f0bc3
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[1] DPB/OPB 18f6c451, 30f2cd7c, 6ae74fd1, 30f2cd7c
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[2] DPB/OPB 5a21bea1, 12b0903e, a559d8a8, 12b0903e
+1 <VFW_H:VppDec:264d:f7bc2008:00> MISRs pipe[3] DPB/OPB 6a383ff9, 7834bc57, 9467359e, 7834bc57
+
+RESULT: hardware H.264 decoding WORKS (trial 1)
+
+==== more codecs with the same setting
+>>>>>K>B>B>B>PBB>>B>PB>>BB>>P>B>BB>>BP>>B>BB>>B>P>B>BB>>BP>>P>B>BB>>B>P>B>BB>>BP>>B>BB>>B>P>BB>>BP>>B>BB>>BP>
+STOP DECODER
+BPBBB
+EOS EVENT
+BP<
+hevc: v4l2-ctl exit 0; frames: software 60, hardware 60 (82944000 bytes), identical 60
+>K>>P>P>P>P>P>P>P>PP>P>>P>P>P>P>P>P>P>P>PP>>P>P>P>P>P>P>P>>PPP>>P>P>P>P>P>P>P>P>P>P>P>P>P>P>P>P>P>P>P>P>P>P>PP>
+STOP DECODER
+PPPPP
+EOS EVENT
+<
+vp9: v4l2-ctl exit 0; frames: software 60, hardware 60 (82944000 bytes), identical 60
+
+==== H.264 encode
+>>>>>><><<>><><><><><><><><><><><><><><><><><><><><><>><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><
+STOP ENCODER
+<<<<<<
+EOS EVENT
+<
+encode: v4l2-ctl exit 0, 2747276 bytes
+encoded frames that decode: 60 of 60
+PSNR average:24.384257
+-- kernel log
+1 <VFW_H:HostDr:264d:f7bc2008:00> HostDriver: Codec 3 Session Created
+1 <VFW_H:CmdDec:265d:aff32008:00> HFI_CMD_SUBSCRIBE_MODE mode 1 port 1 nlist 9
+1 <VFW_H:CmdDec:265d:aff32008:00> HFI_CMD_SUBSCRIBE_MODE mode 2 port 1 nlist 1
+1 <VFW_H:CmdDec:265d:aff32008:00> work mode 2 set for small res (1280x736), bin may overflow!
+1 <VFW_H:CmdDec:265d:aff32008:00> Input dimension is 1280 x 736
+1 <VFW_H:CmdDec:265d:aff32008:00> Start port 1
+2 <VFW_H:CmdDec:265d:aff32008:00> Session Partition 0
+1 <VFW_H:CmdDec:265d:aff32008:00> Increased input queue length to 64
+1 <VFW_H:CmdDec:265d:aff32008:00> ETB cmd addr ff000000 fLen 24879 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:CmdDec:265d:aff32008:00> ETB cmd addr fe800000 fLen 19230 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:CmdDec:265d:aff32008:00> ETB cmd addr fe000000 fLen 8633 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:CmdDec:265d:aff32008:00> ETB cmd addr fd800000 fLen 5537 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:WrkDec:265d:aff32008:00> Process NAL result: newpic 1, input_used 0, new_seq 1, length 22440, hw_pic 0x0 hdr 0
+1 <VFW_H:WrkDec:265d:aff32008:00> Input port setting changed
+10 <VFW_H:WrkDec:265d:aff32008:00> Waiting for input RESUME
+1 <VFW_H:CmdDec:265d:aff32008:00> VPSS enabled
+1 <VFW_H:CmdDec:265d:aff32008:00> HFI_CMD_SUBSCRIBE_MODE mode 1 port 2 nlist 9
+1 <VFW_H:CmdDec:265d:aff32008:00> HFI_CMD_SUBSCRIBE_MODE mode 2 port 2 nlist 1
+1 <VFW_H:CmdDec:265d:aff32008:00> work mode 2 set for small res (1280x720), bin may overflow!
+1 <VFW_H:CmdDec:265d:aff32008:00> Input dimension is 1280 x 720
+1 <VFW_H:CmdDec:265d:aff32008:00> Start port 2
+1 <VFW_H:WrkDec:265d:aff32008:00> Process NAL result: newpic 1, input_used 0, new_seq 0, length 22440, hw_pic 0x0 hdr 0
+13 <VFW_H:WrkDec:265d:aff32008:00> Process NAL result: newpic 0, input_used 1, new_seq 0, length 0, hw_pic 0x1a6520 hdr 0
+60 <VFW_H:WrkDec:265d:aff32008:00> is_sync:0 come to fw_finish, fw_state:0
+60 <VFW_H:SdeDec:265d:aff32008:00> is_llc_set_vsp 0 SCID[1] 0 core_id 0 
+60 <VFW_H:SdeDec:265d:aff32008:00> decoder VCODEC_DMA_BSE0_SYS_CACHE 0
+1 <VFW_H:WrkDec:265d:aff32008:00> Process NAL result: newpic 1, input_used 0, new_seq 0, length 19197, hw_pic 0x0 hdr 0
+12 <VFW_H:WrkDec:265d:aff32008:00> Process NAL result: newpic 0, input_used 1, new_seq 0, length 0, hw_pic 0x1a6ae0 hdr 0
+1 <VFW_H:WrkDec:265d:aff32008:00> Process NAL result: newpic 1, input_used 0, new_seq 0, length 8603, hw_pic 0x0 hdr 0
+12 <VFW_H:WrkDec:265d:aff32008:00> Process NAL result: newpic 0, input_used 1, new_seq 0, length 0, hw_pic 0x1a70a0 hdr 0
+1 <VFW_H:WrkDec:265d:aff32008:00> Process NAL result: newpic 1, input_used 0, new_seq 0, length 5507, hw_pic 0x0 hdr 0
+12 <VFW_H:WrkDec:265d:aff32008:00> Process NAL result: newpic 0, input_used 1, new_seq 0, length 0, hw_pic 0x1a7660 hdr 0
+1 <VFW_H:SdeDec:265d:aff32008:00> EBD msg time 2d050789 addr ff000000 meta 0 err 0
+60 <VFW_H:VppDec:265d:aff32008:00> is_llc_set_vpp 0 SCID[0] 0 core_id 0 
+1 <VFW_H:CmdDec:265d:aff32008:00> ETB cmd addr ff000000 fLen 5478 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:WrkDec:265d:aff32008:00> Process NAL result: newpic 1, input_used 0, new_seq 0, length 5448, hw_pic 0x0 hdr 0
+1 <VFW_H:VppDec:265d:aff32008:00> UBWC CR DPB 11af 153 84 51 78 4a 7f
+1 <VFW_H:VppDec:265d:aff32008:00> Cache miss: luma 0 chroma 0
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[0] DPB/OPB 08b588aa, 9f98e544, 77d52811, 9f98e544
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[1] DPB/OPB 19ac70d8, 01422572, 82152a63, 01422572
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[2] DPB/OPB 57d60f37, a18aa083, 458c16fb, a18aa083
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[3] DPB/OPB d97f1272, ba3ab201, 619fac69, ba3ab201
+11 <VFW_H:WrkDec:265d:aff32008:00> Process NAL result: newpic 0, input_used 1, new_seq 0, length 0, hw_pic 0x1a7c20 hdr 0
+1 <VFW_H:SdeDec:265d:aff32008:00> EBD msg time 2d0ca73c addr fe800000 meta 0 err 0
+1 <VFW_H:CmdDec:265d:aff32008:00> ETB cmd addr fe800000 fLen 18378 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:WrkDec:265d:aff32008:00> Process NAL result: newpic 1, input_used 0, new_seq 0, length 18343, hw_pic 0x0 hdr 0
+1 <VFW_H:SdeDec:265d:aff32008:00> EBD msg time 2d11731d addr fe000000 meta 0 err 0
+1 <VFW_H:VppDec:265d:aff32008:00> UBWC CR DPB 1169 14e 93 72 85 39 9e
+1 <VFW_H:VppDec:265d:aff32008:00> Cache miss: luma e1b chroma 763
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[0] DPB/OPB 63a4ff18, 5f356f91, 5f0f0f3f, 5f356f91
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[1] DPB/OPB f900c412, ad1cbc58, cd0de246, ad1cbc58
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[2] DPB/OPB c7caea89, 2cb03ada, 60a36cc6, 2cb03ada
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[3] DPB/OPB ef03869f, 9dabbd13, 93faadd9, 9dabbd13
+1 <VFW_H:CmdDec:265d:aff32008:00> ETB cmd addr fe000000 fLen 8392 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:WrkDec:265d:aff32008:00> Process NAL result: newpic 1, input_used 0, new_seq 0, length 8360, hw_pic 0x0 hdr 0
+1 <VFW_H:SdeDec:265d:aff32008:00> EBD msg time 2d16e130 addr fd800000 meta 0 err 0
+1 <VFW_H:CmdDec:265d:aff32008:00> ETB cmd addr fd800000 fLen 5188 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:VppDec:265d:aff32008:00> UBWC CR DPB 11a2 122 87 70 83 57 83
+1 <VFW_H:VppDec:265d:aff32008:00> Cache miss: luma 12bb chroma aad
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[0] DPB/OPB 40c04f68, 436ff7e5, 1b4b2e71, 436ff7e5
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[1] DPB/OPB 376a07ae, af0437e8, 06edbe37, af0437e8
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[2] DPB/OPB ab9c1bd8, 222d3a9e, 0a832fff, 222d3a9e
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[3] DPB/OPB 02b02441, 81213bad, cf7567e5, 81213bad
+1 <VFW_H:SdeDec:265d:aff32008:00> EBD msg time 2d1af72c addr ff000000 meta 0 err 0
+1 <VFW_H:CmdDec:265d:aff32008:00> ETB cmd addr ff000000 fLen 5248 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:RrdDec:265d:aff32008:00> FBD 1 time 2d1c94ed addr ffa00000 meta 0 flags 0 filledLen 1413120
+1 <VFW_H:WrkDec:265d:aff32008:00> Process NAL result: newpic 1, input_used 0, new_seq 0, length 5158, hw_pic 0x0 hdr 0
+1 <VFW_H:VppDec:265d:aff32008:00> UBWC CR DPB 11c1 12a 9a 3c 6a 81 6c
+1 <VFW_H:VppDec:265d:aff32008:00> Cache miss: luma 1604 chroma bf0
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[0] DPB/OPB acbd7097, facee8ff, ac9712f5, facee8ff
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[1] DPB/OPB 3423cf83, c501bf92, 5942faab, c501bf92
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[2] DPB/OPB 7327d09c, ea62e3bc, c405393d, ea62e3bc
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[3] DPB/OPB da625869, eb51f08a, e433c483, eb51f08a
+1 <VFW_H:SdeDec:265d:aff32008:00> EBD msg time 2d219583 addr fe800000 meta 0 err 0
+1 <VFW_H:RrdDec:265d:aff32008:00> FBD 1 time 2d2349c7 addr ff400000 meta 0 flags 0 filledLen 1413120
+1 <VFW_H:CmdDec:265d:aff32008:00> ETB cmd addr fe800000 fLen 18910 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:WrkDec:265d:aff32008:00> Process NAL result: newpic 1, input_used 0, new_seq 0, length 5218, hw_pic 0x0 hdr 0
+1 <VFW_H:SdeDec:265d:aff32008:00> EBD msg time 2d2589d5 addr fe000000 meta 0 err 0
+1 <VFW_H:VppDec:265d:aff32008:00> UBWC CR DPB 1184 124 9c 7d 71 7c 6a
+1 <VFW_H:VppDec:265d:aff32008:00> Cache miss: luma 14c6 chroma b36
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[0] DPB/OPB 2719f607, ab4506d6, c9a1c69a, ab4506d6
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[1] DPB/OPB 5117eebc, aa76b144, b93bc630, aa76b144
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[2] DPB/OPB 8538ef26, 90f61978, bf428859, 90f61978
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[3] DPB/OPB ea2a6e29, 502b7e6d, 7cf6a55b, 502b7e6d
+1 <VFW_H:CmdDec:265d:aff32008:00> ETB cmd addr fe000000 fLen 8544 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:RrdDec:265d:aff32008:00> FBD 1 time 2d2977ad addr ff600000 meta 0 flags 0 filledLen 1413120
+1 <VFW_H:VppDec:265d:aff32008:00> UBWC CR DPB 1185 13a 8e 77 6b 4c 9d
+1 <VFW_H:VppDec:265d:aff32008:00> Cache miss: luma 103a chroma 8c4
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[0] DPB/OPB 571bb5b5, 5d80873d, fc03a5a6, 5d80873d
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[1] DPB/OPB c265cd2e, ba3d73a5, c573117b, ba3d73a5
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[2] DPB/OPB 877efe96, aabd7796, 16254aba, aabd7796
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[3] DPB/OPB 43fafb47, cc7c4053, 426340b3, cc7c4053
+1 <VFW_H:SdeDec:265d:aff32008:00> EBD msg time 2d2ebe69 addr fd800000 meta 0 err 0
+1 <VFW_H:CmdDec:265d:aff32008:00> ETB cmd addr fd800000 fLen 5326 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:RrdDec:265d:aff32008:00> FBD 1 time 2d2fc3e8 addr ff200000 meta 0 flags 0 filledLen 1413120
+1 <VFW_H:WrkDec:265d:aff32008:00> Process NAL result: newpic 1, input_used 0, new_seq 0, length 18874, hw_pic 0x0 hdr 0
+1 <VFW_H:VppDec:265d:aff32008:00> UBWC CR DPB 1180 133 96 7a 74 62 7f
+1 <VFW_H:VppDec:265d:aff32008:00> Cache miss: luma 16bb chroma cf9
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[0] DPB/OPB 11d23a9f, 701579d2, f9981624, 701579d2
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[1] DPB/OPB b4eb2ce2, bec33f9b, fd736240, bec33f9b
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[2] DPB/OPB 60bd61ff, fc5fbbd0, 2a58a94a, fc5fbbd0
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[3] DPB/OPB 81ca967a, 9cd3dd9a, 70a1d0a5, 9cd3dd9a
+1 <VFW_H:SdeDec:265d:aff32008:00> EBD msg time 2d354f84 addr ff000000 meta 0 err 0
+1 <VFW_H:CmdDec:265d:aff32008:00> ETB cmd addr ff000000 fLen 5371 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:RrdDec:265d:aff32008:00> FBD 1 time 2d368889 addr ff800000 meta 0 flags 0 filledLen 1413120
+1 <VFW_H:WrkDec:265d:aff32008:00> Process NAL result: newpic 1, input_used 0, new_seq 0, length 8512, hw_pic 0x0 hdr 0
+1 <VFW_H:VppDec:265d:aff32008:00> UBWC CR DPB 117a 12f 97 7e 7c 7e 60
+1 <VFW_H:VppDec:265d:aff32008:00> Cache miss: luma 1b3c chroma ee4
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[0] DPB/OPB d5048a08, 16e7de9a, 4b5c1bed, 16e7de9a
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[1] DPB/OPB 3eb077cb, 32490def, e615ba7c, 32490def
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[2] DPB/OPB a9cd2009, d9cceb80, 0c802872, d9cceb80
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[3] DPB/OPB 9d2aef56, 9c9b4754, 95103ffd, 9c9b4754
+1 <VFW_H:RrdDec:265d:aff32008:00> FBD 1 time 2d3c0fe4 addr ffa00000 meta 0 flags 0 filledLen 1413120
+1 <VFW_H:WrkDec:265d:aff32008:00> Process NAL result: newpic 1, input_used 0, new_seq 0, length 5296, hw_pic 0x0 hdr 0
+1 <VFW_H:VppDec:265d:aff32008:00> UBWC CR DPB 116c 143 92 81 70 89 5d
+1 <VFW_H:VppDec:265d:aff32008:00> Cache miss: luma 169a chroma c6a
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[0] DPB/OPB 90e6a471, 28b5bfce, d6aa4d65, 28b5bfce
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[1] DPB/OPB 971e774e, 8b5762a5, f1812d64, 8b5762a5
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[2] DPB/OPB 5cf57c01, 27e18d25, b225f19c, 27e18d25
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[3] DPB/OPB 38e568ec, 8a2210b2, 914df7e1, 8a2210b2
+1 <VFW_H:RrdDec:265d:aff32008:00> FBD 1 time 2d41ad45 addr fee00000 meta 0 flags 0 filledLen 1413120
+1 <VFW_H:WrkDec:265d:aff32008:00> Process NAL result: newpic 1, input_used 0, new_seq 0, length 5341, hw_pic 0x0 hdr 0
+1 <VFW_H:SdeDec:265d:aff32008:00> EBD msg time 2d45675e addr fe800000 meta 0 err 0
+1 <VFW_H:CmdDec:265d:aff32008:00> ETB cmd addr fe800000 fLen 18209 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:WrkDec:265d:aff32008:00> Process NAL result: newpic 1, input_used 0, new_seq 0, length 18173, hw_pic 0x0 hdr 0
+1 <VFW_H:SdeDec:265d:aff32008:00> EBD msg time 2d4a76f2 addr fe000000 meta 0 err 0
+1 <VFW_H:VppDec:265d:aff32008:00> UBWC CR DPB 1183 134 8d 70 65 62 9d
+1 <VFW_H:VppDec:265d:aff32008:00> Cache miss: luma fef chroma 885
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[0] DPB/OPB 8b083358, 8954e872, f7462539, 8954e872
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[1] DPB/OPB 1cea1df3, a1a064dc, 9d266a1c, a1a064dc
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[2] DPB/OPB 831979d2, 0a4ff5ac, a22f607e, 0a4ff5ac
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[3] DPB/OPB e7d1fde6, 14477e1c, b51105b1, 14477e1c
+1 <VFW_H:CmdDec:265d:aff32008:00> ETB cmd addr fe000000 fLen 6643 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:RrdDec:265d:aff32008:00> FBD 1 time 2d4e0308 addr ff600000 meta 0 flags 0 filledLen 1413120
+1 <VFW_H:WrkDec:265d:aff32008:00> Process NAL result: newpic 1, input_used 0, new_seq 0, length 6611, hw_pic 0x0 hdr 0
+1 <VFW_H:VppDec:265d:aff32008:00> UBWC CR DPB 1197 120 8b 82 62 70 82
+1 <VFW_H:VppDec:265d:aff32008:00> Cache miss: luma 1b06 chroma f11
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[0] DPB/OPB 2410823e, 099d9540, 88722431, 099d9540
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[1] DPB/OPB 402177bd, 8a275294, 32324fc2, 8a275294
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[2] DPB/OPB f1c722e7, 459f6f5a, 8b4374bc, 459f6f5a
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[3] DPB/OPB 5d8470cc, 6225043a, ac23d5e2, 6225043a
+1 <VFW_H:SdeDec:265d:aff32008:00> EBD msg time 2d533035 addr fd800000 meta 0 err 0
+1 <VFW_H:CmdDec:265d:aff32008:00> ETB cmd addr fd800000 fLen 5516 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:RrdDec:265d:aff32008:00> FBD 1 time 2d5551b1 addr ff000000 meta 0 flags 0 filledLen 1413120
+1 <VFW_H:WrkDec:265d:aff32008:00> Process NAL result: newpic 1, input_used 0, new_seq 0, length 5485, hw_pic 0x0 hdr 0
+1 <VFW_H:VppDec:265d:aff32008:00> UBWC CR DPB 1181 126 9d 82 5e 8a 6a
+1 <VFW_H:VppDec:265d:aff32008:00> Cache miss: luma 1ecc chroma 1155
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[0] DPB/OPB f1f68dd3, 09f1a5ac, 9d32291c, 09f1a5ac
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[1] DPB/OPB 755be205, 349cd449, 84602d27, 349cd449
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[2] DPB/OPB 27a5a439, b0aa24a2, 479504e4, b0aa24a2
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[3] DPB/OPB af9cf49b, 41362b2a, f8bcc841, 41362b2a
+1 <VFW_H:RrdDec:265d:aff32008:00> FBD 1 time 2d5a4a99 addr ff600000 meta 0 flags 0 filledLen 1413120
+1 <VFW_H:SdeDec:265d:aff32008:00> EBD msg time 2d5c5a0a addr ff000000 meta 0 err 0
+1 <VFW_H:CmdDec:265d:aff32008:00> ETB cmd addr ff000000 fLen 5594 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:WrkDec:265d:aff32008:00> Process NAL result: newpic 1, input_used 0, new_seq 0, length 5563, hw_pic 0x0 hdr 0
+1 <VFW_H:VppDec:265d:aff32008:00> UBWC CR DPB 1188 125 9e 79 5f 8b 6a
+1 <VFW_H:VppDec:265d:aff32008:00> Cache miss: luma 16f5 chroma c42
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[0] DPB/OPB 2cfc986e, 2873ab91, fdd385b4, 2873ab91
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[1] DPB/OPB 33185652, 67799ba1, d7177a52, 67799ba1
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[2] DPB/OPB 4524b7f5, 2b1f4520, 72101bbf, 2b1f4520
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[3] DPB/OPB 308e975f, 5a394faf, a233c7a1, 5a394faf
+1 <VFW_H:SdeDec:265d:aff32008:00> EBD msg time 2d63aa0d addr fe800000 meta 0 err 0
+1 <VFW_H:CmdDec:265d:aff32008:00> ETB cmd addr fe800000 fLen 5488 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:RrdDec:265d:aff32008:00> FBD 1 time 2d636665 addr ffa00000 meta 0 flags 0 filledLen 1413120
+1 <VFW_H:WrkDec:265d:aff32008:00> Process NAL result: newpic 1, input_used 0, new_seq 0, length 5458, hw_pic 0x0 hdr 0
+1 <VFW_H:VppDec:265d:aff32008:00> UBWC CR DPB 11af 121 84 6b 57 60 a2
+1 <VFW_H:VppDec:265d:aff32008:00> Cache miss: luma 107f chroma 89c
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[0] DPB/OPB 54ebce48, 5615416d, 73ae475e, 5615416d
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[1] DPB/OPB 1da8bd46, 7e527ed9, dc85e939, 7e527ed9
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[2] DPB/OPB 1c11a28c, b13511e8, a3530629, b13511e8
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[3] DPB/OPB 645da4c9, 3998218b, d871152b, 3998218b
+1 <VFW_H:RrdDec:265d:aff32008:00> FBD 1 time 2d6aad83 addr ff400000 meta 0 flags 0 filledLen 1413120
+1 <VFW_H:SdeDec:265d:aff32008:00> EBD msg time 2d6b7b07 addr fe000000 meta 0 err 0
+1 <VFW_H:CmdDec:265d:aff32008:00> ETB cmd addr fe000000 fLen 17911 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:SdeDec:265d:aff32008:00> EBD msg time 2d6fa7ec addr fd800000 meta 0 err 0
+1 <VFW_H:CmdDec:265d:aff32008:00> ETB cmd addr fd800000 fLen 8461 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:WrkDec:265d:aff32008:00> Process NAL result: newpic 1, input_used 0, new_seq 0, length 17875, hw_pic 0x0 hdr 0
+1 <VFW_H:VppDec:265d:aff32008:00> UBWC CR DPB 1187 13f 78 75 5e 95 72
+1 <VFW_H:VppDec:265d:aff32008:00> Cache miss: luma 182d chroma d49
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[0] DPB/OPB 43ed2959, cbbb13c3, a7cdd04d, cbbb13c3
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[1] DPB/OPB 19f285b9, a9aa203b, 7775ff6f, a9aa203b
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[2] DPB/OPB 832aabcf, c394279a, 6066fd1d, c394279a
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[3] DPB/OPB 15ab38a8, 77f258e2, 9631a25b, 77f258e2
+1 <VFW_H:RrdDec:265d:aff32008:00> FBD 1 time 2d738950 addr ff800000 meta 0 flags 0 filledLen 1413120
+1 <VFW_H:WrkDec:265d:aff32008:00> Process NAL result: newpic 1, input_used 0, new_seq 0, length 8429, hw_pic 0x0 hdr 0
+1 <VFW_H:VppDec:265d:aff32008:00> UBWC CR DPB 118d 125 8c 7e 5e 98 66
+1 <VFW_H:VppDec:265d:aff32008:00> Cache miss: luma 190b chroma d48
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[0] DPB/OPB 0415430a, 2e0fa93b, 7efa327e, 2e0fa93b
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[1] DPB/OPB 077f6761, c780c6b4, 247785da, c780c6b4
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[2] DPB/OPB 1b011af7, cdb8c68a, 6caca06d, cdb8c68a
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[3] DPB/OPB f7f8d8ce, 15da7bed, 8802b5d8, 15da7bed
+1 <VFW_H:SdeDec:265d:aff32008:00> EBD msg time 2d77898c addr ff000000 meta 0 err 0
+1 <VFW_H:CmdDec:265d:aff32008:00> ETB cmd addr ff000000 fLen 5670 nFlags 0 aLen 7077888 meta 0
+1 <VFW_H:RrdDec:265d:aff32008:00> FBD 1 time 2d7b0075 addr ff600000 meta 0 flags 0 filledLen 1413120
+1 <VFW_H:VppDec:265d:aff32008:00> UBWC CR DPB 117b 13d 7a 83 56 a1 6c
+1 <VFW_H:VppDec:265d:aff32008:00> Cache miss: luma 1b56 chroma ef6
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[0] DPB/OPB 720359ee, c1a8f42d, cb9cb1b6, c1a8f42d
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[1] DPB/OPB 7629c2bc, f7e5a4f3, 04f01d9b, f7e5a4f3
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[2] DPB/OPB d7a6b0b8, ce354337, 20259ca7, ce354337
+1 <VFW_H:VppDec:265d:aff32008:00> MISRs pipe[3] DPB/OPB 13060634, c17b9271, 35c20f79, c17b9271
+Saved to /var/log/glymur/video-test-20261227T010338.txt

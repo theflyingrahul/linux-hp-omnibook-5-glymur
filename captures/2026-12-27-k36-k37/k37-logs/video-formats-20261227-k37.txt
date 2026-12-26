@@ -1,0 +1,40 @@
+settings: diag_core_id=4, diag_start_core_id=2, diag_partial_av1_only=N
+PASS  dec-h264-8bit-720p       30 of 30 frames identical, 30 received, 0.07 s
+PASS  dec-h264-8bit-1080p      30 of 30 frames identical, 30 received, 0.09 s
+PASS  dec-h264-8bit-2160p      30 of 30 frames identical, 30 received, 0.21 s
+PASS  dec-hevc-8bit-720p       30 of 30 frames identical, 30 received, 0.06 s
+PASS  dec-hevc-8bit-1080p      30 of 30 frames identical, 30 received, 0.08 s
+PASS  dec-hevc-8bit-2160p      30 of 30 frames identical, 30 received, 0.23 s
+PASS  dec-hevc-10bit-720p      30 of 30 frames identical, 30 received, 0.06 s
+PASS  dec-hevc-10bit-1080p     30 of 30 frames identical, 30 received, 0.09 s
+PASS  dec-hevc-10bit-2160p     30 of 30 frames identical, 30 received, 0.25 s
+PASS  dec-vp9-8bit-720p        30 of 30 frames identical, 30 received, 0.07 s
+PASS  dec-vp9-8bit-1080p       30 of 30 frames identical, 30 received, 0.09 s
+PASS  dec-vp9-8bit-2160p       30 of 30 frames identical, 30 received, 0.20 s
+PASS  dec-vp9-10bit-720p       30 of 30 frames identical, 30 received, 0.08 s
+PASS  dec-vp9-10bit-1080p      30 of 30 frames identical, 30 received, 0.10 s
+PASS  dec-vp9-10bit-2160p      30 of 30 frames identical, 30 received, 0.28 s
+PASS  dec-av1-8bit-720p        30 of 30 frames identical, 30 received, 0.05 s
+PASS  dec-av1-8bit-1080p       30 of 30 frames identical, 30 received, 0.07 s
+PASS  dec-av1-8bit-2160p       30 of 30 frames identical, 30 received, 0.21 s
+PASS  dec-av1-10bit-720p       30 of 30 frames identical, 30 received, 0.06 s
+PASS  dec-av1-10bit-1080p      30 of 30 frames identical, 30 received, 0.09 s
+PASS  dec-av1-10bit-2160p      30 of 30 frames identical, 30 received, 0.31 s
+PASS  dec-h264-8bit-odd        30 of 30 frames identical, 30 received, 0.07 s
+PASS  dec-h264-8bit-small      30 of 30 frames identical, 30 received, 0.04 s
+PASS  enc-h264-720p            1280x720, 861283 bytes, 30 of 30 frames, PSNR 49.525062, 0.04 s
+PASS  enc-hevc-720p            1280x720, 1096245 bytes, 30 of 30 frames, PSNR 53.357623, 0.04 s
+PASS  enc-h264-1080p           1920x1080, 1596169 bytes, 30 of 30 frames, PSNR 46.662511, 0.07 s
+PASS  enc-hevc-1080p           1920x1080, 2210954 bytes, 30 of 30 frames, PSNR 53.455981, 0.06 s
+PASS  enc-h264-2160p           3840x2160, 2341808 bytes, 30 of 30 frames, PSNR 41.527551, 0.20 s
+PASS  enc-hevc-2160p           3840x2160, 2523334 bytes, 30 of 30 frames, PSNR 42.486031, 0.19 s
+PASS  enc-h264-odd             1366x768, 990118 bytes, 30 of 30 frames, PSNR 49.338018, 0.04 s
+PASS  enc-hevc-odd             1366x768, 1265982 bytes, 30 of 30 frames, PSNR 53.055393, 0.04 s
+FAIL  enc-h264-small           320x240, 1815377 bytes, 39 of 30 frames, PSNR 8.491128, 0.12 s
+      v4l2-ctl: >< | STOP ENCODER | <<<<< | EOS EVENT | << | 
+PASS  enc-h264-720p-cbr        1280x720, 483560 bytes, 30 of 30 frames, PSNR 44.518826, 0.03 s
+PASS  enc-hevc-720p-cbr        1280x720, 489364 bytes, 30 of 30 frames, PSNR 44.656432, 0.03 s
+PASS  enc-h264-720p-bframes    1280x720, 705732 bytes, 30 of 30 frames, PSNR 47.431816, 0.04 s
+PASS  enc-h264-720p-baseline   1280x720, 942581 bytes, 30 of 30 frames, PSNR 49.779413, 0.03 s
+no fault up to the power-down
+RESULT: 35 of 36 pass
