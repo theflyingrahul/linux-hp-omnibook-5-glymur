@@ -748,6 +748,14 @@ power supplies, TEE services, watchdog, video, accelerators, and what UPower,
 PipeWire, BlueZ and fwupd see. The runtime side of
 `docs/hardware-gaps-2026-12-25.md`. Log: `/var/log/glymur/devices-*.txt`.
 
+### `check-cpu-clock.sh`
+
+    sudo bash check-cpu-clock.sh
+
+Asks both CPU clusters for three speeds each and measures the real one with the
+cycle counter, as the reported frequency is only the request. 15 s; the governor
+and the limits are put back. Run it after a fresh boot and after a suspend.
+
 ### `check-power-devices.sh`
 
     bash check-power-devices.sh [SECONDS]
