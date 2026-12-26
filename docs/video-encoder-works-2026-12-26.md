@@ -58,9 +58,10 @@ the crop rectangle in visible resolution space" is about this.
 
 ## Next
 
-1. `patches/kernel/drafts/0004`: the size as a driver change for `vpu36`. Not
-   compiled; its base is older than the current one.
-2. The core ID as a quirk instead of debug options, for decoding as well.
+1. The size as a driver change: in `-37`, for the one-core variant only
+   (`upstream/qcom-next/0018`).
+2. The core ID stays a debug option until Qualcomm answers on the Mahua thread
+   (`docs/kernel-37-review-2026-12-26.md`).
 3. Report the size on the Mahua thread, and the `ffmpeg` bug.
 
 Not tested: suspend during an encode, long recordings, 10-bit (the driver offers

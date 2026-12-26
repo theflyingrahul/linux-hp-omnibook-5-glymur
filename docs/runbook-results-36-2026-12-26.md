@@ -235,6 +235,9 @@ and ending a process.
 
 ## CPU speed: requests are not followed
 
+**Added the same evening:** the top speeds do not come from the suspends; `-34`
+showed them in a boot without one (`docs/kernel-37-review-2026-12-26.md`).
+
 After about 180 suspends in one boot (test tree, battery), the clusters ran at
 3.08 and 3.45 GHz whatever Linux asked for, 355 MHz included, by the cycle
 counter and by a timed loop. `scaling_cur_freq` shows only the request;
@@ -303,14 +306,14 @@ crash: `docs/video-encoder-works-2026-12-26.md`.
 1. The DSP stall is too rare to wait for in loops. Make it harmless instead:
    after the first command without an answer, `q6prm` should refuse further clock
    requests at once, not after 5 s each with the clock lock held. That loses
-   the sound but not the desktop. Drafted as `patches/kernel/drafts/0005`: one
-   wait of 5 s, then refusals, and a new try each minute. Not compiled.
+   the sound but not the desktop. In
+   `-37` as `upstream/qcom-next/0017`.
 2. Wi-Fi closed before the suspend: `sudo bash ~/check-dsp-stall.sh 30 --wifi-off`
    (about 4 minutes) counts the failed first starts; 13 of 75 without it.
 3. "Ubuntu on SSD": `sudo bash ~/test-36.sh --again ramlog --keep-ram`
 4. "Ubuntu on SSD: pin test".
 
-For the next kernel: the larger ARP buffer (`patches/kernel/drafts/0004`), the
+For the next kernel: the larger ARP buffer (`upstream/qcom-next/0018`), the
 headset alert, and an error in the headset driver must not refuse a sleep; reset
 the Wi-Fi chip at once when the boot loader's event is missing; the Wi-Fi start
 outside the resume, or the chip kept running as Windows does.
