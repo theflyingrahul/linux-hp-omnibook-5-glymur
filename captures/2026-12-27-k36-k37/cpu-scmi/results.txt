@@ -1,0 +1,44 @@
+Kernel 7.4.0-glymur-37, pin-test tree, charger, copied from the terminal.
+"fw" is cpuinfo_cur_freq in kHz, "real" MHz by the cycle counter.
+
+Read-only state (SCMI instance 0, protocol 0x13; "st" is the status, then words in hex):
+  dom0 attributes      st 0 ea000000 0 342600 12 30504450 1a980100 0 f
+  dom0 limits          st 0 12 0
+  dom0 level           st 0 0
+  dom0 fastchannel 7   st 0 5 0 19980118 0 4 1998011c 0 f 0 0 0
+  dom0 fastchannel 8   st 0 0 0 17610148 0 4 0 0 0 0 0 0
+  dom1 attributes      st 0 ea000000 0 3d8600 11 31504450 0 0 0
+  dom1 limits          st 0 14 0
+  dom1 level           st 0 0
+  dom1 fastchannel 7   st 0 5 0 1a980118 0 4 1a98011c 0 f 0 0 0
+  dom1 fastchannel 8   st 0 0 0 17610150 0 4 0 0 0 0 0 0
+  (the domain name fields of the attributes hold leftovers after "PDP0" / "PDP1")
+
+A: fast channel, after earlier messages had left cluster 0 at level 18
+  dom0 level 1   fw 3417600 real 3446
+  dom0 level 9   fw 3417600 real 3450
+  dom0 level 18  fw 3417600 real 3447
+  dom1 level 1   fw 3436800 real 3468
+  dom1 level 7   fw 3436800 real 3466
+  dom1 level 17  fw 3436800 real 3463
+B: messages, every status 0
+  dom0 level 1   fw  902400 real  920
+  dom0 level 9   fw 2073600 real 2095
+  dom0 level 18  fw 3417600 real 3447
+  dom0 level 1   fw  902400 real  919
+  dom1 level 1   fw 3436800 real 3474
+  dom1 level 7   fw 3436800 real 3473
+  dom1 level 17  fw 3436800 real 3463
+  dom1 level 1   fw 3436800 real 3478
+C: fast channel once more
+  dom0 level 1   fw  902400 real  919
+  dom0 level 9   fw  902400 real  920
+  dom0 level 18  fw  902400 real  920
+  dom1 level 1   fw 3436800 real 3463
+  dom1 level 7   fw 3436800 real 3480
+  dom1 level 17  fw 3436800 real 3461
+D: both set to level 1 by message
+  dom0 cpu0      fw  902400 real  919
+  dom1 cpu6      fw 3436800 real 3462
+  dom1 cpu11     fw 3436800 real 3462
+Afterwards cluster 0 was put back to level 16, its level at boot.

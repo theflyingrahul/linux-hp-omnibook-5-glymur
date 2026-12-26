@@ -1,0 +1,46 @@
+7.4.0-glymur-37
+HP OmniBook 5 Laptop 16-bf1xxx (pin test)
+mode silence, 30 rounds, battery Discharging 48 %
+the speakers are opened twice a round and may pop
+Leave the laptop alone; the screen goes dark in every round.
+00:50:08 round 1 ok, Discharging; streams: card0/pcm0p=RUNNING card0/pcm1c=RUNNING ; close 30 ms
+00:50:14 round 2 ok, Discharging; streams: card0/pcm0p=RUNNING card0/pcm1c=RUNNING ; close 30 ms
+00:50:20 round 3 ok, Discharging; streams: card0/pcm0p=RUNNING card0/pcm1c=RUNNING ; close 40 ms
+00:50:28 round 4 ok, Discharging; streams: card0/pcm0p=RUNNING card0/pcm1c=closed ; close 40 ms
+00:50:34 round 5 ok, Discharging; streams: card0/pcm0p=RUNNING card0/pcm1c=closed ; close 30 ms
+00:50:40 round 6 ok, Discharging; streams: card0/pcm0p=RUNNING card0/pcm1c=closed ; close 30 ms
+00:50:45 round 7 ok, Discharging; streams: card0/pcm0p=RUNNING card0/pcm1c=closed ; close 40 ms
+00:50:51 round 8 ok, Discharging; streams: card0/pcm0p=RUNNING card0/pcm1c=closed ; close 30 ms
+00:50:56 round 9 ok, Discharging; streams: card0/pcm0p=RUNNING card0/pcm1c=closed ; close 30 ms
+00:51:02 round 10 ok, Discharging; streams: card0/pcm0p=RUNNING card0/pcm1c=closed ; close 30 ms
+00:51:07 round 11 ok, Discharging; streams: card0/pcm0p=RUNNING card0/pcm1c=closed ; close 20 ms
+00:51:12 round 12 ok, Discharging; streams: card0/pcm0p=RUNNING card0/pcm1c=closed ; close 40 ms
+00:51:18 round 13 ok, Discharging; streams: card0/pcm0p=RUNNING card0/pcm1c=closed ; close 30 ms
+00:51:24 round 14 ok, Discharging; streams: card0/pcm0p=RUNNING card0/pcm1c=closed ; close 40 ms
+00:51:29 round 15 ok, Discharging; streams: card0/pcm0p=RUNNING card0/pcm1c=closed ; close 30 ms
+00:51:34 round 16 ok, Discharging; streams: card0/pcm0p=RUNNING card0/pcm1c=closed ; close 40 ms
+00:51:40 round 17 ok, Discharging; streams: card0/pcm0p=RUNNING card0/pcm1c=closed ; close 40 ms
+00:51:46 round 18 ok, Discharging; streams: card0/pcm0p=RUNNING card0/pcm1c=closed ; close 30 ms
+00:51:51 round 19 ok, Discharging; streams: card0/pcm0p=RUNNING card0/pcm1c=closed ; close 30 ms
+00:51:57 round 20 ok, Discharging; streams: card0/pcm0p=RUNNING card0/pcm1c=closed ; close 20 ms
+00:52:02 round 21 ok, Discharging; streams: card0/pcm0p=RUNNING card0/pcm1c=closed ; close 30 ms
+00:52:08 round 22 ok, Discharging; streams: card0/pcm0p=RUNNING card0/pcm1c=closed ; close 30 ms
+00:52:13 round 23 ok, Discharging; streams: card0/pcm0p=RUNNING card0/pcm1c=closed ; close 30 ms
+00:52:20 round 24 ok, Discharging; streams: card0/pcm0p=RUNNING card0/pcm1c=closed ; close 30 ms
+00:52:25 round 25 ok, Discharging; streams: card0/pcm0p=RUNNING card0/pcm1c=closed ; close 40 ms
+00:52:33 round 26 ok, Discharging; streams: card0/pcm0p=RUNNING card0/pcm1c=closed ; close 40 ms
+00:52:39 round 27 ok, Discharging; streams: card0/pcm0p=RUNNING card0/pcm1c=closed ; close 30 ms
+00:52:45 round 28 ok, Discharging; streams: card0/pcm0p=RUNNING card0/pcm1c=closed ; close 20 ms
+00:52:51 round 29 ok, Discharging; streams: card0/pcm0p=RUNNING card0/pcm1c=closed ; close 30 ms
+00:52:57 round 30 ok, Discharging; streams: card0/pcm0p=RUNNING card0/pcm1c=closed ; close 30 ms
+12-27 00:53  silence          7.4.0-glymur-37, battery Discharging, no stall in 30 rounds; Wi-Fi first start failed in 7, failed starts 9, full resets 0
+log: /var/log/glymur/dsp-stall-20261227T005001-silence.txt
+/tmp/mic37-d.wav
+output: alsa_output.platform-sound.HiFi__Speaker__sink, Volume: 0.25
+kernel 7.4.0-glymur-37, HP OmniBook 5 Laptop 16-bf1xxx (pin test)
+since boot: clashes 0, parity errors 0, other 0; amplifiers attached 2
+ 1/1 ok  suspended before=yes clash=0 parity=0 other=0 attached=2 play=0
+result: 0 of 1 tries bad; 0 started without a bus suspend (those do not test it)
+one quiet tone now:
+log: /var/log/glymur/speaker-cycle-20261227T005304.txt
+R30-FINISHED

@@ -1,0 +1,578 @@
+Dec 26 18:51:24.394506 glymur systemd[1]: Starting glymur-suspend-guard.service - Mask suspend again after an unfinished check-suspend.sh...
+Dec 26 18:51:24.546450 glymur systemd[1]: Finished glymur-suspend-guard.service - Mask suspend again after an unfinished check-suspend.sh.
+Dec 26 18:51:25.314721 glymur systemd[1]: Starting glymur-suspend-guard.service - Mask suspend again after an unfinished check-suspend.sh...
+Dec 26 18:51:26.218559 glymur systemd[1]: Listening on systemd-logind-varlink.socket - User Login Management Varlink Socket.
+Dec 26 18:51:26.544280 glymur systemd[1]: Starting systemd-logind.service - User Login Management...
+Dec 26 18:51:26.577909 glymur systemd-logind[1617]: New seat seat0.
+Dec 26 18:51:26.579762 glymur systemd-logind[1617]: Watching system buttons on /dev/input/event0 (gpio-keys)
+Dec 26 18:51:26.580056 glymur systemd-logind[1617]: Watching system buttons on /dev/input/event7 (hid-over-i2c 0416:C300 Keyboard)
+Dec 26 18:51:26.580069 glymur systemd-logind[1617]: Watching system buttons on /dev/input/event6 (hid-over-i2c 04F3:32EF Consumer Control)
+Dec 26 18:51:26.580083 glymur systemd-logind[1617]: Watching system buttons on /dev/input/event9 (pmic_pwrkey)
+Dec 26 18:51:26.580532 glymur systemd[1]: Started systemd-logind.service - User Login Management.
+Dec 26 18:51:26.788832 glymur systemd-logind[1617]: New session 'c1' of user 'gdm-greeter' with class 'greeter' and type 'wayland'.
+Dec 26 18:51:26.809769 glymur systemd-logind[1617]: New session '1' of user 'gdm-greeter' with class 'manager-early' and type 'unspecified'.
+Dec 26 18:51:26.988204 glymur systemd[1909]: Listening on pipewire-pulse.socket - PipeWire PulseAudio.
+Dec 26 18:51:26.988233 glymur systemd[1909]: Listening on pipewire.socket - PipeWire Multimedia System Sockets.
+Dec 26 18:51:27.019010 glymur systemd[1909]: Started pipewire.service - PipeWire Multimedia Service.
+Dec 26 18:51:27.019819 glymur systemd[1909]: Started wireplumber.service - Multimedia Service Session Manager.
+Dec 26 18:51:27.020500 glymur systemd[1909]: Started pipewire-pulse.service - PipeWire PulseAudio.
+Dec 26 18:51:27.291896 glymur wireplumber[2000]: default: Failed to get percentage from UPower: org.freedesktop.DBus.Error.NameHasNoOwner
+Dec 26 18:51:27.369821 glymur wireplumber[2000]: [0:00:06.905718991] [2000]  INFO Camera camera_manager.cpp:340 libcamera v0.7.0
+Dec 26 18:51:27.477295 glymur wireplumber[2000]: [0:00:07.013236325] [2149]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc@0/usb@a200000-1:1.0-30c9:00d9' for pipeline handler uvcvideo
+Dec 26 18:51:27.478321 glymur wireplumber[2000]: [0:00:07.014273673] [2149]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc@0/usb@a200000-1:1.2-30c9:00d9' for pipeline handler uvcvideo
+Dec 26 18:51:38.458217 glymur systemd-logind[1617]: New session '2' of user 'user' with class 'user' and type 'wayland'.
+Dec 26 18:51:38.476180 glymur systemd-logind[1617]: New session '3' of user 'user' with class 'manager' and type 'unspecified'.
+Dec 26 18:51:38.648810 glymur systemd[3762]: Listening on pipewire-pulse.socket - PipeWire PulseAudio.
+Dec 26 18:51:38.648837 glymur systemd[3762]: Listening on pipewire.socket - PipeWire Multimedia System Sockets.
+Dec 26 18:51:38.676701 glymur systemd[3762]: Started pipewire.service - PipeWire Multimedia Service.
+Dec 26 18:51:38.677978 glymur systemd[3762]: Started wireplumber.service - Multimedia Service Session Manager.
+Dec 26 18:51:38.678886 glymur systemd[3762]: Started pipewire-pulse.service - PipeWire PulseAudio.
+Dec 26 18:51:38.735302 glymur wireplumber[3794]: [0:00:18.271246845] [3794]  INFO Camera camera_manager.cpp:340 libcamera v0.7.0
+Dec 26 18:51:38.737718 glymur wireplumber[3794]: [0:00:18.273668053] [3883] ERROR MediaDevice media_device.cpp:511 /dev/media0[]: Failed to open media device at /dev/media0: Permission denied
+Dec 26 18:51:38.737718 glymur wireplumber[3794]: [0:00:18.273677532] [3883]  INFO DeviceEnumerator device_enumerator.cpp:269 Unable to populate media device /dev/media0 (Permission denied), skipping
+Dec 26 18:51:38.737750 glymur wireplumber[3794]: [0:00:18.273682272] [3883]  WARN DeviceEnumerator device_enumerator_udev.cpp:198 Failed to add device for '/sys/devices/platform/soc@0/a200000.usb/xhci-hcd.3.auto/usb2/2-1/2-1:1.0/media0', skipping
+Dec 26 18:51:38.737858 glymur wireplumber[3794]: [0:00:18.273814408] [3883] ERROR MediaDevice media_device.cpp:511 /dev/media1[]: Failed to open media device at /dev/media1: Permission denied
+Dec 26 18:51:38.737858 glymur wireplumber[3794]: [0:00:18.273817376] [3883]  INFO DeviceEnumerator device_enumerator.cpp:269 Unable to populate media device /dev/media1 (Permission denied), skipping
+Dec 26 18:51:38.737878 glymur wireplumber[3794]: [0:00:18.273819251] [3883]  WARN DeviceEnumerator device_enumerator_udev.cpp:198 Failed to add device for '/sys/devices/platform/soc@0/a200000.usb/xhci-hcd.3.auto/usb2/2-1/2-1:1.2/media1', skipping
+Dec 26 18:51:38.738140 glymur wireplumber[3794]: [0:00:18.274096596] [3883] ERROR DmaBufAllocator dma_buf_allocator.cpp:119 Could not open any dma-buf provider
+Dec 26 18:51:40.872301 glymur systemd-logind[1617]: Session c1 logged out. Waiting for processes to exit.
+Dec 26 18:51:40.872764 glymur systemd-logind[1617]: Removed session c1.
+Dec 26 18:51:40.876479 glymur systemd[1909]: Stopping pipewire-pulse.service - PipeWire PulseAudio...
+Dec 26 18:51:40.877547 glymur systemd[1909]: Stopped pipewire-pulse.service - PipeWire PulseAudio.
+Dec 26 18:51:40.877793 glymur systemd[1909]: Stopping wireplumber.service - Multimedia Service Session Manager...
+Dec 26 18:51:40.881901 glymur systemd[1909]: Stopped wireplumber.service - Multimedia Service Session Manager.
+Dec 26 18:51:40.882892 glymur systemd[1909]: Stopping pipewire.service - PipeWire Multimedia Service...
+Dec 26 18:51:40.910369 glymur systemd[1909]: Stopped pipewire.service - PipeWire Multimedia Service.
+Dec 26 18:51:49.621771 glymur systemd[1909]: Closed pipewire-pulse.socket - PipeWire PulseAudio.
+Dec 26 18:51:49.621797 glymur systemd[1909]: Closed pipewire.socket - PipeWire Multimedia System Sockets.
+Dec 26 18:51:49.642996 glymur systemd-logind[1617]: Removed session 1.
+Dec 26 18:55:39.013974 glymur systemd[3762]: Stopping pipewire-pulse.service - PipeWire PulseAudio...
+Dec 26 18:55:39.015571 glymur systemd[3762]: Stopped pipewire-pulse.service - PipeWire PulseAudio.
+Dec 26 18:55:39.016096 glymur systemd[3762]: Closed pipewire-pulse.socket - PipeWire PulseAudio.
+Dec 26 18:55:39.016291 glymur systemd[3762]: Stopping wireplumber.service - Multimedia Service Session Manager...
+Dec 26 18:55:39.022388 glymur systemd[3762]: Stopped wireplumber.service - Multimedia Service Session Manager.
+Dec 26 18:55:39.022787 glymur systemd[3762]: Stopping pipewire.service - PipeWire Multimedia Service...
+Dec 26 18:55:39.052624 glymur systemd[3762]: Stopped pipewire.service - PipeWire Multimedia Service.
+Dec 26 18:55:39.052990 glymur systemd[3762]: Closed pipewire.socket - PipeWire Multimedia System Sockets.
+Dec 26 18:55:45.119879 glymur check-suspend[8926]: pm_test platform 1: suspending
+Dec 26 18:55:53.622440 glymur check-suspend[9066]: pm_test platform 1: back
+Dec 26 18:56:00.355348 glymur check-suspend[9263]: pm_test platform 2: suspending
+Dec 26 18:56:08.786467 glymur check-suspend[9343]: pm_test platform 2: back
+Dec 26 18:56:14.202731 glymur check-suspend[9470]: pm_test platform 3: suspending
+Dec 26 18:56:22.692859 glymur check-suspend[9549]: pm_test platform 3: back
+Dec 26 18:56:27.873711 glymur check-suspend[9702]: pm_test platform 4: suspending
+Dec 26 18:56:36.396413 glymur check-suspend[9837]: pm_test platform 4: back
+Dec 26 18:56:41.593907 glymur check-suspend[9970]: pm_test platform 5: suspending
+Dec 26 18:56:50.012620 glymur check-suspend[10049]: pm_test platform 5: back
+Dec 26 18:56:55.453744 glymur check-suspend[10194]: cycle key1: suspending now
+Dec 26 18:56:59.518235 glymur systemd-logind[1617]: suspend requested from client PID 10198 ('systemctl') (unit <email>)...
+Dec 26 18:56:59.519078 glymur systemd-logind[1617]: The system will suspend now!
+Dec 26 18:57:00.607231 glymur systemd[1]: Starting systemd-suspend.service - System Suspend...
+Dec 26 18:57:00.618224 glymur systemd-sleep[10350]: Successfully froze unit 'user.slice'.
+Dec 26 18:57:00.623497 glymur systemd-sleep[10350]: Performing sleep operation 'suspend'...
+Dec 26 18:57:54.196620 glymur systemd-sleep[10350]: System returned from sleep operation 'suspend'.
+Dec 26 18:57:54.360554 glymur systemd-sleep[10350]: Successfully thawed unit 'user.slice'.
+Dec 26 18:57:54.360968 glymur systemd[1]: systemd-suspend.service: Deactivated successfully.
+Dec 26 18:57:54.361242 glymur systemd[1]: Finished systemd-suspend.service - System Suspend.
+Dec 26 18:57:54.362671 glymur systemd-logind[1617]: Operation 'suspend' finished.
+Dec 26 18:57:54.370443 glymur check-suspend[10525]: cycle key1: resumed after 59 s
+Dec 26 18:58:02.226180 glymur check-suspend[11430]: cycle key2: suspending now
+Dec 26 18:58:06.261341 glymur systemd-logind[1617]: suspend requested from client PID 11440 ('systemctl') (unit <email>)...
+Dec 26 18:58:06.262073 glymur systemd-logind[1617]: The system will suspend now!
+Dec 26 18:58:07.086844 glymur systemd[1]: Starting systemd-suspend.service - System Suspend...
+Dec 26 18:58:07.093586 glymur systemd-sleep[11466]: Successfully froze unit 'user.slice'.
+Dec 26 18:58:07.098610 glymur systemd-sleep[11466]: Performing sleep operation 'suspend'...
+Dec 26 18:58:52.255299 glymur systemd-sleep[11466]: System returned from sleep operation 'suspend'.
+Dec 26 18:58:52.271190 glymur systemd-sleep[11466]: Successfully thawed unit 'user.slice'.
+Dec 26 18:58:52.272062 glymur systemd[1]: systemd-suspend.service: Deactivated successfully.
+Dec 26 18:58:52.272350 glymur systemd[1]: Finished systemd-suspend.service - System Suspend.
+Dec 26 18:58:52.273375 glymur systemd-logind[1617]: Operation 'suspend' finished.
+Dec 26 18:58:52.278832 glymur check-suspend[11642]: cycle key2: resumed after 50 s
+Dec 26 18:59:00.162559 glymur check-suspend[12165]: cycle key3: suspending now
+Dec 26 18:59:04.194652 glymur systemd-logind[1617]: suspend requested from client PID 12196 ('systemctl') (unit <email>)...
+Dec 26 18:59:04.195441 glymur systemd-logind[1617]: The system will suspend now!
+Dec 26 18:59:05.024183 glymur systemd[1]: Starting systemd-suspend.service - System Suspend...
+Dec 26 18:59:05.030825 glymur systemd-sleep[12222]: Successfully froze unit 'user.slice'.
+Dec 26 18:59:05.035337 glymur systemd-sleep[12222]: Performing sleep operation 'suspend'...
+Dec 26 19:00:07.369392 glymur systemd-sleep[12222]: System returned from sleep operation 'suspend'.
+Dec 26 19:00:07.385945 glymur systemd-sleep[12222]: Successfully thawed unit 'user.slice'.
+Dec 26 19:00:07.387122 glymur systemd[1]: systemd-suspend.service: Deactivated successfully.
+Dec 26 19:00:07.387398 glymur systemd[1]: Finished systemd-suspend.service - System Suspend.
+Dec 26 19:00:07.394072 glymur check-suspend[12404]: cycle key3: resumed after 67 s
+Dec 26 19:00:07.394728 glymur systemd-logind[1617]: Operation 'suspend' finished.
+Dec 26 19:00:17.302562 glymur check-suspend[12986]: cycle lid: suspending now
+Dec 26 19:00:21.267095 glymur systemd-logind[1617]: Lid closed.
+Dec 26 19:00:27.223584 glymur systemd-logind[1617]: Suspending...
+Dec 26 19:00:28.085063 glymur systemd[1]: Starting systemd-suspend.service - System Suspend...
+Dec 26 19:00:28.091649 glymur systemd-sleep[13079]: Successfully froze unit 'user.slice'.
+Dec 26 19:00:28.096138 glymur systemd-sleep[13079]: Performing sleep operation 'suspend'...
+Dec 26 19:03:49.203740 glymur systemd-logind[1617]: Lid opened.
+Dec 26 19:03:49.331435 glymur systemd-sleep[13079]: System returned from sleep operation 'suspend'.
+Dec 26 19:03:49.345378 glymur systemd-sleep[13079]: Successfully thawed unit 'user.slice'.
+Dec 26 19:03:49.346512 glymur systemd[1]: systemd-suspend.service: Deactivated successfully.
+Dec 26 19:03:49.346690 glymur systemd[1]: Finished systemd-suspend.service - System Suspend.
+Dec 26 19:03:49.347414 glymur systemd-logind[1617]: Operation 'suspend' finished.
+Dec 26 19:03:49.355029 glymur check-suspend[13271]: cycle lid: resumed after 212 s
+Dec 26 19:03:57.264795 glymur check-suspend[13808]: cycle drain: suspending now
+Dec 26 19:04:07.359878 glymur systemd-logind[1617]: Lid closed.
+Dec 26 19:04:15.720393 glymur systemd-logind[1617]: Suspending...
+Dec 26 19:04:16.789500 glymur systemd[1]: Starting systemd-suspend.service - System Suspend...
+Dec 26 19:04:16.796379 glymur systemd-sleep[13960]: Successfully froze unit 'user.slice'.
+Dec 26 19:04:16.800835 glymur systemd-sleep[13960]: Performing sleep operation 'suspend'...
+Dec 26 19:16:24.765108 glymur systemd-logind[1617]: Lid opened.
+Dec 26 19:16:24.885370 glymur systemd-sleep[13960]: System returned from sleep operation 'suspend'.
+Dec 26 19:16:24.899774 glymur systemd-sleep[13960]: Successfully thawed unit 'user.slice'.
+Dec 26 19:16:24.900695 glymur systemd[1]: systemd-suspend.service: Deactivated successfully.
+Dec 26 19:16:24.900876 glymur systemd[1]: Finished systemd-suspend.service - System Suspend.
+Dec 26 19:16:24.901531 glymur systemd-logind[1617]: Operation 'suspend' finished.
+Dec 26 19:16:24.908711 glymur check-suspend[14136]: cycle drain: resumed after 747 s
+Dec 26 19:16:32.830765 glymur systemd[3762]: Listening on pipewire.socket - PipeWire Multimedia System Sockets.
+Dec 26 19:16:32.833146 glymur systemd[3762]: Listening on pipewire-pulse.socket - PipeWire PulseAudio.
+Dec 26 19:16:32.833892 glymur systemd[3762]: Started pipewire.service - PipeWire Multimedia Service.
+Dec 26 19:16:32.834527 glymur systemd[3762]: Started wireplumber.service - Multimedia Service Session Manager.
+Dec 26 19:16:32.836496 glymur systemd[3762]: Started pipewire-pulse.service - PipeWire PulseAudio.
+Dec 26 19:16:33.107426 glymur wireplumber[14662]: [0:07:35.291772457] [14662]  INFO Camera camera_manager.cpp:340 libcamera v0.7.0
+Dec 26 19:16:33.208569 glymur wireplumber[14662]: [0:07:35.392874452] [14960]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc@0/usb@a200000-1:1.0-30c9:00d9' for pipeline handler uvcvideo
+Dec 26 19:16:33.209153 glymur wireplumber[14662]: [0:07:35.393473777] [14960]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc@0/usb@a200000-1:1.2-30c9:00d9' for pipeline handler uvcvideo
+Dec 26 19:19:40.427972 glymur check-suspend[16548]: pm_test platform 1: suspending
+Dec 26 19:19:48.860271 glymur check-suspend[16631]: pm_test platform 1: back
+Dec 26 19:19:48.975804 glymur wireplumber[14662]: spa.bluez5.midi: org.bluez.GattManager1.RegisterApplication() failed: GDBus.Error:org.bluez.Error.AlreadyExists: Already Exists
+Dec 26 19:19:54.022810 glymur check-suspend[16768]: pm_test platform 2: suspending
+Dec 26 19:20:02.568455 glymur check-suspend[16856]: pm_test platform 2: back
+Dec 26 19:20:02.732405 glymur wireplumber[14662]: spa.bluez5.midi: org.bluez.GattManager1.RegisterApplication() failed: GDBus.Error:org.bluez.Error.AlreadyExists: Already Exists
+Dec 26 19:20:07.735552 glymur check-suspend[16983]: pm_test platform 3: suspending
+Dec 26 19:20:16.378907 glymur check-suspend[17064]: pm_test platform 3: back
+Dec 26 19:20:16.514837 glymur wireplumber[14662]: spa.bluez5.midi: org.bluez.GattManager1.RegisterApplication() failed: GDBus.Error:org.bluez.Error.AlreadyExists: Already Exists
+Dec 26 19:20:21.568730 glymur check-suspend[17190]: pm_test platform 4: suspending
+Dec 26 19:20:30.190129 glymur check-suspend[17271]: pm_test platform 4: back
+Dec 26 19:20:30.310122 glymur wireplumber[14662]: spa.bluez5.midi: org.bluez.GattManager1.RegisterApplication() failed: GDBus.Error:org.bluez.Error.AlreadyExists: Already Exists
+Dec 26 19:20:35.405612 glymur check-suspend[17398]: pm_test platform 5: suspending
+Dec 26 19:20:43.959756 glymur check-suspend[17478]: pm_test platform 5: back
+Dec 26 19:20:44.135928 glymur wireplumber[14662]: spa.bluez5.midi: org.bluez.GattManager1.RegisterApplication() failed: GDBus.Error:org.bluez.Error.AlreadyExists: Already Exists
+Dec 26 19:20:49.414078 glymur check-suspend[17624]: cycle key1: suspending now
+Dec 26 19:20:53.489456 glymur systemd-logind[1617]: suspend requested from client PID 17628 ('systemctl') (unit <email>)...
+Dec 26 19:20:53.490316 glymur systemd-logind[1617]: The system will suspend now!
+Dec 26 19:20:54.566407 glymur systemd[1]: Starting systemd-suspend.service - System Suspend...
+Dec 26 19:20:54.574902 glymur systemd-sleep[17660]: Successfully froze unit 'user.slice'.
+Dec 26 19:20:54.579539 glymur systemd-sleep[17660]: Performing sleep operation 'suspend'...
+Dec 26 19:22:17.581475 glymur systemd-sleep[17660]: System returned from sleep operation 'suspend'.
+Dec 26 19:22:17.597131 glymur systemd-sleep[17660]: Successfully thawed unit 'user.slice'.
+Dec 26 19:22:17.598566 glymur systemd[1]: systemd-suspend.service: Deactivated successfully.
+Dec 26 19:22:17.598883 glymur systemd[1]: Finished systemd-suspend.service - System Suspend.
+Dec 26 19:22:17.599243 glymur systemd-logind[1617]: Operation 'suspend' finished.
+Dec 26 19:22:17.604737 glymur check-suspend[17838]: cycle key1: resumed after 88 s
+Dec 26 19:22:17.606240 glymur wireplumber[14662]: spa.bluez5.midi: org.bluez.GattManager1.RegisterApplication() failed: GDBus.Error:org.bluez.Error.AlreadyExists: Already Exists
+Dec 26 19:22:25.484025 glymur check-suspend[18300]: cycle key2: suspending now
+Dec 26 19:22:29.514908 glymur systemd-logind[1617]: suspend requested from client PID 18393 ('systemctl') (unit <email>)...
+Dec 26 19:22:29.515505 glymur systemd-logind[1617]: The system will suspend now!
+Dec 26 19:22:30.401039 glymur systemd[1]: Starting systemd-suspend.service - System Suspend...
+Dec 26 19:22:30.410217 glymur systemd-sleep[18419]: Successfully froze unit 'user.slice'.
+Dec 26 19:22:30.414574 glymur systemd-sleep[18419]: Performing sleep operation 'suspend'...
+Dec 26 19:23:43.409481 glymur systemd-sleep[18419]: System returned from sleep operation 'suspend'.
+Dec 26 19:23:43.425084 glymur systemd-sleep[18419]: Successfully thawed unit 'user.slice'.
+Dec 26 19:23:43.425997 glymur systemd[1]: systemd-suspend.service: Deactivated successfully.
+Dec 26 19:23:43.426342 glymur systemd[1]: Finished systemd-suspend.service - System Suspend.
+Dec 26 19:23:43.427218 glymur systemd-logind[1617]: Operation 'suspend' finished.
+Dec 26 19:23:43.432576 glymur wireplumber[14662]: spa.bluez5.midi: org.bluez.GattManager1.RegisterApplication() failed: GDBus.Error:org.bluez.Error.AlreadyExists: Already Exists
+Dec 26 19:23:43.434990 glymur check-suspend[18597]: cycle key2: resumed after 78 s
+Dec 26 19:23:53.355637 glymur check-suspend[19144]: cycle key3: suspending now
+Dec 26 19:23:57.391103 glymur systemd-logind[1617]: suspend requested from client PID 19164 ('systemctl') (unit <email>)...
+Dec 26 19:23:57.391604 glymur systemd-logind[1617]: The system will suspend now!
+Dec 26 19:23:58.222510 glymur systemd[1]: Starting systemd-suspend.service - System Suspend...
+Dec 26 19:23:58.229020 glymur systemd-sleep[19190]: Successfully froze unit 'user.slice'.
+Dec 26 19:23:58.233730 glymur systemd-sleep[19190]: Performing sleep operation 'suspend'...
+Dec 26 19:26:02.316638 glymur systemd-sleep[19190]: System returned from sleep operation 'suspend'.
+Dec 26 19:26:02.408214 glymur systemd-sleep[19190]: Successfully thawed unit 'user.slice'.
+Dec 26 19:26:02.409291 glymur systemd[1]: systemd-suspend.service: Deactivated successfully.
+Dec 26 19:26:02.409538 glymur systemd[1]: Finished systemd-suspend.service - System Suspend.
+Dec 26 19:26:02.410270 glymur systemd-logind[1617]: Operation 'suspend' finished.
+Dec 26 19:26:02.417660 glymur check-suspend[19365]: cycle key3: resumed after 129 s
+Dec 26 19:26:10.325278 glymur check-suspend[19904]: cycle lid: suspending now
+Dec 26 19:26:13.003363 glymur systemd-logind[1617]: Lid closed.
+Dec 26 19:26:28.779889 glymur systemd-logind[1617]: Suspending...
+Dec 26 19:26:29.753798 glymur systemd[1]: Starting systemd-suspend.service - System Suspend...
+Dec 26 19:26:29.760181 glymur systemd-sleep[20054]: Successfully froze unit 'user.slice'.
+Dec 26 19:26:29.764581 glymur systemd-sleep[20054]: Performing sleep operation 'suspend'...
+Dec 26 19:28:55.512956 glymur systemd-logind[1617]: Lid opened.
+Dec 26 19:28:55.643911 glymur systemd-sleep[20054]: System returned from sleep operation 'suspend'.
+Dec 26 19:28:55.659219 glymur systemd-sleep[20054]: Successfully thawed unit 'user.slice'.
+Dec 26 19:28:55.660209 glymur systemd[1]: systemd-suspend.service: Deactivated successfully.
+Dec 26 19:28:55.660483 glymur systemd[1]: Finished systemd-suspend.service - System Suspend.
+Dec 26 19:28:55.661265 glymur systemd-logind[1617]: Operation 'suspend' finished.
+Dec 26 19:28:55.667884 glymur wireplumber[14662]: spa.bluez5.midi: org.bluez.GattManager1.RegisterApplication() failed: GDBus.Error:org.bluez.Error.AlreadyExists: Already Exists
+Dec 26 19:28:55.669372 glymur check-suspend[20233]: cycle lid: resumed after 165 s
+Dec 26 19:29:05.620720 glymur check-suspend[20803]: cycle drain: suspending now
+Dec 26 19:29:11.677682 glymur systemd-logind[1617]: Lid closed.
+Dec 26 19:29:21.896071 glymur systemd-logind[1617]: Suspending...
+Dec 26 19:29:22.757055 glymur systemd[1]: Starting systemd-suspend.service - System Suspend...
+Dec 26 19:29:22.765693 glymur systemd-sleep[20931]: Successfully froze unit 'user.slice'.
+Dec 26 19:29:22.771960 glymur systemd-sleep[20931]: Performing sleep operation 'suspend'...
+Dec 26 19:40:14.844677 glymur systemd-logind[1617]: Lid opened.
+Dec 26 19:40:14.967254 glymur systemd-sleep[20931]: System returned from sleep operation 'suspend'.
+Dec 26 19:40:15.083834 glymur systemd-sleep[20931]: Successfully thawed unit 'user.slice'.
+Dec 26 19:40:15.084243 glymur systemd[1]: systemd-suspend.service: Deactivated successfully.
+Dec 26 19:40:15.084559 glymur systemd[1]: Finished systemd-suspend.service - System Suspend.
+Dec 26 19:40:15.088661 glymur systemd-logind[1617]: Operation 'suspend' finished.
+Dec 26 19:40:15.094063 glymur check-suspend[21111]: cycle drain: resumed after 670 s
+Dec 26 19:45:10.129168 glymur check-dsp-stall[24858]: round 1: suspending
+Dec 26 19:45:18.543948 glymur check-dsp-stall[24882]: round 1: back
+Dec 26 19:45:24.834203 glymur check-dsp-stall[24925]: round 2: suspending
+Dec 26 19:45:33.176064 glymur check-dsp-stall[24933]: round 2: back
+Dec 26 19:45:39.444153 glymur check-dsp-stall[24976]: round 3: suspending
+Dec 26 19:45:47.802379 glymur check-dsp-stall[24987]: round 3: back
+Dec 26 19:45:54.071070 glymur check-dsp-stall[25026]: round 4: suspending
+Dec 26 19:46:02.460898 glymur check-dsp-stall[25033]: round 4: back
+Dec 26 19:46:08.737693 glymur check-dsp-stall[25072]: round 5: suspending
+Dec 26 19:46:23.605108 glymur check-dsp-stall[25078]: round 5: back
+Dec 26 19:46:29.900459 glymur check-dsp-stall[25117]: round 6: suspending
+Dec 26 19:46:38.302505 glymur check-dsp-stall[25123]: round 6: back
+Dec 26 19:46:44.598815 glymur check-dsp-stall[25163]: round 7: suspending
+Dec 26 19:46:53.011555 glymur check-dsp-stall[25170]: round 7: back
+Dec 26 19:46:59.333396 glymur check-dsp-stall[25209]: round 8: suspending
+Dec 26 19:47:07.692498 glymur check-dsp-stall[25215]: round 8: back
+Dec 26 19:47:13.968453 glymur check-dsp-stall[25254]: round 9: suspending
+Dec 26 19:47:28.638470 glymur check-dsp-stall[25263]: round 9: back
+Dec 26 19:47:34.908863 glymur check-dsp-stall[25302]: round 10: suspending
+Dec 26 19:47:43.319341 glymur check-dsp-stall[25309]: round 10: back
+Dec 26 19:47:49.601499 glymur check-dsp-stall[25351]: round 11: suspending
+Dec 26 19:47:58.100780 glymur check-dsp-stall[25358]: round 11: back
+Dec 26 19:48:04.493083 glymur check-dsp-stall[25400]: round 12: suspending
+Dec 26 19:48:12.884309 glymur check-dsp-stall[25406]: round 12: back
+Dec 26 19:48:19.258802 glymur check-dsp-stall[25445]: round 13: suspending
+Dec 26 19:48:34.169918 glymur check-dsp-stall[25451]: round 13: back
+Dec 26 19:48:40.484741 glymur check-dsp-stall[25490]: round 14: suspending
+Dec 26 19:48:48.856077 glymur check-dsp-stall[25496]: round 14: back
+Dec 26 19:48:55.135508 glymur check-dsp-stall[25535]: round 15: suspending
+Dec 26 19:49:15.081013 glymur check-dsp-stall[25541]: round 15: back
+Dec 26 19:49:21.369575 glymur check-dsp-stall[25576]: round 16: suspending
+Dec 26 19:49:31.061022 glymur check-dsp-stall[25640]: round 16: back
+Dec 26 19:49:37.412047 glymur check-dsp-stall[25673]: round 17: suspending
+Dec 26 19:49:45.818310 glymur check-dsp-stall[25679]: round 17: back
+Dec 26 19:49:52.298080 glymur check-dsp-stall[25714]: round 18: suspending
+Dec 26 19:50:00.753131 glymur check-dsp-stall[25720]: round 18: back
+Dec 26 19:50:07.155102 glymur check-dsp-stall[25907]: round 19: suspending
+Dec 26 19:50:15.514008 glymur check-dsp-stall[25913]: round 19: back
+Dec 26 19:50:21.807419 glymur check-dsp-stall[25948]: round 20: suspending
+Dec 26 19:50:30.118515 glymur check-dsp-stall[25954]: round 20: back
+Dec 26 19:50:36.430833 glymur check-dsp-stall[25990]: round 21: suspending
+Dec 26 19:50:44.171246 glymur check-dsp-stall[25997]: round 21: back
+Dec 26 19:50:50.452037 glymur check-dsp-stall[26030]: round 22: suspending
+Dec 26 19:50:58.320824 glymur check-dsp-stall[26036]: round 22: back
+Dec 26 19:51:04.608859 glymur check-dsp-stall[26069]: round 23: suspending
+Dec 26 19:51:12.493739 glymur check-dsp-stall[26075]: round 23: back
+Dec 26 19:51:18.777271 glymur check-dsp-stall[26108]: round 24: suspending
+Dec 26 19:51:26.697903 glymur check-dsp-stall[26116]: round 24: back
+Dec 26 19:51:33.005490 glymur check-dsp-stall[26149]: round 25: suspending
+Dec 26 19:51:41.010883 glymur check-dsp-stall[26157]: round 25: back
+Dec 26 19:51:47.315884 glymur check-dsp-stall[26190]: round 26: suspending
+Dec 26 19:51:55.157684 glymur check-dsp-stall[26196]: round 26: back
+Dec 26 19:52:01.473263 glymur check-dsp-stall[26229]: round 27: suspending
+Dec 26 19:52:09.234434 glymur check-dsp-stall[26235]: round 27: back
+Dec 26 19:52:15.514751 glymur check-dsp-stall[26268]: round 28: suspending
+Dec 26 19:52:23.315959 glymur check-dsp-stall[26274]: round 28: back
+Dec 26 19:52:29.601039 glymur check-dsp-stall[26307]: round 29: suspending
+Dec 26 19:52:37.466506 glymur check-dsp-stall[26314]: round 29: back
+Dec 26 19:52:43.750174 glymur check-dsp-stall[26564]: round 30: suspending
+Dec 26 19:52:52.362909 glymur check-dsp-stall[26570]: round 30: back
+Dec 26 19:52:58.685495 glymur check-dsp-stall[26604]: round 31: suspending
+Dec 26 19:53:07.208641 glymur check-dsp-stall[26610]: round 31: back
+Dec 26 19:53:13.296841 glymur check-dsp-stall[26647]: round 32: suspending
+Dec 26 19:53:21.612094 glymur check-dsp-stall[26654]: round 32: back
+Dec 26 19:53:27.894748 glymur check-dsp-stall[26687]: round 33: suspending
+Dec 26 19:53:36.259500 glymur check-dsp-stall[26693]: round 33: back
+Dec 26 19:53:42.569237 glymur check-dsp-stall[26726]: round 34: suspending
+Dec 26 19:53:51.062106 glymur check-dsp-stall[26732]: round 34: back
+Dec 26 19:53:57.356201 glymur check-dsp-stall[26765]: round 35: suspending
+Dec 26 19:54:05.764123 glymur check-dsp-stall[26771]: round 35: back
+Dec 26 19:54:12.059416 glymur check-dsp-stall[26804]: round 36: suspending
+Dec 26 19:54:20.434392 glymur check-dsp-stall[26813]: round 36: back
+Dec 26 19:54:26.731549 glymur check-dsp-stall[26846]: round 37: suspending
+Dec 26 19:54:35.024142 glymur check-dsp-stall[26853]: round 37: back
+Dec 26 19:54:41.323288 glymur check-dsp-stall[26886]: round 38: suspending
+Dec 26 19:54:49.879252 glymur check-dsp-stall[26892]: round 38: back
+Dec 26 19:54:56.175532 glymur check-dsp-stall[26925]: round 39: suspending
+Dec 26 19:55:04.599377 glymur check-dsp-stall[26931]: round 39: back
+Dec 26 19:55:10.904012 glymur check-dsp-stall[26964]: round 40: suspending
+Dec 26 19:55:19.380863 glymur check-dsp-stall[26970]: round 40: back
+Dec 26 19:55:25.686583 glymur check-dsp-stall[27004]: round 41: suspending
+Dec 26 19:55:34.040273 glymur check-dsp-stall[27010]: round 41: back
+Dec 26 19:55:40.338937 glymur check-dsp-stall[27043]: round 42: suspending
+Dec 26 19:55:48.632389 glymur check-dsp-stall[27051]: round 42: back
+Dec 26 19:55:54.931015 glymur check-dsp-stall[27084]: round 43: suspending
+Dec 26 19:56:03.221924 glymur check-dsp-stall[27090]: round 43: back
+Dec 26 19:56:09.523062 glymur check-dsp-stall[27123]: round 44: suspending
+Dec 26 19:56:17.878275 glymur check-dsp-stall[27129]: round 44: back
+Dec 26 19:56:24.198480 glymur check-dsp-stall[27162]: round 45: suspending
+Dec 26 19:56:32.538213 glymur check-dsp-stall[27168]: round 45: back
+Dec 26 19:56:38.830378 glymur check-dsp-stall[27201]: round 46: suspending
+Dec 26 19:56:47.188602 glymur check-dsp-stall[27208]: round 46: back
+Dec 26 19:56:53.479798 glymur check-dsp-stall[27241]: round 47: suspending
+Dec 26 19:57:01.826361 glymur check-dsp-stall[27247]: round 47: back
+Dec 26 19:57:08.129146 glymur check-dsp-stall[27280]: round 48: suspending
+Dec 26 19:57:16.503957 glymur check-dsp-stall[27288]: round 48: back
+Dec 26 19:57:22.793780 glymur check-dsp-stall[27321]: round 49: suspending
+Dec 26 19:57:31.162232 glymur check-dsp-stall[27330]: round 49: back
+Dec 26 19:57:37.448237 glymur check-dsp-stall[27363]: round 50: suspending
+Dec 26 19:57:45.816169 glymur check-dsp-stall[27372]: round 50: back
+Dec 26 19:57:52.117383 glymur check-dsp-stall[27407]: round 51: suspending
+Dec 26 19:58:00.530642 glymur check-dsp-stall[27414]: round 51: back
+Dec 26 19:58:06.836741 glymur check-dsp-stall[27447]: round 52: suspending
+Dec 26 19:58:15.388804 glymur check-dsp-stall[27453]: round 52: back
+Dec 26 19:58:21.689301 glymur check-dsp-stall[27486]: round 53: suspending
+Dec 26 19:58:30.043755 glymur check-dsp-stall[27493]: round 53: back
+Dec 26 19:58:36.348557 glymur check-dsp-stall[27526]: round 54: suspending
+Dec 26 19:58:44.824471 glymur check-dsp-stall[27532]: round 54: back
+Dec 26 19:58:50.958962 glymur check-dsp-stall[27565]: round 55: suspending
+Dec 26 19:58:59.282772 glymur check-dsp-stall[27571]: round 55: back
+Dec 26 19:59:05.573808 glymur check-dsp-stall[27604]: round 56: suspending
+Dec 26 19:59:14.004151 glymur check-dsp-stall[27610]: round 56: back
+Dec 26 19:59:20.335236 glymur check-dsp-stall[27643]: round 57: suspending
+Dec 26 19:59:28.731815 glymur check-dsp-stall[27650]: round 57: back
+Dec 26 19:59:35.042397 glymur check-dsp-stall[27683]: round 58: suspending
+Dec 26 19:59:43.386295 glymur check-dsp-stall[27690]: round 58: back
+Dec 26 19:59:49.687493 glymur check-dsp-stall[27723]: round 59: suspending
+Dec 26 19:59:58.039133 glymur check-dsp-stall[27729]: round 59: back
+Dec 26 20:00:04.367737 glymur check-dsp-stall[27762]: round 60: suspending
+Dec 26 20:00:12.692926 glymur check-dsp-stall[27768]: round 60: back
+Dec 26 20:00:19.003494 glymur check-dsp-stall[27806]: round 61: suspending
+Dec 26 20:00:27.404950 glymur check-dsp-stall[27815]: round 61: back
+Dec 26 20:00:33.697717 glymur check-dsp-stall[27848]: round 62: suspending
+Dec 26 20:00:42.101325 glymur check-dsp-stall[27856]: round 62: back
+Dec 26 20:00:48.396443 glymur check-dsp-stall[27968]: round 63: suspending
+Dec 26 20:00:56.792373 glymur check-dsp-stall[27988]: round 63: back
+Dec 26 20:01:03.132972 glymur check-dsp-stall[28022]: round 64: suspending
+Dec 26 20:01:11.499164 glymur check-dsp-stall[28028]: round 64: back
+Dec 26 20:01:17.691143 glymur check-dsp-stall[28064]: round 65: suspending
+Dec 26 20:01:25.981395 glymur check-dsp-stall[28070]: round 65: back
+Dec 26 20:01:32.306285 glymur check-dsp-stall[28103]: round 66: suspending
+Dec 26 20:01:40.658881 glymur check-dsp-stall[28109]: round 66: back
+Dec 26 20:01:46.966178 glymur check-dsp-stall[28142]: round 67: suspending
+Dec 26 20:01:55.302914 glymur check-dsp-stall[28148]: round 67: back
+Dec 26 20:02:01.599726 glymur check-dsp-stall[28181]: round 68: suspending
+Dec 26 20:02:09.945046 glymur check-dsp-stall[28187]: round 68: back
+Dec 26 20:02:16.274007 glymur check-dsp-stall[28220]: round 69: suspending
+Dec 26 20:02:24.609086 glymur check-dsp-stall[28227]: round 69: back
+Dec 26 20:02:30.908436 glymur check-dsp-stall[28260]: round 70: suspending
+Dec 26 20:02:39.329870 glymur check-dsp-stall[28267]: round 70: back
+Dec 26 20:02:45.625991 glymur check-dsp-stall[28300]: round 71: suspending
+Dec 26 20:02:53.975413 glymur check-dsp-stall[28306]: round 71: back
+Dec 26 20:03:00.307138 glymur check-dsp-stall[28339]: round 72: suspending
+Dec 26 20:03:08.697057 glymur check-dsp-stall[28345]: round 72: back
+Dec 26 20:03:14.993018 glymur check-dsp-stall[28378]: round 73: suspending
+Dec 26 20:03:23.360418 glymur check-dsp-stall[28386]: round 73: back
+Dec 26 20:03:29.672777 glymur check-dsp-stall[28419]: round 74: suspending
+Dec 26 20:03:38.007563 glymur check-dsp-stall[28425]: round 74: back
+Dec 26 20:03:44.346580 glymur check-dsp-stall[28458]: round 75: suspending
+Dec 26 20:03:52.731111 glymur check-dsp-stall[28464]: round 75: back
+Dec 26 20:03:59.029271 glymur check-dsp-stall[28497]: round 76: suspending
+Dec 26 20:04:07.325512 glymur check-dsp-stall[28503]: round 76: back
+Dec 26 20:04:13.625800 glymur check-dsp-stall[28539]: round 77: suspending
+Dec 26 20:04:22.043791 glymur check-dsp-stall[28546]: round 77: back
+Dec 26 20:04:28.344382 glymur check-dsp-stall[28579]: round 78: suspending
+Dec 26 20:04:36.758989 glymur check-dsp-stall[28586]: round 78: back
+Dec 26 20:04:43.069100 glymur check-dsp-stall[28619]: round 79: suspending
+Dec 26 20:04:51.449560 glymur check-dsp-stall[28626]: round 79: back
+Dec 26 20:04:57.753230 glymur check-dsp-stall[28659]: round 80: suspending
+Dec 26 20:05:06.213031 glymur check-dsp-stall[28665]: round 80: back
+Dec 26 20:05:12.517305 glymur check-dsp-stall[28698]: round 81: suspending
+Dec 26 20:05:20.982733 glymur check-dsp-stall[28704]: round 81: back
+Dec 26 20:05:27.322440 glymur check-dsp-stall[28737]: round 82: suspending
+Dec 26 20:05:35.829921 glymur check-dsp-stall[28744]: round 82: back
+Dec 26 20:05:42.145092 glymur check-dsp-stall[28777]: round 83: suspending
+Dec 26 20:05:50.459199 glymur check-dsp-stall[28784]: round 83: back
+Dec 26 20:05:56.768742 glymur check-dsp-stall[28817]: round 84: suspending
+Dec 26 20:06:05.140734 glymur check-dsp-stall[28828]: round 84: back
+Dec 26 20:06:11.483475 glymur check-dsp-stall[28861]: round 85: suspending
+Dec 26 20:06:19.859320 glymur check-dsp-stall[28869]: round 85: back
+Dec 26 20:06:26.201939 glymur check-dsp-stall[28902]: round 86: suspending
+Dec 26 20:06:34.522651 glymur check-dsp-stall[28908]: round 86: back
+Dec 26 20:06:40.826737 glymur check-dsp-stall[28941]: round 87: suspending
+Dec 26 20:06:49.186535 glymur check-dsp-stall[28948]: round 87: back
+Dec 26 20:06:55.502395 glymur check-dsp-stall[28981]: round 88: suspending
+Dec 26 20:07:03.843007 glymur check-dsp-stall[28987]: round 88: back
+Dec 26 20:07:09.983325 glymur check-dsp-stall[29020]: round 89: suspending
+Dec 26 20:07:18.432191 glymur check-dsp-stall[29026]: round 89: back
+Dec 26 20:07:24.740459 glymur check-dsp-stall[29059]: round 90: suspending
+Dec 26 20:07:33.214404 glymur check-dsp-stall[29065]: round 90: back
+Dec 26 20:07:39.545611 glymur check-dsp-stall[29098]: round 91: suspending
+Dec 26 20:07:47.868814 glymur check-dsp-stall[29104]: round 91: back
+Dec 26 20:07:54.183582 glymur check-dsp-stall[29137]: round 92: suspending
+Dec 26 20:08:02.523087 glymur check-dsp-stall[29143]: round 92: back
+Dec 26 20:08:08.834710 glymur check-dsp-stall[29176]: round 93: suspending
+Dec 26 20:08:17.212561 glymur check-dsp-stall[29182]: round 93: back
+Dec 26 20:08:23.516119 glymur check-dsp-stall[29215]: round 94: suspending
+Dec 26 20:08:31.958663 glymur check-dsp-stall[29221]: round 94: back
+Dec 26 20:08:38.265171 glymur check-dsp-stall[29256]: round 95: suspending
+Dec 26 20:08:46.677314 glymur check-dsp-stall[29262]: round 95: back
+Dec 26 20:08:52.997020 glymur check-dsp-stall[29295]: round 96: suspending
+Dec 26 20:09:01.342456 glymur check-dsp-stall[29303]: round 96: back
+Dec 26 20:09:07.447553 glymur check-dsp-stall[29336]: round 97: suspending
+Dec 26 20:09:15.801604 glymur check-dsp-stall[29342]: round 97: back
+Dec 26 20:09:22.120375 glymur check-dsp-stall[29375]: round 98: suspending
+Dec 26 20:09:30.465125 glymur check-dsp-stall[29381]: round 98: back
+Dec 26 20:09:36.792119 glymur check-dsp-stall[29414]: round 99: suspending
+Dec 26 20:09:45.181586 glymur check-dsp-stall[29420]: round 99: back
+Dec 26 20:09:51.494890 glymur check-dsp-stall[29453]: round 100: suspending
+Dec 26 20:09:59.907586 glymur check-dsp-stall[29459]: round 100: back
+Dec 26 20:12:24.258072 glymur systemd-logind[1617]: Watching system buttons on /dev/input/event13 (Dell Dell Universal Receiver Consumer Control)
+Dec 26 20:12:24.258898 glymur systemd-logind[1617]: Watching system buttons on /dev/input/event14 (Dell Dell Universal Receiver System Control)
+Dec 26 20:12:24.259059 glymur systemd-logind[1617]: Watching system buttons on /dev/input/event11 (Dell Dell Universal Receiver)
+Dec 26 20:29:28.205777 glymur check-dsp-stall[36015]: round 1: suspending
+Dec 26 20:29:32.419029 glymur check-dsp-stall[36051]: round 1: back
+Dec 26 20:29:33.581379 glymur check-dsp-stall[36135]: round 2: suspending
+Dec 26 20:29:37.845344 glymur check-dsp-stall[36167]: round 2: back
+Dec 26 20:29:39.003258 glymur check-dsp-stall[36240]: round 3: suspending
+Dec 26 20:29:43.243065 glymur check-dsp-stall[36260]: round 3: back
+Dec 26 20:29:44.411648 glymur check-dsp-stall[36336]: round 4: suspending
+Dec 26 20:29:48.616234 glymur check-dsp-stall[36358]: round 4: back
+Dec 26 20:29:49.976793 glymur check-dsp-stall[36438]: round 5: suspending
+Dec 26 20:29:54.199279 glymur check-dsp-stall[36462]: round 5: back
+Dec 26 20:29:55.360833 glymur check-dsp-stall[36535]: round 6: suspending
+Dec 26 20:29:59.648472 glymur check-dsp-stall[36553]: round 6: back
+Dec 26 20:30:01.003512 glymur check-dsp-stall[36626]: round 7: suspending
+Dec 26 20:30:05.186582 glymur check-dsp-stall[36649]: round 7: back
+Dec 26 20:30:06.351764 glymur check-dsp-stall[36728]: round 8: suspending
+Dec 26 20:30:10.583773 glymur check-dsp-stall[36752]: round 8: back
+Dec 26 20:30:11.948387 glymur check-dsp-stall[36825]: round 9: suspending
+Dec 26 20:30:22.446290 glymur check-dsp-stall[36845]: round 9: back
+Dec 26 20:30:23.610113 glymur check-dsp-stall[36918]: round 10: suspending
+Dec 26 20:30:27.787867 glymur check-dsp-stall[36970]: round 10: back
+Dec 26 20:30:28.996861 glymur check-dsp-stall[37043]: round 11: suspending
+Dec 26 20:30:33.160069 glymur check-dsp-stall[37063]: round 11: back
+Dec 26 20:30:34.334644 glymur check-dsp-stall[37159]: round 12: suspending
+Dec 26 20:30:38.684544 glymur check-dsp-stall[37179]: round 12: back
+Dec 26 20:30:40.042415 glymur check-dsp-stall[37258]: round 13: suspending
+Dec 26 20:30:50.601707 glymur check-dsp-stall[37278]: round 13: back
+Dec 26 20:30:52.095495 glymur check-dsp-stall[37351]: round 14: suspending
+Dec 26 20:30:56.400166 glymur check-dsp-stall[37373]: round 14: back
+Dec 26 20:30:57.908806 glymur check-dsp-stall[37452]: round 15: suspending
+Dec 26 20:31:02.684468 glymur check-dsp-stall[37472]: round 15: back
+Dec 26 20:31:04.042725 glymur check-dsp-stall[37551]: round 16: suspending
+Dec 26 20:31:08.447759 glymur check-dsp-stall[37571]: round 16: back
+Dec 26 20:31:09.601902 glymur check-dsp-stall[37644]: round 17: suspending
+Dec 26 20:31:13.999807 glymur check-dsp-stall[37663]: round 17: back
+Dec 26 20:31:15.296975 glymur check-dsp-stall[37742]: round 18: suspending
+Dec 26 20:31:25.933400 glymur check-dsp-stall[37762]: round 18: back
+Dec 26 20:31:27.225765 glymur check-dsp-stall[37835]: round 19: suspending
+Dec 26 20:31:37.705470 glymur check-dsp-stall[37854]: round 19: back
+Dec 26 20:31:39.085018 glymur check-dsp-stall[37933]: round 20: suspending
+Dec 26 20:31:43.392895 glymur check-dsp-stall[37953]: round 20: back
+Dec 26 20:31:44.549627 glymur check-dsp-stall[38027]: round 21: suspending
+Dec 26 20:31:55.115767 glymur check-dsp-stall[38048]: round 21: back
+Dec 26 20:31:56.297224 glymur check-dsp-stall[38121]: round 22: suspending
+Dec 26 20:32:00.633146 glymur check-dsp-stall[38149]: round 22: back
+Dec 26 20:32:01.988643 glymur check-dsp-stall[38222]: round 23: suspending
+Dec 26 20:32:06.243325 glymur check-dsp-stall[38241]: round 23: back
+Dec 26 20:32:07.403224 glymur check-dsp-stall[38320]: round 24: suspending
+Dec 26 20:32:11.744398 glymur check-dsp-stall[38339]: round 24: back
+Dec 26 20:32:13.232797 glymur check-dsp-stall[38418]: round 25: suspending
+Dec 26 20:32:17.434335 glymur check-dsp-stall[38438]: round 25: back
+Dec 26 20:32:18.590484 glymur check-dsp-stall[38511]: round 26: suspending
+Dec 26 20:32:23.132163 glymur check-dsp-stall[38530]: round 26: back
+Dec 26 20:32:24.293191 glymur check-dsp-stall[38603]: round 27: suspending
+Dec 26 20:32:28.701349 glymur check-dsp-stall[38628]: round 27: back
+Dec 26 20:32:30.076576 glymur check-dsp-stall[38701]: round 28: suspending
+Dec 26 20:32:34.461430 glymur check-dsp-stall[38727]: round 28: back
+Dec 26 20:32:35.623547 glymur check-dsp-stall[38800]: round 29: suspending
+Dec 26 20:32:40.041323 glymur check-dsp-stall[38821]: round 29: back
+Dec 26 20:32:41.227733 glymur check-dsp-stall[38894]: round 30: suspending
+Dec 26 20:32:45.687502 glymur check-dsp-stall[38913]: round 30: back
+Dec 26 20:32:47.052432 glymur check-dsp-stall[38990]: round 31: suspending
+Dec 26 20:32:51.352823 glymur check-dsp-stall[39012]: round 31: back
+Dec 26 20:32:52.534377 glymur check-dsp-stall[39085]: round 32: suspending
+Dec 26 20:32:56.850503 glymur check-dsp-stall[39104]: round 32: back
+Dec 26 20:32:58.017312 glymur check-dsp-stall[39183]: round 33: suspending
+Dec 26 20:33:02.377653 glymur check-dsp-stall[39202]: round 33: back
+Dec 26 20:33:03.551012 glymur check-dsp-stall[39275]: round 34: suspending
+Dec 26 20:33:08.126621 glymur check-dsp-stall[39295]: round 34: back
+Dec 26 20:33:09.428577 glymur check-dsp-stall[39368]: round 35: suspending
+Dec 26 20:33:13.999328 glymur check-dsp-stall[39387]: round 35: back
+Dec 26 20:33:15.177150 glymur check-dsp-stall[39466]: round 36: suspending
+Dec 26 20:33:31.283285 glymur check-dsp-stall[39487]: round 36: back
+Dec 26 20:33:37.917268 glymur check-dsp-stall[39600]: round 37: suspending
+Dec 26 20:33:42.406658 glymur check-dsp-stall[39619]: round 37: back
+Dec 26 20:33:43.596006 glymur check-dsp-stall[39715]: round 38: suspending
+Dec 26 20:33:48.051621 glymur check-dsp-stall[39735]: round 38: back
+Dec 26 20:33:49.232605 glymur check-dsp-stall[39808]: round 39: suspending
+Dec 26 20:34:00.049021 glymur check-dsp-stall[39830]: round 39: back
+Dec 26 20:34:01.223792 glymur check-dsp-stall[39903]: round 40: suspending
+Dec 26 20:34:05.589832 glymur check-dsp-stall[39922]: round 40: back
+Dec 26 20:34:06.961550 glymur check-dsp-stall[40001]: round 41: suspending
+Dec 26 20:34:11.416280 glymur check-dsp-stall[40020]: round 41: back
+Dec 26 20:34:12.935321 glymur check-dsp-stall[40099]: round 42: suspending
+Dec 26 20:34:17.531453 glymur check-dsp-stall[40119]: round 42: back
+Dec 26 20:34:19.040190 glymur check-dsp-stall[40192]: round 43: suspending
+Dec 26 20:34:23.462945 glymur check-dsp-stall[40211]: round 43: back
+Dec 26 20:34:24.646249 glymur check-dsp-stall[40284]: round 44: suspending
+Dec 26 20:34:29.146902 glymur check-dsp-stall[40309]: round 44: back
+Dec 26 20:34:30.335055 glymur check-dsp-stall[40382]: round 45: suspending
+Dec 26 20:34:34.791240 glymur check-dsp-stall[40408]: round 45: back
+Dec 26 20:34:35.965948 glymur check-dsp-stall[40484]: round 46: suspending
+Dec 26 20:34:46.605645 glymur check-dsp-stall[40503]: round 46: back
+Dec 26 20:34:48.033376 glymur check-dsp-stall[40589]: round 47: suspending
+Dec 26 20:34:58.591998 glymur check-dsp-stall[40613]: round 47: back
+Dec 26 20:34:59.978328 glymur check-dsp-stall[40686]: round 48: suspending
+Dec 26 20:35:03.698707 glymur check-dsp-stall[40705]: round 48: back
+Dec 26 20:35:05.158773 glymur check-dsp-stall[40785]: round 49: suspending
+Dec 26 20:35:08.941469 glymur check-dsp-stall[40804]: round 49: back
+Dec 26 20:35:10.217338 glymur check-dsp-stall[40878]: round 50: suspending
+Dec 26 20:35:14.057648 glymur check-dsp-stall[40898]: round 50: back
+Dec 26 20:35:15.266683 glymur check-dsp-stall[40971]: round 51: suspending
+Dec 26 20:35:19.236337 glymur check-dsp-stall[40990]: round 51: back
+Dec 26 20:35:20.468101 glymur check-dsp-stall[41069]: round 52: suspending
+Dec 26 20:35:24.310068 glymur check-dsp-stall[41087]: round 52: back
+Dec 26 20:35:25.582743 glymur check-dsp-stall[41160]: round 53: suspending
+Dec 26 20:35:29.458463 glymur check-dsp-stall[41188]: round 53: back
+Dec 26 20:35:30.626361 glymur check-dsp-stall[41261]: round 54: suspending
+Dec 26 20:35:34.469047 glymur check-dsp-stall[41280]: round 54: back
+Dec 26 20:35:35.620385 glymur check-dsp-stall[41353]: round 55: suspending
+Dec 26 20:35:39.568467 glymur check-dsp-stall[41378]: round 55: back
+Dec 26 20:35:40.945946 glymur check-dsp-stall[41451]: round 56: suspending
+Dec 26 20:35:56.288417 glymur check-dsp-stall[41477]: round 56: back
+Dec 26 20:36:02.957733 glymur check-dsp-stall[41681]: round 57: suspending
+Dec 26 20:36:07.356764 glymur check-dsp-stall[41701]: round 57: back
+Dec 26 20:36:08.560191 glymur check-dsp-stall[41797]: round 58: suspending
+Dec 26 20:36:12.991726 glymur check-dsp-stall[41817]: round 58: back
+Dec 26 20:36:14.179857 glymur check-dsp-stall[41892]: round 59: suspending
+Dec 26 20:36:18.560186 glymur check-dsp-stall[41917]: round 59: back
+Dec 26 20:36:19.960915 glymur check-dsp-stall[41990]: round 60: suspending
+Dec 26 20:36:24.340884 glymur check-dsp-stall[42009]: round 60: back
+Dec 26 20:40:29.431895 glymur systemd-logind[1617]: Watching system buttons on /dev/input/event11 (Dell Dell Universal Receiver)
+Dec 26 20:40:29.436110 glymur systemd-logind[1617]: Watching system buttons on /dev/input/event13 (Dell Dell Universal Receiver Consumer Control)
+Dec 26 20:40:29.436491 glymur systemd-logind[1617]: Watching system buttons on /dev/input/event14 (Dell Dell Universal Receiver System Control)
+Dec 26 21:21:30.403544 glymur systemd-logind[1617]: suspend requested from client PID 4228 ('gsd-power') (unit <email>)...
+Dec 26 21:21:30.404195 glymur systemd-logind[1617]: The system will suspend now!
+Dec 26 21:21:31.280254 glymur systemd[1]: Starting systemd-suspend.service - System Suspend...
+Dec 26 21:21:31.289723 glymur systemd-sleep[54187]: Successfully froze unit 'user.slice'.
+Dec 26 21:21:31.294409 glymur systemd-sleep[54187]: Performing sleep operation 'suspend'...
+Dec 26 22:24:12.947478 glymur systemd-sleep[54187]: System returned from sleep operation 'suspend'.
+Dec 26 22:24:12.986578 glymur systemd-sleep[54187]: Successfully thawed unit 'user.slice'.
+Dec 26 22:24:12.986963 glymur systemd[1]: systemd-suspend.service: Deactivated successfully.
+Dec 26 22:24:12.987357 glymur systemd[1]: Finished systemd-suspend.service - System Suspend.
+Dec 26 22:24:12.990291 glymur systemd-logind[1617]: Operation 'suspend' finished.
+Dec 26 22:24:30.475247 glymur systemd-logind[1617]: reboot requested from client PID 4126 ('gnome-session-s') (unit <email>)...
+Dec 26 22:24:30.477030 glymur systemd-logind[1617]: The system will reboot now!
+Dec 26 22:24:30.481503 glymur pipewire[14661]: pw.client: 0xbb43a51dd630: invalid global 70
+Dec 26 22:24:30.498526 glymur systemd-logind[1617]: System is rebooting.
+Dec 26 22:24:30.615871 glymur systemd-logind[1617]: Session 2 logged out. Waiting for processes to exit.
+Dec 26 22:24:30.874267 glymur systemd-logind[1617]: Removed session 2.
+Dec 26 22:24:30.884389 glymur systemd[3762]: Stopping pipewire-pulse.service - PipeWire PulseAudio...
+Dec 26 22:24:30.896399 glymur systemd[3762]: Stopped pipewire-pulse.service - PipeWire PulseAudio.
+Dec 26 22:24:30.896455 glymur systemd[3762]: pipewire-pulse.service: Consumed 5.914s CPU time over 1h 47min 39.645s wall clock time, 40.4M memory peak.
+Dec 26 22:24:30.904391 glymur systemd[3762]: Stopping wireplumber.service - Multimedia Service Session Manager...
+Dec 26 22:24:30.908878 glymur systemd[3762]: Stopped wireplumber.service - Multimedia Service Session Manager.
+Dec 26 22:24:30.908934 glymur systemd[3762]: wireplumber.service: Consumed 1.414s CPU time over 1h 47min 39.660s wall clock time, 35M memory peak.
+Dec 26 22:24:30.909273 glymur systemd[3762]: Stopping pipewire.service - PipeWire Multimedia Service...
+Dec 26 22:24:30.942177 glymur systemd[3762]: Stopped pipewire.service - PipeWire Multimedia Service.
+Dec 26 22:24:30.942230 glymur systemd[3762]: pipewire.service: Consumed 9.871s CPU time over 1h 47min 39.694s wall clock time, 35.8M memory peak.
+Dec 26 22:24:30.943874 glymur systemd[3762]: Closed pipewire-pulse.socket - PipeWire PulseAudio.
+Dec 26 22:24:30.943932 glymur systemd[3762]: Closed pipewire.socket - PipeWire Multimedia System Sockets.
+Dec 26 22:24:30.966423 glymur systemd-logind[1617]: Removed session 3.
+Dec 26 22:24:31.023083 glymur systemd[1]: Stopping systemd-logind.service - User Login Management...
+Dec 26 22:24:31.047564 glymur systemd[1]: systemd-logind.service: Deactivated successfully.
+Dec 26 22:24:31.047782 glymur systemd[1]: Stopped systemd-logind.service - User Login Management.
+Dec 26 22:24:31.047917 glymur systemd[1]: systemd-logind.service: Consumed 1.076s CPU time over 1h 55min 8.737s wall clock time, 7.7M memory peak.
+Dec 26 22:24:33.574947 glymur systemd[1]: systemd-logind-varlink.socket: Deactivated successfully.
+Dec 26 22:24:33.574982 glymur systemd[1]: Closed systemd-logind-varlink.socket - User Login Management Varlink Socket.
+Dec 26 22:24:33.681591 glymur systemd-shutdown[1]: Syncing filesystems and block devices.
+Dec 26 22:24:33.714436 glymur systemd-shutdown[1]: Sending SIGTERM to remaining processes...

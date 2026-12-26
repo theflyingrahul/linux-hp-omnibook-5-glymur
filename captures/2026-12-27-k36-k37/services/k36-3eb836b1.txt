@@ -1,0 +1,50 @@
+Dec 26 18:13:54.963940 glymur systemd[1]: Listening on systemd-logind-varlink.socket - User Login Management Varlink Socket.
+Dec 26 18:13:55.114954 glymur systemd[1]: Starting systemd-logind.service - User Login Management...
+Dec 26 18:13:55.159376 glymur systemd-logind[1570]: New seat seat0.
+Dec 26 18:13:55.160968 glymur systemd-logind[1570]: Watching system buttons on /dev/input/event0 (gpio-keys)
+Dec 26 18:13:55.161279 glymur systemd-logind[1570]: Watching system buttons on /dev/input/event7 (hid-over-i2c 0416:C300 Keyboard)
+Dec 26 18:13:55.161292 glymur systemd-logind[1570]: Watching system buttons on /dev/input/event6 (hid-over-i2c 04F3:32EF Consumer Control)
+Dec 26 18:13:55.161309 glymur systemd-logind[1570]: Watching system buttons on /dev/input/event9 (pmic_pwrkey)
+Dec 26 18:13:55.161674 glymur systemd[1]: Started systemd-logind.service - User Login Management.
+Dec 26 18:13:55.350347 glymur systemd-logind[1570]: New session 'c1' of user 'gdm-greeter' with class 'greeter' and type 'wayland'.
+Dec 26 18:13:55.370785 glymur systemd-logind[1570]: New session '1' of user 'gdm-greeter' with class 'manager-early' and type 'unspecified'.
+Dec 26 18:13:55.545461 glymur systemd[1859]: Listening on pipewire-pulse.socket - PipeWire PulseAudio.
+Dec 26 18:13:55.545489 glymur systemd[1859]: Listening on pipewire.socket - PipeWire Multimedia System Sockets.
+Dec 26 18:13:55.573847 glymur systemd[1859]: Started pipewire.service - PipeWire Multimedia Service.
+Dec 26 18:13:55.574612 glymur systemd[1859]: Started wireplumber.service - Multimedia Service Session Manager.
+Dec 26 18:13:55.575473 glymur systemd[1859]: Started pipewire-pulse.service - PipeWire PulseAudio.
+Dec 26 18:13:55.811341 glymur wireplumber[1929]: default: Failed to get percentage from UPower: org.freedesktop.DBus.Error.NameHasNoOwner
+Dec 26 18:13:55.884783 glymur wireplumber[1929]: [0:00:06.363795444] [1929]  INFO Camera camera_manager.cpp:340 libcamera v0.7.0
+Dec 26 18:13:55.896998 glymur wireplumber[1929]: [0:00:06.376020051] [2077]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc@0/usb@a200000-1:1.0-30c9:00d9' for pipeline handler uvcvideo
+Dec 26 18:13:55.897906 glymur wireplumber[1929]: [0:00:06.376940158] [2077]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc@0/usb@a200000-1:1.2-30c9:00d9' for pipeline handler uvcvideo
+Dec 26 18:14:02.656667 glymur systemd-logind[1570]: New session '2' of user 'user' with class 'user' and type 'wayland'.
+Dec 26 18:14:02.670812 glymur systemd-logind[1570]: New session '3' of user 'user' with class 'manager' and type 'unspecified'.
+Dec 26 18:14:02.830370 glymur systemd[3597]: Listening on pipewire-pulse.socket - PipeWire PulseAudio.
+Dec 26 18:14:02.830402 glymur systemd[3597]: Listening on pipewire.socket - PipeWire Multimedia System Sockets.
+Dec 26 18:14:02.855270 glymur systemd[3597]: Started pipewire.service - PipeWire Multimedia Service.
+Dec 26 18:14:02.856507 glymur systemd[3597]: Started wireplumber.service - Multimedia Service Session Manager.
+Dec 26 18:14:02.857384 glymur systemd[3597]: Started pipewire-pulse.service - PipeWire PulseAudio.
+Dec 26 18:14:02.904624 glymur wireplumber[3676]: [0:00:13.383647487] [3676]  INFO Camera camera_manager.cpp:340 libcamera v0.7.0
+Dec 26 18:14:02.906836 glymur wireplumber[3676]: [0:00:13.385864574] [3749] ERROR MediaDevice media_device.cpp:511 /dev/media0[]: Failed to open media device at /dev/media0: Permission denied
+Dec 26 18:14:02.906836 glymur wireplumber[3676]: [0:00:13.385873845] [3749]  INFO DeviceEnumerator device_enumerator.cpp:269 Unable to populate media device /dev/media0 (Permission denied), skipping
+Dec 26 18:14:02.906881 glymur wireplumber[3676]: [0:00:13.385878429] [3749]  WARN DeviceEnumerator device_enumerator_udev.cpp:198 Failed to add device for '/sys/devices/platform/soc@0/a200000.usb/xhci-hcd.3.auto/usb2/2-1/2-1:1.0/media0', skipping
+Dec 26 18:14:02.906954 glymur wireplumber[3676]: [0:00:13.385988220] [3749] ERROR MediaDevice media_device.cpp:511 /dev/media1[]: Failed to open media device at /dev/media1: Permission denied
+Dec 26 18:14:02.906954 glymur wireplumber[3676]: [0:00:13.385991814] [3749]  INFO DeviceEnumerator device_enumerator.cpp:269 Unable to populate media device /dev/media1 (Permission denied), skipping
+Dec 26 18:14:02.906954 glymur wireplumber[3676]: [0:00:13.385993637] [3749]  WARN DeviceEnumerator device_enumerator_udev.cpp:198 Failed to add device for '/sys/devices/platform/soc@0/a200000.usb/xhci-hcd.3.auto/usb2/2-1/2-1:1.2/media1', skipping
+Dec 26 18:14:02.907253 glymur wireplumber[3676]: [0:00:13.386287648] [3749] ERROR DmaBufAllocator dma_buf_allocator.cpp:119 Could not open any dma-buf provider
+Dec 26 18:14:05.228540 glymur systemd-logind[1570]: Session c1 logged out. Waiting for processes to exit.
+Dec 26 18:14:05.229026 glymur systemd-logind[1570]: Removed session c1.
+Dec 26 18:14:05.232555 glymur systemd[1859]: Stopping pipewire-pulse.service - PipeWire PulseAudio...
+Dec 26 18:14:05.233603 glymur systemd[1859]: Stopped pipewire-pulse.service - PipeWire PulseAudio.
+Dec 26 18:14:05.233774 glymur systemd[1859]: Stopping wireplumber.service - Multimedia Service Session Manager...
+Dec 26 18:14:05.237774 glymur systemd[1859]: Stopped wireplumber.service - Multimedia Service Session Manager.
+Dec 26 18:14:05.238442 glymur systemd[1859]: Stopping pipewire.service - PipeWire Multimedia Service...
+Dec 26 18:14:05.270268 glymur systemd[1859]: Stopped pipewire.service - PipeWire Multimedia Service.
+Dec 26 18:14:09.472389 glymur test-36[5761]: video starts
+Dec 26 18:14:10.347079 glymur check-video[5931]: h264 decode starts
+Dec 26 18:14:13.981000 glymur systemd[1859]: Closed pipewire-pulse.socket - PipeWire PulseAudio.
+Dec 26 18:14:13.981023 glymur systemd[1859]: Closed pipewire.socket - PipeWire Multimedia System Sockets.
+Dec 26 18:14:14.001536 glymur systemd-logind[1570]: Removed session 1.
+Dec 26 18:14:14.817256 glymur check-video[6107]: hevc decode starts
+Dec 26 18:14:15.122846 glymur check-video[6175]: vp9 decode starts
+Dec 26 18:14:27.043526 glymur test-36[6764]: hwkey starts

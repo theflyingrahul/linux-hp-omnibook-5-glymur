@@ -1,0 +1,14 @@
+
+==== system
+7.4.0-glymur-36
+Sat Dec 26 18:14:27 IST 2026
+boot 3eb836b1, up 39 s
+hwkm_mode 0
+clocks on
+domain on
+gcc_ufs_phy_gdsc                on                              0
+    1d88000.crypto                  unsupported                 0           SW
+                                                gcc_pcie_0_tunnel_gdsc, gcc_pcie_1_tunnel_gdsc, gcc_pcie_2_tunnel_gdsc, gcc_pcie_3a_gdsc, gcc_pcie_3a_phy_gdsc, gcc_pcie_3b_gdsc, gcc_pcie_3b_phy_gdsc, gcc_pcie_4_gdsc, gcc_pcie_4_phy_gdsc, gcc_pcie_5_gdsc, gcc_pcie_5_phy_gdsc, gcc_pcie_6_gdsc, gcc_pcie_6_phy_gdsc, gcc_ufs_phy_gdsc, gcc_usb20_prim_gdsc, gcc_usb30_mp_gdsc, gcc_usb30_prim_gdsc, gcc_usb30_sec_gdsc, gcc_usb30_tert_gdsc, gcc_usb3_mp_ss0_phy_gdsc, gcc_usb3_mp_ss1_phy_gdsc, gcc_usb4_0_gdsc, gcc_usb4_1_gdsc, gcc_usb4_2_gdsc, gcc_usb_0_phy_gdsc, gcc_usb_1_phy_gdsc, gcc_usb_2_phy_gdsc, gpu_cc_cx_gdsc
+
+==== key manager status
+if this is the last line, reading the registers hung the laptop

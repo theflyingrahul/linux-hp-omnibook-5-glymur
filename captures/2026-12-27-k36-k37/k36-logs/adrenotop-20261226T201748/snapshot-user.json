@@ -1,0 +1,113 @@
+[
+ {
+  "device_name": "Adreno (TM) X2-85",
+  "vendor": "msm",
+  "processing_unit": "GPU",
+  "integrated_graphics": true,
+  "encode_decode_shared": true,
+  "memory_shared_with_host": true,
+  "mem_temp_sensor": false,
+  "auxiliary_utilization": "encode_decode",
+  "gpu_clock": 310000000,
+  "gpu_clock_max": 1700000000,
+  "temp": 312150,
+  "temp_slowdown_threshold": 368150,
+  "temp_shutdown_threshold": 388150,
+  "suspended": false,
+  "suspending": false,
+  "gpu_util": 0,
+  "mem_util": 1,
+  "mem_total": 30273196032,
+  "mem_used": 353517568,
+  "mem_free": 29919678464,
+  "system_total_memory": 33129017344,
+  "system_free_memory": 29919678464,
+  "c2c_attachment": false,
+  "ecc_supported": false,
+  "processes": [
+   {
+    "pid": 4147,
+    "cmdline": "gnome-shell",
+    "user": "<private>",
+    "gpu_usage": 0,
+    "gpu_mem_bytes_alloc": 304013312,
+    "gpu_mem_usage": 1,
+    "cpu_usage": 1,
+    "host_mem_bytes": 286326784
+   },
+   {
+    "pid": 5761,
+    "cmdline": "ptyxis",
+    "user": "<private>",
+    "gpu_usage": 0,
+    "gpu_mem_bytes_alloc": 48275456,
+    "gpu_mem_usage": 0,
+    "cpu_usage": 2,
+    "host_mem_bytes": 162222080
+   },
+   {
+    "pid": 7946,
+    "cmdline": "Xwayland",
+    "user": "<private>",
+    "gpu_usage": 0,
+    "gpu_mem_bytes_alloc": 12722176,
+    "gpu_mem_usage": 0,
+    "cpu_usage": 0,
+    "host_mem_bytes": 104366080
+   },
+   {
+    "pid": 7965,
+    "cmdline": "mutter-x11-frames",
+    "kind": "idle",
+    "user": "<private>",
+    "gpu_usage": 0,
+    "gpu_mem_bytes_alloc": 8421376,
+    "gpu_mem_usage": 0,
+    "cpu_usage": 0,
+    "host_mem_bytes": 121335808
+   },
+   {
+    "pid": 7995,
+    "cmdline": "ibus-x11",
+    "kind": "idle",
+    "user": "<private>",
+    "gpu_usage": 0,
+    "gpu_mem_bytes_alloc": 4096,
+    "gpu_mem_usage": 0,
+    "cpu_usage": 0,
+    "host_mem_bytes": 79867904
+   },
+   {
+    "pid": 27878,
+    "cmdline": "gjs",
+    "user": "<private>",
+    "gpu_usage": 0,
+    "gpu_mem_bytes_alloc": 66150400,
+    "gpu_mem_usage": 0,
+    "cpu_usage": 0,
+    "host_mem_bytes": 160788480
+   },
+   {
+    "pid": 30201,
+    "cmdline": "gnome-control-center",
+    "user": "<private>",
+    "gpu_usage": 0,
+    "gpu_mem_bytes_alloc": 20541440,
+    "gpu_mem_usage": 0,
+    "cpu_usage": 0,
+    "host_mem_bytes": 172965888
+   },
+   {
+    "pid": 34470,
+    "cmdline": "adrenotop",
+    "kind": "idle",
+    "user": "<private>",
+    "gpu_usage": 0,
+    "gpu_mem_bytes_alloc": 0,
+    "gpu_mem_usage": 0,
+    "cpu_usage": 1,
+    "host_mem_bytes": 2560000
+   }
+  ]
+ }
+]

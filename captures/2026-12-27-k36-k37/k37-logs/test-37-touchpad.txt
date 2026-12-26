@@ -1,0 +1,6 @@
+libinput 1.31.3
+touchpad event5: can report palms itself
+keyboard event7, libinput's rules for it: AttrKeyboardIntegration=internal 
+libinput:   ... event5  - palm: dwt activated with hid-over-i2c 04F3:32EF Touchpad<->hid-over-i2c 0416:C300 Keyboard
+GNOME, disable while typing: true
+RESULT: PASS

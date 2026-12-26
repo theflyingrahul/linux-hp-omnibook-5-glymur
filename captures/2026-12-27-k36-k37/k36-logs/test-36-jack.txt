@@ -1,0 +1,9 @@
+Unplug any headset, then Enter (s and Enter to skip). unplugged: detected mode 0, headphone jack off
+Round 1 of 3: plug the headset in, then Enter. in: detected mode 3, headphone jack off
+Round 1 of 3: plug the headset out, then Enter. out: detected mode 3, headphone jack off
+Round 2 of 3: plug the headset in, then Enter. in: detected mode 3, headphone jack off
+Round 2 of 3: plug the headset out, then Enter. out: detected mode 3, headphone jack off
+Round 3 of 3: plug the headset in, then Enter. in: detected mode 3, headphone jack off
+Round 3 of 3: plug the headset out, then Enter. out: detected mode 3, headphone jack off
+alert read retries: 2247
+RESULT: FAIL: round 1 in: jack off; round 2 in: jack off; round 3 in: jack off; 2247 alert retries;

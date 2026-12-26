@@ -1,0 +1,73 @@
+Dec 26 18:16:50.097419 glymur systemd[1]: Listening on systemd-logind-varlink.socket - User Login Management Varlink Socket.
+Dec 26 18:16:50.250398 glymur systemd[1]: Starting systemd-logind.service - User Login Management...
+Dec 26 18:16:50.291993 glymur systemd-logind[1576]: New seat seat0.
+Dec 26 18:16:50.293499 glymur systemd-logind[1576]: Watching system buttons on /dev/input/event0 (gpio-keys)
+Dec 26 18:16:50.293685 glymur systemd-logind[1576]: Watching system buttons on /dev/input/event7 (hid-over-i2c 0416:C300 Keyboard)
+Dec 26 18:16:50.293700 glymur systemd-logind[1576]: Watching system buttons on /dev/input/event6 (hid-over-i2c 04F3:32EF Consumer Control)
+Dec 26 18:16:50.293712 glymur systemd-logind[1576]: Watching system buttons on /dev/input/event8 (pmic_pwrkey)
+Dec 26 18:16:50.294032 glymur systemd[1]: Started systemd-logind.service - User Login Management.
+Dec 26 18:16:50.486037 glymur systemd-logind[1576]: New session 'c1' of user 'gdm-greeter' with class 'greeter' and type 'wayland'.
+Dec 26 18:16:50.502349 glymur systemd-logind[1576]: New session '1' of user 'gdm-greeter' with class 'manager-early' and type 'unspecified'.
+Dec 26 18:16:50.685089 glymur systemd[1859]: Listening on pipewire-pulse.socket - PipeWire PulseAudio.
+Dec 26 18:16:50.685118 glymur systemd[1859]: Listening on pipewire.socket - PipeWire Multimedia System Sockets.
+Dec 26 18:16:50.712882 glymur systemd[1859]: Started pipewire.service - PipeWire Multimedia Service.
+Dec 26 18:16:50.713728 glymur systemd[1859]: Started wireplumber.service - Multimedia Service Session Manager.
+Dec 26 18:16:50.714381 glymur systemd[1859]: Started pipewire-pulse.service - PipeWire PulseAudio.
+Dec 26 18:16:50.951898 glymur wireplumber[1937]: default: Failed to get percentage from UPower: org.freedesktop.DBus.Error.NameHasNoOwner
+Dec 26 18:16:51.022993 glymur wireplumber[1937]: [0:00:06.622280287] [1937]  INFO Camera camera_manager.cpp:340 libcamera v0.7.0
+Dec 26 18:16:51.035280 glymur wireplumber[1937]: [0:00:06.634606145] [2082]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc@0/usb@a200000-1:1.0-30c9:00d9' for pipeline handler uvcvideo
+Dec 26 18:16:51.036167 glymur wireplumber[1937]: [0:00:06.635502813] [2082]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc@0/usb@a200000-1:1.2-30c9:00d9' for pipeline handler uvcvideo
+Dec 26 18:17:00.419585 glymur systemd-logind[1576]: New session '2' of user 'user' with class 'user' and type 'wayland'.
+Dec 26 18:17:00.436526 glymur systemd-logind[1576]: New session '3' of user 'user' with class 'manager' and type 'unspecified'.
+Dec 26 18:17:00.620936 glymur systemd[3652]: Listening on pipewire-pulse.socket - PipeWire PulseAudio.
+Dec 26 18:17:00.620963 glymur systemd[3652]: Listening on pipewire.socket - PipeWire Multimedia System Sockets.
+Dec 26 18:17:00.647233 glymur systemd[3652]: Started pipewire.service - PipeWire Multimedia Service.
+Dec 26 18:17:00.648539 glymur systemd[3652]: Started wireplumber.service - Multimedia Service Session Manager.
+Dec 26 18:17:00.649447 glymur systemd[3652]: Started pipewire-pulse.service - PipeWire PulseAudio.
+Dec 26 18:17:00.698863 glymur wireplumber[3684]: [0:00:16.298187532] [3684]  INFO Camera camera_manager.cpp:340 libcamera v0.7.0
+Dec 26 18:17:00.701236 glymur wireplumber[3684]: [0:00:16.300565870] [3759] ERROR MediaDevice media_device.cpp:511 /dev/media0[]: Failed to open media device at /dev/media0: Permission denied
+Dec 26 18:17:00.701236 glymur wireplumber[3684]: [0:00:16.300576756] [3759]  INFO DeviceEnumerator device_enumerator.cpp:269 Unable to populate media device /dev/media0 (Permission denied), skipping
+Dec 26 18:17:00.701275 glymur wireplumber[3684]: [0:00:16.300581756] [3759]  WARN DeviceEnumerator device_enumerator_udev.cpp:198 Failed to add device for '/sys/devices/platform/soc@0/a200000.usb/xhci-hcd.2.auto/usb1/1-1/1-1:1.0/media0', skipping
+Dec 26 18:17:00.701376 glymur wireplumber[3684]: [0:00:16.300714360] [3759] ERROR MediaDevice media_device.cpp:511 /dev/media1[]: Failed to open media device at /dev/media1: Permission denied
+Dec 26 18:17:00.701376 glymur wireplumber[3684]: [0:00:16.300717485] [3759]  INFO DeviceEnumerator device_enumerator.cpp:269 Unable to populate media device /dev/media1 (Permission denied), skipping
+Dec 26 18:17:00.701395 glymur wireplumber[3684]: [0:00:16.300719256] [3759]  WARN DeviceEnumerator device_enumerator_udev.cpp:198 Failed to add device for '/sys/devices/platform/soc@0/a200000.usb/xhci-hcd.2.auto/usb1/1-1/1-1:1.2/media1', skipping
+Dec 26 18:17:00.701643 glymur wireplumber[3684]: [0:00:16.300978788] [3759] ERROR DmaBufAllocator dma_buf_allocator.cpp:119 Could not open any dma-buf provider
+Dec 26 18:17:00.701703 glymur wireplumber[3684]: [0:00:16.301041756] [3759]  WARN DeviceEnumerator device_enumerator_udev.cpp:361 Ignoring notfication received without a device: Resource temporarily unavailable
+Dec 26 18:17:03.266864 glymur systemd-logind[1576]: Session c1 logged out. Waiting for processes to exit.
+Dec 26 18:17:03.267373 glymur systemd-logind[1576]: Removed session c1.
+Dec 26 18:17:03.271291 glymur systemd[1859]: Stopping pipewire-pulse.service - PipeWire PulseAudio...
+Dec 26 18:17:03.272542 glymur systemd[1859]: Stopped pipewire-pulse.service - PipeWire PulseAudio.
+Dec 26 18:17:03.272885 glymur systemd[1859]: Stopping wireplumber.service - Multimedia Service Session Manager...
+Dec 26 18:17:03.278172 glymur systemd[1859]: Stopped wireplumber.service - Multimedia Service Session Manager.
+Dec 26 18:17:03.279203 glymur systemd[1859]: Stopping pipewire.service - PipeWire Multimedia Service...
+Dec 26 18:17:03.311039 glymur systemd[1859]: Stopped pipewire.service - PipeWire Multimedia Service.
+Dec 26 18:17:12.013008 glymur systemd[1859]: Closed pipewire-pulse.socket - PipeWire PulseAudio.
+Dec 26 18:17:12.013030 glymur systemd[1859]: Closed pipewire.socket - PipeWire Multimedia System Sockets.
+Dec 26 18:17:12.031762 glymur systemd-logind[1576]: Removed session 1.
+Dec 26 18:23:00.612570 glymur test-36[9666]: video starts
+Dec 26 18:23:01.415759 glymur check-video[9832]: h264 decode starts
+Dec 26 18:23:05.952014 glymur check-video[9987]: hevc decode starts
+Dec 26 18:23:06.354079 glymur check-video[10055]: vp9 decode starts
+Dec 26 18:23:06.737548 glymur check-video[10123]: h264 encode starts
+Dec 26 18:26:58.392624 glymur check-video[12894]: encoder matrix starts
+Dec 26 18:31:10.609146 glymur systemd-logind[1576]: reboot requested from client PID 4012 ('gnome-session-s') (unit <email>)...
+Dec 26 18:31:10.610675 glymur systemd-logind[1576]: The system will reboot now!
+Dec 26 18:31:10.624889 glymur systemd-logind[1576]: System is rebooting.
+Dec 26 18:31:10.739440 glymur systemd-logind[1576]: Session 2 logged out. Waiting for processes to exit.
+Dec 26 18:31:10.920607 glymur systemd-logind[1576]: Removed session 2.
+Dec 26 18:31:10.928111 glymur systemd[3652]: Stopping pipewire-pulse.service - PipeWire PulseAudio...
+Dec 26 18:31:10.935493 glymur systemd[3652]: Stopped pipewire-pulse.service - PipeWire PulseAudio.
+Dec 26 18:31:10.943035 glymur systemd[3652]: Stopping wireplumber.service - Multimedia Service Session Manager...
+Dec 26 18:31:10.962452 glymur systemd[3652]: Stopped wireplumber.service - Multimedia Service Session Manager.
+Dec 26 18:31:10.962709 glymur systemd[3652]: Stopping pipewire.service - PipeWire Multimedia Service...
+Dec 26 18:31:10.991290 glymur systemd[3652]: Stopped pipewire.service - PipeWire Multimedia Service.
+Dec 26 18:31:10.993426 glymur systemd[3652]: Closed pipewire-pulse.socket - PipeWire PulseAudio.
+Dec 26 18:31:10.993516 glymur systemd[3652]: Closed pipewire.socket - PipeWire Multimedia System Sockets.
+Dec 26 18:31:11.165686 glymur systemd-logind[1576]: Removed session 3.
+Dec 26 18:31:11.226081 glymur systemd[1]: Stopping systemd-logind.service - User Login Management...
+Dec 26 18:31:11.246376 glymur systemd[1]: systemd-logind.service: Deactivated successfully.
+Dec 26 18:31:11.246584 glymur systemd[1]: Stopped systemd-logind.service - User Login Management.
+Dec 26 18:31:13.699910 glymur systemd[1]: systemd-logind-varlink.socket: Deactivated successfully.
+Dec 26 18:31:13.699946 glymur systemd[1]: Closed systemd-logind-varlink.socket - User Login Management Varlink Socket.
+Dec 26 18:31:13.989619 glymur systemd-shutdown[1]: Syncing filesystems and block devices.
+Dec 26 18:31:14.031816 glymur systemd-shutdown[1]: Sending SIGTERM to remaining processes...

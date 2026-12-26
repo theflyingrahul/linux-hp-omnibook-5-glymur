@@ -1,0 +1,9 @@
+output: alsa_output.platform-sound.HiFi__Speaker__sink, Volume: 0.25
+kernel 7.4.0-glymur-37, HP OmniBook 5 Laptop 16-bf1xxx (pin test)
+since boot: clashes 0, parity errors 0, other 0; amplifiers attached 2
+ 1/3 ok  suspended before=yes clash=0 parity=0 other=0 attached=2 play=0
+ 2/3 ok  suspended before=yes clash=0 parity=0 other=0 attached=2 play=0
+ 3/3 ok  suspended before=yes clash=0 parity=0 other=0 attached=2 play=0
+result: 0 of 3 tries bad; 0 started without a bus suspend (those do not test it)
+one quiet tone now:
+log: /var/log/glymur/speaker-cycle-20261227T004909.txt

@@ -1,0 +1,18 @@
+adrenotop version 0.1.0, kernel 7.4.0-glymur-36
+PASS  one GPU, with its name, as a normal user: ['Adreno (TM) X2-85'] 
+PASS  no power without root, and not 0: absent
+PASS  its own CPU use: 0.6 % of one core
+SKIP  GPU goes idle beside it: the GPU slept 18 % of the time without it: too busy to tell
+PASS  at rest: load: adrenotop 0.2, kernel 1 %
+PASS  at rest: clock: adrenotop 310-760, kernel 310-760 MHz
+PASS  at rest: temperature: adrenotop [40.0, 39.0, 39.0, 39.0, 39.0], hottest GPU zone 39.3-40.1 C
+PASS  at rest: power: adrenotop 215, counter 212 mW
+FAIL  at rest: memory: 8 processes, 1 differ; in total 338 MiB, their sum 440 MiB
+SKIP  under load: vkcube did not run (exit code 1)
+PASS  live view: 
+PASS  help: 
+PASS  very small and back: 
+SKIP  k on a process: our own load program was not the selected one; nothing was ended
+PASS  q leaves the terminal clean: exit status 0
+PASS  Ctrl+C leaves the terminal clean: exit status 0
+RESULT: FAIL: at rest: memory (16 checks, 3 skipped)

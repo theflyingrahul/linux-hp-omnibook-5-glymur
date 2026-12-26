@@ -1,0 +1,26 @@
+adrenotop version 0.1.0, kernel 7.4.0-glymur-36
+PASS  one GPU, with its name, as a normal user: ['Adreno (TM) X2-85'] 
+PASS  no power without root, and not 0: absent
+PASS  its own CPU use: 0.6 % of one core
+SKIP  GPU goes idle beside it: the GPU slept 17 % of the time without it: too busy to tell
+PASS  at rest: load: adrenotop 0.0, kernel 1 %
+PASS  at rest: clock: adrenotop 760-760, kernel 310-760 MHz
+PASS  at rest: temperature: adrenotop [38.0, 38.0, 38.0, 38.0, 38.0], hottest GPU zone 38.1-38.1 C
+PASS  at rest: power: adrenotop 208, counter 203 mW
+FAIL  at rest: memory: 8 processes, 1 differ; in total 315 MiB, their sum 393 MiB
+PASS  under load: load: adrenotop 82.0, kernel 82 %
+PASS  under load: clock: adrenotop 1700-1700, kernel 1700-1700 MHz
+PASS  under load: temperature: adrenotop [50.0, 51.0, 51.0, 52.0], hottest GPU zone 49.0-52.6 C
+PASS  under load: power: adrenotop 12528, counter 12354 mW
+FAIL  under load: memory: 9 processes, 1 differ; in total 385 MiB, their sum 485 MiB
+PASS  load rises: 0.0 to 82.0 %
+PASS  power rises: 208.4 to 12527.5 mW
+PASS  the program is in the list: ['glmark2-es2-wayland']
+PASS  table (-T): 
+PASS  live view: 
+PASS  help: 
+PASS  very small and back: 
+SKIP  k on a process: our own load program was not the selected one; nothing was ended
+PASS  q leaves the terminal clean: exit status 0
+PASS  Ctrl+C leaves the terminal clean: exit status 0
+RESULT: FAIL: at rest: memory; under load: memory (24 checks, 2 skipped)

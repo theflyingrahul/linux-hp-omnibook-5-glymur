@@ -1,0 +1,12 @@
+7.4.0-glymur-37
+HP OmniBook 5 Laptop 16-bf1xxx (pin test)
+mode silence, 5 rounds, battery Discharging 49 %
+the speakers are opened twice a round and may pop
+Leave the laptop alone; the screen goes dark in every round.
+00:45:41 round 1 ok, Discharging; streams: card0/pcm0p=RUNNING card0/pcm1c=RUNNING ; close 0 ms
+00:45:46 round 2 ok, Discharging; streams: card0/pcm0p=RUNNING card0/pcm1c=RUNNING ; close 0 ms
+00:45:51 round 3 ok, Discharging; streams: card0/pcm0p=RUNNING card0/pcm1c=RUNNING ; close 0 ms
+00:45:57 round 4 ok, Discharging; streams: card0/pcm0p=RUNNING card0/pcm1c=RUNNING ; close 0 ms
+00:46:02 round 5 ok, Discharging; streams: card0/pcm0p=RUNNING card0/pcm1c=RUNNING ; close 0 ms
+12-27 00:46  silence          7.4.0-glymur-37, battery Discharging, no stall in 5 rounds; Wi-Fi first start failed in 0, failed starts 0, full resets 0
+log: /var/log/glymur/dsp-stall-20261227T004535-silence.txt

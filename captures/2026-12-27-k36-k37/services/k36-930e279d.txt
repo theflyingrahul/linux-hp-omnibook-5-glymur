@@ -1,0 +1,133 @@
+Dec 26 18:32:12.928114 glymur systemd[1]: Listening on systemd-logind-varlink.socket - User Login Management Varlink Socket.
+Dec 26 18:32:13.297121 glymur systemd[1]: Starting systemd-logind.service - User Login Management...
+Dec 26 18:32:13.389854 glymur systemd-logind[1592]: New seat seat0.
+Dec 26 18:32:13.391943 glymur systemd-logind[1592]: Watching system buttons on /dev/input/event0 (gpio-keys)
+Dec 26 18:32:13.392301 glymur systemd-logind[1592]: Watching system buttons on /dev/input/event7 (hid-over-i2c 0416:C300 Keyboard)
+Dec 26 18:32:13.392318 glymur systemd-logind[1592]: Watching system buttons on /dev/input/event6 (hid-over-i2c 04F3:32EF Consumer Control)
+Dec 26 18:32:13.392340 glymur systemd-logind[1592]: Watching system buttons on /dev/input/event9 (pmic_pwrkey)
+Dec 26 18:32:13.392853 glymur systemd[1]: Started systemd-logind.service - User Login Management.
+Dec 26 18:32:13.581023 glymur systemd-logind[1592]: New session 'c1' of user 'gdm-greeter' with class 'greeter' and type 'wayland'.
+Dec 26 18:32:13.601314 glymur systemd-logind[1592]: New session '1' of user 'gdm-greeter' with class 'manager-early' and type 'unspecified'.
+Dec 26 18:32:13.780369 glymur systemd[1880]: Listening on pipewire-pulse.socket - PipeWire PulseAudio.
+Dec 26 18:32:13.780397 glymur systemd[1880]: Listening on pipewire.socket - PipeWire Multimedia System Sockets.
+Dec 26 18:32:13.810193 glymur systemd[1880]: Started pipewire.service - PipeWire Multimedia Service.
+Dec 26 18:32:13.811021 glymur systemd[1880]: Started wireplumber.service - Multimedia Service Session Manager.
+Dec 26 18:32:13.811733 glymur systemd[1880]: Started pipewire-pulse.service - PipeWire PulseAudio.
+Dec 26 18:32:14.073497 glymur wireplumber[1950]: default: Failed to get percentage from UPower: org.freedesktop.DBus.Error.NameHasNoOwner
+Dec 26 18:32:14.155617 glymur wireplumber[1950]: [0:00:06.773217448] [1950]  INFO Camera camera_manager.cpp:340 libcamera v0.7.0
+Dec 26 18:32:14.168375 glymur wireplumber[1950]: [0:00:06.785962399] [2099]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc@0/usb@a200000-1:1.0-30c9:00d9' for pipeline handler uvcvideo
+Dec 26 18:32:14.169284 glymur wireplumber[1950]: [0:00:06.786921101] [2099]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc@0/usb@a200000-1:1.2-30c9:00d9' for pipeline handler uvcvideo
+Dec 26 18:32:26.260419 glymur systemd-logind[1592]: New session '2' of user 'user' with class 'user' and type 'wayland'.
+Dec 26 18:32:26.280164 glymur systemd-logind[1592]: New session '3' of user 'user' with class 'manager' and type 'unspecified'.
+Dec 26 18:32:26.451079 glymur systemd[3715]: Listening on pipewire-pulse.socket - PipeWire PulseAudio.
+Dec 26 18:32:26.451106 glymur systemd[3715]: Listening on pipewire.socket - PipeWire Multimedia System Sockets.
+Dec 26 18:32:26.474295 glymur systemd[3715]: Started pipewire.service - PipeWire Multimedia Service.
+Dec 26 18:32:26.475565 glymur systemd[3715]: Started wireplumber.service - Multimedia Service Session Manager.
+Dec 26 18:32:26.476427 glymur systemd[3715]: Started pipewire-pulse.service - PipeWire PulseAudio.
+Dec 26 18:32:26.541752 glymur wireplumber[3747]: [0:00:19.159410340] [3747]  INFO Camera camera_manager.cpp:340 libcamera v0.7.0
+Dec 26 18:32:26.543980 glymur wireplumber[3747]: [0:00:19.161627068] [3847] ERROR MediaDevice media_device.cpp:511 /dev/media0[]: Failed to open media device at /dev/media0: Permission denied
+Dec 26 18:32:26.543980 glymur wireplumber[3747]: [0:00:19.161647849] [3847]  INFO DeviceEnumerator device_enumerator.cpp:269 Unable to populate media device /dev/media0 (Permission denied), skipping
+Dec 26 18:32:26.543980 glymur wireplumber[3747]: [0:00:19.161654464] [3847]  WARN DeviceEnumerator device_enumerator_udev.cpp:198 Failed to add device for '/sys/devices/platform/soc@0/a200000.usb/xhci-hcd.3.auto/usb2/2-1/2-1:1.0/media0', skipping
+Dec 26 18:32:26.544089 glymur wireplumber[3747]: [0:00:19.161762954] [3847] ERROR MediaDevice media_device.cpp:511 /dev/media1[]: Failed to open media device at /dev/media1: Permission denied
+Dec 26 18:32:26.544089 glymur wireplumber[3747]: [0:00:19.161767225] [3847]  INFO DeviceEnumerator device_enumerator.cpp:269 Unable to populate media device /dev/media1 (Permission denied), skipping
+Dec 26 18:32:26.544089 glymur wireplumber[3747]: [0:00:19.161769048] [3847]  WARN DeviceEnumerator device_enumerator_udev.cpp:198 Failed to add device for '/sys/devices/platform/soc@0/a200000.usb/xhci-hcd.3.auto/usb2/2-1/2-1:1.2/media1', skipping
+Dec 26 18:32:26.544350 glymur wireplumber[3747]: [0:00:19.162020715] [3847] ERROR DmaBufAllocator dma_buf_allocator.cpp:119 Could not open any dma-buf provider
+Dec 26 18:32:27.536754 glymur systemd-logind[1592]: Session c1 logged out. Waiting for processes to exit.
+Dec 26 18:32:27.537305 glymur systemd-logind[1592]: Removed session c1.
+Dec 26 18:32:27.541861 glymur systemd[1880]: Stopping pipewire-pulse.service - PipeWire PulseAudio...
+Dec 26 18:32:27.543010 glymur systemd[1880]: Stopped pipewire-pulse.service - PipeWire PulseAudio.
+Dec 26 18:32:27.543266 glymur systemd[1880]: Stopping wireplumber.service - Multimedia Service Session Manager...
+Dec 26 18:32:27.547397 glymur systemd[1880]: Stopped wireplumber.service - Multimedia Service Session Manager.
+Dec 26 18:32:27.548321 glymur systemd[1880]: Stopping pipewire.service - PipeWire Multimedia Service...
+Dec 26 18:32:27.582075 glymur systemd[1880]: Stopped pipewire.service - PipeWire Multimedia Service.
+Dec 26 18:32:37.592098 glymur systemd[1880]: Closed pipewire-pulse.socket - PipeWire PulseAudio.
+Dec 26 18:32:37.592122 glymur systemd[1880]: Closed pipewire.socket - PipeWire Multimedia System Sockets.
+Dec 26 18:32:37.616380 glymur systemd-logind[1592]: Removed session 1.
+Dec 26 18:32:37.816020 glymur test-36[5825]: suspend starts
+Dec 26 18:32:40.197164 glymur check-suspend[6737]: pm_test platform 1: suspending
+Dec 26 18:32:48.725465 glymur check-suspend[6875]: pm_test platform 1: back
+Dec 26 18:32:48.840959 glymur wireplumber[3747]: spa.bluez5.midi: org.bluez.GattManager1.RegisterApplication() failed: GDBus.Error:org.bluez.Error.AlreadyExists: Already Exists
+Dec 26 18:32:53.973868 glymur check-suspend[7063]: pm_test platform 2: suspending
+Dec 26 18:33:02.535298 glymur check-suspend[7144]: pm_test platform 2: back
+Dec 26 18:33:02.678339 glymur wireplumber[3747]: spa.bluez5.midi: org.bluez.GattManager1.RegisterApplication() failed: GDBus.Error:org.bluez.Error.AlreadyExists: Already Exists
+Dec 26 18:33:07.699729 glymur check-suspend[7300]: pm_test platform 3: suspending
+Dec 26 18:33:18.243972 glymur check-suspend[7381]: pm_test platform 3: back
+Dec 26 18:33:18.364181 glymur wireplumber[3747]: spa.bluez5.midi: org.bluez.GattManager1.RegisterApplication() failed: GDBus.Error:org.bluez.Error.AlreadyExists: Already Exists
+Dec 26 18:33:23.424590 glymur check-suspend[8618]: pm_test platform 4: suspending
+Dec 26 18:33:32.102347 glymur check-suspend[8686]: pm_test platform 4: back
+Dec 26 18:33:32.227097 glymur wireplumber[3747]: spa.bluez5.midi: org.bluez.GattManager1.RegisterApplication() failed: GDBus.Error:org.bluez.Error.AlreadyExists: Already Exists
+Dec 26 18:33:37.245307 glymur check-suspend[8818]: pm_test platform 5: suspending
+Dec 26 18:33:45.879699 glymur check-suspend[8901]: pm_test platform 5: back
+Dec 26 18:33:45.998248 glymur wireplumber[3747]: spa.bluez5.midi: org.bluez.GattManager1.RegisterApplication() failed: GDBus.Error:org.bluez.Error.AlreadyExists: Already Exists
+Dec 26 18:33:51.165336 glymur check-suspend[9042]: cycle key1: suspending now
+Dec 26 18:33:55.222758 glymur systemd-logind[1592]: suspend requested from client PID 9046 ('systemctl') (unit <email>)...
+Dec 26 18:33:55.257554 glymur systemd-logind[1592]: The system will suspend now!
+Dec 26 18:33:56.315366 glymur systemd[1]: Starting systemd-suspend.service - System Suspend...
+Dec 26 18:33:56.328368 glymur systemd-sleep[9208]: Successfully froze unit 'user.slice'.
+Dec 26 18:33:56.334503 glymur systemd-sleep[9208]: Performing sleep operation 'suspend'...
+Dec 26 18:34:41.883768 glymur systemd-sleep[9208]: System returned from sleep operation 'suspend'.
+Dec 26 18:34:41.909858 glymur systemd-sleep[9208]: Successfully thawed unit 'user.slice'.
+Dec 26 18:34:41.910695 glymur systemd[1]: systemd-suspend.service: Deactivated successfully.
+Dec 26 18:34:41.910987 glymur systemd[1]: Finished systemd-suspend.service - System Suspend.
+Dec 26 18:34:41.911938 glymur systemd-logind[1592]: Operation 'suspend' finished.
+Dec 26 18:34:41.919247 glymur check-suspend[9374]: cycle key1: resumed after 50 s
+Dec 26 18:34:49.515812 glymur check-suspend[10301]: cycle key2: suspending now
+Dec 26 18:34:53.547317 glymur systemd-logind[1592]: suspend requested from client PID 10326 ('systemctl') (unit <email>)...
+Dec 26 18:34:53.547815 glymur systemd-logind[1592]: The system will suspend now!
+Dec 26 18:34:54.404787 glymur systemd[1]: Starting systemd-suspend.service - System Suspend...
+Dec 26 18:34:54.413246 glymur systemd-sleep[10352]: Successfully froze unit 'user.slice'.
+Dec 26 18:34:54.418028 glymur systemd-sleep[10352]: Performing sleep operation 'suspend'...
+Dec 26 18:35:48.353791 glymur systemd-sleep[10352]: System returned from sleep operation 'suspend'.
+Dec 26 18:35:48.377190 glymur systemd-sleep[10352]: Successfully thawed unit 'user.slice'.
+Dec 26 18:35:48.378007 glymur systemd[1]: systemd-suspend.service: Deactivated successfully.
+Dec 26 18:35:48.378280 glymur systemd[1]: Finished systemd-suspend.service - System Suspend.
+Dec 26 18:35:48.378973 glymur systemd-logind[1592]: Operation 'suspend' finished.
+Dec 26 18:35:48.386545 glymur check-suspend[10536]: cycle key2: resumed after 59 s
+Dec 26 18:35:56.190117 glymur check-suspend[11068]: cycle key3: suspending now
+Dec 26 18:36:00.227387 glymur systemd-logind[1592]: suspend requested from client PID 11098 ('systemctl') (unit <email>)...
+Dec 26 18:36:00.228261 glymur systemd-logind[1592]: The system will suspend now!
+Dec 26 18:36:01.076517 glymur systemd[1]: Starting systemd-suspend.service - System Suspend...
+Dec 26 18:36:01.082660 glymur systemd-sleep[11124]: Successfully froze unit 'user.slice'.
+Dec 26 18:36:01.088999 glymur systemd-sleep[11124]: Performing sleep operation 'suspend'...
+Dec 26 18:36:42.265064 glymur systemd-sleep[11124]: System returned from sleep operation 'suspend'.
+Dec 26 18:36:42.287602 glymur systemd-sleep[11124]: Successfully thawed unit 'user.slice'.
+Dec 26 18:36:42.288393 glymur systemd[1]: systemd-suspend.service: Deactivated successfully.
+Dec 26 18:36:42.288663 glymur systemd[1]: Finished systemd-suspend.service - System Suspend.
+Dec 26 18:36:42.289759 glymur systemd-logind[1592]: Operation 'suspend' finished.
+Dec 26 18:36:42.293655 glymur wireplumber[3747]: spa.bluez5.midi: org.bluez.GattManager1.RegisterApplication() failed: GDBus.Error:org.bluez.Error.AlreadyExists: Already Exists
+Dec 26 18:36:42.297602 glymur check-suspend[11313]: cycle key3: resumed after 46 s
+Dec 26 18:36:52.193784 glymur check-suspend[11838]: cycle lid: suspending now
+Dec 26 18:36:59.638172 glymur systemd-logind[1592]: Lid closed.
+Dec 26 18:37:08.443362 glymur systemd-logind[1592]: Suspending...
+Dec 26 18:37:09.291159 glymur systemd[1]: Starting systemd-suspend.service - System Suspend...
+Dec 26 18:37:09.299720 glymur systemd-sleep[12049]: Successfully froze unit 'user.slice'.
+Dec 26 18:37:09.304376 glymur systemd-sleep[12049]: Performing sleep operation 'suspend'...
+Dec 26 18:45:14.276894 glymur systemd-logind[1592]: Lid opened.
+Dec 26 18:45:14.403775 glymur systemd-sleep[12049]: System returned from sleep operation 'suspend'.
+Dec 26 18:45:14.426516 glymur systemd-sleep[12049]: Successfully thawed unit 'user.slice'.
+Dec 26 18:45:14.427882 glymur systemd[1]: systemd-suspend.service: Deactivated successfully.
+Dec 26 18:45:14.428209 glymur systemd[1]: Finished systemd-suspend.service - System Suspend.
+Dec 26 18:45:14.430152 glymur systemd-logind[1592]: Operation 'suspend' finished.
+Dec 26 18:45:14.433691 glymur wireplumber[3747]: spa.bluez5.midi: org.bluez.GattManager1.RegisterApplication() failed: GDBus.Error:org.bluez.Error.AlreadyExists: Already Exists
+Dec 26 18:45:14.439098 glymur check-suspend[12239]: cycle lid: resumed after 502 s
+Dec 26 18:47:36.780598 glymur check-suspend[14816]: pm_test platform 1: suspending
+Dec 26 18:47:45.244813 glymur check-suspend[14896]: pm_test platform 1: back
+Dec 26 18:47:45.371617 glymur wireplumber[3747]: spa.bluez5.midi: org.bluez.GattManager1.RegisterApplication() failed: GDBus.Error:org.bluez.Error.AlreadyExists: Already Exists
+Dec 26 18:47:50.401180 glymur check-suspend[15030]: pm_test platform 2: suspending
+Dec 26 18:47:58.883851 glymur check-suspend[15114]: pm_test platform 2: back
+Dec 26 18:47:59.020958 glymur wireplumber[3747]: spa.bluez5.midi: org.bluez.GattManager1.RegisterApplication() failed: GDBus.Error:org.bluez.Error.AlreadyExists: Already Exists
+Dec 26 18:48:04.034408 glymur check-suspend[15242]: pm_test platform 3: suspending
+Dec 26 18:48:12.511539 glymur check-suspend[15322]: pm_test platform 3: back
+Dec 26 18:48:17.669809 glymur check-suspend[15446]: pm_test platform 4: suspending
+Dec 26 18:49:03.213085 glymur wireplumber[3747]: spa.alsa: Error opening hctl device: No such device
+Dec 26 18:49:03.213090 glymur wireplumber[3747]: spa.alsa: Failed to find a working mixer device (_ucm0009.default:MAHUAHPOmniBook).
+Dec 26 18:49:03.213171 glymur wireplumber[3747]: spa.alsa: Error opening hctl device: No such device
+Dec 26 18:49:03.213173 glymur wireplumber[3747]: spa.alsa: Failed to find a working mixer device (_ucm0009.hw:MAHUAHPOmniBook).
+Dec 26 18:49:03.213192 glymur wireplumber[3747]: spa.alsa: Error opening hctl device: No such file or directory
+Dec 26 18:49:03.213197 glymur wireplumber[3747]: spa.alsa: Error opening hctl device: No such file or directory
+Dec 26 18:49:03.215552 glymur wireplumber[3747]: spa.alsa: Error opening hctl device: No such device
+Dec 26 18:49:03.215646 glymur wireplumber[3747]: spa.alsa: Error opening hctl device: No such device
+Dec 26 18:49:03.215913 glymur wireplumber[3747]: wplua: [string "alsa.lua"]:398: attempt to index a nil value (field '?')
+Dec 26 18:49:03.216302 glymur wireplumber[3747]: wplua: [string "alsa.lua"]:398: attempt to index a nil value (field '?')
+Dec 26 18:49:03.387348 glymur check-suspend[15544]: pm_test platform 4: back
+Dec 26 18:49:08.558606 glymur check-suspend[15705]: pm_test platform 5: suspending

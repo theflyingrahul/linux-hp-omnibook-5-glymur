@@ -1,0 +1,185 @@
+Dec 27 00:33:18.024183 glymur systemd[1]: Listening on systemd-logind-varlink.socket - User Login Management Varlink Socket.
+Dec 27 00:33:18.124400 glymur systemd[1]: Starting systemd-logind.service - User Login Management...
+Dec 27 00:33:18.164782 glymur systemd-logind[1523]: New seat seat0.
+Dec 27 00:33:18.169818 glymur systemd-logind[1523]: Watching system buttons on /dev/input/event0 (gpio-keys)
+Dec 27 00:33:18.170075 glymur systemd-logind[1523]: Watching system buttons on /dev/input/event7 (hid-over-i2c 0416:C300 Keyboard)
+Dec 27 00:33:18.170092 glymur systemd-logind[1523]: Watching system buttons on /dev/input/event6 (hid-over-i2c 04F3:32EF Consumer Control)
+Dec 27 00:33:18.170149 glymur systemd-logind[1523]: Watching system buttons on /dev/input/event9 (pmic_pwrkey)
+Dec 27 00:33:18.170565 glymur systemd[1]: Started systemd-logind.service - User Login Management.
+Dec 27 00:33:18.367653 glymur systemd-logind[1523]: New session 'c1' of user 'gdm-greeter' with class 'greeter' and type 'wayland'.
+Dec 27 00:33:18.391064 glymur systemd-logind[1523]: New session '1' of user 'gdm-greeter' with class 'manager-early' and type 'unspecified'.
+Dec 27 00:33:18.593158 glymur systemd[1821]: Listening on pipewire-pulse.socket - PipeWire PulseAudio.
+Dec 27 00:33:18.593185 glymur systemd[1821]: Listening on pipewire.socket - PipeWire Multimedia System Sockets.
+Dec 27 00:33:18.622415 glymur systemd[1821]: Started pipewire.service - PipeWire Multimedia Service.
+Dec 27 00:33:18.623357 glymur systemd[1821]: Started wireplumber.service - Multimedia Service Session Manager.
+Dec 27 00:33:18.624286 glymur systemd[1821]: Started pipewire-pulse.service - PipeWire PulseAudio.
+Dec 27 00:33:18.857817 glymur wireplumber[1891]: default: Failed to get percentage from UPower: org.freedesktop.DBus.Error.NameHasNoOwner
+Dec 27 00:33:18.954026 glymur wireplumber[1891]: [0:00:06.334025466] [1891]  INFO Camera camera_manager.cpp:340 libcamera v0.7.0
+Dec 27 00:33:18.967440 glymur wireplumber[1891]: [0:00:06.347375711] [2039]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc@0/usb@a200000-1:1.0-30c9:00d9' for pipeline handler uvcvideo
+Dec 27 00:33:18.968424 glymur wireplumber[1891]: [0:00:06.348389668] [2039]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc@0/usb@a200000-1:1.2-30c9:00d9' for pipeline handler uvcvideo
+Dec 27 00:33:25.850292 glymur systemd-logind[1523]: New session '2' of user 'user' with class 'user' and type 'wayland'.
+Dec 27 00:33:25.867972 glymur systemd-logind[1523]: New session '3' of user 'user' with class 'manager' and type 'unspecified'.
+Dec 27 00:33:26.085364 glymur systemd[3609]: Listening on pipewire-pulse.socket - PipeWire PulseAudio.
+Dec 27 00:33:26.085392 glymur systemd[3609]: Listening on pipewire.socket - PipeWire Multimedia System Sockets.
+Dec 27 00:33:26.117585 glymur systemd[3609]: Started pipewire.service - PipeWire Multimedia Service.
+Dec 27 00:33:26.118990 glymur systemd[3609]: Started wireplumber.service - Multimedia Service Session Manager.
+Dec 27 00:33:26.119826 glymur systemd[3609]: Started pipewire-pulse.service - PipeWire PulseAudio.
+Dec 27 00:33:26.175194 glymur wireplumber[3638]: [0:00:13.555199666] [3638]  INFO Camera camera_manager.cpp:340 libcamera v0.7.0
+Dec 27 00:33:26.178400 glymur wireplumber[3638]: [0:00:13.558386590] [3723] ERROR MediaDevice media_device.cpp:511 /dev/media0[]: Failed to open media device at /dev/media0: Permission denied
+Dec 27 00:33:26.178400 glymur wireplumber[3638]: [0:00:13.558409506] [3723]  INFO DeviceEnumerator device_enumerator.cpp:269 Unable to populate media device /dev/media0 (Permission denied), skipping
+Dec 27 00:33:26.178400 glymur wireplumber[3638]: [0:00:13.558417319] [3723]  WARN DeviceEnumerator device_enumerator_udev.cpp:198 Failed to add device for '/sys/devices/platform/soc@0/a200000.usb/xhci-hcd.3.auto/usb2/2-1/2-1:1.0/media0', skipping
+Dec 27 00:33:26.178580 glymur wireplumber[3638]: [0:00:13.558594610] [3723] ERROR MediaDevice media_device.cpp:511 /dev/media1[]: Failed to open media device at /dev/media1: Permission denied
+Dec 27 00:33:26.178580 glymur wireplumber[3638]: [0:00:13.558599766] [3723]  INFO DeviceEnumerator device_enumerator.cpp:269 Unable to populate media device /dev/media1 (Permission denied), skipping
+Dec 27 00:33:26.178611 glymur wireplumber[3638]: [0:00:13.558602162] [3723]  WARN DeviceEnumerator device_enumerator_udev.cpp:198 Failed to add device for '/sys/devices/platform/soc@0/a200000.usb/xhci-hcd.3.auto/usb2/2-1/2-1:1.2/media1', skipping
+Dec 27 00:33:26.178881 glymur wireplumber[3638]: [0:00:13.558897318] [3723] ERROR DmaBufAllocator dma_buf_allocator.cpp:119 Could not open any dma-buf provider
+Dec 27 00:33:28.321820 glymur systemd-logind[1523]: Session c1 logged out. Waiting for processes to exit.
+Dec 27 00:33:28.322506 glymur systemd-logind[1523]: Removed session c1.
+Dec 27 00:33:28.326288 glymur systemd[1821]: Stopping pipewire-pulse.service - PipeWire PulseAudio...
+Dec 27 00:33:28.327717 glymur systemd[1821]: Stopped pipewire-pulse.service - PipeWire PulseAudio.
+Dec 27 00:33:28.327965 glymur systemd[1821]: Stopping wireplumber.service - Multimedia Service Session Manager...
+Dec 27 00:33:28.331627 glymur systemd[1821]: Stopped wireplumber.service - Multimedia Service Session Manager.
+Dec 27 00:33:28.332572 glymur systemd[1821]: Stopping pipewire.service - PipeWire Multimedia Service...
+Dec 27 00:33:28.362118 glymur systemd[1821]: Stopped pipewire.service - PipeWire Multimedia Service.
+Dec 27 00:33:36.816120 glymur systemd[1821]: Closed pipewire-pulse.socket - PipeWire PulseAudio.
+Dec 27 00:33:36.816148 glymur systemd[1821]: Closed pipewire.socket - PipeWire Multimedia System Sockets.
+Dec 27 00:33:36.833573 glymur systemd-logind[1523]: Removed session 1.
+Dec 27 00:35:18.701616 glymur test-37[7198]: pins starts
+Dec 27 00:35:48.957038 glymur test-37[8045]: rounds starts
+Dec 27 00:35:49.285417 glymur check-dsp-stall[8138]: round 1: suspending
+Dec 27 00:35:53.663049 glymur check-dsp-stall[8215]: round 1: back
+Dec 27 00:35:55.074389 glymur check-dsp-stall[8305]: round 2: suspending
+Dec 27 00:35:59.470295 glymur check-dsp-stall[8311]: round 2: back
+Dec 27 00:36:00.631360 glymur check-dsp-stall[8384]: round 3: suspending
+Dec 27 00:36:06.031510 glymur check-dsp-stall[8391]: round 3: back
+Dec 27 00:36:07.203272 glymur check-dsp-stall[8464]: round 4: suspending
+Dec 27 00:36:11.869737 glymur check-dsp-stall[8476]: round 4: back
+Dec 27 00:36:13.079908 glymur check-dsp-stall[8550]: round 5: suspending
+Dec 27 00:36:18.488306 glymur check-dsp-stall[8853]: round 5: back
+Dec 27 00:36:19.679368 glymur check-dsp-stall[8933]: round 6: suspending
+Dec 27 00:36:23.991258 glymur check-dsp-stall[8980]: round 6: back
+Dec 27 00:36:25.142955 glymur check-dsp-stall[9115]: round 7: suspending
+Dec 27 00:36:29.433497 glymur check-dsp-stall[9121]: round 7: back
+Dec 27 00:36:30.600341 glymur check-dsp-stall[9200]: round 8: suspending
+Dec 27 00:36:34.946023 glymur check-dsp-stall[9206]: round 8: back
+Dec 27 00:36:36.121789 glymur check-dsp-stall[9279]: round 9: suspending
+Dec 27 00:36:40.443803 glymur check-dsp-stall[9285]: round 9: back
+Dec 27 00:36:41.601330 glymur check-dsp-stall[9373]: round 10: suspending
+Dec 27 00:36:45.973828 glymur check-dsp-stall[9379]: round 10: back
+Dec 27 00:36:47.133968 glymur check-dsp-stall[9464]: round 11: suspending
+Dec 27 00:36:51.534440 glymur check-dsp-stall[9475]: round 11: back
+Dec 27 00:36:52.698295 glymur check-dsp-stall[9548]: round 12: suspending
+Dec 27 00:36:58.566539 glymur check-dsp-stall[9575]: round 12: back
+Dec 27 00:36:58.581263 glymur pipewire[3634]: spa.alsa: '_ucm0001.hw:MAHUAHPOmniBook,0': playback open failed: Device or resource busy
+Dec 27 00:36:58.581287 glymur pipewire[3634]: spa.alsa: '_ucm0001.hw:MAHUAHPOmniBook,0': playback open failed: Device or resource busy
+Dec 27 00:36:58.581309 glymur pipewire[3634]: spa.alsa: '_ucm0001.hw:MAHUAHPOmniBook,0': playback open failed: Device or resource busy
+Dec 27 00:36:58.581315 glymur pipewire[3634]: pw.node: (alsa_output.platform-sound.HiFi__Speaker__sink-56) suspended -> error (Start error: Device or resource busy)
+Dec 27 00:36:59.591931 glymur pipewire[3634]: spa.alsa: '_ucm0002.hw:MAHUAHPOmniBook,0': playback open failed: Device or resource busy
+Dec 27 00:36:59.591953 glymur pipewire[3634]: mod.adapter: 0xaf563fcc2210: can't get format: Device or resource busy
+Dec 27 00:36:59.599107 glymur wireplumber[3638]: s-monitors: Failed to create ALSA node alsa_output.platform-sound.HiFi__Speaker__sink: Object activation aborted: PipeWire proxy destroyed
+Dec 27 00:37:00.526180 glymur check-dsp-stall[9681]: round 13: suspending
+Dec 27 00:37:04.782511 glymur check-dsp-stall[9706]: round 13: back
+Dec 27 00:37:06.179876 glymur check-dsp-stall[9791]: round 14: suspending
+Dec 27 00:37:10.506515 glymur check-dsp-stall[9797]: round 14: back
+Dec 27 00:37:11.664179 glymur check-dsp-stall[9870]: round 15: suspending
+Dec 27 00:37:16.938387 glymur systemd-logind[1523]: Power key pressed short.
+Dec 27 00:37:17.093736 glymur check-dsp-stall[9930]: round 15: back
+Dec 27 00:37:18.305333 glymur check-dsp-stall[10015]: round 16: suspending
+Dec 27 00:37:22.707661 glymur check-dsp-stall[10021]: round 16: back
+Dec 27 00:37:24.076992 glymur check-dsp-stall[10106]: round 17: suspending
+Dec 27 00:37:28.630967 glymur check-dsp-stall[10112]: round 17: back
+Dec 27 00:37:29.800398 glymur check-dsp-stall[10185]: round 18: suspending
+Dec 27 00:37:34.088250 glymur check-dsp-stall[10191]: round 18: back
+Dec 27 00:37:35.248352 glymur check-dsp-stall[10276]: round 19: suspending
+Dec 27 00:37:39.604098 glymur check-dsp-stall[10282]: round 19: back
+Dec 27 00:37:40.775647 glymur check-dsp-stall[10367]: round 20: suspending
+Dec 27 00:37:45.136099 glymur check-dsp-stall[10373]: round 20: back
+Dec 27 00:37:46.301064 glymur check-dsp-stall[10446]: round 21: suspending
+Dec 27 00:37:51.814481 glymur check-dsp-stall[10452]: round 21: back
+Dec 27 00:37:53.191393 glymur check-dsp-stall[10542]: round 22: suspending
+Dec 27 00:37:57.629849 glymur check-dsp-stall[10548]: round 22: back
+Dec 27 00:37:58.794319 glymur check-dsp-stall[10633]: round 23: suspending
+Dec 27 00:38:03.261798 glymur check-dsp-stall[10639]: round 23: back
+Dec 27 00:38:04.427705 glymur check-dsp-stall[10712]: round 24: suspending
+Dec 27 00:38:08.828714 glymur check-dsp-stall[10718]: round 24: back
+Dec 27 00:38:10.191943 glymur check-dsp-stall[10803]: round 25: suspending
+Dec 27 00:38:14.492468 glymur check-dsp-stall[10811]: round 25: back
+Dec 27 00:38:15.689257 glymur check-dsp-stall[10896]: round 26: suspending
+Dec 27 00:38:20.072165 glymur check-dsp-stall[10903]: round 26: back
+Dec 27 00:38:21.251921 glymur check-dsp-stall[10998]: round 27: suspending
+Dec 27 00:38:25.589423 glymur check-dsp-stall[11009]: round 27: back
+Dec 27 00:38:26.759867 glymur check-dsp-stall[11094]: round 28: suspending
+Dec 27 00:38:31.109401 glymur check-dsp-stall[11100]: round 28: back
+Dec 27 00:38:32.272933 glymur check-dsp-stall[11185]: round 29: suspending
+Dec 27 00:38:36.593032 glymur check-dsp-stall[11191]: round 29: back
+Dec 27 00:38:37.772232 glymur check-dsp-stall[11264]: round 30: suspending
+Dec 27 00:38:42.110073 glymur check-dsp-stall[11270]: round 30: back
+Dec 27 00:45:36.187100 glymur check-dsp-stall[15758]: round 1: suspending
+Dec 27 00:45:40.470836 glymur check-dsp-stall[15781]: round 1: back
+Dec 27 00:45:41.357565 glymur check-dsp-stall[15930]: round 2: suspending
+Dec 27 00:45:45.800763 glymur check-dsp-stall[15940]: round 2: back
+Dec 27 00:45:46.699687 glymur check-dsp-stall[16025]: round 3: suspending
+Dec 27 00:45:51.018564 glymur check-dsp-stall[16044]: round 3: back
+Dec 27 00:45:51.931198 glymur check-dsp-stall[16100]: round 4: suspending
+Dec 27 00:45:56.264563 glymur check-dsp-stall[16117]: round 4: back
+Dec 27 00:45:57.161395 glymur check-dsp-stall[16184]: round 5: suspending
+Dec 27 00:46:01.633944 glymur check-dsp-stall[16191]: round 5: back
+Dec 27 00:50:02.316557 glymur check-dsp-stall[17764]: round 1: suspending
+Dec 27 00:50:07.735355 glymur check-dsp-stall[17778]: round 1: back
+Dec 27 00:50:09.177752 glymur check-dsp-stall[17870]: round 2: suspending
+Dec 27 00:50:13.425400 glymur check-dsp-stall[17879]: round 2: back
+Dec 27 00:50:14.637614 glymur check-dsp-stall[17954]: round 3: suspending
+Dec 27 00:50:19.912908 glymur check-dsp-stall[17962]: round 3: back
+Dec 27 00:50:21.334527 glymur check-dsp-stall[18049]: round 4: suspending
+Dec 27 00:50:27.788633 glymur check-dsp-stall[18063]: round 4: back
+Dec 27 00:50:29.210161 glymur check-dsp-stall[18150]: round 5: suspending
+Dec 27 00:50:33.521572 glymur check-dsp-stall[18158]: round 5: back
+Dec 27 00:50:34.743535 glymur check-dsp-stall[18245]: round 6: suspending
+Dec 27 00:50:38.969999 glymur check-dsp-stall[18254]: round 6: back
+Dec 27 00:50:40.384685 glymur check-dsp-stall[18329]: round 7: suspending
+Dec 27 00:50:44.536719 glymur check-dsp-stall[18337]: round 7: back
+Dec 27 00:50:45.756674 glymur check-dsp-stall[18424]: round 8: suspending
+Dec 27 00:50:50.084763 glymur check-dsp-stall[18433]: round 8: back
+Dec 27 00:50:51.294637 glymur check-dsp-stall[18521]: round 9: suspending
+Dec 27 00:50:55.639993 glymur check-dsp-stall[18534]: round 9: back
+Dec 27 00:50:56.858184 glymur check-dsp-stall[18609]: round 10: suspending
+Dec 27 00:51:01.081906 glymur check-dsp-stall[18617]: round 10: back
+Dec 27 00:51:02.295304 glymur check-dsp-stall[18704]: round 11: suspending
+Dec 27 00:51:06.489762 glymur check-dsp-stall[18712]: round 11: back
+Dec 27 00:51:07.702554 glymur check-dsp-stall[18799]: round 12: suspending
+Dec 27 00:51:11.932180 glymur check-dsp-stall[18808]: round 12: back
+Dec 27 00:51:13.347087 glymur check-dsp-stall[18883]: round 13: suspending
+Dec 27 00:51:17.551661 glymur check-dsp-stall[18891]: round 13: back
+Dec 27 00:51:18.772188 glymur check-dsp-stall[18978]: round 14: suspending
+Dec 27 00:51:23.002581 glymur check-dsp-stall[18986]: round 14: back
+Dec 27 00:51:24.207638 glymur check-dsp-stall[19078]: round 15: suspending
+Dec 27 00:51:28.438867 glymur check-dsp-stall[19089]: round 15: back
+Dec 27 00:51:29.664072 glymur check-dsp-stall[19164]: round 16: suspending
+Dec 27 00:51:33.876224 glymur check-dsp-stall[19176]: round 16: back
+Dec 27 00:51:35.297259 glymur check-dsp-stall[19263]: round 17: suspending
+Dec 27 00:51:39.574490 glymur check-dsp-stall[19271]: round 17: back
+Dec 27 00:51:40.803381 glymur check-dsp-stall[19358]: round 18: suspending
+Dec 27 00:51:45.076084 glymur check-dsp-stall[19366]: round 18: back
+Dec 27 00:51:46.294305 glymur check-dsp-stall[19441]: round 19: suspending
+Dec 27 00:51:50.579751 glymur check-dsp-stall[19449]: round 19: back
+Dec 27 00:51:51.801207 glymur check-dsp-stall[19524]: round 20: suspending
+Dec 27 00:51:56.081760 glymur check-dsp-stall[19532]: round 20: back
+Dec 27 00:51:57.301914 glymur check-dsp-stall[19619]: round 21: suspending
+Dec 27 00:52:01.607823 glymur check-dsp-stall[19627]: round 21: back
+Dec 27 00:52:02.829921 glymur check-dsp-stall[19702]: round 22: suspending
+Dec 27 00:52:07.089370 glymur check-dsp-stall[19715]: round 22: back
+Dec 27 00:52:08.317968 glymur check-dsp-stall[19802]: round 23: suspending
+Dec 27 00:52:12.591959 glymur check-dsp-stall[19811]: round 23: back
+Dec 27 00:52:13.821889 glymur check-dsp-stall[19886]: round 24: suspending
+Dec 27 00:52:19.208580 glymur check-dsp-stall[19894]: round 24: back
+Dec 27 00:52:20.432226 glymur check-dsp-stall[19981]: round 25: suspending
+Dec 27 00:52:24.847319 glymur check-dsp-stall[19989]: round 25: back
+Dec 27 00:52:26.265974 glymur check-dsp-stall[20064]: round 26: suspending
+Dec 27 00:52:32.640256 glymur check-dsp-stall[20077]: round 26: back
+Dec 27 00:52:33.873298 glymur check-dsp-stall[20164]: round 27: suspending
+Dec 27 00:52:38.078590 glymur check-dsp-stall[20172]: round 27: back
+Dec 27 00:52:39.305949 glymur check-dsp-stall[20247]: round 28: suspending
+Dec 27 00:52:44.689212 glymur check-dsp-stall[20256]: round 28: back
+Dec 27 00:52:45.908066 glymur check-dsp-stall[20343]: round 29: suspending
+Dec 27 00:52:50.235560 glymur check-dsp-stall[20351]: round 29: back
+Dec 27 00:52:51.458539 glymur check-dsp-stall[20426]: round 30: suspending
+Dec 27 00:52:56.862415 glymur check-dsp-stall[20434]: round 30: back

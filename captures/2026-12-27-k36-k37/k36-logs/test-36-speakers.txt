@@ -1,0 +1,19 @@
+amplifier feedback inputs: 2 (2 expected)
+wsa-0-0: 42000
+wsa-0-1: 43000
+kernel 7.4.0-glymur-36, HP OmniBook 5 Laptop 16-bf1xxx (test)
+since boot: clashes 0, parity errors 0, other 2; amplifiers attached 2
+ 1/10 ok  suspended before=yes clash=0 parity=0 other=0 attached=2 play=0
+ 2/10 ok  suspended before=yes clash=0 parity=0 other=0 attached=2 play=0
+ 3/10 ok  suspended before=yes clash=0 parity=0 other=0 attached=2 play=0
+ 4/10 ok  suspended before=yes clash=0 parity=0 other=0 attached=2 play=0
+ 5/10 ok  suspended before=yes clash=0 parity=0 other=0 attached=2 play=0
+ 6/10 ok  suspended before=yes clash=0 parity=0 other=0 attached=2 play=0
+ 7/10 ok  suspended before=yes clash=0 parity=0 other=0 attached=2 play=0
+ 8/10 ok  suspended before=yes clash=0 parity=0 other=0 attached=2 play=0
+ 9/10 ok  suspended before=yes clash=0 parity=0 other=0 attached=2 play=0
+10/10 ok  suspended before=yes clash=0 parity=0 other=0 attached=2 play=0
+result: 0 of 10 tries bad; 0 started without a bus suspend (those do not test it)
+one quiet tone now:
+log: /var/log/glymur/speaker-cycle-20261225T194424.txt
+Did you hear the short tone at the end, clean, on both sides? y/n RESULT: FAIL: tone not right;

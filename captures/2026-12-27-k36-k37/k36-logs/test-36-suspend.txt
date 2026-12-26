@@ -1,0 +1,224 @@
+
+==== system
+7.4.0-glymur-36
+HP OmniBook 5 Laptop 16-bf1xxx (test)
+BOOT_IMAGE=(hd1,gpt5)/boot/vmlinuz-glymur root=… rootfstype=ext4 ro rootwait clk_ignore_unused pd_ignore_unused arm64.nopauth quiet splash log_buf_len=16M console=tty0 loglevel=4
+EC event logging on
+MHI logging on
+mem_sleep: s2idle [deep]   state: freeze mem
+targets: masked masked
+
+==== sync_state still pending at boot
+
+==== power domains still on
+disp_cc_mdss_core_int2_gdsc     on                              0
+disp_cc_mdss_core_gdsc          on                              0
+PDP1_1                          on                              0
+PDP0_0                          on                              0
+gpu_cc_cx_gdsc                  on                              0
+gcc_usb_2_phy_gdsc              on                              0
+gcc_usb_1_phy_gdsc              on                              0
+gcc_usb_0_phy_gdsc              on                              0
+gcc_usb30_tert_gdsc             on                              256
+gcc_usb30_sec_gdsc              on                              256
+gcc_usb30_prim_gdsc             on                              256
+gcc_usb20_prim_gdsc             on                              64
+gcc_ufs_phy_gdsc                on                              0
+gcc_pcie_5_phy_gdsc             on                              0
+gcc_pcie_5_gdsc                 on                              128
+gcc_pcie_4_phy_gdsc             on                              0
+gcc_pcie_4_gdsc                 on                              64
+mx                              on                              64
+mmcx                            on                              64
+cx                              on                              256
+power-domain-system             on                              0
+power-domain-cpu-cluster1       on                              0
+power-domain-cpu-cluster0       on                              0
+power-domain-cpu11              on                              0
+power-domain-cpu10              on                              0
+power-domain-cpu9               on                              0
+power-domain-cpu8               on                              0
+power-domain-cpu7               on                              0
+power-domain-cpu6               on                              0
+power-domain-cpu5               on                              0
+power-domain-cpu4               on                              0
+power-domain-cpu3               on                              0
+power-domain-cpu2               on                              0
+power-domain-cpu1               on                              0
+power-domain-cpu0               on                              0
+
+==== wakeup sources enabled
+auxiliary/devices/pmic_glink.ucsi.0
+i2c/devices/0-003a
+i2c/devices/4-0015
+mhi/devices/mhi0
+pci/devices/0004:00:00.0
+pci/devices/0005:00:00.0
+platform/devices/32300000.remoteproc
+platform/devices/6800000.remoteproc
+platform/devices/c22c000.thermal-sensor
+platform/devices/c22d000.thermal-sensor
+platform/devices/c22e000.thermal-sensor
+platform/devices/c22f000.thermal-sensor
+platform/devices/c230000.thermal-sensor
+platform/devices/c231000.thermal-sensor
+platform/devices/c426000.spmi:pmic@0:pon@1300:pwrkey
+platform/devices/d00000.remoteproc
+platform/devices/gpio-keys
+
+==== devices (before)
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+    |__ Port 001: Dev 002, If 0, Class=Video, Driver=uvcvideo, 480M
+    |__ Port 001: Dev 002, If 1, Class=Video, Driver=uvcvideo, 480M
+    |__ Port 001: Dev 002, If 2, Class=Video, Driver=uvcvideo, 480M
+    |__ Port 001: Dev 002, If 3, Class=Video, Driver=uvcvideo, 480M
+    |__ Port 001: Dev 002, If 4, Class=Application Specific Interface, Driver=[none], 480M
+/:  Bus 003.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 10000M
+    |__ Port 001: Dev 002, If 0, Class=Mass Storage, Driver=usb-storage, 5000M
+wlo1             UP             xx:xx:xx:xx:xx:xx <BROADCAST,MULTICAST,UP,LOWER_UP> 
+		type P2P-device
+	Interface wlo1
+		type managed
+		channel 112 (5560 MHz), width: 40 MHz, center1: 5550 MHz
+network: connected:full
+card 0: MAHUAHPOmniBook [MAHUA-HP-OmniBook-5-16-bf1xxx], device 0: MultiMedia1 Playback (*) []
+qcom-battmgr-ac:  
+qcom-battmgr-bat: Charging 76
+qcom-battmgr-usb:  
+qcom-battmgr-wls:  
+ucsi-source-psy-pmic_glink.ucsi.01: Not charging 
+ucsi-source-psy-pmic_glink.ucsi.02: Not charging 
+card1-DP-1: disconnected disabled
+card1-DP-2: disconnected disabled
+card1-Writeback-1: unknown disabled
+card1-eDP-1: connected enabled
+EC fan 2374 rpm, temp1 46000
+/dev/rtc
+/dev/rtc0
+
+==== sleep counters (before)
+adsp: Count: 6 Last Entered At: 1435873110 Last Exited At: 1435864555 Accumulated Duration: 392780990 
+adsp_island: Count: 0 Last Entered At: 0 Last Exited At: 0 Accumulated Duration: 0 
+aosd: Count: 0 Last Entered At: 0 Last Exited At: 0 Accumulated Duration: 0 
+apss: Count: 7 Last Entered At: 1571288104 Last Exited At: 1571539018 Accumulated Duration: 5412757 
+cdsp1: 
+cdsp_nsp: Count: 14 Last Entered At: 1101367000 Last Exited At: 1101328148 Accumulated Duration: 598207619 
+cdsp_nsp_1: 
+cdsp_nsp_2: 
+cdsp_nsp_3: 
+cxsd: Count: 0 Last Entered At: 0 Last Exited At: 0 Accumulated Duration: 0 
+dcp: 
+ddr: Count: 0 Last Entered At: 0 Last Exited At: 0 Accumulated Duration: 0 
+ddr_stats: DDR LPM Stat Name:0xd4	count:0	Duration (ticks):0 DDR LPM Stat Name:0xd3	count:0	Duration (ticks):0 DDR LPM Stat Name:0x11	count:0	Duration (ticks):0 DDR LPM Stat Name:0xd0	count:0	Duration (ticks):0 DDR Freq 200Mhz:	CP IDX:1	count:1	Duration (ticks):0 DDR Freq 547Mhz:	CP IDX:2	count:1	Duration (ticks):0 DDR Freq 1353Mhz:	CP IDX:3	count:1	Duration (ticks):0 DDR Freq 1555Mhz:	CP IDX:4	count:1	Duration (ticks):0 DDR Freq 1708Mhz:	CP IDX:5	count:1	Duration (ticks):0 DDR Freq 2092Mhz:	CP IDX:6	count:1	Duration (ticks):0 DDR Freq 2736Mhz:	CP IDX:7	count:1	Duration (ticks):0 DDR Freq 3187Mhz:	CP IDX:8	count:1	Duration (ticks):0 DDR Freq 3686Mhz:	CP IDX:9	count:1	Duration (ticks):0 DDR Freq 4224Mhz:	CP IDX:10	count:1	Duration (ticks):0 DDR Freq 4761Mhz:	CP IDX:11	count:1	Duration (ticks):0 
+display: 
+gpdsp0: 
+gpdsp1: 
+gpu: 
+modem: 
+slpi: 
+slpi_island: 
+soccp: Count: 1124 Last Entered At: 1609971948 Last Exited At: 1609954279 Accumulated Duration: 1312342960 
+wpss: 
+fail:0
+failed_freeze:0
+failed_prepare:0
+failed_resume:0
+failed_resume_early:0
+failed_resume_noirq:0
+failed_suspend:0
+failed_suspend_late:0
+failed_suspend_noirq:0
+last_failed_errno:0
+success:0
+mem_sleep set to s2idle (was deep): [s2idle] deep
+
+==== kernel log in RAM
+earlier logs: 0 entries in /var/lib/systemd/pstore
+RAM is kept over a reset (until the next boot)
+Created symlink '/etc/systemd/system/sysinit.target.wants/glymur-suspend-guard.service' → '/etc/systemd/system/glymur-suspend-guard.service'.
+Removed '/etc/systemd/system/sleep.target'.
+Removed '/etc/systemd/system/suspend.target'.
+Wi-Fi: wlo1, connected before the test: yes
+
+==== NVMe adaptive link-rate switching
+not in this kernel
+
+==== round 1 without sleep (pm_test platform)
+rc=0
+round1: pass (drivers resumed in 2094 ms, Wi-Fi back after 0 s)
+
+==== round 2 without sleep (pm_test platform)
+rc=0
+round2:  USB errors; (drivers resumed in 2092 ms, Wi-Fi back after 0 s)
+
+==== round 3 without sleep (pm_test platform)
+rc=0
+round3:  USB errors; (drivers resumed in 3520 ms, Wi-Fi back after 0 s)
+
+==== round 4 without sleep (pm_test platform)
+rc=0
+round4: pass (drivers resumed in 2087 ms, Wi-Fi back after 0 s)
+
+==== round 5 without sleep (pm_test platform)
+rc=0
+round5: pass (drivers resumed in 2089 ms, Wi-Fi back after 0 s)
+
+>>> Sleep 1 of 3 in 4 s. Wait until the power LED breathes, count to 10, press a key.
+
+==== sleep: key1
+resumed after 50 s, 41.8 s of them asleep
+residency cxsd: entries +18, 36 s of 50 s
+residency aosd: entries +18, 35 s of 50 s
+residency ddr : entries +18, 36 s of 50 s
+battery: 45080000 -> 45650000 uWh, -41040 mW average (on battery only)
+wake IRQ: 263 ( 62 0 0 0 0 0 0 0 0 0 0 0 msmgpio 67 Level hid-over-i2c)
+key1: pass (drivers resumed in 2079 ms, Wi-Fi back after 2 s)
+
+>>> Sleep 2 of 3 in 4 s. Wait until the power LED breathes, count to 10, press a key.
+
+==== sleep: key2
+resumed after 59 s, 50.1 s of them asleep
+residency cxsd: entries +20, 42 s of 59 s
+residency aosd: entries +20, 42 s of 59 s
+residency ddr : entries +20, 43 s of 59 s
+battery: 45700000 -> 46320000 uWh, -37830 mW average (on battery only)
+wake IRQ: 264 ( 168 0 0 0 0 0 0 0 0 0 0 0 msmgpio 3 Level hid-over-i2c)
+key2: pass (drivers resumed in 2086 ms, Wi-Fi back after 2 s)
+
+>>> Sleep 3 of 3 in 4 s. Wait until the power LED breathes, count to 10, press a key.
+
+==== sleep: key3
+resumed after 46 s, 37.3 s of them asleep
+residency cxsd: entries +15, 32 s of 46 s
+residency aosd: entries +15, 32 s of 46 s
+residency ddr : entries +15, 32 s of 46 s
+battery: 46450000 -> 46910000 uWh, -36000 mW average (on battery only)
+wake IRQ: 264 ( 170 0 0 0 0 0 0 0 0 0 0 0 msmgpio 3 Level hid-over-i2c)
+key3: pass (drivers resumed in 2082 ms, Wi-Fi back after 4 s)
+
+>>> Now close the lid, wait 2 minutes, open it.
+
+==== sleep: lid
+resumed after 502 s, 481.4 s of them asleep
+residency cxsd: entries +187, 414 s of 502 s
+residency aosd: entries +187, 414 s of 502 s
+residency ddr : entries +187, 415 s of 502 s
+battery: 47010000 -> 51020000 uWh, -28756 mW average (on battery only)
+wake IRQ: 167 ( 2 0 0 0 0 0 0 0 0 0 0 0 msmgpio 92 Edge lid)
+lid: pass (drivers resumed in 2082 ms, Wi-Fi back after 4 s)
+
+==== result
+round1  pass
+round2   USB errors;
+round3   USB errors;
+round4  pass
+round5  pass
+key1    pass
+key2    pass
+key3    pass
+lid     pass
+Created symlink '/etc/systemd/system/sleep.target' → '/dev/null'.
+Created symlink '/etc/systemd/system/suspend.target' → '/dev/null'.
+RESULT: suspend FAIL (above); masked again
+log: /var/log/glymur/suspend-test-20261226T183237.txt and /var/log/glymur/suspend-test-20261226T183237.txt.log
