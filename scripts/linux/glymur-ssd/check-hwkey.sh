@@ -5,7 +5,7 @@ set -u
 # Uses glymur_hwkey.ko (scripts/linux/glymur-hwkey/), which must lie next to
 # this script and fit the running kernel. A throwaway key; only SHA-256
 # fingerprints are printed or logged. Nothing is sent to the TPM.
-#   sudo bash check-hwkey.sh status       read the key manager's status; makes no key
+#   sudo bash check-hwkey.sh status       read the key manager's status; HUNG the laptop on -36
 #   sudo bash check-hwkey.sh              first run: make a key and test it; HUNG the laptop on -34
 #   sudo bash check-hwkey.sh restart      after a warm restart: same secret?
 #   sudo bash check-hwkey.sh poweroff     after a full power-off: same secret?

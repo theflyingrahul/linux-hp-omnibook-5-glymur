@@ -10,7 +10,7 @@ set -u
 # in RAM outlive a restart).
 # Test tree: speakers (with the amplifiers' feedback running), jack (headset
 # plug detection), suspend (lid trigger, Wi-Fi), video (the encoder), hwkey
-# (reads the key manager's status; last, it could hang).
+# (reads the key manager's status; HUNG the laptop on -36, do not repeat).
 # Pin-test tree: pins (does the short list of reserved GPIOs boot).
 # --keep-ram is passed on to check-suspend.sh; see there what it gives up.
 # docs/linux-runbook-36-2026-12-25.md
@@ -47,6 +47,15 @@ case "$(tr -d '\0' < /sys/firmware/devicetree/base/model)" in
     *) TREE=daily ;;
 esac
 
+# As in check-suspend.sh: withdraw the firmware's request to clear the RAM.
+keepram() {
+    local m=/sys/firmware/efi/efivars/MemoryOverwriteRequestControl-e20939be-32d4-41be-a150-897f85d49829
+    [ -e "$m" ] || { echo 'the firmware has no request to clear the RAM'; return; }
+    chattr -i "$m" 2>/dev/null
+    { head -c 4 "$m"; printf '\0'; } > /run/glymur-mor && cat /run/glymur-mor > "$m"
+    rm -f /run/glymur-mor
+    echo "request to clear the RAM: $(od -An -tu1 "$m" | awk '{print $5}') (0: kept until the next boot)"
+}
 ramlogs() { find /var/lib/systemd/pstore /sys/fs/pstore -type f -name '*ramoops*' 2>/dev/null; }
 backend=$(cat /sys/module/pstore/parameters/backend 2>/dev/null)
 echo "kernel $KREL, $TREE device tree; kernel log in RAM: ${backend:-none}"
@@ -57,7 +66,13 @@ for f in "$S"/*.started; do
     [ -e "$f" ] || continue
     s=$(basename "$f" .started)
     [ "$(cat "$f")" = "$BOOT" ] && continue
-    journalctl -k -b -1 --no-pager > "$LOG/test-36-hang-$s.txt" 2>/dev/null
+    old=$(tr -d '-' < "$f")
+    # A clean shutdown is no hang: the step was interrupted and runs again.
+    if journalctl -b "$old" -t systemd-shutdown -q -o cat --no-pager 2>/dev/null | grep -q .; then
+        echo "$s was interrupted, not hung (boot ${old:0:8} shut down cleanly)"
+        rm -f -- "${f:?}"; continue
+    fi
+    journalctl -k -b "$old" --no-pager > "$LOG/test-36-hang-$s.txt" 2>/dev/null
     finish "$s" 'HUNG: the laptop was restarted during it'
     echo hang > "$S/reset"
 done
@@ -180,7 +195,7 @@ elif [ "$TREE" = test ]; then
     fi
     done_ video || { title 'the video encoder'; run video encoder; }
     if ! done_ hwkey; then
-        title 'the key manager, read-only (could hang: save your work)'
+        title 'the key manager, read-only (this HUNG the laptop on -36: skip it)'
         read -r -p 'Enter to start, or Ctrl+C and run this again later. ' _
         run hwkey bash "$HERE/check-hwkey.sh" status
     fi
@@ -193,6 +208,7 @@ if [ "$TREE" = daily ] && ! done_ ramlog; then
     echo; echo 'Left on this tree: does the kernel log in RAM outlive a restart?'
     echo 'Restart, choose "Ubuntu on SSD" again and run this once more.'
     read -r -p 'Enter to restart now, Ctrl+C for later. ' _
+    [ -n "$KEEP" ] && keepram
     echo restart > "$S/reset"; sync; systemctl reboot; exit 0
 fi
 left() { local s; for s in $1; do done_ "$s" || return 0; done; return 1; }
