@@ -2,7 +2,7 @@
 set -u
 
 # s2idle test (kernel -20 on; without questions from -34). See README.md.
-#   sudo bash check-suspend.sh [--drain] [--blockers] [--sync-state] [--deep] [--console] [--keep-ram]
+#   sudo bash check-suspend.sh [--drain] [--blockers] [--sync-state] [--deep] [--console] [--keep-ram] [--no-audio]
 # First five rounds that need nobody: pm_test "platform" runs every driver's
 # suspend and resume, the Wi-Fi firmware's restart included, without
 # sleeping. Then three short sleeps woken by a key and one of 2 minutes with
@@ -15,6 +15,9 @@ set -u
 # otherwise. If a resume hangs and the laptop is powered off, a one-shot unit masks it at the next
 # boot. Not repeated here: unplugging the charger while asleep, the LEDs.
 # --drain: also 10 minutes on battery (froze on -21, -26 and -31).
+# --no-audio: stop the desktop's audio services for the test. On -36 the audio
+# DSP stopped answering in a practice round on battery, and the laptop froze.
+# In every mode the test ends when the DSP stops answering.
 # --blockers: what keeps the SoC awake. --console: messages on the console.
 # --sync-state first releases the providers still waiting for sync_state
 # (the clocks held by the unbound GPU management unit), whose boot votes
@@ -32,6 +35,8 @@ DRAIN=0
 BLOCKERS=0
 CONSOLE=0
 KEEPRAM=0
+NOAUDIO=0
+STALL=0
 for a in "$@"; do
     [ "$a" = --sync-state ] && SYNC=1
     [ "$a" = --deep ] && DEEP=1
@@ -39,6 +44,7 @@ for a in "$@"; do
     [ "$a" = --blockers ] && BLOCKERS=1
     [ "$a" = --console ] && CONSOLE=1
     [ "$a" = --keep-ram ] && KEEPRAM=1
+    [ "$a" = --no-audio ] && NOAUDIO=1
 done
 OUT="/var/log/glymur/suspend-test-$(date +%Y%m%dT%H%M%S).txt"
 mkdir -p /var/log/glymur
@@ -309,9 +315,36 @@ lastfail() {
 }
 # systemd tries a refused sleep again by itself (seen on -34).
 sleepjob() { case "$(systemctl is-active systemd-suspend.service 2>/dev/null)" in activ*|deactivating|reloading) return 0 ;; esac; return 1; }
+# The sockets go first, or a client starts the daemons again.
+AUDIO="pipewire.socket pipewire-pulse.socket wireplumber.service pipewire-pulse.service filter-chain.service pipewire.service"
+audio() {
+    [ -n "${SUDO_USER:-}" ] || { echo 'audio services: no desktop user known'; return 1; }
+    timeout 30 sudo -u "$SUDO_USER" XDG_RUNTIME_DIR="/run/user/$(id -u "$SUDO_USER")" systemctl --user "$@" $AUDIO
+}
+# Everything that needs the audio DSP's clocks blocks once it stops answering,
+# input and GPU included (docs/runbook-results-17-2026-10-23.md). Stop audio
+# to end the retries, and the test with it.
+dspcheck() {
+    local l
+    [ "$STALL" = 0 ] || return
+    l=$(journalctl -k -b --no-pager --since "@$BEGAN" -o short-precise | grep -m1 -E 'qcom-(apm|prm) .*CMD timeout') || return
+    STALL=1; RES[$1]="the audio DSP stopped answering"
+    mark "the audio DSP stopped answering"
+    echo "$1: ${RES[$1]}: $l"
+    echo '>>> The test ends here. Save your work and restart: the laptop may freeze.'
+    audio --no-block stop
+    sync
+}
+BEGAN=$(date +%s)
+if [ "$NOAUDIO" = 1 ]; then
+    sect "audio services off for the test"
+    audio stop && echo "stopped; programs that still have a sound device open: $(fuser /dev/snd/pcm* 2>/dev/null | wc -w)"
+    sleep 6; dspcheck audio-stop
+fi
 # Every driver's suspend and resume without sleeping; back after 5 s.
 pmtest() {
     local n=$1 t0 usb0 rc st0
+    [ "$STALL" = 0 ] || return
     sect "round $n without sleep (pm_test platform)"
     grep -qw platform /sys/power/pm_test 2>/dev/null || { echo "pm_test has no platform level"; RES[round$n]="not run"; return; }
     usb0=$(usbcount); st0=$(failsteps)
@@ -338,7 +371,7 @@ for f in /sys/class/nvme/nvme*/speed/enable; do
     echo "$f was $(cat "$f")"
     echo 0 > "$f" && echo "$f now $(cat "$f")"
 done
-for n in 1 2 3 4 5; do pmtest "$n"; done
+for n in 1 2 3 4 5; do pmtest "$n"; dspcheck "round$n"; done
 
 cycle() {
     local name=$1 maxwait=$2 fail0 st0 t0 before after s c a el e0 e1 w usb0 z0 z min=5 self=
@@ -385,6 +418,7 @@ cycle() {
     case "$name" in lid) min=60 ;; drain) min=300 ;; esac
     [ "$z" -lt $(( min * 1000 )) ] && self=" woke by itself after $(( z / 1000 )) s;"
     case "$name:$w" in key*lid*) self=" woke by itself on the lid line after $(( z / 1000 )) s;" ;; esac
+    case "$name:$w" in key*"msmgpio 3 "*) self=" woken by the touchpad, not the keyboard;" ;; esac
     judge "$name" "$t0" "$usb0"
     if [ -n "$self" ]; then
         [ "${RES[$name]}" = pass ] && RES[$name]=
@@ -400,25 +434,32 @@ cycle() {
 }
 
 CYCLES="key1 key2 key3 lid"
+echo; echo "power: $(cat /sys/class/power_supply/qcom-battmgr-bat/status 2>/dev/null)"
 for n in 1 2 3; do
-    echo; echo ">>> Sleep $n of 3 in 4 s. Wait until the power LED breathes, count to 10, press a key."
-    cycle "key$n" 240
+    [ "$STALL" = 0 ] || break
+    echo; echo ">>> Sleep $n of 3 in 4 s. Wait until the power LED breathes, count to 10, press a key on the keyboard."
+    echo "    No reaction after 10 s? Use the touchpad. The log tells the two apart."
+    cycle "key$n" 240; dspcheck "key$n"
     case "${RES[key$n]:-}" in *"lid line"*)
         [ "$LIDOFF" = 0 ] && [ -w "$LIDWAKE" ] && echo disabled > "$LIDWAKE" && LIDOFF=1 &&
             echo "The next sleeps run with the lid's wake-up off." ;;
     esac
 done
 [ "$LIDOFF" = 1 ] && echo enabled > "$LIDWAKE"
-echo; echo ">>> Now close the lid, wait 2 minutes, open it."
-cycle lid 600
-if [ "$DRAIN" = 1 ]; then
-    echo; echo ">>> Unplug the charger, close the lid, wait 10 minutes, open it, plug the charger in."
-    cycle drain 1200
-    CYCLES="$CYCLES drain"
+if [ "$STALL" = 0 ]; then
+    echo; echo ">>> Now close the lid, wait 2 minutes, open it."
+    cycle lid 600; dspcheck lid
 fi
+if [ "$DRAIN" = 1 ] && [ "$STALL" = 0 ]; then
+    echo; echo ">>> Unplug the charger, close the lid, wait 10 minutes, open it, plug the charger in."
+    cycle drain 1200; dspcheck drain
+fi
+[ "$DRAIN" = 1 ] && CYCLES="$CYCLES drain"
 
 sect result
 ok=1
+[ -n "${RES[audio-stop]:-}" ] && { ok=0; echo "audio-stop ${RES[audio-stop]}"; }
+[ "$NOAUDIO" = 1 ] && [ "$STALL" = 0 ] && audio start && echo 'audio services on again'
 for c in round1 round2 round3 round4 round5 $CYCLES; do
     printf '%-7s %s\n' "$c" "${RES[$c]:-not run}"
     [ "${RES[$c]:-}" = pass ] || ok=0
@@ -433,7 +474,10 @@ systemctl daemon-reload
 if [ "$LIDOFF" = 1 ]; then
     echo "The lid's wake-up was off from the sleep after the first self-wake on; it is on again."
 fi
-if [ "$ok" = 1 ] && [ "$DRAIN" = 1 ]; then
+if [ "$ok" = 1 ] && [ "$NOAUDIO" = 1 ]; then
+    systemctl mask $TARGETS
+    echo 'RESULT: suspend PASS without audio; masked again, since daily use has audio'
+elif [ "$ok" = 1 ] && [ "$DRAIN" = 1 ]; then
     echo "RESULT: suspend PASS; it stays enabled (off again: sudo systemctl mask $TARGETS)"
 elif [ "$ok" = 1 ]; then
     systemctl mask $TARGETS
