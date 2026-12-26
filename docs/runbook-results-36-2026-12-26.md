@@ -233,6 +233,39 @@ under `systemd` (process 1) with `gnome-shell` at 0, and the total is about 80 t
 once, for the first process it finds. Not run: whether the GPU sleeps beside it,
 and ending a process.
 
+## CPU speed: requests are not followed
+
+After about 180 suspends in one boot (test tree, battery), the clusters ran at
+3.08 and 3.45 GHz whatever Linux asked for, 355 MHz included, by the cycle
+counter and by a timed loop. `scaling_cur_freq` shows only the request;
+`cpuinfo_cur_freq`, read from the firmware, gave 3436800 for cluster 1 too.
+The requests do go out (`scmi_fc_call`). Boost, 4454 to 4723 MHz on cluster 1,
+is off by default and changed nothing. **Not known: whether a fresh boot does the
+same.** `check-cpu-clock.sh` tells in 15 s. Earlier notes of "3.4 to 4.0 GHz"
+used the reported value. While this holds, throttling the CPU does nothing.
+
+## Temperature sensors and throttling
+
+- **Sensors:** a load on each of the 12 cores warmed that core's two sensors
+  most, 12 of 12; a GPU load warmed the GPU zones by 11 to 16 °C.
+- **With emulated temperatures:** EC thermistor 4 at 52 °C lowered the limits of
+  both CPU clusters and the GPU by one step within 5 s and released them; a GPU
+  zone at 97 °C lowered the GPU's. At 45 °C nothing happened, as intended.
+- One step does nothing on cluster 1: the first three steps are the boost
+  speeds, which are off.
+- A CPU sensor at 106 °C does nothing in Linux. HP throttles there at 105 °C, and
+  Linux leaves it to the firmware, which was not tested.
+- EC thermistor 2 only has a shutdown limit; Windows lowers the power budget
+  at 58 °C.
+
+## Silent speakers
+
+At 20:46 the speakers were silent on this boot. No DSP timeout; stream, mixer and
+both amplifiers looked right, and a tone did not reach the microphones. Both
+amplifiers had `PA_FSM_ERR_COND0` = `0x08`, whose meaning is not known, and
+reopening the stream did not help. Registers: `.work/k36-2026-12-26/`. The owner
+thinks there was sound earlier in the day.
+
 ## The H.264 encoder works
 
 With the ARP buffer at 409,600 bytes the firmware no longer refuses the start
