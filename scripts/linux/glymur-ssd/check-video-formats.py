@@ -190,10 +190,12 @@ def one(name):
         text = f"{same} of {n} frames identical, {got} received, {took:.2f} s" + (f" ({layout})" if not ok else "")
     else:
         codec, w, h, ctrls = ENC[name]
+        # At its default size iris reports the picture without padding.
+        raw = base + (".sw" if (w, h) == (320, 240) else ".pad")
         rc, took, log = stream(device("Encoder"), [
             f"--set-fmt-video-out=width={w},height={h},pixelformat=NV12",
             f"--set-fmt-video=width={w},height={h},pixelformat={V4L2[codec]}", *(["--set-ctrl", ctrls] if ctrls else []),
-            "--stream-from", base + ".pad", "--stream-to", out], base + ".log")
+            "--stream-from", raw, "--stream-to", out], base + ".log")
         psnr = run(["ffmpeg", "-nostdin", "-hide_banner", "-f", codec, "-i", out, "-f", "rawvideo",
                     "-pix_fmt", "nv12", "-s", f"{w}x{h}", "-i", base + ".sw", "-lavfi", "psnr",
                     "-f", "null", "-"], text=True).stdout
@@ -249,4 +251,5 @@ def main():
     print(f"RESULT: {sum(results)} of {len(results)} pass")
 
 
-main()
+if __name__ == "__main__":
+    main()

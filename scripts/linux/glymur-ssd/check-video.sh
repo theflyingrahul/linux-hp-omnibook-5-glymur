@@ -220,7 +220,8 @@ if [ "${1:-}" = --late-core ]; then
             rc=$?; tail -5 "$TMP/enc.log"; echo "encode: v4l2-ctl exit $rc, $(stat -c %s "$TMP/hw.h264") bytes"
             [ "$rc" -eq 124 ] || [ "$rc" -eq 137 ] && hung=1
             echo "encoded frames that decode: $(ffmpeg -nostdin -loglevel error -i "$TMP/hw.h264" -f framemd5 - 2>/dev/null | grep -vc '^#') of 60"
-            ffmpeg -nostdin -hide_banner -i "$TMP/hw.h264" -i "$TMP/short.h264" -lavfi psnr -f null - 2>&1 | grep -oE 'average:[^ ]+' | sed 's/^/PSNR /'
+            # The two raw streams claim different frame rates: force one, or wrong frames are paired.
+            ffmpeg -nostdin -hide_banner -r 30 -i "$TMP/hw.h264" -r 30 -i "$TMP/short.h264" -lavfi psnr -f null - 2>&1 | grep -oE 'average:[^ ]+' | sed 's/^/PSNR /'
         fi
         echo "-- kernel log"; klog "$since"
     else

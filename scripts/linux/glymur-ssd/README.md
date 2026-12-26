@@ -445,6 +445,15 @@ encoder. It runs as a normal user and does not change the driver's settings;
 without the late core ID the firmware refuses every session. NAME is the start
 of a test's name, such as `dec-` or `enc-h264`. It stops at a fault or hang.
 
+### `check-video-options.py`
+
+    sudo python3 check-video-options.py enc-sweep | effects | dec-kinds [NAME...] | compressed
+
+Every encoder control at several values, which of them change the stream, more kinds of
+video in the decoder up to 8K, and the compressed frame format. Uses
+`check-video-formats.py` beside it and the same two `qcom_iris` options. About a minute
+each. Results of `-37`: `docs/video-encoder-more-2026-12-27.md`.
+
 ### `check-video.sh`
 
     sudo bash check-video.sh
