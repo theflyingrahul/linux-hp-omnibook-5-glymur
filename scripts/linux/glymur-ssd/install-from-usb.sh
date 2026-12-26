@@ -256,7 +256,7 @@ sudo apt-get install -y mesa-utils mesa-utils-bin vulkan-tools glmark2-es2-wayla
 
 for f in check-gpu-test.sh check-mesa.sh charging-watch.sh check-usb.sh check-ec.sh gpu-corruption-test.sh \
          check-audio.sh check-headset.sh watch-audio.sh check-battmgr-notify.sh check-video.sh video-frames.py check-video-formats.py \
-         check-display.sh check-hotkeys.sh ec-event-capture.sh dump-efivars.sh          check-suspend.sh check-rtc.sh check-efivars-write.sh check-npu.sh setup-npu.sh npu-caps.c \
+         check-display.sh check-hotkeys.sh ec-event-capture.sh dump-efivars.sh          check-suspend.sh check-dsp-stall.sh check-rtc.sh check-efivars-write.sh check-npu.sh setup-npu.sh npu-caps.c \
          check-chid.sh stubble-hwids.py check-dt-audit.sh check-scmi-raw.sh check-memlat-power.sh check-speaker-cycle.sh \
          check-hwkey.sh glymur_hwkey.ko check-tpm-read.sh glymur_tpm_read.ko \
          check-npu-run.sh check-devices.sh check-adrenotop.py test-34.sh test-35.sh test-36.sh; do
