@@ -9,11 +9,26 @@ laptop: `/var/log/glymur/test-36-*`, not yet copied to `captures/`.
 | monitor | pass: suspended after unplugging, 0 interrupts in 5 s; errors while unplugging, see below |
 | speakers | 10 of 10 tries clean, 2 feedback inputs; the answer about the tone was not recorded as "y" |
 | jack | fail: plugging in is detected (mode 3), unplugging is not, the jack stays "off", 2247 alert retries |
-| suspend | **4 of 4 sleeps came back on the charger; on battery the audio DSP stopped after practice round 3 and the laptop froze; on battery without audio 5 of 5 came back, 12 minutes among them** |
+| suspend | **4 of 4 sleeps came back on the charger; on battery the audio DSP stopped after practice round 3 and the laptop froze; on battery 5 of 5 came back without audio, and 5 of 5 with audio in a repeat** |
 | video | **the H.264 encoder works** (second run, `v4l2-ctl`); decoding still works |
 | hwkey | **froze the laptop** |
 | ramlog | not decided |
 | pins | not run |
+
+## Speaker protection and tuning: where they stand
+
+- **Kernel:** the protection series (`backports/0132`–`0150`) is in `-36` and
+  shows on the card: `Speaker Protection Calibrate`, `Calibration State` (0) and
+  `T0`, which reads 32 and 33 °C from the amplifiers. Both feedback inputs exist.
+- **Not running:** the installed topology has neither protection module nor the
+  feedback path, `VISENSE Switch` is off on both amplifiers, and nothing has
+  shown yet that the feedback carries data. The volume limits are in place
+  (PA 6 = 0 dB, digital 81 = -3 dB) and must stay.
+- **Speaker filter:** HP's MSIIR filter as a topology variant exists since
+  October 23 and was never tried on the laptop. The installed topology is the
+  plain one.
+- **Microphones:** raw, with +16 dB of digital gain. HP's noise suppression and
+  echo cancellation are not mapped to a topology yet.
 
 ## The freeze: `hwkey`
 
@@ -140,12 +155,28 @@ did not freeze** since `-21`. No DSP timeout.
 - **Going on without the event does not help** (`backports/0131`): both times the
   firmware did not start either, and that wait is 5 s. Resetting at once when the
   event is missing would save them.
-- As on `-34`, the EC's first I2C transfer failed in exactly these two resumes
-  (`GPI transfer failed: -5`).
+- The EC's first I2C transfer after a resume fails (`GPI transfer failed: -5`)
+  in 9 of the 10 battery sleeps of this boot, with good Wi-Fi starts too. So it
+  is not tied to the Wi-Fi fault, as the notes on `-34` had asked.
 - That full reset ran while the repair was still going on, and the kernel warned
   four times about an interrupt enabled twice (`__enable_irq`, from
   `ath12k_core_reset`). The two recoveries should not overlap.
 - Not measured: the time from the key press to the wake-up interrupt.
+
+## On battery with audio again: all passed
+
+19:19, the same boot, on battery, audio services running
+(`suspend-test-20261226T191938.txt`): five practice rounds and five sleeps, all
+"pass", the longest 648 s asleep at 0.6 W. No DSP timeout, every Wi-Fi start
+good, every wake 2.1 s in the drivers, the keyboard 3 of 3.
+
+- **So the DSP stall is occasional.** With audio on, it came after one of the 22
+  practice rounds and sleeps on `-36` on this day. The run without audio proves
+  little then: it could have passed by chance.
+- The audio session looked the same in the logs of the frozen run and this one.
+  What makes the difference is not known.
+- The script left suspend enabled, by its rule. One pass does not outweigh a
+  freeze an hour earlier; a longer series is needed (below).
 
 ## The H.264 encoder works
 
@@ -181,8 +212,9 @@ crash: `docs/video-encoder-works-2026-12-26.md`.
 
 ## Next
 
-1. The same battery test with audio once more, to see whether the DSP stops
-   again: `sudo bash ~/check-suspend.sh --drain`. It ends by itself if so.
+1. The DSP stall: many practice rounds in a row, with audio on, until it comes.
+   They need nobody at the laptop: `sudo bash ~/check-dsp-stall.sh`, then on a
+   fresh boot the same with `--no-audio`. The script has only had dry runs.
 2. "Ubuntu on SSD": `sudo bash ~/test-36.sh --again ramlog --keep-ram`
 3. "Ubuntu on SSD: pin test".
 
