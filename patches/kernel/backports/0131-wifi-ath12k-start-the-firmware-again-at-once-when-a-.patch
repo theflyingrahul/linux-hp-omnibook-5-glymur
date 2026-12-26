@@ -1,0 +1,277 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Rahul Pon <theflyingrahul@gmail.com>
+Date: Sat, 26 Dec 2026 10:06:03 -0800
+Subject: [PATCH] wifi: ath12k: start the firmware again at once when a resume
+ fails
+
+On the HP OmniBook 5 16 (QCC2072) the firmware does not start on some
+resumes. The device then reports the state change to M0, but not that the
+second boot loader (SBL) runs. Its register says that it does (EE 1), and
+the host waits 5 s for the firmware.
+
+A start takes less than 0.5 s otherwise. If the event is a second late and
+the register says SBL, the firmware never came up, also not when the host
+went on with the download without the event. Reset the device at once
+then, and up to twice instead of once. The user waits for all of this: no
+program runs before the drivers have resumed.
+
+A start can also end in a crash (SYS_ERROR). The crash callback then queues
+the full reset, which frees and sets up the MHI contexts while the resume
+still uses them, and enables their interrupts twice. Let the resume see the
+crash instead, end its start, and leave the rest to the reset it queues
+itself after a failed resume.
+
+When the firmware does not start, log the boot status and the first words of
+the boot loaders' logs in the device's memory. Windows' driver for this
+device reads them at these addresses when a start fails.
+---
+ drivers/net/wireless/ath/ath12k/mhi.c | 80 +++++++++++++++++++++------
+ drivers/net/wireless/ath/ath12k/pci.c | 43 ++++++++++++--
+ drivers/net/wireless/ath/ath12k/pci.h | 22 ++++++++
+ 3 files changed, 121 insertions(+), 24 deletions(-)
+
+diff --git a/drivers/net/wireless/ath/ath12k/mhi.c b/drivers/net/wireless/ath/ath12k/mhi.c
+index 94da359ba7b4..1b8ab8de9f92 100644
+--- a/drivers/net/wireless/ath/ath12k/mhi.c
++++ b/drivers/net/wireless/ath/ath12k/mhi.c
+@@ -14,6 +14,7 @@
+ #include "pci.h"
+ 
+ #define MHI_TIMEOUT_DEFAULT_MS	90000
++#define MHI_TIMEOUT_SBL_EVENT_MS	1000
+ #define MHI_TIMEOUT_RESUME_MS	5000
+ #define MHI_TIMEOUT_FW_DOWN_MS	10000
+ #define OTP_INVALID_BOARD_ID	0xFFFF
+@@ -146,6 +147,16 @@ static void ath12k_mhi_op_status_cb(struct mhi_controller *mhi_cntrl,
+ 	ath12k_dbg(ab, ATH12K_DBG_BOOT, "mhi notify status reason %s\n",
+ 		   ath12k_mhi_op_callback_to_str(cb));
+ 
++	/* A resume that is starting the firmware handles its crash itself: a
++	 * reset beside it would use the same MHI contexts.
++	 */
++	if ((cb == MHI_CB_SYS_ERROR || cb == MHI_CB_FATAL_ERROR || cb == MHI_CB_EE_RDDM) &&
++	    atomic_cmpxchg(&ab_pci->resume_start, ATH12K_PCI_RESUME_STARTING,
++			   ATH12K_PCI_RESUME_CRASHED) != ATH12K_PCI_RESUME_IDLE) {
++		wake_up_all(&mhi_cntrl->state_event);
++		return;
++	}
++
+ 	switch (cb) {
+ 	case MHI_CB_SYS_ERROR:
+ 		ath12k_warn(ab, "firmware crashed: MHI_CB_SYS_ERROR\n");
+@@ -532,30 +543,66 @@ int ath12k_mhi_start(struct ath12k_pci *ab_pci)
+ 	return ret;
+ }
+ 
+-/* mhi_sync_power_up() destroys the MHI devices when it times out. */
+-static int ath12k_mhi_power_on_keep_dev(struct ath12k_pci *ab_pci)
++static bool ath12k_mhi_wait_resume(struct ath12k_pci *ab_pci, u32 timeout_ms)
+ {
+ 	struct mhi_controller *mhi_ctrl = ab_pci->mhi_ctrl;
++
++	return wait_event_timeout(mhi_ctrl->state_event,
++				  mhi_ctrl->ee == MHI_EE_AMSS ||
++				  atomic_read(&ab_pci->resume_start) == ATH12K_PCI_RESUME_CRASHED,
++				  msecs_to_jiffies(timeout_ms));
++}
++
++/* As mhi_sync_power_up(), but that one always destroys the MHI devices when it
++ * times out, and does not see that the start has failed before that.
++ */
++static int ath12k_mhi_power_on_resume(struct ath12k_pci *ab_pci, bool keep_dev)
++{
++	struct mhi_controller *mhi_ctrl = ab_pci->mhi_ctrl;
++	struct ath12k_base *ab = ab_pci->ab;
++	bool crashed;
+ 	int ret;
+ 
++	atomic_set(&ab_pci->resume_start, ATH12K_PCI_RESUME_STARTING);
++
+ 	ret = mhi_async_power_up(mhi_ctrl);
+-	if (ret)
++	if (ret) {
++		atomic_set(&ab_pci->resume_start, ATH12K_PCI_RESUME_IDLE);
+ 		return ret;
++	}
+ 
+-	if (!wait_event_timeout(mhi_ctrl->state_event,
+-				mhi_ctrl->ee == MHI_EE_AMSS,
+-				msecs_to_jiffies(mhi_ctrl->timeout_ms))) {
+-		ath12k_warn(ab_pci->ab,
+-			    "no mission mode in resume: ee %d, device ee %d, state %d\n",
+-			    mhi_ctrl->ee, mhi_get_exec_env(mhi_ctrl),
+-			    mhi_get_mhi_state(mhi_ctrl));
+-		mhi_power_down_keep_dev(mhi_ctrl, false);
+-		return -ETIMEDOUT;
++	if (!ath12k_mhi_wait_resume(ab_pci, MHI_TIMEOUT_SBL_EVENT_MS)) {
++		/* The device says SBL, but its event for that is missing: the
++		 * firmware never starts then, so do not wait for it.
++		 */
++		if (mhi_ctrl->ee == MHI_EE_PBL &&
++		    mhi_get_exec_env(mhi_ctrl) == MHI_EE_SBL)
++			ath12k_warn(ab, "no event from the boot loader in resume\n");
++		else
++			ath12k_mhi_wait_resume(ab_pci, mhi_ctrl->timeout_ms);
+ 	}
+ 
+-	ath12k_mhi_set_state_bit(ab_pci, ATH12K_MHI_POWER_ON);
++	if (mhi_ctrl->ee == MHI_EE_AMSS &&
++	    atomic_cmpxchg(&ab_pci->resume_start, ATH12K_PCI_RESUME_STARTING,
++			   ATH12K_PCI_RESUME_IDLE) == ATH12K_PCI_RESUME_STARTING) {
++		ath12k_mhi_set_state_bit(ab_pci, ATH12K_MHI_POWER_ON);
++		return 0;
++	}
+ 
+-	return 0;
++	crashed = atomic_read(&ab_pci->resume_start) == ATH12K_PCI_RESUME_CRASHED;
++	ath12k_warn(ab, "no mission mode in resume: ee %d, device ee %d, state %d%s\n",
++		    mhi_ctrl->ee, mhi_get_exec_env(mhi_ctrl),
++		    mhi_get_mhi_state(mhi_ctrl), crashed ? ", crashed" : "");
++	ath12k_pci_log_boot(ab);
++
++	/* MHI has removed the devices of a crashed start itself */
++	if (keep_dev && !crashed)
++		mhi_power_down_keep_dev(mhi_ctrl, false);
++	else
++		mhi_power_down(mhi_ctrl, false);
++	atomic_set(&ab_pci->resume_start, ATH12K_PCI_RESUME_IDLE);
++
++	return crashed ? -ECONNRESET : -ETIMEDOUT;
+ }
+ 
+ /* User space is frozen in resume, so do not wait as long as at probe. */
+@@ -572,10 +619,7 @@ int ath12k_mhi_start_resume(struct ath12k_pci *ab_pci, bool last_try)
+ 		goto out;
+ 
+ 	/* A retry needs the MHI devices: QRTR cannot probe again in resume. */
+-	if (last_try)
+-		ret = ath12k_mhi_set_state(ab_pci, ATH12K_MHI_POWER_ON);
+-	else
+-		ret = ath12k_mhi_power_on_keep_dev(ab_pci);
++	ret = ath12k_mhi_power_on_resume(ab_pci, !last_try);
+ 
+ out:
+ 	ab_pci->mhi_ctrl->timeout_ms = MHI_TIMEOUT_DEFAULT_MS;
+diff --git a/drivers/net/wireless/ath/ath12k/pci.c b/drivers/net/wireless/ath/ath12k/pci.c
+index 2bc7a4852a04..d402fc3130d4 100644
+--- a/drivers/net/wireless/ath/ath12k/pci.c
++++ b/drivers/net/wireless/ath/ath12k/pci.c
+@@ -1435,10 +1435,38 @@ static void ath12k_pci_coredump_download(struct ath12k_base *ab)
+ }
+ #endif
+ 
++static void ath12k_pci_log_sram(struct ath12k_base *ab, const char *name, u32 start, u32 size)
++{
++	u32 val[SBL_LOG_SIZE / sizeof(u32)];
++	int i, n = min_t(u32, size / sizeof(u32), ARRAY_SIZE(val));
++
++	for (i = 0; i < n; i++)
++		val[i] = ath12k_pci_read32(ab, start + i * sizeof(u32));
++
++	ath12k_warn(ab, "%s log at 0x%x: %*ph\n", name, start, (int)(n * sizeof(u32)), val);
++}
++
++/* Only for a device that did not boot */
++void ath12k_pci_log_boot(struct ath12k_base *ab)
++{
++	u32 addr = ath12k_pci_read32(ab, PCIE_BHI_ERRDBG2);
++	u32 size = ath12k_pci_read32(ab, PCIE_BHI_ERRDBG3);
++
++	ath12k_warn(ab, "boot status: pbl 0x%x, bootstrap 0x%x, errdbg 0x%x 0x%x\n",
++		    ath12k_pci_read32(ab, TCSR_PBL_LOGGING),
++		    ath12k_pci_read32(ab, PBL_BOOTSTRAP_STATUS), addr, size);
++
++	ath12k_pci_log_sram(ab, "pbl", PBL_LOG_START, PBL_LOG_SIZE);
++
++	if (IS_ALIGNED(addr, 4) && addr >= SBL_LOG_START && addr < SBL_LOG_END &&
++	    size && size <= SBL_LOG_END - addr)
++		ath12k_pci_log_sram(ab, "sbl", addr, size);
++}
++
+ int ath12k_pci_power_up(struct ath12k_base *ab)
+ {
+ 	struct ath12k_pci *ab_pci = ath12k_pci_priv(ab);
+-	int ret;
++	int ret, try;
+ 
+ 	ab_pci->register_window = 0;
+ 	clear_bit(ATH12K_PCI_FLAG_INIT_DONE, &ab_pci->flags);
+@@ -1455,16 +1483,19 @@ int ath12k_pci_power_up(struct ath12k_base *ab)
+ 		ath12k_pci_update_qrtr_node_id(ab);
+ 
+ 	if (test_and_clear_bit(ATH12K_PCI_FLAG_SUSPENDED, &ab_pci->flags)) {
+-		ret = ath12k_mhi_start_resume(ab_pci, false);
+-		if (ret) {
+-			ath12k_warn(ab, "failed to start mhi in resume: %d, resetting\n",
+-				    ret);
++		for (try = 1; ; try++) {
++			ret = ath12k_mhi_start_resume(ab_pci, try == ATH12K_PCI_RESUME_TRIES);
++			/* After a crash only a full reset helps */
++			if (!ret || ret == -ECONNRESET || try == ATH12K_PCI_RESUME_TRIES)
++				break;
++
++			ath12k_warn(ab, "failed to start mhi in resume: %d, resetting (try %d)\n",
++				    ret, try);
+ 			ath12k_pci_sw_reset(ab, true);
+ 			ath12k_pci_msi_enable(ab_pci);
+ 			/* As after the reset above */
+ 			if (ath12k_fw_feature_supported(ab, ATH12K_FW_FEATURE_MULTI_QRTR_ID))
+ 				ath12k_pci_update_qrtr_node_id(ab);
+-			ret = ath12k_mhi_start_resume(ab_pci, true);
+ 		}
+ 	} else {
+ 		ret = ath12k_mhi_start(ab_pci);
+diff --git a/drivers/net/wireless/ath/ath12k/pci.h b/drivers/net/wireless/ath/ath12k/pci.h
+index d801d5e59498..4de890f211df 100644
+--- a/drivers/net/wireless/ath/ath12k/pci.h
++++ b/drivers/net/wireless/ath/ath12k/pci.h
+@@ -14,6 +14,19 @@
+ #define PCIE_SOC_GLOBAL_RESET			0x3008
+ #define PCIE_SOC_GLOBAL_RESET_V			1
+ 
++#define ATH12K_PCI_RESUME_TRIES			3
++
++/* Boot loader status and logs, as Windows' driver reads them */
++#define TCSR_PBL_LOGGING			0x01b000f8
++#define PBL_BOOTSTRAP_STATUS			0x01910008
++#define PCIE_BHI_ERRDBG2			0x01e0e238
++#define PCIE_BHI_ERRDBG3			0x01e0e23c
++#define PBL_LOG_START				0x01403d98
++#define PBL_LOG_SIZE				0x28
++#define SBL_LOG_START				0x01435000
++#define SBL_LOG_END				0x0144c000
++#define SBL_LOG_SIZE				0x30
++
+ #define WLAON_WARM_SW_ENTRY			0x1f80504
+ #define WLAON_SOC_RESET_CAUSE_REG		0x01f8060c
+ 
+@@ -96,6 +109,13 @@ enum ath12k_pci_flags {
+ 	ATH12K_PCI_FLAG_SUSPENDED,
+ };
+ 
++/* Who handles a crash: the reset work, or a resume that starts the firmware */
++enum ath12k_pci_resume_start {
++	ATH12K_PCI_RESUME_IDLE,
++	ATH12K_PCI_RESUME_STARTING,
++	ATH12K_PCI_RESUME_CRASHED,
++};
++
+ struct ath12k_pci_ops {
+ 	int (*wakeup)(struct ath12k_base *ab);
+ 	void (*release)(struct ath12k_base *ab);
+@@ -122,6 +142,7 @@ struct ath12k_pci {
+ 	const struct ath12k_msi_config *msi_config;
+ 	unsigned long mhi_state;
+ 	enum mhi_callback mhi_pre_cb;
++	atomic_t resume_start; /* enum ath12k_pci_resume_start */
+ 	u32 register_window;
+ 
+ 	/* protects register_window above */
+@@ -176,6 +197,7 @@ int ath12k_pci_hif_resume(struct ath12k_base *ab);
+ void ath12k_pci_stop(struct ath12k_base *ab);
+ int ath12k_pci_start(struct ath12k_base *ab);
+ int ath12k_pci_power_up(struct ath12k_base *ab);
++void ath12k_pci_log_boot(struct ath12k_base *ab);
+ void ath12k_pci_power_down(struct ath12k_base *ab, bool is_suspend);
+ int ath12k_pci_register_driver(const enum ath12k_device_family device_id,
+ 			       struct ath12k_pci_driver *driver);

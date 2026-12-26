@@ -30,9 +30,9 @@ to `-17`, `6b4daa845239` for
 `-8` to `-12`, `e428097a36d` for `-5` to `-7` and `a47c4c5aa` up to `-4`)
 in order:
 `upstream/qcom-next-acpi/0001–0003`, `upstream/qcom-next/0001` and
-`0003–0006`, `0009–0013`, `0015` and `0016`, `glymur-bringup/0001–0006`, `0008`
-and `0010–0012`, then `backports/` (`0001`, `0023–0025`, `0072–0079`, `0082`, `0084`, `0086`,
-`0088`, `0090`, `0097–0152`) (`scripts/linux/prepare-qcom-next-glymur.sh`). Kernel `-4` carried
+`0003–0006`, `0009–0013` and `0015–0019`, `glymur-bringup/0001–0006`, `0008`,
+`0010` and `0011`, then `backports/` (`0001`, `0023–0025`, `0072–0079`, `0082`, `0084`, `0086`,
+`0088`, `0090`, `0097–0163`) (`scripts/linux/prepare-qcom-next-glymur.sh`). Kernel `-4` carried
 backports 0001–0002; `-5` carries all twelve; `-6` adds
 `upstream/qcom-next/0001`; `-7` adds `upstream/qcom-next/0002`; `-8` moves
 to the new base and adds `upstream/qcom-next/0003`; `-9` adds `0004`–`0005`
@@ -123,6 +123,31 @@ tree. `0005` reads the EC's pending event from register `0x00`, where HP's
 `IC10.INTR` reads it (field `CMD5`, no offset), instead of `0x05`; the old
 value left a fan notice unacknowledged and the event line firing about nine
 times a second (`docs/audit-2026-10-22.md`).
+
+For kernel `-37` (`7.4.0-glymur-37`, 2026-12-26, package sha256 `e12b4469…`,
+same base, not booted; `docs/linux-runbook-37-2026-12-26.md`). Reasons and what was
+seen but not taken: `docs/kernel-37-review-2026-12-26.md`. 111 patches; a fresh
+`prepare` reproduces the built tree (`fa124a91…`):
+- `upstream/qcom-next/0017`, ours, not posted: `q6prm` refuses requests at once
+  after the audio DSP has left one unanswered.
+- `upstream/qcom-next/0018`, ours, not posted: the encoder's ARP buffer on Mahua.
+  Replaces the option `glymur-bringup/0012`, now in the archive.
+- `upstream/qcom-next/0019`, ours, not posted: the SDCA function driver no longer
+  refuses a system sleep when the codec does not answer.
+- `backports/0131`, rewritten: a failed Wi-Fi start in resume is repeated at once,
+  and a crash during it no longer meets a full reset beside it. MHI is unchanged
+  again (`mhi_enter_sbl()` is gone).
+- `backports/0153`, `0154`: from mainline and linux-next (`822f34b6506f`,
+  `07bef03ac183`).
+- `backports/0155–0157`: Lee Jones' three SoundWire fixes from linux-next
+  (`3a872d6a6e6c`, `145d6af78660`, `2fcec22ffc5c`), ported to the multi-lane form
+  in qcom-next.
+- `backports/0158–0162`: Gopi Kanala's system sleep series v4 (2026-12-13, posted)
+  instead of its early version in qcom-next, ported in the same way.
+- `backports/0163`, ours, not posted: the SoundWire wake-up interrupt is masked
+  when the controller cannot resume.
+- Common device tree: the lid without `wakeup-event-action`, proven in `-36`'s
+  test tree.
 
 For kernel `-36` (`7.4.0-glymur-36`, 2026-12-25, package sha256
 `0a61a04b…`, same base as `-35`, not booted;
@@ -1380,7 +1405,11 @@ that the board DT does not declare yet.
   line for it. `-30`'s reply was `value 0 result 0`, a successful "no
   battery", so the check never applied; `-31` reverts the query instead.
 
-None of these patches carries a `Signed-off-by`; add it when submitting.
+- `archive/0012` (`-36` only): the debug option for the encoder's ARP buffer, which
+  showed that 360,448 bytes are enough.
+
+Our own patches carry no `Signed-off-by` unless they were sent; add it when
+submitting.
 
 ## Old flat numbering (used by dated reports before 2026-09-27)
 

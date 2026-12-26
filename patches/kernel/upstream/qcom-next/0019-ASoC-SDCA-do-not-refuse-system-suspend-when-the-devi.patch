@@ -1,0 +1,63 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Rahul Pon <theflyingrahul@gmail.com>
+Date: Sat, 26 Dec 2026 10:05:12 -0800
+Subject: [PATCH] ASoC: SDCA: do not refuse system suspend when the device does
+ not answer
+
+class_function_suspend() resumes the function so that the system resume
+sets it up again. If the device does not answer, that fails and with it
+the whole system suspend, every time.
+
+On the HP OmniBook 5 16 the WCD9378 gets there after a headset was
+plugged in (-ENODATA), and when the audio DSP no longer grants the
+SoundWire clocks (-EBUSY). The laptop then stays awake in the bag.
+
+Go on without the device: mark it for a new setup, disable its
+interrupts as in the normal case, and ask for a resume afterwards.
+---
+ sound/soc/sdca/sdca_class_function.c | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
+
+diff --git a/sound/soc/sdca/sdca_class_function.c b/sound/soc/sdca/sdca_class_function.c
+index c0f31a492744..abda22f8bd54 100644
+--- a/sound/soc/sdca/sdca_class_function.c
++++ b/sound/soc/sdca/sdca_class_function.c
+@@ -558,8 +558,16 @@ static int class_function_suspend(struct device *dev)
+ 	/* Ensure runtime resume runs on resume */
+ 	ret = pm_runtime_resume_and_get(dev);
+ 	if (ret) {
+-		dev_err(dev, "failed to resume for suspend: %d\n", ret);
+-		return ret;
++		/*
++		 * A device that does not answer must not keep the system
++		 * awake. It is set up afresh when it next resumes.
++		 */
++		dev_warn(dev, "failed to resume for suspend: %d, going on\n", ret);
++		if (!drv->suspended) {
++			drv->suspended = true;
++			sdca_irq_disable(drv->function, drv->core->irq_info);
++		}
++		return pm_runtime_force_suspend(dev);
+ 	}
+ 
+ 	drv->suspended = true;
+@@ -579,6 +587,8 @@ static int class_function_suspend(struct device *dev)
+ 
+ static int class_function_resume(struct device *dev)
+ {
++	struct auxiliary_device *auxdev = to_auxiliary_dev(dev);
++	struct class_function_drv *drv = auxiliary_get_drvdata(auxdev);
+ 	int ret;
+ 
+ 	ret = pm_runtime_force_resume(dev);
+@@ -587,6 +597,10 @@ static int class_function_resume(struct device *dev)
+ 		return ret;
+ 	}
+ 
++	/* It did not answer before the suspend: try again, or its interrupts stay off */
++	if (drv->suspended)
++		pm_request_resume(dev);
++
+ 	return 0;
+ }
+ 

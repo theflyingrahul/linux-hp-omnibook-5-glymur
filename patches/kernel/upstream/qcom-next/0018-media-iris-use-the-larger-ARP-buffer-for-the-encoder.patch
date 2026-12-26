@@ -1,0 +1,79 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Rahul Pon <theflyingrahul@gmail.com>
+Date: Sat, 26 Dec 2026 10:04:39 -0800
+Subject: [PATCH] media: iris: use the larger ARP buffer for the encoder on
+ Mahua
+
+On a Mahua laptop (HP OmniBook 5 16, video-firmware.3.6) every encode
+fails when the second port starts: the firmware answers START with a
+session error and gives no reason.
+
+The firmware sets up two sets of its VPPSG and VSPAP parts for one
+encoder session, although the chip has one core and the session asks for
+one, and cuts the ARP buffer into pieces for both. It does so on every
+chip but the one with hardware version 0x80510000, which is taken to be
+Glymur. 204800 bytes hold only the pieces for one set.
+
+Use the size of Qualcomm's downstream driver for two sets. Tested on the
+laptop: up to 356352 bytes fail, 360448 work, for H.264 and HEVC up to
+4K. Glymur keeps its size.
+---
+ drivers/media/platform/qcom/iris/iris_platform_vpu3x.c |  2 +-
+ drivers/media/platform/qcom/iris/iris_vpu_buffer.c     | 10 ++++++++++
+ drivers/media/platform/qcom/iris/iris_vpu_buffer.h     |  2 ++
+ 3 files changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/media/platform/qcom/iris/iris_platform_vpu3x.c b/drivers/media/platform/qcom/iris/iris_platform_vpu3x.c
+index 0bae8538adb5..50327d0a1c28 100644
+--- a/drivers/media/platform/qcom/iris/iris_platform_vpu3x.c
++++ b/drivers/media/platform/qcom/iris/iris_platform_vpu3x.c
+@@ -60,7 +60,7 @@ static const struct iris_firmware_desc iris_vpu35_p4_gen2_desc = {
+ 
+ static const struct iris_firmware_desc iris_vpu36_p4_s7_gen2_desc = {
+ 	.firmware_data = &iris_hfi_gen2_data,
+-	.get_vpu_buffer_size = iris_vpu_buf_size,
++	.get_vpu_buffer_size = iris_vpu36_buf_size,
+ 	.fwname = "qcom/vpu/vpu36_p4_s7.mbn",
+ };
+ 
+diff --git a/drivers/media/platform/qcom/iris/iris_vpu_buffer.c b/drivers/media/platform/qcom/iris/iris_vpu_buffer.c
+index 674229fe487c..999d98683bb8 100644
+--- a/drivers/media/platform/qcom/iris/iris_vpu_buffer.c
++++ b/drivers/media/platform/qcom/iris/iris_vpu_buffer.c
+@@ -2643,6 +2643,16 @@ u32 iris_vpu33_buf_size(struct iris_inst *inst, enum iris_buffer_type buffer_typ
+ 	return size;
+ }
+ 
++u32 iris_vpu36_buf_size(struct iris_inst *inst, enum iris_buffer_type buffer_type)
++{
++	/* On the one-core variant the firmware cuts this buffer for two sets */
++	if (inst->domain == ENCODER && buffer_type == BUF_ARP &&
++	    inst->core->iris_platform_data->num_cores == 1)
++		return HFI_BUFFER_ARP_ENC_TWO_SETS;
++
++	return iris_vpu_buf_size(inst, buffer_type);
++}
++
+ u32 iris_vpu4x_buf_size(struct iris_inst *inst, enum iris_buffer_type buffer_type)
+ {
+ 	const struct iris_vpu_buf_type_handle *buf_type_handle_arr = NULL;
+diff --git a/drivers/media/platform/qcom/iris/iris_vpu_buffer.h b/drivers/media/platform/qcom/iris/iris_vpu_buffer.h
+index 53c5fa8d6220..dfe615ece6c3 100644
+--- a/drivers/media/platform/qcom/iris/iris_vpu_buffer.h
++++ b/drivers/media/platform/qcom/iris/iris_vpu_buffer.h
+@@ -144,6 +144,7 @@ struct iris_inst;
+ #define IRIS_METADATA_HEIGHT_MULTIPLE 16
+ 
+ #define HFI_BUFFER_ARP_ENC 204800
++#define HFI_BUFFER_ARP_ENC_TWO_SETS 360448
+ 
+ #define LOG2_16 4
+ #define LOG2_32 5
+@@ -341,6 +342,7 @@ static inline u32 size_av1d_qp(u32 frame_width, u32 frame_height)
+ 
+ u32 iris_vpu_buf_size(struct iris_inst *inst, enum iris_buffer_type buffer_type);
+ u32 iris_vpu33_buf_size(struct iris_inst *inst, enum iris_buffer_type buffer_type);
++u32 iris_vpu36_buf_size(struct iris_inst *inst, enum iris_buffer_type buffer_type);
+ u32 iris_vpu4x_buf_size(struct iris_inst *inst, enum iris_buffer_type buffer_type);
+ u32 iris_vpu5x_buf_size(struct iris_inst *inst, enum iris_buffer_type buffer_type);
+ u32 iris_vpu_ar50lt_gen1_buf_size(struct iris_inst *inst, enum iris_buffer_type buffer_type);

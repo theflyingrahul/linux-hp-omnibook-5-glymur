@@ -1,0 +1,109 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Lee Jones <lee@kernel.org>
+Date: Fri, 27 Nov 2026 16:23:44 +0000
+Subject: [PATCH] soundwire: qcom: Prevent stale broadcast IRQ from completing
+ subsequent command
+
+When wait_for_completion_timeout() expires for a broadcast command in
+qcom_swrm_cmd_fifo_wr_cmd(), any late
+SWRM_INTERRUPT_STATUS_SPECIAL_CMD_ID_FINISHED interrupt from the
+timed-out command can fire concurrently with a subsequent broadcast
+command after reinit_completion(&ctrl->broadcast), prematurely
+completing the new command.
+
+Clear any pending special command completion interrupt and reinitialise
+ctrl->broadcast before issuing a broadcast command under
+ctrl->intr_lock, clear the interrupt on timeout, and verify that the
+interrupt status bit is still asserted under ctrl->intr_lock before
+signalling ctrl->broadcast.
+
+Closes: https://sashiko.dev/#/bug/linux-fa1aa3a1-f9c7-4e8a-bdfc-49a559353546
+Signed-off-by: Lee Jones <lee@kernel.org>
+Fixes: ddea6cf7b619 ("soundwire: qcom: update register read/write routine")
+Reviewed-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Tested-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261127162402.3074271-5-lee@kernel.org
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
+---
+ drivers/soundwire/qcom.c | 44 +++++++++++++++++++++++++++++++++-------
+ 1 file changed, 37 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
+index 047d15197a73..3e2f4dde9470 100644
+--- a/drivers/soundwire/qcom.c
++++ b/drivers/soundwire/qcom.c
+@@ -629,11 +629,18 @@ static int qcom_swrm_cmd_fifo_wr_cmd(struct qcom_swrm_ctrl *ctrl, u8 cmd_data,
+ 	if (swrm_wait_for_wr_fifo_avail(ctrl))
+ 		return SDW_CMD_FAIL_OTHER;
+ 
+-	if (cmd_id == SWR_BROADCAST_CMD_ID)
++	if (cmd_id == SWR_BROADCAST_CMD_ID) {
++		mutex_lock(&ctrl->intr_lock);
++		ctrl->reg_write(ctrl,
++				ctrl->reg_layout[SWRM_REG_INTERRUPT_CLEAR],
++				SWRM_INTERRUPT_STATUS_SPECIAL_CMD_ID_FINISHED);
+ 		reinit_completion(&ctrl->broadcast);
+-
+-	/* Its assumed that write is okay as we do not get any status back */
+-	ctrl->reg_write(ctrl, ctrl->reg_layout[SWRM_REG_CMD_FIFO_WR_CMD], val);
++		ctrl->reg_write(ctrl, ctrl->reg_layout[SWRM_REG_CMD_FIFO_WR_CMD], val);
++		mutex_unlock(&ctrl->intr_lock);
++	} else {
++		/* Its assumed that write is okay as we do not get any status back */
++		ctrl->reg_write(ctrl, ctrl->reg_layout[SWRM_REG_CMD_FIFO_WR_CMD], val);
++	}
+ 
+ 	if (ctrl->version <= SWRM_VERSION_1_3_0)
+ 		usleep_range(150, 155);
+@@ -646,10 +653,16 @@ static int qcom_swrm_cmd_fifo_wr_cmd(struct qcom_swrm_ctrl *ctrl, u8 cmd_data,
+ 		 */
+ 		ret = wait_for_completion_timeout(&ctrl->broadcast,
+ 						  msecs_to_jiffies(TIMEOUT_MS));
+-		if (!ret)
++		if (!ret) {
++			mutex_lock(&ctrl->intr_lock);
++			ctrl->reg_write(ctrl,
++					ctrl->reg_layout[SWRM_REG_INTERRUPT_CLEAR],
++					SWRM_INTERRUPT_STATUS_SPECIAL_CMD_ID_FINISHED);
++			mutex_unlock(&ctrl->intr_lock);
+ 			ret = SDW_CMD_IGNORED;
+-		else
++		} else {
+ 			ret = SDW_CMD_OK;
++		}
+ 
+ 	} else {
+ 		ret = SDW_CMD_OK;
+@@ -848,6 +861,22 @@ static irqreturn_t qcom_swrm_wake_irq_handler(int irq, void *dev_id)
+ 	return IRQ_HANDLED;
+ }
+ 
++static void qcom_swrm_complete_broadcast(struct qcom_swrm_ctrl *ctrl)
++{
++	u32 status;
++
++	guard(mutex)(&ctrl->intr_lock);
++
++	ctrl->reg_read(ctrl, ctrl->reg_layout[SWRM_REG_INTERRUPT_STATUS],
++		       &status);
++	if (status & SWRM_INTERRUPT_STATUS_SPECIAL_CMD_ID_FINISHED) {
++		ctrl->reg_write(ctrl,
++				ctrl->reg_layout[SWRM_REG_INTERRUPT_CLEAR],
++				SWRM_INTERRUPT_STATUS_SPECIAL_CMD_ID_FINISHED);
++		complete(&ctrl->broadcast);
++	}
++}
++
+ static irqreturn_t qcom_swrm_irq_handler(int irq, void *dev_id)
+ {
+ 	struct qcom_swrm_ctrl *ctrl = dev_id;
+@@ -964,7 +993,8 @@ static irqreturn_t qcom_swrm_irq_handler(int irq, void *dev_id)
+ 				mutex_unlock(&ctrl->intr_lock);
+ 				break;
+ 			case SWRM_INTERRUPT_STATUS_SPECIAL_CMD_ID_FINISHED:
+-				complete(&ctrl->broadcast);
++				qcom_swrm_complete_broadcast(ctrl);
++				intr_sts &= ~SWRM_INTERRUPT_STATUS_SPECIAL_CMD_ID_FINISHED;
+ 				break;
+ 			case SWRM_INTERRUPT_STATUS_BUS_RESET_FINISHED_V2:
+ 				break;
