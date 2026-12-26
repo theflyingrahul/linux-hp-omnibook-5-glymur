@@ -186,8 +186,8 @@ good, every wake 2.1 s in the drivers, the keyboard 3 of 3.
 - **This does not clear audio.** The speaker stream was closed at every check,
   before and after each round, and the DSP had died closing a stream. The rounds
   most likely never did that. `check-dsp-stall.sh --silence` keeps a silent
-  stream open while the drivers suspend, and the desktop closes it after the
-  resume; not run yet.
+  stream open while the drivers suspend, and closes it right after the resume;
+  about 5 s a round instead of 14. Not run yet.
 - **Wi-Fi firmware:** the first start failed in 4 of the 100 rounds, all between
   19:46 and 19:49. The second start repaired three. In the fourth it failed too;
   the driver recovered 17 s later, but left the interface closed (`ENETDOWN` on
@@ -199,8 +199,29 @@ good, every wake 2.1 s in the drivers, the keyboard 3 of 3.
 - **iPhone on USB-C afterwards:** on the hinge port the controller started, but
   the phone did not appear for 38 s, and a second try failed after 12 s. On the
   other port it connected in 2 s, and a hub then worked on the hinge port at
-  once. No USB controller error. Whether the rounds or the phone (locked, for
-  instance) caused it is open.
+  once. No USB controller error, and the phone was unlocked. Whether the rounds
+  caused it is open.
+
+## Power and adrenotop
+
+Battery readings on an idle desktop; the reading lags by about 15 s.
+
+| State | Power |
+| --- | --- |
+| nothing plugged in, brightness 628 of 2047 | **3.1 W** |
+| iPhone and hub (card reader, Dell receiver), brightness 2047 | about 20 W |
+
+The CPU was 0.5 % busy in the second case. The iPhone charges from the laptop,
+which most likely is the larger part; brightness changed too, so the parts are
+not separated. `check-power-devices.sh` measures them one by one.
+
+`adrenotop`, first run (`check-adrenotop.py`): load, clock, temperature and power
+agree with the kernel at rest (208 and 203 mW) and under `glmark2` (82 %,
+1700 MHz, 12.5 and 12.4 W). **Memory fails:** the desktop's GPU memory is listed
+under `systemd` (process 1) with `gnome-shell` at 0, and the total is about 80 to
+100 MiB below the kernel's. Most likely it counts a file handle that both share
+once, for the first process it finds. Not run: whether the GPU sleeps beside it,
+and ending a process.
 
 ## The H.264 encoder works
 
