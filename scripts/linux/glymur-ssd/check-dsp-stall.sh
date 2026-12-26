@@ -4,11 +4,13 @@ set -u
 # Repeats a suspend and resume of all drivers, without sleeping, until the
 # audio DSP stops answering (seen on -17 and, in one of 22 rounds, on -36).
 #   sudo bash check-dsp-stall.sh [ROUNDS]              audio as usual; default 60
-#   sudo bash check-dsp-stall.sh [ROUNDS] --silence    a silent stream is open in each round
+#   sudo bash check-dsp-stall.sh [ROUNDS] --silence    a silent stream is open in each round; may pop
 #   sudo bash check-dsp-stall.sh [ROUNDS] --wifi-off   Wi-Fi closed just before each suspend
 #   sudo bash check-dsp-stall.sh [ROUNDS] --no-audio   audio services stopped
 # --silence is the hard test: the DSP died while a stream was closed after a
 # resume, and in 100 rounds without it no stream was seen open.
+# It opens the speakers twice a round: they may pop each time. If the desktop
+# wants them meanwhile it drops them ("Dummy Output"); put back at the end.
 # About 5 s a round; nobody is needed. Save everything first: a stall can
 # freeze the laptop. Ctrl+C ends it cleanly between rounds.
 # docs/runbook-results-36-2026-12-26.md
@@ -72,8 +74,21 @@ PLAY=
 play() {
     local i
     aplay -q -D plughw:0,0 -t raw -f S16_LE -r 48000 -c 2 /dev/zero >/dev/null 2>&1 & PLAY=$!
-    for i in $(seq 20); do case "$(streams)" in *p=RUNNING*) return 0 ;; esac; sleep 0.05; done
+    # The stream must be ours: aplay ends at once if the desktop is playing.
+    for i in $(seq 20); do kill -0 "$PLAY" 2>/dev/null || return 1; case "$(streams)" in *p=RUNNING*) sleep 0.05; kill -0 "$PLAY" 2>/dev/null; return ;; esac; sleep 0.05; done
     return 1
+}
+wp() { timeout 10 sudo -u "$SUDO_USER" XDG_RUNTIME_DIR="/run/user/$(id -u "$SUDO_USER")" wpctl "$@" 2>/dev/null; }
+sink() { wp inspect @DEFAULT_AUDIO_SINK@ | sed -n 's/.*node.name = "\(.*\)"/\1/p'; }
+SINKWAS= VOLWAS=
+sink_fix() {
+    local d
+    [ -n "$SINKWAS" ] && [ "$(sink)" != "$SINKWAS" ] || return 0
+    d=$(wp status | sed -n '/Devices:/,/Sinks:/p' | awk '/\[alsa\]/ && /Qualcomm|OmniBook/ {gsub(/[^0-9 ]/, " "); print $1; exit}')
+    [ -n "$d" ] && { wp set-profile "$d" 0; sleep 1; wp set-profile "$d" 1; sleep 2; }
+    if [ "$(sink)" = "$SINKWAS" ]; then
+        wp set-volume @DEFAULT_AUDIO_SINK@ "$VOLWAS"; echo 'the desktop had dropped the speakers; put back'
+    else echo 'the desktop has lost the speakers: log out and in again'; fi
 }
 # Uptime, not the clock: that is set again after a resume.
 ms() { local u; read -r u _ < /proc/uptime; echo $(( ${u/./} * 10 )); }
@@ -115,6 +130,7 @@ cleanup() {
     echo none > "$PWR/pm_test"
     [ -n "$MEMWAS" ] && echo "$MEMWAS" > "$PWR/mem_sleep"
     [ -n "$PLAY" ] && kill "$PLAY" 2>/dev/null
+    [ "$STALL" = 1 ] || { sink_fix; [ -z "$VOLWAS" ] || wp set-volume @DEFAULT_AUDIO_SINK@ "$VOLWAS"; }
     [ -n "$DELAYWAS" ] && echo "$DELAYWAS" > "$DELAY"
     [ "$STOPPED" = 1 ] && [ "$STALL" = 0 ] && audio start && echo 'audio services on again'
     sync
@@ -150,6 +166,10 @@ if [ "$NOAUDIO" = 1 ]; then
     sleep 6
 fi
 if [ "$SILENCE" = 1 ]; then
+    SINKWAS=$(sink); VOLWAS=$(wp get-volume @DEFAULT_AUDIO_SINK@ | awk '{print $2}')
+    # The slider is the amplifier's gain; they popped at 100 %.
+    wp set-volume @DEFAULT_AUDIO_SINK@ 0.1
+    echo 'the speakers are opened twice a round and may pop; volume at 10 % meanwhile'
     play || { unplay; echo 'the silent stream did not start; is something else playing?'; exit 1; }
     unplay
 fi

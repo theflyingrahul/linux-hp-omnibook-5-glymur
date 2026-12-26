@@ -6,8 +6,8 @@ set -u
 #   sudo bash test-37.sh --status       what is done and what is left
 #   sudo bash test-37.sh --again STEP
 # Daily tree: clock (does the CPU follow Linux; only on a fresh boot), touchpad
-# (is it ignored while typing; nothing to do), rounds (30 practice sleeps with a
-# silent stream: Wi-Fi starts, the audio DSP, and whether the speakers still
+# (is it ignored while typing; nothing to do), rounds (30 practice sleeps
+# without an open stream: Wi-Fi starts, the audio DSP, and whether the speakers still
 # play), sleep (real sleeps, 10 minutes on battery included), ec (the embedded
 # controller after those sleeps).
 # Test tree: headset (may no longer refuse a sleep), video (the encoder with
@@ -92,19 +92,20 @@ touchpad() {
     echo "RESULT: ${bad:+FAIL:}${bad:-PASS}"
 }
 rounds() {
-    local bad= f n
+    local bad= f n wifi=
+    # No open stream here: that opens the speakers twice a round, and they popped.
     touch "$S/mark"
-    bash "$HERE/check-dsp-stall.sh" 30 --silence
-    f=$(stallrun)
+    bash "$HERE/check-dsp-stall.sh" 30
+    f=$(stallrun); wifi=$(echo "$f" | grep -o 'Wi-Fi first start.*')
     case "$f" in *refused*) bad="$bad sleeps were refused;" ;; *'no stall in 30 rounds'*) ;; *) bad="$bad ${f:-no result};" ;; esac
     echo "requests to a dead DSP refused: $(klog | grep -c 'DSP does not answer, refusing') times"
     echo "after a failed start: $(klog | grep -c 'no event from the boot loader in resume') without the event, $(klog | grep -c 'no mission mode in resume.*crashed') crashed; interrupt warnings: $(klog | grep -c 'Unbalanced enable for IRQ')"
-    # On -36 the speakers were silent after many of these rounds.
+    # On -36 the speakers were silent after many rounds.
     bash "$HERE/check-speaker-cycle.sh" 3 | tee "$S/cycle.txt"
     grep -q '^result: 0 of 3' "$S/cycle.txt" || bad="$bad speakers: bad tries;"
     read -r -p 'Did you hear the short tone at the end? y/n ' n
     echo "tone: $n"; [ "$n" = y ] || bad="$bad speakers silent;"
-    echo "RESULT: ${bad:+FAIL:}${bad:-PASS} ($(echo "$f" | grep -o 'Wi-Fi first start.*'))"
+    echo "RESULT: ${bad:+FAIL:}${bad:-PASS} ($wifi)"
 }
 ec() {
     # The first transfer after a sleep on battery wakes the EC and may fail.
@@ -186,7 +187,7 @@ if [ "$TREE" = daily ]; then
         else title 'the real speed of the CPU'; run clock bash "$HERE/check-cpu-clock.sh"; fi
     fi
     done_ touchpad || { title 'the touchpad while typing (5 s, leave it alone)'; run touchpad touchpad; }
-    done_ rounds || { title '30 practice sleeps and the speakers (about 3 minutes)'; ready 'Save your work; do not play anything.'; run rounds rounds; }
+    done_ rounds || { title '30 practice sleeps and the speakers (about 3 minutes)'; ready 'Save your work; close the browser and the sound settings.'; run rounds rounds; }
     done_ sleep || { title 'real sleeps (about 20 minutes)'; ready 'Save your work; no monitor, no phone on USB-C.'; run sleep bash "$HERE/check-suspend.sh" --drain; }
     done_ ec || { title 'the embedded controller'; run ec ec; }
 elif [ "$TREE" = test ]; then

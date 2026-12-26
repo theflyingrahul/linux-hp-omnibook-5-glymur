@@ -31,6 +31,8 @@ for f in "$@"; do
         -e 's/[A-Za-z0-9._+-]+@[A-Za-z0-9-]+\.[A-Za-z.]+/<email>/g' \
         -e 's/\b([0-9]{1,3}\.){3}[0-9]{1,3}\b/<ip>/g' \
         "$f"
+    # systemd's machine ID, as boot reports and journals carry it
+    [ ! -r /etc/machine-id ] || sed -i "s/$(cat /etc/machine-id)/<machine-id>/g" "$f"
     case $user in
         root|glymur|"") ;;
         *) sed -E -i "s/\\b${user}\\b/user/g" "$f" ;;

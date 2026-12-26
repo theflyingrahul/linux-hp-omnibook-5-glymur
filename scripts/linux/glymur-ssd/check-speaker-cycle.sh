@@ -31,6 +31,20 @@ CLASH='6c80000.*clsh detected'
 PARITY='wsa884x.*[Pp]arity error'
 OTHER='write overflow|link failed to (dis)?connect|wsa884x.*error \(-61\)'
 
+# Without the speakers the desktop plays to a dummy, and every try looks good.
+sink=$(asuser wpctl inspect @DEFAULT_AUDIO_SINK@ 2>/dev/null | sed -n 's/.*node.name = "\(.*\)"/\1/p')
+case "$sink" in
+    *Speaker*) ;;
+    *) echo "result: not run: the desktop's output is ${sink:-unknown}, not the speakers"; exit 1 ;;
+esac
+# The slider is the amplifier's gain: at most 25 % while this opens the speakers.
+vol=$(asuser wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print $2}')
+if awk -v v="$vol" 'BEGIN {exit !(v > 0.25)}'; then
+    trap 'asuser wpctl set-volume @DEFAULT_AUDIO_SINK@ "$vol"; rm -rf "$TMP"' EXIT
+    asuser wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.25
+fi
+echo "output: $sink, $(asuser wpctl get-volume @DEFAULT_AUDIO_SINK@), before: $vol"
+
 python3 - "$TMP" <<'P'
 import math, struct, sys, wave
 for name, secs, amp in (("silence", 0.5, 0), ("tone", 1.5, 3000)):
