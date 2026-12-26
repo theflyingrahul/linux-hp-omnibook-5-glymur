@@ -72,35 +72,50 @@ The decoder has no picture options: its controls only state profile, level and t
 `display_delay` can only be 0. Not tested: size changes in mid-stream (passed on
 `-34`), damaged streams again, the official conformance streams, HDR metadata.
 
-## A fault: the firmware locks up at the end of an encode
+## A fault: a stop during an unfinished drain locks up the firmware
 
-**`ffmpeg` at real-time speed locks up the video core most of the time.** Every later
-video session then hangs until `qcom_iris` is reloaded; the rest of the laptop is not
-affected. It was missed before because every test ran flat out.
+At the end of a video a program may ask the encoder to finish what it has (drain,
+`V4L2_ENC_CMD_STOP`) and then stop the streams. **If the stop comes before the drain
+is finished, HP's firmware never answers it.** Every later video session then hangs
+until `qcom_iris` is reloaded; the rest of the laptop is not affected.
 
-| Encode, 1 s of 1080p unless noted | Locked up |
+Found with `ffmpeg`: at real-time speed 6 of 8 (H.264), 4 of 8 (HEVC), 7 of 8
+(1280x736); flat out 0 of 8; with 16 or 32 output buffers 0 of 30. GStreamer waits for
+the end: 0 of 58. Then taken apart with `iris-stop-test.c`, 4 runs each:
+
+| End of the encode, 4 output buffers, H.264 | Locked up |
 | --- | --- |
-| `ffmpeg` H.264, real time | 6 of 8; again 9 of 10 with 4 buffers named |
-| `ffmpeg` HEVC, real time | 4 of 8 |
-| `ffmpeg` H.264, 1280x736, real time | 7 of 8 |
-| `ffmpeg` H.264, flat out | 0 of 8 |
-| GStreamer H.264 and HEVC, live | 0 of 16; 0 of 42 with pauses and bursts before the end |
-| **`ffmpeg`, real time, 16 or 32 output buffers** | **0 of 30** |
+| drain, stop at once, buffers handed back as usual | **4 of 4** |
+| buffers held back, drain, stop after 0, 30 or 1000 ms | **12 of 12** |
+| the same, output side stopped first; the same in HEVC | **8 of 8** |
+| buffers held back, drain, 1 or all given back, stop at once | **8 of 8** |
+| buffers held back, drain, all given back, 30 ms, stop | 0 of 4 |
+| buffers held back, **no drain**, stop, either side first | 0 of 8 |
+| 32 buffers, held back, drain, 30 ms, stop | 0 of 4 |
+| drain only after every packet is out and with a free buffer, stop at once, H.264 and HEVC | 0 of 8 |
+| drain after every packet is out, but no free buffer, stop | **4 of 4** |
+| drain after all input is back, packets still waiting, stop | **4 of 4** |
 
-- **What happens** (function trace of one good and one bad end): `ffmpeg` gives the
-  encoder only 4 output buffers. In the bad run it did not hand them back while the
-  encoder was draining. The encoder had none left for the last picture, `ffmpeg` then
-  stopped the stream, and the firmware never answered `HFI_CMD_STOP`. In the good run
-  the buffers came back within 0.1 ms and the drain finished before the stop.
-- **Afterwards** the firmware reports itself idle but refuses to power down ("skip
-  power collapse", "failed to suspend", every 1.5 s) and answers nothing.
-- **Way around it now:** `-num_capture_buffers 32`.
-- **The driver should recover.** After a timeout it only marks the session as failed;
-  its full restart (`iris_sys_error_handler`) runs only when the firmware reports an
-  error itself. For `-38`: start it when a stop gets no answer. Also to look at: a stop
-  during an unfinished drain without output buffers. Not drafted yet.
-- Any program that stops at such a moment could trigger it. Not known: whether the core
-  ID trick plays a part; without it nothing encodes here.
+So the order of the stops, the codec and the waiting time do not matter, and missing
+buffers matter only because the drain cannot finish without them. After it the
+firmware reports itself idle but refuses to power down ("skip power collapse", every
+1.5 s). The programs do nothing forbidden: V4L2 allows a stop at any time.
+
+**Way around it now:** `ffmpeg -num_capture_buffers 32`. It only makes it unlikely.
+
+**For the driver** (`-38`, nothing drafted yet):
+
+1. **Recover.** After the timeout the driver only marks the session as failed; its full
+   restart (`iris_sys_error_handler`) runs only when the firmware reports an error
+   itself. A stop without an answer must start it too. Covers every case, but ends the
+   other video sessions as well and costs the 1 s timeout.
+2. **Avoid.** Keep the drain in the driver until all packets are out and an output
+   buffer is free, then send it; a stop before that simply drops it. In the table that
+   never locked up. **Not enough alone:** with B-frames or frame skipping fewer packets
+   than pictures come out before the drain, so those need another rule or number 1.
+
+Not known: whether other Iris chips do it, or whether the core ID trick plays a part
+(without it nothing encodes here); whether the decoder has the same fault.
 
 ## Settings changed during a stream
 
@@ -136,11 +151,26 @@ From FFmpeg's test suite, compared with `ffmpeg` frame by frame:
 
 - **Firefox decodes in software.** The snap package finds no GPU ("no DRM device"), so
   it never tries the video core. Not a driver fault.
-- **Power: no valid result yet.** The battery's reading changes only every 10 s and
-  was still falling 30 s after the last job, so runs of 9 to 14 s carry over into
-  each other: "nothing running" read 5.5 and 8.3 W. Needs a
-  minute or more for each case, with the laptop untouched. CPU load is clear: 2 to 3 %
-  of one core in hardware, against 80 to 87 % for x264 and 176 % for x265.
+- **Power:** 1920x1088 at 30 frames a second, 8 Mbit/s, on battery, brightness 289 of
+  2047, laptop untouched, 70 s each, last reading:
+
+| | Battery | CPU, of one core |
+| --- | --- | --- |
+| nothing, before and after | 3.9 and 3.7 W | |
+| **hardware H.264** | **3.6 W** | 2 to 3 % |
+| software x264 `veryfast` | 6.9 W | 80 to 87 % |
+| **hardware HEVC** | **3.9 W** | 3 % |
+| software x265 `ultrafast` | 8.8 W | 176 % |
+
+  Hardware encoding is lost in the noise of the idle laptop; software costs 3 to 5 W.
+  One run each. Shorter runs are worthless: the reading changes only every 10 s and
+  still falls 30 s after a job.
+
+## Sleep during video
+
+Three practice sleeps (`check-dsp-stall.sh 3`) while GStreamer encoded live and a VP9
+clip was decoded again and again: none refused, 1800 frames written without a decoding
+error, every decode identical, no fault afterwards. Not a real sleep.
 
 ## The core ID
 
@@ -170,6 +200,5 @@ otherwise. It stays our own patch: it goes around a check in the firmware.
 **The rule is drafted:** `patches/kernel/drafts/0006`, checked against the `-37` series
 and with `checkpatch`, **not compiled and not run**.
 
-Not tested: a suspend during an encode, screen recording, hardware decode
-into encode in one pipeline (GStreamer's `h264parse` is not installed), battery
-power against software encoding.
+Not tested: a real sleep during an encode, HDR metadata, screen recording, hardware decode
+into encode in one pipeline (GStreamer's `h264parse` is not installed).
