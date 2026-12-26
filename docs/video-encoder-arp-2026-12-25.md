@@ -1,5 +1,8 @@
 # Video Encoder: One Buffer Is Too Small, December 25, 2026
 
+**Tested on December 26: right about the buffer, too high on the size. 360,448
+bytes are enough:** `docs/video-encoder-works-2026-12-26.md`.
+
 Issue #9. Why hardware encoding fails on `-34`, read in HP's video firmware
 (`qcvss8480.mbn`, `video-firmware.3.6-aeb98f00`) and compared with the logs in
 `captures/2026-12-25-k34/` and Qualcomm's downstream driver

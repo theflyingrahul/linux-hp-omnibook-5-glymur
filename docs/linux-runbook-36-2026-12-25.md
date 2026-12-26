@@ -1,5 +1,8 @@
 # Linux runbook for kernel -36, December 25, 2026
 
+**December 26: skip `hwkey`, it froze the laptop.** Results:
+`docs/runbook-results-36-2026-12-26.md`.
+
 `-36` replaces `-35`, which was built but never booted: it has everything from
 there and the following. Same base (qcom-next `8f886faff6c7`, still the newest).
 
