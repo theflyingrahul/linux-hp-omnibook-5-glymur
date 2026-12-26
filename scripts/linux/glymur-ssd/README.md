@@ -758,7 +758,7 @@ brightness.
 
 ### `check-dsp-stall.sh`
 
-    sudo bash check-dsp-stall.sh [ROUNDS] [--silence | --no-audio]
+    sudo bash check-dsp-stall.sh [ROUNDS] [--silence | --no-audio] [--wifi-off]
 
 Suspends and resumes all drivers without sleeping (`pm_test`), 60 times unless
 told otherwise, until the audio DSP stops answering, which can freeze the
@@ -767,7 +767,9 @@ notes the open sound streams of each round, and on a stall the kernel log, the
 audio services' messages and the blocked tasks. `--silence` plays silence into
 each round, so that a stream is open while the drivers suspend; without it none
 was seen open in 100 rounds, and the DSP died closing one. `--no-audio` does the same with
-the audio services stopped, for comparison. One line per run goes to
+the audio services stopped, for comparison. `--wifi-off` closes the Wi-Fi
+interface just before each suspend and opens it again after; every run counts
+how often the Wi-Fi firmware did not start at first. One line per run goes to
 `/var/log/glymur/dsp-stall-summary.txt`.
 
 ### `check-suspend.sh`

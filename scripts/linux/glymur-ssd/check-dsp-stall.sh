@@ -5,6 +5,7 @@ set -u
 # audio DSP stops answering (seen on -17 and, in one of 22 rounds, on -36).
 #   sudo bash check-dsp-stall.sh [ROUNDS]              audio as usual; default 60
 #   sudo bash check-dsp-stall.sh [ROUNDS] --silence    a silent stream is open in each round
+#   sudo bash check-dsp-stall.sh [ROUNDS] --wifi-off   Wi-Fi closed just before each suspend
 #   sudo bash check-dsp-stall.sh [ROUNDS] --no-audio   audio services stopped
 # --silence is the hard test: the DSP died while a stream was closed after a
 # resume, and in 100 rounds without it no stream was seen open.
@@ -15,11 +16,13 @@ set -u
 ROUNDS=60
 NOAUDIO=0
 SILENCE=0
+WIFIOFF=0
 for a in "$@"; do
     case "$a" in
         --no-audio) NOAUDIO=1 ;;
         --silence) SILENCE=1 ;;
-        ''|*[!0-9]*) echo 'usage: check-dsp-stall.sh [ROUNDS] [--silence | --no-audio]' >&2; exit 1 ;;
+        --wifi-off) WIFIOFF=1 ;;
+        ''|*[!0-9]*) echo 'usage: check-dsp-stall.sh [ROUNDS] [--silence | --no-audio] [--wifi-off]' >&2; exit 1 ;;
         *) ROUNDS=$a ;;
     esac
 done
@@ -40,6 +43,7 @@ LOG=/var/log/glymur
 SUM=$LOG/dsp-stall-summary.txt
 MODE=audio; [ "$NOAUDIO" = 1 ] && MODE=no-audio
 [ "$SILENCE" = 1 ] && MODE=silence
+[ "$WIFIOFF" = 1 ] && MODE=$MODE+wifi-off
 OUT=$LOG/dsp-stall-$(date +%Y%m%dT%H%M%S)-$MODE.txt
 mkdir -p "$LOG"
 # Ctrl+C reaches the whole group: the log must outlive it, or cleanup is lost.
@@ -90,7 +94,7 @@ WIFI_WAS=0; [ -n "$WIFI" ] && wifi_is_up && WIFI_WAS=1
 wifi_fix() {
     [ "$WIFI_WAS" = 1 ] && ! wifi_is_up || return
     # The driver's own recovery takes up to about 20 s.
-    for _ in $(seq 20); do klog | grep -q 'recovered from the failed resume' && break; sleep 1; done
+    for _ in $(seq 20); do journalctl -k -b --no-pager -o cat --since "@$t0" | grep -q 'recovered from the failed resume' && break; sleep 1; done
     timeout 10 nmcli radio wifi off; sleep 2; timeout 10 nmcli radio wifi on; sleep 3
     if wifi_is_up; then echo "round $1: Wi-Fi was left off; on again"; else echo "round $1: Wi-Fi is off and did not come back"; fi
 }
@@ -98,6 +102,12 @@ wifi_fix() {
 # The kernel waits 5 s in every test round unless told otherwise.
 DELAY=/sys/module/suspend/parameters/pm_test_delay
 DELAYWAS=$(cat "$DELAY" 2>/dev/null)
+# --wifi-off: does the firmware start better if the interface was closed? Open
+# it between the rounds, so that each one starts from Wi-Fi in use.
+wifi_close() { [ "$WIFIOFF" = 1 ] && ip link set "$WIFI" down; }
+wifi_open() { [ "$WIFIOFF" = 1 ] && { ip link set "$WIFI" up 2>/dev/null; sleep 3; }; }
+if [ "$WIFIOFF" = 1 ] && [ "$WIFI_WAS" = 0 ]; then echo 'Wi-Fi is not on: nothing to compare'; exit 1; fi
+
 MEMWAS=$(sed -n 's/.*\[\(.*\)\].*/\1/p' "$PWR/mem_sleep")
 STOP=0 STOPPED=0 STALL=0
 cleanup() {
@@ -154,6 +164,7 @@ for n in $(seq "$ROUNDS"); do
         echo 'battery below 20 %'; break
     fi
     [ "$SILENCE" = 1 ] && { play || echo "round $n: no silent stream"; }
+    wifi_close
     before=$(streams); t0=$(date +%s)
     mark "round $n: suspending"
     echo platform > "$PWR/pm_test"
@@ -179,11 +190,13 @@ for n in $(seq "$ROUNDS"); do
         audio --no-block stop
         break
     fi
+    wifi_open
     wifi_fix "$n"
     [ "$inrow" -lt 3 ] || { result="stopped: three rounds in a row refused"; klog | grep -E 'failed to (suspend|resume)' | tail -5; break; }
 done
 result=${result:-no stall in $done_ rounds}
+result="$result; Wi-Fi first start failed in $(klog | grep -c 'failed to start mhi in resume')"
 [ "$refused" -eq 0 ] || result="$result, $refused refused"
-printf '%s  %-9s %s, battery %s, %s\n' "$(date '+%m-%d %H:%M')" "$MODE" "$(uname -r)" "$(cat $BAT/status 2>/dev/null)" "$result" | tee -a "$SUM"
+printf '%s  %-16s %s, battery %s, %s\n' "$(date '+%m-%d %H:%M')" "$MODE" "$(uname -r)" "$(cat $BAT/status 2>/dev/null)" "$result" | tee -a "$SUM"
 echo "log: $OUT"
 [ "$STALL" = 0 ] || echo '>>> Save your work if you can, then restart. If it is frozen, hold the power button: the log is on the disk.'

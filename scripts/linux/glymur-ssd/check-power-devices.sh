@@ -16,6 +16,8 @@ if [ -z "${POWER_INHIBITED:-}" ] && command -v gnome-session-inhibit >/dev/null;
     exec gnome-session-inhibit --inhibit idle --reason 'power measurement' bash "${BASH_SOURCE[0]}" "$SECS"
 fi
 devices() { lsusb | grep -v 'root hub\|HP True Vision' | cut -d' ' -f7- | sort | paste -sd+ | sed 's/^$/nothing/'; }
+OUT=~/power-devices-$(date +%Y%m%dT%H%M%S).txt
+exec > >(trap "" INT; tee -i "$OUT") 2>&1
 T=$(mktemp); trap 'rm -f "$T"' EXIT
 STOP=0; trap 'STOP=1' INT
 last='' since=0 end=$((SECONDS + SECS))
@@ -25,7 +27,7 @@ while [ "$STOP" = 0 ] && [ "$SECONDS" -lt "$end" ]; do
     [ $((SECONDS - since)) -ge 14 ] && printf '%s\t%s\n' "$(cat $BAT/power_now)" "$now" >> "$T"
     sleep 2
 done
-echo; echo '  mean    min    max  readings'
+echo; echo "saved to $OUT"; echo '  mean    min    max  readings'
 awk -F'\t' '{v = -$1 / 1e6; if (!($2 in n)) {o[++k] = $2; lo[$2] = v; hi[$2] = v}
     n[$2]++; s[$2] += v; if (v < lo[$2]) lo[$2] = v; if (v > hi[$2]) hi[$2] = v}
     END {for (i = 1; i <= k; i++) printf "%5.1f W %5.1f  %5.1f  %4d  %s\n", s[o[i]] / n[o[i]], lo[o[i]], hi[o[i]], n[o[i]], o[i]}' "$T"
