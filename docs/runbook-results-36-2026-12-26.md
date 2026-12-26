@@ -178,6 +178,30 @@ good, every wake 2.1 s in the drivers, the keyboard 3 of 3.
 - The script left suspend enabled, by its rule. One pass does not outweigh a
   freeze an hour earlier; a longer series is needed (below).
 
+## 100 practice rounds: no DSP stall, but Wi-Fi was left off
+
+19:45 to 20:10, on battery, audio services running
+(`dsp-stall-20261226T194509-audio.txt`): 100 of 100 rounds, no DSP timeout.
+
+- **This does not clear audio.** The speaker stream was closed at every check,
+  before and after each round, and the DSP had died closing a stream. The rounds
+  most likely never did that. `check-dsp-stall.sh --silence` keeps a silent
+  stream open while the drivers suspend, and the desktop closes it after the
+  resume; not run yet.
+- **Wi-Fi firmware:** the first start failed in 4 of the 100 rounds, all between
+  19:46 and 19:49. The second start repaired three. In the fourth it failed too;
+  the driver recovered 17 s later, but left the interface closed (`ENETDOWN` on
+  every scan) and Wi-Fi stayed off for the rest of the loop, 23 minutes. Turning
+  Wi-Fi off and on repaired it at once.
+- A practice round bypasses NetworkManager, which opens the interface again after
+  a real sleep. That is why the long battery sleep recovered by itself. The loop
+  now does the same as `check-suspend.sh` and turns Wi-Fi off and on.
+- **iPhone on USB-C afterwards:** on the hinge port the controller started, but
+  the phone did not appear for 38 s, and a second try failed after 12 s. On the
+  other port it connected in 2 s, and a hub then worked on the hinge port at
+  once. No USB controller error. Whether the rounds or the phone (locked, for
+  instance) caused it is open.
+
 ## The H.264 encoder works
 
 With the ARP buffer at 409,600 bytes the firmware no longer refuses the start
@@ -213,8 +237,8 @@ crash: `docs/video-encoder-works-2026-12-26.md`.
 ## Next
 
 1. The DSP stall: many practice rounds in a row, with audio on, until it comes.
-   They need nobody at the laptop: `sudo bash ~/check-dsp-stall.sh`, then on a
-   fresh boot the same with `--no-audio`. The script has only had dry runs.
+   They need nobody at the laptop: `sudo bash ~/check-dsp-stall.sh --silence`.
+   If it stalls, on a fresh boot the same number with `--no-audio`.
 2. "Ubuntu on SSD": `sudo bash ~/test-36.sh --again ramlog --keep-ram`
 3. "Ubuntu on SSD: pin test".
 
