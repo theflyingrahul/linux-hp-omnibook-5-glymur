@@ -208,13 +208,20 @@ if [ "${1:-}" = --late-core ]; then
             # ARP buffer (docs/video-encoder-arp-2026-12-25.md).
             if [ -w "$P/diag_enc_arp_size" ]; then echo 409600 > "$P/diag_enc_arp_size"; echo "ARP buffer: $(cat "$P/diag_enc_arp_size") bytes"
             else echo 'no diag_enc_arp_size in this kernel: the encoder will most likely fail'; fi
-            rm -f "$TMP/hw.mp4"; journalctl --sync 2>/dev/null; sync
-            timeout -k 5 20 ffmpeg -nostdin -hide_banner -loglevel warning -y -i "$TMP/short.h264" \
-                -pix_fmt nv12 -c:v h264_v4l2m2m -b:v 4M "$TMP/hw.mp4" > "$TMP/ff.log" 2>&1
-            rc=$?; tail -5 "$TMP/ff.log"; echo "encode: ffmpeg exit $rc"
+            # v4l2-ctl, not ffmpeg: ffmpeg reads past the end of a 720-line
+            # frame here and crashes (docs/video-encoder-works-2026-12-26.md).
+            # It reads whole driver buffers, which iris pads to 736 lines.
+            enc=$(v4l2-ctl --list-devices 2>/dev/null | awk '/^Iris Encoder/ {getline; print $1; exit}')
+            rm -f "$TMP/hw.h264"; : > "$TMP/hw.h264"
+            ffmpeg -nostdin -hide_banner -loglevel error -y -i "$TMP/short.h264" -vf pad=1280:736 -pix_fmt nv12 -f rawvideo "$TMP/enc.nv12"
+            logger -t check-video 'h264 encode starts'; journalctl --sync 2>/dev/null; sync
+            timeout -k 5 20 v4l2-ctl -d "${enc:-/dev/none}" --set-fmt-video-out=width=1280,height=720,pixelformat=NV12 \
+                --set-fmt-video=width=1280,height=720,pixelformat=H264 --stream-mmap --stream-out-mmap \
+                --stream-from "$TMP/enc.nv12" --stream-to "$TMP/hw.h264" > "$TMP/enc.log" 2>&1
+            rc=$?; tail -5 "$TMP/enc.log"; echo "encode: v4l2-ctl exit $rc, $(stat -c %s "$TMP/hw.h264") bytes"
             [ "$rc" -eq 124 ] || [ "$rc" -eq 137 ] && hung=1
-            echo "encoded frames that decode: $(ffmpeg -nostdin -loglevel error -i "$TMP/hw.mp4" -f framemd5 - 2>/dev/null | grep -vc '^#') of 60"
-            ffmpeg -nostdin -hide_banner -i "$TMP/hw.mp4" -i "$TMP/short.h264" -lavfi psnr -f null - 2>&1 | grep -oE 'average:[^ ]+' | sed 's/^/PSNR /'
+            echo "encoded frames that decode: $(ffmpeg -nostdin -loglevel error -i "$TMP/hw.h264" -f framemd5 - 2>/dev/null | grep -vc '^#') of 60"
+            ffmpeg -nostdin -hide_banner -i "$TMP/hw.h264" -i "$TMP/short.h264" -lavfi psnr -f null - 2>&1 | grep -oE 'average:[^ ]+' | sed 's/^/PSNR /'
         fi
         echo "-- kernel log"; klog "$since"
     else

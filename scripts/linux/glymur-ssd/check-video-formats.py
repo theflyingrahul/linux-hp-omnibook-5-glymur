@@ -2,7 +2,8 @@
 """Decode and encode test of every format the Iris video core offers.
 
 Needs the late core ID (docs/video-late-core-2026-12-25.md) for real results:
-qcom_iris.diag_core_id=4, diag_start_core_id=2. The parameters are not changed
+qcom_iris.diag_core_id=4, diag_start_core_id=2, and for encoding
+diag_enc_arp_size=409600 (docs/video-encoder-arp-2026-12-25.md). The parameters are not changed
 here. Runs without root if the user may open the video devices and read the
 kernel log. Stops at the first fault or hang.
 
@@ -39,7 +40,14 @@ ENC = {
     "enc-hevc-720p": ("hevc", 1280, 720, ""),
     "enc-h264-1080p": ("h264", 1920, 1080, ""),
     "enc-hevc-1080p": ("hevc", 1920, 1080, ""),
+    "enc-h264-2160p": ("h264", 3840, 2160, ""),
+    "enc-hevc-2160p": ("hevc", 3840, 2160, ""),
+    "enc-h264-odd": ("h264", 1366, 768, ""),
+    "enc-hevc-odd": ("hevc", 1366, 768, ""),
+    "enc-h264-small": ("h264", 320, 240, ""),
     "enc-h264-720p-cbr": ("h264", 1280, 720, "video_bitrate_mode=1,video_bitrate=4000000"),
+    "enc-hevc-720p-cbr": ("hevc", 1280, 720, "video_bitrate_mode=1,video_bitrate=4000000"),
+    "enc-h264-720p-bframes": ("h264", 1280, 720, "video_b_frames=1"),
     "enc-h264-720p-baseline": ("h264", 1280, 720, "h264_profile=0,h264_entropy_mode=0"),
 }
 V4L2 = {"h264": "H264", "hevc": "HEVC", "vp9": "VP90", "av1": "AV01"}
@@ -155,6 +163,10 @@ def prepare(name):
         _, w, h, _ = ENC[name]
         if not os.path.exists(base + ".sw"):
             ffmpeg(*source(w, h), "-pix_fmt", "nv12", "-f", "rawvideo", base + ".sw")
+        if not os.path.exists(base + ".pad"):
+            # v4l2-ctl fills whole driver buffers; iris pads them to 128x32.
+            ffmpeg("-f", "rawvideo", "-pix_fmt", "nv12", "-s", f"{w}x{h}", "-i", base + ".sw", "-vf",
+                   f"pad={(w + 127) & ~127}:{(h + 31) & ~31}", "-pix_fmt", "nv12", "-f", "rawvideo", base + ".pad")
 
 
 def wanted(name):
@@ -180,8 +192,8 @@ def one(name):
         codec, w, h, ctrls = ENC[name]
         rc, took, log = stream(device("Encoder"), [
             f"--set-fmt-video-out=width={w},height={h},pixelformat=NV12",
-            f"--set-fmt-video=pixelformat={V4L2[codec]}", *(["--set-ctrl", ctrls] if ctrls else []),
-            "--stream-from", base + ".sw", "--stream-to", out], base + ".log")
+            f"--set-fmt-video=width={w},height={h},pixelformat={V4L2[codec]}", *(["--set-ctrl", ctrls] if ctrls else []),
+            "--stream-from", base + ".pad", "--stream-to", out], base + ".log")
         psnr = run(["ffmpeg", "-nostdin", "-hide_banner", "-f", codec, "-i", out, "-f", "rawvideo",
                     "-pix_fmt", "nv12", "-s", f"{w}x{h}", "-i", base + ".sw", "-lavfi", "psnr",
                     "-f", "null", "-"], text=True).stdout
@@ -189,7 +201,9 @@ def one(name):
         frames = re.findall(r"frame=\s*(\d+)", psnr)
         got = int(frames[-1]) if frames else 0
         ok = got == FRAMES and m is not None and (m[1] == "inf" or float(m[1]) > 25)
-        text = f"{os.path.getsize(out)} bytes, {got} of {FRAMES} frames, PSNR {m[1] if m else 'none'}, {took:.2f} s"
+        size = run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=width,height",
+                    "-of", "csv=p=0:s=x", "-f", codec, out], text=True).stdout.strip()
+        text = f"{size.splitlines()[0] if size else 'no size'}, {os.path.getsize(out)} bytes, {got} of {FRAMES} frames, PSNR {m[1] if m else 'none'}, {took:.2f} s"
     print(f"{'PASS' if ok else 'FAIL'}  {name:24} {text}" + (f", v4l2-ctl exit {rc}" if rc else ""), flush=True)
     if not ok:
         with open(base + ".log", errors="replace") as f:
@@ -224,7 +238,7 @@ def main():
         return
     p = "/sys/module/qcom_iris/parameters/"
     print("settings: " + ", ".join(f"{x}={open(p + x).read().strip()}" for x in
-                                   ("diag_core_id", "diag_start_core_id", "diag_partial_av1_only")))
+                                   ("diag_core_id", "diag_start_core_id", "diag_partial_av1_only", "diag_enc_arp_size")))
     began = time.clock_gettime(time.CLOCK_MONOTONIC)
     results = [one(name) for name in names]
     # The power-down comes a few seconds later and can fail too.
