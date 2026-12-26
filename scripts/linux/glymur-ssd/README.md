@@ -750,13 +750,15 @@ PipeWire, BlueZ and fwupd see. The runtime side of
 
 ### `check-dsp-stall.sh`
 
-    sudo bash check-dsp-stall.sh [ROUNDS] [--no-audio]
+    sudo bash check-dsp-stall.sh [ROUNDS] [--silence | --no-audio]
 
 Suspends and resumes all drivers without sleeping (`pm_test`), 100 times unless
 told otherwise, until the audio DSP stops answering, which can freeze the
 laptop. About 14 s a round, and nobody is needed; save everything first. It
 notes the open sound streams of each round, and on a stall the kernel log, the
-audio services' messages and the blocked tasks. `--no-audio` does the same with
+audio services' messages and the blocked tasks. `--silence` plays silence into
+each round, so that a stream is open while the drivers suspend; without it none
+was seen open in 100 rounds, and the DSP died closing one. `--no-audio` does the same with
 the audio services stopped, for comparison. One line per run goes to
 `/var/log/glymur/dsp-stall-summary.txt`.
 
