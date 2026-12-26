@@ -94,6 +94,9 @@ It checks every file against `SHA256SUMS`, then installs:
 - Ubuntu's test tools;
 - lscpu from util-linux PR #4657 (Oryon-2), into `/usr/local`, when
   `lscpu-oryon2.tar.gz` is staged;
+- [adrenotop](https://github.com/theflyingrahul/adrenotop), the GPU monitor,
+  into `/usr/local`, when `adrenotop.tar.gz` is staged
+  (`scripts/linux/build-adrenotop.sh`);
 - the audio topology and UCM profile (`install-audio.sh`), when `audio/` is
   staged;
 - HP's video firmware (`qcvss8480.mbn`), when `hp-fw/` is staged;
@@ -542,6 +545,22 @@ Shell. After each 8-second case, you answer whether the screen was clean.
 
 On `-6`, only case 2 was corrupted. On `-7`, which has the GMEM fix, all four
 are clean (`docs/gpu-corruption-2026-09-30.md`).
+
+### `check-adrenotop.py`
+
+    sudo python3 check-adrenotop.py
+
+Compares adrenotop with the kernel over the same seconds, at rest and with
+glmark2 running: load against the sum of all clients' `drm-engine-gpu`, clock
+against devfreq, temperature against the hottest `gpuss` zone, power against
+the `igpu` energy counter, memory against `drm-resident-memory`. Then its own
+CPU use, whether the GPU still goes idle beside it, the keys, a very small
+window, and the terminal after `q` and Ctrl+C. It ends only the glmark2 it
+started itself. About a minute, no restart, any entry with the GPU on. Results
+without host name, user name and command lines: `/var/log/glymur/adrenotop-*/`.
+
+Power needs root: the kernel keeps `energy_uj` from normal users on purpose, so
+without `sudo` adrenotop shows none. The installer does not change that.
 
 ### `check-gpu-test.sh`, `check-mesa.sh`
 

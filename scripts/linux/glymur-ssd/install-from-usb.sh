@@ -116,6 +116,13 @@ if [ -f "$K/lscpu-oryon2.tar.gz" ]; then
     echo "as root: $(sudo lscpu | grep 'Model name' | head -1)"
 fi
 
+# GPU monitor, scripts/linux/build-adrenotop.sh. A packaged nvtop is separate.
+if [ -f "$K/adrenotop.tar.gz" ]; then
+    echo "== installing adrenotop, the GPU monitor, into /usr/local"
+    sudo tar -xzf "$K/adrenotop.tar.gz" -C /usr/local
+    /usr/local/bin/adrenotop --version | sed -n 1p
+fi
+
 # EFI variables: read-only from -17, read-write from -20 (the owner allowed
 # writes on 2026-11-09; docs/kernel-20-plan-2026-11-09.md).
 EFI_LINE='efivarfs /sys/firmware/efi/efivars efivarfs rw,nosuid,nodev,noexec 0 0'
@@ -252,7 +259,7 @@ for f in check-gpu-test.sh check-mesa.sh charging-watch.sh check-usb.sh check-ec
          check-display.sh check-hotkeys.sh ec-event-capture.sh dump-efivars.sh          check-suspend.sh check-rtc.sh check-efivars-write.sh check-npu.sh setup-npu.sh npu-caps.c \
          check-chid.sh stubble-hwids.py check-dt-audit.sh check-scmi-raw.sh check-memlat-power.sh check-speaker-cycle.sh \
          check-hwkey.sh glymur_hwkey.ko check-tpm-read.sh glymur_tpm_read.ko \
-         check-npu-run.sh check-devices.sh test-34.sh test-35.sh test-36.sh; do
+         check-npu-run.sh check-devices.sh check-adrenotop.py test-34.sh test-35.sh test-36.sh; do
     if [ -f "$K/$f" ]; then cp "$K/$f" "$HOME/$f"; fi
 done
 # The WirePlumber rule for a boot with Iris on: kept aside, never installed.
@@ -266,6 +273,7 @@ echo "Done. Reboot into \"Ubuntu on SSD\", log in, connect Wi-Fi and run"
 echo "  sudo bash ~/test-36.sh --keep-ram"
 echo "It does everything this kernel needs and says what to boot next."
 echo "docs/linux-runbook-36-2026-12-25.md has the details, and what --keep-ram gives up."
+[ ! -x /usr/local/bin/adrenotop ] || echo "The GPU monitor is adrenotop; its check, any time: sudo python3 ~/check-adrenotop.py"
 echo "If the desktop is still corrupted, press Ctrl+Alt+F3, log in, and run"
 echo "  bash ~/gpu-corruption-test.sh"
 if [ "$SYSTEM_MESA" = 1 ] && [ -n "$MESA" ]; then
