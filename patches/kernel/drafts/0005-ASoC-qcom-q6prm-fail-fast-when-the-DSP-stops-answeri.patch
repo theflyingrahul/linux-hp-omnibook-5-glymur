@@ -1,0 +1,82 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Rahul Pon <theflyingrahul@gmail.com>
+Date: Sat, 26 Dec 2026 20:45:00 +0530
+Subject: [PATCH] ASoC: qcom: q6prm: fail fast when the DSP stops answering
+
+The LPASS clocks are votes sent to the audio DSP. When the DSP stops
+answering, each vote waits 5 s for a reply, with the clock framework's
+prepare lock held. Audio drivers and userspace keep trying, so the lock
+is taken nearly all the time, and everything else that prepares a clock
+waits behind it.
+
+On a Mahua laptop (HP OmniBook 5 16) this makes the desktop, keyboard
+and touchpad freeze until the machine is switched off: the I2C
+controllers and the GPU cannot resume.
+
+After a command without an answer, refuse further ones at once and try
+again after 60 s. Any answer, also a late one, ends this. Audio stays
+broken until the DSP is back, as before, but the rest keeps working.
+
+A refused release can leave a vote in the DSP; if it recovers, that
+costs power, not function.
+
+Draft: written against an older base, not compiled and not booted.
+
+Assisted-by: LLM
+---
+--- a/sound/soc/qcom/qdsp6/q6prm.c
++++ b/sound/soc/qcom/qdsp6/q6prm.c
+@@ -22,8 +22,13 @@
+ 	wait_queue_head_t wait;
+ 	struct gpr_ibasic_rsp_result_t result;
+ 	struct mutex lock;
++	/* The DSP left a command unanswered; no new ones before retry_at */
++	bool stalled;
++	unsigned long retry_at;
+ };
+ 
++#define PRM_STALL_RETRY			(60 * HZ)
++
+ #define PRM_CMD_REQUEST_HW_RSC		0x0100100F
+ #define PRM_CMD_RSP_REQUEST_HW_RSC	0x02001002
+ #define PRM_CMD_RELEASE_HW_RSC		0x01001010
+@@ -57,10 +62,28 @@
+ 
+ static int q6prm_send_cmd_sync(struct q6prm *prm, struct gpr_pkt *pkt, uint32_t rsp_opcode)
+ {
++	int ret;
++
++	/*
++	 * Most callers hold the clock framework's prepare lock. Waiting for a
++	 * dead DSP again and again there blocks every other clock user.
++	 */
++	if (READ_ONCE(prm->stalled) && time_before(jiffies, READ_ONCE(prm->retry_at)))
++		return -ETIMEDOUT;
++
+ 	pkt->hdr.dest_domain = audioreach_gpr_dest_domain(prm->gdev);
+ 
+-	return audioreach_send_cmd_sync(prm->dev, prm->gdev, &prm->result, &prm->lock,
+-					NULL, &prm->wait, pkt, rsp_opcode);
++	ret = audioreach_send_cmd_sync(prm->dev, prm->gdev, &prm->result, &prm->lock,
++				       NULL, &prm->wait, pkt, rsp_opcode);
++	if (ret == -ETIMEDOUT) {
++		WRITE_ONCE(prm->retry_at, jiffies + PRM_STALL_RETRY);
++		if (!READ_ONCE(prm->stalled))
++			dev_err(prm->dev, "DSP does not answer, refusing requests for %d s at a time\n",
++				PRM_STALL_RETRY / HZ);
++		WRITE_ONCE(prm->stalled, true);
++	}
++
++	return ret;
+ }
+ 
+ static int q6prm_set_hw_core_req(struct device *dev, uint32_t hw_block_id, bool enable)
+@@ -198,6 +221,8 @@
+ 	case PRM_CMD_RSP_REQUEST_HW_RSC:
+ 	case PRM_CMD_RSP_RELEASE_HW_RSC:
+ 		result = data->payload;
++		/* Any answer, also a late one, shows that the DSP is alive */
++		WRITE_ONCE(prm->stalled, false);
+ 		prm->result.opcode = hdr->opcode;
+ 		prm->result.status = result->status;
+ 		wake_up(&prm->wait);
