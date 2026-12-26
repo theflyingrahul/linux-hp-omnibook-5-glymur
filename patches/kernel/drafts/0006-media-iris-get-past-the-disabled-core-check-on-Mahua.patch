@@ -1,0 +1,195 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Rahul Pon <theflyingrahul@gmail.com>
+Date: Sun, 27 Dec 2026 01:20:13 +0530
+Subject: [PATCH] media: iris: get past the disabled-core check on Mahua
+
+On a Mahua laptop (HP OmniBook 5 16, video-firmware.3.6) the firmware
+refuses every session: "Configured core 1 is not supported,
+Monitor=88000800". Bit 27 of the fuse word makes it take core 0 for a
+disabled one. It is not: Windows uses this core, through a command path
+that does not check. The second core does not power up.
+
+The firmware checks the ID when HFI_PROP_CORE_ID arrives and again at
+START. ID 4 selects core 0 and passes the first check, ID 2 passes both
+but selects the second core. Send 2 before START and 4 right after it,
+before any buffer is queued. The core is read again for each frame.
+
+Do this only on Mahua, and only if the fuse word has the bit of core 0
+set and that of core 1 clear. Others keep sending ID 1. The qcom_iris
+debug options still win.
+
+This goes around a check of the firmware; the fix belongs there.
+
+Tested on -37 with the debug options qcom_iris.diag_core_id=4 and
+diag_start_core_id=2, which send the same IDs: H.264, HEVC, VP9 and AV1
+decode up to 8K identical to software, H.264 and HEVC encode up to 4K.
+This patch itself has not been compiled or run.
+
+---
+ drivers/media/platform/qcom/iris/iris_common.c      |  6 +++++-
+ drivers/media/platform/qcom/iris/iris_core.c        | 13 +++++++++++++
+ drivers/media/platform/qcom/iris/iris_core.h        |  4 ++++
+ .../platform/qcom/iris/iris_hfi_gen2_command.c      |  7 ++++++-
+ .../media/platform/qcom/iris/iris_platform_common.h |  2 ++
+ .../media/platform/qcom/iris/iris_platform_vpu3x.c  |  1 +
+ .../platform/qcom/iris/iris_vpu_register_defines.h  |  2 ++
+ 7 files changed, 33 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/media/platform/qcom/iris/iris_common.c b/drivers/media/platform/qcom/iris/iris_common.c
+index 72726b2..003547e 100644
+--- a/drivers/media/platform/qcom/iris/iris_common.c
++++ b/drivers/media/platform/qcom/iris/iris_common.c
+@@ -50,8 +50,12 @@ void iris_set_ts_metadata(struct iris_inst *inst, struct vb2_v4l2_buffer *vbuf)
+ int iris_set_core_id(struct iris_inst *inst)
+ {
+ 	const struct iris_hfi_session_ops *hfi_ops = inst->hfi_session_ops;
+-	u32 core_id = iris_diag_core_id(inst->core, inst->core_id);
++	u32 core_id = inst->core_id;
+ 
++	if (inst->core->core0_refused && core_id == IRIS_VCODEC0)
++		core_id = IRIS_VCODEC0_ALIAS;
++
++	core_id = iris_diag_core_id(inst->core, core_id);
+ 	if (!core_id || !hfi_ops->session_set_core_id)
+ 		return 0;
+ 
+diff --git a/drivers/media/platform/qcom/iris/iris_core.c b/drivers/media/platform/qcom/iris/iris_core.c
+index 1c2346c..7ff74f1 100644
+--- a/drivers/media/platform/qcom/iris/iris_core.c
++++ b/drivers/media/platform/qcom/iris/iris_core.c
+@@ -11,6 +11,7 @@
+ #include "iris_firmware.h"
+ #include "iris_state.h"
+ #include "iris_vpu_common.h"
++#include "iris_vpu_register_defines.h"
+ 
+ void iris_core_deinit(struct iris_core *core)
+ {
+@@ -51,6 +52,17 @@ static int iris_wait_for_system_response(struct iris_core *core)
+ 	return 0;
+ }
+ 
++static void iris_check_core0_fuse(struct iris_core *core)
++{
++	u32 fuse;
++
++	if (!core->iris_platform_data->check_core0_fuse)
++		return;
++
++	fuse = readl(core->reg_base + WRAPPER_EFUSE_MONITOR);
++	core->core0_refused = (fuse & (VPU36_CORE0_FUSE | VPU36_CORE1_FUSE)) == VPU36_CORE0_FUSE;
++}
++
+ int iris_core_init(struct iris_core *core)
+ {
+ 	const struct vpu_ops *vpu_ops = core->iris_platform_data->vpu_ops;
+@@ -83,6 +95,7 @@ int iris_core_init(struct iris_core *core)
+ 	if (ret)
+ 		goto error_unload_fw;
+ 
++	iris_check_core0_fuse(core);
+ 	iris_diag_log_fuses(core);
+ 
+ 	ret = iris_vpu_switch_to_hwmode(core);
+diff --git a/drivers/media/platform/qcom/iris/iris_core.h b/drivers/media/platform/qcom/iris/iris_core.h
+index a0d649c..ae6ee00 100644
+--- a/drivers/media/platform/qcom/iris/iris_core.h
++++ b/drivers/media/platform/qcom/iris/iris_core.h
+@@ -44,6 +44,8 @@ enum domain_type {
+ enum iris_vcodec_core_id {
+ 	IRIS_VCODEC0 = 1,
+ 	IRIS_VCODEC1,
++	/* the firmware maps this to core 0 without checking the fuse */
++	IRIS_VCODEC0_ALIAS = 4,
+ };
+ 
+ struct qcom_ubwc_cfg_data;
+@@ -105,6 +107,7 @@ struct dentry;
+  * @instances: a list_head of all instances
+  * @inst_fw_caps_dec: an array of supported instance capabilities by decoder
+  * @inst_fw_caps_enc: an array of supported instance capabilities by encoder
++ * @core0_refused: the firmware refuses the ID of core 0, use its alias
+  * @iova_state: a pointer to an array of dma_iova_state entries reserved for restricted IOVA region
+  */
+ 
+@@ -163,6 +166,7 @@ struct iris_core {
+ 	/* encoder and decoder have overlapping caps, so two different arrays are required */
+ 	struct platform_inst_fw_cap		inst_fw_caps_dec[INST_FW_CAP_MAX];
+ 	struct platform_inst_fw_cap		inst_fw_caps_enc[INST_FW_CAP_MAX];
++	bool					core0_refused;
+ 	struct dma_iova_state			*iova_state;
+ };
+ 
+diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c b/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c
+index 6d4aec1..a9f1d7d 100644
+--- a/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c
++++ b/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c
+@@ -5,6 +5,7 @@
+ 
+ #include <linux/bitfield.h>
+ 
++#include "iris_common.h"
+ #include "iris_diag.h"
+ #include "iris_hfi_gen2.h"
+ #include "iris_hfi_gen2_packet.h"
+@@ -1161,6 +1162,10 @@ static int iris_hfi_gen2_session_start(struct iris_inst *inst, u32 plane)
+ 	if (ret)
+ 		return ret;
+ 
++	/* START checks the fuse again, for the core of the last ID */
++	if (!start_id && inst->core->core0_refused)
++		start_id = IRIS_VCODEC1;
++
+ 	if (start_id) {
+ 		ret = iris_hfi_gen2_set_core_id(inst, start_id);
+ 		if (ret)
+@@ -1182,7 +1187,7 @@ static int iris_hfi_gen2_session_start(struct iris_inst *inst, u32 plane)
+ 	if (ret || !start_id)
+ 		return ret;
+ 
+-	return iris_hfi_gen2_set_core_id(inst, iris_diag_core_id(inst->core, inst->core_id));
++	return iris_set_core_id(inst);
+ }
+ 
+ static int iris_hfi_gen2_session_stop(struct iris_inst *inst, u32 plane)
+diff --git a/drivers/media/platform/qcom/iris/iris_platform_common.h b/drivers/media/platform/qcom/iris/iris_platform_common.h
+index 0fa1afb..400eaa5 100644
+--- a/drivers/media/platform/qcom/iris/iris_platform_common.h
++++ b/drivers/media/platform/qcom/iris/iris_platform_common.h
+@@ -346,6 +346,8 @@ struct iris_platform_data {
+ 	u32 num_vpp_pipe;
+ 	bool no_aon;
+ 	bool no_rpmh;
++	/* the firmware may take the only core for a disabled one */
++	bool check_core0_fuse;
+ 	u32 wd_intr_mask;
+ 	u32 icc_ib_multiplier;
+ 	u32 max_session_count;
+diff --git a/drivers/media/platform/qcom/iris/iris_platform_vpu3x.c b/drivers/media/platform/qcom/iris/iris_platform_vpu3x.c
+index 50327d0..aefd8da 100644
+--- a/drivers/media/platform/qcom/iris/iris_platform_vpu3x.c
++++ b/drivers/media/platform/qcom/iris/iris_platform_vpu3x.c
+@@ -127,6 +127,7 @@ const struct iris_platform_data mahua_data = {
+ 	.tz_cp_config_data_size = ARRAY_SIZE(iris_glymur_tz_cp_config),
+ 	.num_vpp_pipe = 4,
+ 	.max_session_count = 16,
++	.check_core0_fuse = true,
+ 	.num_cores = 1,
+ 	.max_core_mbpf = NUM_MBS_8K * 2,
+ 	.max_core_mbps = ((7680 * 4320) / 256) * 60,
+diff --git a/drivers/media/platform/qcom/iris/iris_vpu_register_defines.h b/drivers/media/platform/qcom/iris/iris_vpu_register_defines.h
+index 909575d..a595412 100644
+--- a/drivers/media/platform/qcom/iris/iris_vpu_register_defines.h
++++ b/drivers/media/platform/qcom/iris/iris_vpu_register_defines.h
+@@ -51,6 +51,8 @@
+ 
+ /* Efuse bits controlling optional hardware blocks */
+ #define WRAPPER_EFUSE_MONITOR			(WRAPPER_BASE_OFFS + 0x08)
++#define VPU36_CORE0_FUSE			BIT(27)
++#define VPU36_CORE1_FUSE			BIT(28)
+ #define DISABLE_VIDEO_APV_BIT			BIT(27)
+ #define DISABLE_VIDEO_VPP1_BIT			BIT(28)
+ #define DISABLE_VIDEO_VPP0_BIT			BIT(29)
+-- 
+2.55.0
+

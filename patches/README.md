@@ -1390,6 +1390,9 @@ that the board DT does not declare yet.
 
 - `drafts/0002`, `drafts/0003`: the pinctrl-msm route to ACPI GPIO with PDC
   translation. They compiled in an isolated worktree but were never booted.
+- `drafts/0006` (2026-12-27, not compiled): Iris gets past HP's disabled-core check on
+  Mahua by itself, only if the fuse word has bit 27 set and bit 28 clear. To move to
+  `upstream/qcom-next/` or `glymur-bringup/` after a build; it needs `0010`.
 - `drafts/0120` (2026-12-24, never built): replaced by `backports/0128`.
 - `archive/0005`: the default-off `QCOM0F10` register inspection path, which
   the out-of-tree modules have superseded.
