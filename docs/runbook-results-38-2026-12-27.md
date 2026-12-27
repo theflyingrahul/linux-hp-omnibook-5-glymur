@@ -135,3 +135,46 @@ called 0 times.
 `sdw_slave_prop`, set by the codec's driver, is tested beside `class_id` in both places. Whether unplugging and the kind of headset are then right can only be seen after
 that. The sound of the headset was **not** tested: `test-38.sh` still held the steps of `-37`,
 which replaced its new ones. They are removed.
+
+# Part 3: sleep, 14:24 to 14:35
+
+**No real sleep yet: both tries ended in the practice sleeps.**
+
+1. **14:24, boot stick plugged in:** after the first practice sleep the stick stopped answering
+   (`error -71`, reset again and again). The second was refused after 20 s, because
+   `udev-worker` was stuck reading it.
+2. **14:28, nothing on USB:** three passed; in the fourth the audio DSP stopped answering
+   (`CMD timeout for [1001004]`, closing a graph, while the programs were being frozen). The
+   script then masks sleep, so `key` and `connected` could only fail.
+
+## The DSP stall comes with more audio work per sleep than on -37
+
+| | Boot `d5f6dfb0`, `-37` | Boot `9bd42a24`, `-38` |
+| --- | --- | --- |
+| Sleeps, practice and real | 38, no stall | 4, stall in the last |
+| "Unable to get default sink" around a sleep | never | in the first three |
+| Headset bus (`7630000`) woken and stopped 3 to 4 s after the resume | never | in the first two |
+
+So in this boot the desktop lost its sound card at the sleeps and built it up again. (Not in
+every boot of `-38`: three practice sleeps at 14:08 went without it.) PipeWire then opens every stream of the profile once, six instead of two since the HDMI and headset
+streams were added. **Suspected, not proven:** the next sleep meets one of these being closed.
+Over all of `-38` it is 1 stall in 9 sleeps; `-36` had 1 in about 180, `-37` none.
+
+**To tell apart:** the same practice sleeps with the profile reduced to speakers and
+microphones, against the full one. The charger message (`backports/0166`) is a weaker suspect:
+it goes to the SOCCP, not to the audio DSP.
+
+The Wi-Fi firmware stayed up in all four (0 s to come back), and the drivers resumed in 0.7 s.
+
+## Power on battery: measured with the DSP dead, to be repeated
+
+| State | Battery |
+| --- | --- |
+| idle, darkest | 3.51 W |
+| idle, Wi-Fi off | 1.87 W |
+| idle, brightest | 2.44 W |
+| full load, 12 threads | 34.4 W |
+
+The brightest screen taking less than the darkest shows that the figures are not reliable.
+Under full load the clusters ran at 3.1 and 3.4 GHz, the speeds the firmware sets at the start:
+Linux cannot raise them until a driver uses Windows' registers (part 1).
