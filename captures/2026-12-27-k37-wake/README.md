@@ -11,6 +11,7 @@ and NetworkManager lines are left out. Files ending in `.xz`: `xzcat FILE`.
 | `services/fe9fb276-services.txt` | logind, systemd, the lock screen and test markers from 09:49 |
 | `tests/suspend-test-20261227T095301.txt` (`.log`) | the five real sleeps, and the per-driver resume times |
 | `tests/dsp-stall-*` | 30 practice sleeps, twice |
+| `wow/` | wake-over-wireless on (boot `d5f6dfb0`): 31 practice sleeps, 5 real ones, the kernel log |
 | `tests/ec-test-*`, `devices-*`, `boot-*` | the EC before and after, devices, boot reports (`d5f6dfb0` is the boot after the freeze) |
 
 **Times in `kernel/`:** in brackets, when the kernel printed the line (it stands still

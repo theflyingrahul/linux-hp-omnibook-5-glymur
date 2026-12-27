@@ -1,0 +1,1537 @@
+[  857.795507] 10:33:17 IPv6: MLD: clamping QRV from 1 to 2!
+[  881.757165] 10:33:41 IPv6: MLD: clamping QRV from 1 to 2!
+[  890.339308] 10:33:50 Received client request to sync journal (with offlining).
+[  890.349245] 10:33:50 PM: suspend entry (s2idle)
+[  890.350691] 10:33:50 Filesystems sync: 0.001 seconds
+[  890.375083] 10:33:55 Freezing user space processes
+[  890.376477] 10:33:55 Freezing user space processes completed (elapsed 0.001 seconds)
+[  890.376480] 10:33:55 OOM killer disabled.
+[  890.376481] 10:33:55 Freezing remaining freezable tasks
+[  890.377439] 10:33:55 Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[  890.377441] 10:33:55 printk: Suspending console(s) (use no_console_suspend to debug)
+[  890.553304] 10:33:55 ath12k_wifi7_pci 0004:01:00.0: htc suspend not complete, retrying (try 0)
+[  890.570489] 10:33:55 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[  890.571138] 10:33:55 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[  890.571748] 10:33:55 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[  890.596890] 10:33:55 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[  890.762983] 10:33:55 ath12k_wifi7_pci 0004:01:00.0: htc suspend not complete, retrying (try 1)
+[  890.970588] 10:33:55 ath12k_wifi7_pci 0004:01:00.0: htc suspend not complete, retrying (try 2)
+[  891.252378] 10:33:55 PM: suspend debug: Waiting for 3 second(s).
+[  894.672473] 10:33:55 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[  894.984457] 10:33:55 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[  894.994599] 10:33:55 usb usb1: root hub lost power or was reset
+[  894.994600] 10:33:55 usb usb3: root hub lost power or was reset
+[  894.996454] 10:33:55 nvme nvme0: D3 entry latency set to 10 seconds
+[  894.997052] 10:33:55 usb usb2: root hub lost power or was reset
+[  895.115121] 10:33:55 nvme nvme0: 12/0/0 default/read/poll queues
+[  895.243487] 10:33:55 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[  895.331611] 10:33:55 usb 3-1: reset SuperSpeed USB device number 2 using xhci-hcd
+[  895.834833] 10:33:55 OOM killer enabled.
+[  895.834834] 10:33:55 Restarting tasks: Starting
+[  895.835369] 10:33:55 Restarting tasks: Done
+[  895.835375] 10:33:55 efivarfs: resyncing variable state
+[  896.001287] 10:33:55 efivarfs: finished resyncing variable state
+[  896.010026] 10:33:55 PM: suspend exit
+[  905.923603] 10:34:05 IPv6: MLD: clamping QRV from 1 to 2!
+[  917.802183] 10:34:17 IPv6: MLD: clamping QRV from 1 to 2!
+[  919.531895] 10:34:19 Received client request to sync journal (with offlining).
+[  919.536162] 10:34:19 PM: suspend entry (s2idle)
+[  919.537810] 10:34:19 Filesystems sync: 0.001 seconds
+[  919.562287] 10:34:21 Freezing user space processes
+[  919.563682] 10:34:21 Freezing user space processes completed (elapsed 0.001 seconds)
+[  919.563686] 10:34:21 OOM killer disabled.
+[  919.563686] 10:34:21 Freezing remaining freezable tasks
+[  919.564638] 10:34:21 Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[  919.564639] 10:34:21 printk: Suspending console(s) (use no_console_suspend to debug)
+[  919.757489] 10:34:21 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[  919.758046] 10:34:21 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[  919.758647] 10:34:21 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[  919.785088] 10:34:21 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[  919.836005] 10:34:21 PM: suspend debug: Waiting for 3 second(s).
+[  920.144687] 10:34:21 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[  920.456640] 10:34:21 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[  920.466985] 10:34:21 usb usb1: root hub lost power or was reset
+[  920.466987] 10:34:21 usb usb3: root hub lost power or was reset
+[  920.468692] 10:34:21 nvme nvme0: D3 entry latency set to 10 seconds
+[  920.469230] 10:34:21 usb usb2: root hub lost power or was reset
+[  920.598437] 10:34:21 nvme nvme0: 12/0/0 default/read/poll queues
+[  920.715696] 10:34:21 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[  920.803785] 10:34:21 usb 3-1: reset SuperSpeed USB device number 2 using xhci-hcd
+[  921.307390] 10:34:21 OOM killer enabled.
+[  921.307391] 10:34:21 Restarting tasks: Starting
+[  921.307954] 10:34:21 Restarting tasks: Done
+[  921.307961] 10:34:21 efivarfs: resyncing variable state
+[  921.475544] 10:34:21 efivarfs: finished resyncing variable state
+[  921.485877] 10:34:21 PM: suspend exit
+[  925.606429] 10:34:25 Received client request to sync journal (with offlining).
+[  925.609014] 10:34:25 PM: suspend entry (s2idle)
+[  925.610437] 10:34:25 Filesystems sync: 0.001 seconds
+[  925.622469] 10:34:30 Freezing user space processes
+[  925.623685] 10:34:30 Freezing user space processes completed (elapsed 0.001 seconds)
+[  925.623687] 10:34:30 OOM killer disabled.
+[  925.623687] 10:34:30 Freezing remaining freezable tasks
+[  925.624652] 10:34:30 Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[  925.624653] 10:34:30 printk: Suspending console(s) (use no_console_suspend to debug)
+[  925.813610] 10:34:30 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[  925.814308] 10:34:30 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[  925.814896] 10:34:30 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[  925.843270] 10:34:30 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[  925.920554] 10:34:30 PM: suspend debug: Waiting for 3 second(s).
+[  929.296753] 10:34:30 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[  929.608699] 10:34:30 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[  929.617604] 10:34:30 usb usb1: root hub lost power or was reset
+[  929.617605] 10:34:30 usb usb3: root hub lost power or was reset
+[  929.620041] 10:34:30 nvme nvme0: D3 entry latency set to 10 seconds
+[  929.620309] 10:34:30 usb usb2: root hub lost power or was reset
+[  929.749413] 10:34:30 nvme nvme0: 12/0/0 default/read/poll queues
+[  929.864867] 10:34:30 usb 3-1: reset SuperSpeed USB device number 2 using xhci-hcd
+[  929.867721] 10:34:30 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[  930.459457] 10:34:30 OOM killer enabled.
+[  930.459458] 10:34:30 Restarting tasks: Starting
+[  930.460093] 10:34:30 Restarting tasks: Done
+[  930.460100] 10:34:30 efivarfs: resyncing variable state
+[  930.640341] 10:34:30 efivarfs: finished resyncing variable state
+[  930.649370] 10:34:30 PM: suspend exit
+[  934.758361] 10:34:34 Received client request to sync journal (with offlining).
+[  934.761035] 10:34:34 PM: suspend entry (s2idle)
+[  934.762674] 10:34:34 Filesystems sync: 0.001 seconds
+[  934.773573] 10:34:39 Freezing user space processes
+[  934.775363] 10:34:39 Freezing user space processes completed (elapsed 0.001 seconds)
+[  934.775366] 10:34:39 OOM killer disabled.
+[  934.775367] 10:34:39 Freezing remaining freezable tasks
+[  934.776583] 10:34:39 Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[  934.776584] 10:34:39 printk: Suspending console(s) (use no_console_suspend to debug)
+[  934.963596] 10:34:39 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[  934.964291] 10:34:39 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[  934.964918] 10:34:39 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[  934.990292] 10:34:39 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[  935.104052] 10:34:39 PM: suspend debug: Waiting for 3 second(s).
+[  938.512783] 10:34:39 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[  938.824764] 10:34:39 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[  938.826433] 10:34:39 amba 10048000.tmc: Unbalanced pm_runtime_enable!
+[  938.826435] 10:34:39 amba 1004f000.tmc: Unbalanced pm_runtime_enable!
+[  938.826438] 10:34:39 amba 11188000.tpda: Unbalanced pm_runtime_enable!
+[  938.826442] 10:34:39 amba 11c06000.replicator: Unbalanced pm_runtime_enable!
+[  938.833470] 10:34:39 usb usb1: root hub lost power or was reset
+[  938.833472] 10:34:39 usb usb3: root hub lost power or was reset
+[  938.836329] 10:34:39 usb usb2: root hub lost power or was reset
+[  938.836591] 10:34:39 nvme nvme0: D3 entry latency set to 10 seconds
+[  938.967765] 10:34:39 nvme nvme0: 12/0/0 default/read/poll queues
+[  939.080969] 10:34:39 usb 3-1: reset SuperSpeed USB device number 2 using xhci-hcd
+[  939.083840] 10:34:39 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[  939.675680] 10:34:39 OOM killer enabled.
+[  939.675681] 10:34:39 Restarting tasks: Starting
+[  939.676512] 10:34:39 Restarting tasks: Done
+[  939.676519] 10:34:39 efivarfs: resyncing variable state
+[  939.856950] 10:34:39 efivarfs: finished resyncing variable state
+[  939.865277] 10:34:39 PM: suspend exit
+[  943.976109] 10:34:43 Received client request to sync journal (with offlining).
+[  943.978550] 10:34:43 PM: suspend entry (s2idle)
+[  943.980803] 10:34:43 Filesystems sync: 0.002 seconds
+[  943.993088] 10:34:48 Freezing user space processes
+[  943.994853] 10:34:48 Freezing user space processes completed (elapsed 0.001 seconds)
+[  943.994856] 10:34:48 OOM killer disabled.
+[  943.994856] 10:34:48 Freezing remaining freezable tasks
+[  943.995809] 10:34:48 Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[  943.995811] 10:34:48 printk: Suspending console(s) (use no_console_suspend to debug)
+[  944.188636] 10:34:48 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[  944.189203] 10:34:48 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[  944.189824] 10:34:48 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[  944.214317] 10:34:48 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[  944.330556] 10:34:48 PM: suspend debug: Waiting for 3 second(s).
+[  947.728868] 10:34:48 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[  948.040857] 10:34:48 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[  948.050178] 10:34:48 usb usb1: root hub lost power or was reset
+[  948.050180] 10:34:48 usb usb3: root hub lost power or was reset
+[  948.052469] 10:34:48 usb usb2: root hub lost power or was reset
+[  948.052535] 10:34:48 nvme nvme0: D3 entry latency set to 10 seconds
+[  948.174097] 10:34:48 nvme nvme0: 12/0/0 default/read/poll queues
+[  948.299845] 10:34:48 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[  948.387981] 10:34:48 usb 3-1: reset SuperSpeed USB device number 2 using xhci-hcd
+[  948.891725] 10:34:48 OOM killer enabled.
+[  948.891728] 10:34:48 Restarting tasks: Starting
+[  948.893143] 10:34:48 Restarting tasks: Done
+[  948.893153] 10:34:48 efivarfs: resyncing variable state
+[  949.067801] 10:34:49 efivarfs: finished resyncing variable state
+[  949.076689] 10:34:49 PM: suspend exit
+[  953.189889] 10:34:53 Received client request to sync journal (with offlining).
+[  953.192080] 10:34:53 PM: suspend entry (s2idle)
+[  953.193451] 10:34:53 Filesystems sync: 0.001 seconds
+[  953.207440] 10:34:58 Freezing user space processes
+[  953.208961] 10:34:58 Freezing user space processes completed (elapsed 0.001 seconds)
+[  953.208965] 10:34:58 OOM killer disabled.
+[  953.208965] 10:34:58 Freezing remaining freezable tasks
+[  953.209880] 10:34:58 Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[  953.209881] 10:34:58 printk: Suspending console(s) (use no_console_suspend to debug)
+[  953.396811] 10:34:58 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[  953.397430] 10:34:58 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[  953.398046] 10:34:58 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[  953.423422] 10:34:58 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[  953.536779] 10:34:58 PM: suspend debug: Waiting for 3 second(s).
+[  956.944921] 10:34:58 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[  957.256931] 10:34:58 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[  957.266204] 10:34:58 usb usb1: root hub lost power or was reset
+[  957.266206] 10:34:58 usb usb3: root hub lost power or was reset
+[  957.268588] 10:34:58 usb usb2: root hub lost power or was reset
+[  957.268681] 10:34:58 nvme nvme0: D3 entry latency set to 10 seconds
+[  957.391308] 10:34:58 nvme nvme0: 12/0/0 default/read/poll queues
+[  957.515917] 10:34:58 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[  957.604051] 10:34:58 usb 3-1: reset SuperSpeed USB device number 2 using xhci-hcd
+[  958.107960] 10:34:58 OOM killer enabled.
+[  958.107964] 10:34:58 Restarting tasks: Starting
+[  958.109304] 10:34:58 Restarting tasks: Done
+[  958.109315] 10:34:58 efivarfs: resyncing variable state
+[  958.293272] 10:34:58 efivarfs: finished resyncing variable state
+[  958.301765] 10:34:58 PM: suspend exit
+[  962.418499] 10:35:02 Received client request to sync journal (with offlining).
+[  962.421107] 10:35:02 PM: suspend entry (s2idle)
+[  962.422814] 10:35:02 Filesystems sync: 0.001 seconds
+[  962.435123] 10:35:07 Freezing user space processes
+[  962.436948] 10:35:07 Freezing user space processes completed (elapsed 0.001 seconds)
+[  962.436951] 10:35:07 OOM killer disabled.
+[  962.436951] 10:35:07 Freezing remaining freezable tasks
+[  962.437929] 10:35:07 Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[  962.437930] 10:35:07 printk: Suspending console(s) (use no_console_suspend to debug)
+[  962.628913] 10:35:07 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[  962.629488] 10:35:07 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[  962.630074] 10:35:07 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[  962.654485] 10:35:07 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[  962.770196] 10:35:07 PM: suspend debug: Waiting for 3 second(s).
+[  966.160979] 10:35:07 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[  966.472994] 10:35:07 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[  966.482457] 10:35:07 usb usb1: root hub lost power or was reset
+[  966.482459] 10:35:07 usb usb3: root hub lost power or was reset
+[  966.484457] 10:35:07 usb usb2: root hub lost power or was reset
+[  966.484866] 10:35:07 nvme nvme0: D3 entry latency set to 10 seconds
+[  966.606783] 10:35:07 nvme nvme0: 12/0/0 default/read/poll queues
+[  966.732023] 10:35:07 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[  966.820119] 10:35:07 usb 3-1: reset SuperSpeed USB device number 2 using xhci-hcd
+[  967.324201] 10:35:07 OOM killer enabled.
+[  967.324202] 10:35:07 Restarting tasks: Starting
+[  967.325453] 10:35:07 Restarting tasks: Done
+[  967.325458] 10:35:07 efivarfs: resyncing variable state
+[  967.506328] 10:35:07 efivarfs: finished resyncing variable state
+[  967.513334] 10:35:07 PM: suspend exit
+[  995.830890] 10:35:35 IPv6: MLD: clamping QRV from 1 to 2!
+[ 1002.307432] 10:35:42 Received client request to sync journal (with offlining).
+[ 1002.316312] 10:35:42 PM: suspend entry (s2idle)
+[ 1002.318294] 10:35:42 Filesystems sync: 0.001 seconds
+[ 1002.341902] 10:35:45 Freezing user space processes
+[ 1002.343241] 10:35:45 Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1002.343243] 10:35:45 OOM killer disabled.
+[ 1002.343244] 10:35:45 Freezing remaining freezable tasks
+[ 1002.344214] 10:35:45 Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[ 1002.344215] 10:35:45 printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1002.498568] 10:35:45 GFP mask restricted
+[ 1002.531077] 10:35:45 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[ 1002.531651] 10:35:45 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[ 1002.532240] 10:35:45 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[ 1002.556730] 10:35:45 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[ 1002.557619] 10:35:45 PM: suspend of devices complete after 59.048 msecs
+[ 1002.557620] 10:35:45 PM: start suspend of devices complete after 213.389 msecs
+[ 1002.558182] 10:35:45 PM: late suspend of devices complete after 0.560 msecs
+[ 1002.609023] 10:35:45 PM: noirq suspend of devices complete after 50.371 msecs
+[ 1002.609026] 10:35:45 PM: suspend debug: Waiting for 1 second(s).
+[ 1003.620322] 10:35:45 PM: Triggering wakeup from IRQ 231
+[ 1003.921270] 10:35:45 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[ 1004.233265] 10:35:45 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[ 1004.234354] 10:35:45 PM: noirq resume of devices complete after 625.050 msecs
+[ 1004.235624] 10:35:45 PM: early resume of devices complete after 0.822 msecs
+[ 1004.242919] 10:35:45 usb usb1: root hub lost power or was reset
+[ 1004.242921] 10:35:45 usb usb3: root hub lost power or was reset
+[ 1004.245042] 10:35:45 nvme nvme0: D3 entry latency set to 10 seconds
+[ 1004.245707] 10:35:45 usb usb2: root hub lost power or was reset
+[ 1004.367839] 10:35:45 nvme nvme0: 12/0/0 default/read/poll queues
+[ 1004.492296] 10:35:45 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1004.580419] 10:35:45 usb 3-1: reset SuperSpeed USB device number 2 using xhci-hcd
+[ 1004.631675] 10:35:45 PM: resume of devices complete after 396.045 msecs
+[ 1004.632472] 10:35:45 GFP mask restored
+[ 1005.083858] 10:35:45 OOM killer enabled.
+[ 1005.083859] 10:35:45 Restarting tasks: Starting
+[ 1005.084510] 10:35:45 Restarting tasks: Done
+[ 1005.084518] 10:35:45 efivarfs: resyncing variable state
+[ 1005.243704] 10:35:45 efivarfs: finished resyncing variable state
+[ 1005.254197] 10:35:45 PM: suspend exit
+[ 1005.382315] 10:35:45 usb 3-1: reset SuperSpeed USB device number 2 using xhci-hcd
+[ 1005.395057] 10:35:45 usb 3-1: device descriptor read/8, error -71
+[ 1005.497195] 10:35:45 usb 3-1: reset SuperSpeed USB device number 2 using xhci-hcd
+[ 1006.085196] 10:35:46 usb 3-1: USB disconnect, device number 2
+[ 1006.292260] 10:35:46 usb 3-1: new SuperSpeed USB device number 3 using xhci-hcd
+[ 1006.303583] 10:35:46 usb 3-1: New USB device found: idVendor=0781, idProduct=558a, bcdDevice=1.00
+[ 1006.304122] 10:35:46 usb 3-1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[ 1006.304124] 10:35:46 usb 3-1: Product: Ultra
+[ 1006.304125] 10:35:46 usb 3-1: Manufacturer: SanDisk
+[ 1006.304126] 10:35:46 usb 3-1: SerialNumber: <serial>
+[ 1006.304940] 10:35:46 usb-storage 3-1:1.0: USB Mass Storage device detected
+[ 1006.305346] 10:35:46 scsi host0: usb-storage 3-1:1.0
+[ 1006.604325] 10:35:46 usb 3-1: reset SuperSpeed USB device number 3 using xhci-hcd
+[ 1007.418973] 10:35:47 Received client request to sync journal (with offlining).
+[ 1007.426143] 10:35:47 PM: suspend entry (s2idle)
+[ 1007.428772] 10:35:47 Filesystems sync: 0.002 seconds
+[ 1007.442316] 10:35:50 Freezing user space processes
+[ 1007.444320] 10:35:50 Freezing user space processes completed (elapsed 0.002 seconds)
+[ 1007.444324] 10:35:50 OOM killer disabled.
+[ 1007.444325] 10:35:50 Freezing remaining freezable tasks
+[ 1007.703067] 10:35:50 usb 3-1: reset SuperSpeed USB device number 3 using xhci-hcd
+[ 1007.826421] 10:35:50 usb 3-1: reset SuperSpeed USB device number 3 using xhci-hcd
+[ 1007.839288] 10:35:50 Freezing remaining freezable tasks completed (elapsed 0.394 seconds)
+[ 1007.839291] 10:35:50 printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1007.843120] 10:35:50 scsi 0:0:0:0: Direct-Access     SanDisk  Ultra            1.00 PQ: 0 ANSI: 6
+[ 1007.843471] 10:35:50 sd 0:0:0:0: Attached scsi generic sg0 type 0
+[ 1007.849891] 10:35:50 sd 0:0:0:0: [sda] 120176640 512-byte logical blocks: (61.5 GB/57.3 GiB)
+[ 1007.850304] 10:35:50 sd 0:0:0:0: [sda] Write Protect is off
+[ 1007.850306] 10:35:50 sd 0:0:0:0: [sda] Mode Sense: 43 00 00 00
+[ 1007.850714] 10:35:50 sd 0:0:0:0: [sda] Write cache: disabled, read cache: enabled, doesn't support DPO or FUA
+[ 1007.862829] 10:35:50  sda: sda1 sda2 sda3 < sda5 > sda4
+[ 1007.863139] 10:35:50 sd 0:0:0:0: [sda] Attached SCSI removable disk
+[ 1008.018195] 10:35:50 GFP mask restricted
+[ 1008.061181] 10:35:50 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[ 1008.061954] 10:35:50 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[ 1008.062633] 10:35:50 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[ 1008.064455] 10:35:50 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[ 1008.085566] 10:35:50 PM: suspend of devices complete after 67.368 msecs
+[ 1008.085569] 10:35:50 PM: start suspend of devices complete after 246.263 msecs
+[ 1008.086226] 10:35:50 PM: late suspend of devices complete after 0.654 msecs
+[ 1008.122387] 10:35:50 PM: noirq suspend of devices complete after 35.676 msecs
+[ 1008.122392] 10:35:50 PM: suspend debug: Waiting for 1 second(s).
+[ 1009.489356] 10:35:50 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[ 1009.801262] 10:35:50 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[ 1009.802394] 10:35:50 PM: noirq resume of devices complete after 625.057 msecs
+[ 1009.803514] 10:35:50 PM: early resume of devices complete after 0.670 msecs
+[ 1009.811379] 10:35:50 usb usb1: root hub lost power or was reset
+[ 1009.811381] 10:35:50 usb usb3: root hub lost power or was reset
+[ 1009.813386] 10:35:50 nvme nvme0: D3 entry latency set to 10 seconds
+[ 1009.813853] 10:35:50 usb usb2: root hub lost power or was reset
+[ 1009.935077] 10:35:50 nvme nvme0: 12/0/0 default/read/poll queues
+[ 1010.060286] 10:35:50 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1010.148425] 10:35:50 usb 3-1: reset SuperSpeed USB device number 3 using xhci-hcd
+[ 1010.199908] 10:35:50 PM: resume of devices complete after 396.388 msecs
+[ 1010.200587] 10:35:50 GFP mask restored
+[ 1010.651694] 10:35:50 OOM killer enabled.
+[ 1010.651695] 10:35:50 Restarting tasks: Starting
+[ 1010.652513] 10:35:50 Restarting tasks: Done
+[ 1010.652521] 10:35:50 efivarfs: resyncing variable state
+[ 1010.769345] 10:35:50 efivarfs: finished resyncing variable state
+[ 1010.779099] 10:35:50 PM: suspend exit
+[ 1010.881888] 10:35:50 FAT-fs (sda1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+[ 1010.885639] 10:35:50 FAT-fs (sda2): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+[ 1010.889551] 10:35:50 FAT-fs (sda5): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+[ 1012.855735] 10:35:52 Received client request to sync journal (with offlining).
+[ 1012.862777] 10:35:52 PM: suspend entry (s2idle)
+[ 1012.864877] 10:35:52 Filesystems sync: 0.002 seconds
+[ 1012.875105] 10:35:55 Freezing user space processes
+[ 1012.876886] 10:35:55 Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1012.876889] 10:35:55 OOM killer disabled.
+[ 1012.876890] 10:35:55 Freezing remaining freezable tasks
+[ 1012.878023] 10:35:55 Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[ 1012.878025] 10:35:55 printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1013.034609] 10:35:55 GFP mask restricted
+[ 1013.070102] 10:35:55 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[ 1013.070864] 10:35:55 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[ 1013.071432] 10:35:55 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[ 1013.073183] 10:35:55 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[ 1013.172849] 10:35:55 PM: suspend of devices complete after 138.237 msecs
+[ 1013.172851] 10:35:55 PM: start suspend of devices complete after 294.806 msecs
+[ 1013.173326] 10:35:55 PM: late suspend of devices complete after 0.474 msecs
+[ 1013.209137] 10:35:55 PM: noirq suspend of devices complete after 35.344 msecs
+[ 1013.209140] 10:35:55 PM: suspend debug: Waiting for 1 second(s).
+[ 1014.545314] 10:35:55 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[ 1014.857299] 10:35:55 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[ 1014.858337] 10:35:55 PM: noirq resume of devices complete after 625.000 msecs
+[ 1014.859572] 10:35:55 PM: early resume of devices complete after 0.798 msecs
+[ 1014.866790] 10:35:55 usb usb1: root hub lost power or was reset
+[ 1014.866791] 10:35:55 usb usb3: root hub lost power or was reset
+[ 1014.868956] 10:35:55 usb usb2: root hub lost power or was reset
+[ 1014.869092] 10:35:55 nvme nvme0: D3 entry latency set to 10 seconds
+[ 1015.004214] 10:35:55 nvme nvme0: 12/0/0 default/read/poll queues
+[ 1015.116321] 10:35:55 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1015.204501] 10:35:55 usb 3-1: reset SuperSpeed USB device number 3 using xhci-hcd
+[ 1015.254855] 10:35:55 PM: resume of devices complete after 395.277 msecs
+[ 1015.255687] 10:35:55 GFP mask restored
+[ 1015.707922] 10:35:55 OOM killer enabled.
+[ 1015.707923] 10:35:55 Restarting tasks: Starting
+[ 1015.708548] 10:35:55 Restarting tasks: Done
+[ 1015.708556] 10:35:55 efivarfs: resyncing variable state
+[ 1015.896941] 10:35:55 efivarfs: finished resyncing variable state
+[ 1015.905480] 10:35:55 PM: suspend exit
+[ 1017.992840] 10:35:57 Received client request to sync journal (with offlining).
+[ 1018.000244] 10:35:57 PM: suspend entry (s2idle)
+[ 1018.002544] 10:35:57 Filesystems sync: 0.002 seconds
+[ 1018.012840] 10:36:00 Freezing user space processes
+[ 1018.014361] 10:36:00 Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1018.014363] 10:36:00 OOM killer disabled.
+[ 1018.014364] 10:36:00 Freezing remaining freezable tasks
+[ 1018.015310] 10:36:00 Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[ 1018.015311] 10:36:00 printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1018.170643] 10:36:00 GFP mask restricted
+[ 1018.206285] 10:36:00 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[ 1018.206999] 10:36:00 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[ 1018.207601] 10:36:00 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[ 1018.209324] 10:36:00 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[ 1018.309081] 10:36:00 PM: suspend of devices complete after 138.435 msecs
+[ 1018.309083] 10:36:00 PM: start suspend of devices complete after 293.752 msecs
+[ 1018.309579] 10:36:00 PM: late suspend of devices complete after 0.494 msecs
+[ 1018.346715] 10:36:00 PM: noirq suspend of devices complete after 36.676 msecs
+[ 1018.346717] 10:36:00 PM: suspend debug: Waiting for 1 second(s).
+[ 1019.665372] 10:36:00 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[ 1019.977336] 10:36:00 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[ 1019.978375] 10:36:00 PM: noirq resume of devices complete after 624.920 msecs
+[ 1019.978915] 10:36:00 amba 1000f000.tpdm: Unbalanced pm_runtime_enable!
+[ 1019.978919] 10:36:00 amba 1102c000.tpdm: Unbalanced pm_runtime_enable!
+[ 1019.978922] 10:36:00 amba 11189000.funnel: Unbalanced pm_runtime_enable!
+[ 1019.978923] 10:36:00 amba 111d0000.tpdm: Unbalanced pm_runtime_enable!
+[ 1019.978923] 10:36:00 amba 11207000.tpdm: Unbalanced pm_runtime_enable!
+[ 1019.978924] 10:36:00 amba 1120b000.tpdm: Unbalanced pm_runtime_enable!
+[ 1019.978925] 10:36:00 amba 11213000.tpdm: Unbalanced pm_runtime_enable!
+[ 1019.978926] 10:36:00 amba 11219000.tpdm: Unbalanced pm_runtime_enable!
+[ 1019.978927] 10:36:00 amba 1121a000.tpdm: Unbalanced pm_runtime_enable!
+[ 1019.978927] 10:36:00 amba 1121b000.tpdm: Unbalanced pm_runtime_enable!
+[ 1019.978929] 10:36:00 amba 1121c000.tpdm: Unbalanced pm_runtime_enable!
+[ 1019.978929] 10:36:00 amba 1121d000.tpdm: Unbalanced pm_runtime_enable!
+[ 1019.978930] 10:36:00 amba 1121e000.tpdm: Unbalanced pm_runtime_enable!
+[ 1019.978931] 10:36:00 amba 1121f000.tpdm: Unbalanced pm_runtime_enable!
+[ 1019.978931] 10:36:00 amba 11220000.tpdm: Unbalanced pm_runtime_enable!
+[ 1019.978932] 10:36:00 amba 11224000.tpdm: Unbalanced pm_runtime_enable!
+[ 1019.978932] 10:36:00 amba 11228000.tpdm: Unbalanced pm_runtime_enable!
+[ 1019.978933] 10:36:00 amba 11471000.tpda: Unbalanced pm_runtime_enable!
+[ 1019.978934] 10:36:00 amba 11c08000.tpda: Unbalanced pm_runtime_enable!
+[ 1019.979434] 10:36:00 PM: early resume of devices complete after 0.647 msecs
+[ 1019.986865] 10:36:00 usb usb1: root hub lost power or was reset
+[ 1019.986867] 10:36:00 usb usb3: root hub lost power or was reset
+[ 1019.988928] 10:36:00 usb usb2: root hub lost power or was reset
+[ 1019.989989] 10:36:00 nvme nvme0: D3 entry latency set to 10 seconds
+[ 1020.111852] 10:36:00 nvme nvme0: 12/0/0 default/read/poll queues
+[ 1020.236354] 10:36:00 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1020.324496] 10:36:00 usb 3-1: reset SuperSpeed USB device number 3 using xhci-hcd
+[ 1020.374866] 10:36:00 PM: resume of devices complete after 395.427 msecs
+[ 1020.375694] 10:36:00 GFP mask restored
+[ 1020.828045] 10:36:00 OOM killer enabled.
+[ 1020.828046] 10:36:00 Restarting tasks: Starting
+[ 1020.828967] 10:36:00 Restarting tasks: Done
+[ 1020.828975] 10:36:00 efivarfs: resyncing variable state
+[ 1021.007245] 10:36:00 efivarfs: finished resyncing variable state
+[ 1021.007537] 10:36:00 usb 3-1: Device not responding to setup address.
+[ 1021.016119] 10:36:00 PM: suspend exit
+[ 1021.211142] 10:36:01 usb 3-1: Device not responding to setup address.
+[ 1021.417353] 10:36:01 usb 3-1: device not accepting address 3, error -71
+[ 1021.590448] 10:36:01 usb 3-1: reset SuperSpeed USB device number 3 using xhci-hcd
+[ 1022.228403] 10:36:02 usb 3-1: reset SuperSpeed USB device number 3 using xhci-hcd
+[ 1023.182173] 10:36:03 Received client request to sync journal (with offlining).
+[ 1023.192749] 10:36:03 PM: suspend entry (s2idle)
+[ 1023.193304] 10:36:03 Filesystems sync: 0.000 seconds
+[ 1023.205671] 10:36:08 Freezing user space processes
+[ 1023.207399] 10:36:08 Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1023.207402] 10:36:08 OOM killer disabled.
+[ 1023.207403] 10:36:08 Freezing remaining freezable tasks
+[ 1023.369372] 10:36:08 usb 3-1: reset SuperSpeed USB device number 3 using xhci-hcd
+[ 1023.385414] 10:36:08 Freezing remaining freezable tasks completed (elapsed 0.178 seconds)
+[ 1023.385419] 10:36:08 printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1023.538681] 10:36:08 GFP mask restricted
+[ 1023.582348] 10:36:08 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[ 1023.583091] 10:36:08 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[ 1023.583675] 10:36:08 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[ 1023.685961] 10:36:08 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[ 1023.686890] 10:36:08 PM: suspend of devices complete after 148.206 msecs
+[ 1023.686891] 10:36:08 PM: start suspend of devices complete after 301.355 msecs
+[ 1023.687624] 10:36:08 PM: late suspend of devices complete after 0.731 msecs
+[ 1023.738755] 10:36:08 PM: noirq suspend of devices complete after 50.808 msecs
+[ 1023.738758] 10:36:08 PM: suspend debug: Waiting for 1 second(s).
+[ 1025.105449] 10:36:08 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[ 1025.417373] 10:36:08 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[ 1025.418403] 10:36:08 PM: noirq resume of devices complete after 624.936 msecs
+[ 1025.419631] 10:36:08 PM: early resume of devices complete after 0.781 msecs
+[ 1025.426701] 10:36:08 usb usb1: root hub lost power or was reset
+[ 1025.426702] 10:36:08 usb usb3: root hub lost power or was reset
+[ 1025.428941] 10:36:08 nvme nvme0: D3 entry latency set to 10 seconds
+[ 1025.429076] 10:36:08 usb usb2: root hub lost power or was reset
+[ 1025.548954] 10:36:08 nvme nvme0: 12/0/0 default/read/poll queues
+[ 1025.676383] 10:36:08 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1027.753550] 10:36:08 PM: resume of devices complete after 2333.899 msecs
+[ 1027.754446] 10:36:08 GFP mask restored
+[ 1028.211959] 10:36:08 OOM killer enabled.
+[ 1028.211960] 10:36:08 Restarting tasks: Starting
+[ 1028.212911] 10:36:08 Restarting tasks: Done
+[ 1028.212919] 10:36:08 efivarfs: resyncing variable state
+[ 1028.212968] 10:36:08 usb 3-1: USB disconnect, device number 3
+[ 1028.335451] 10:36:08 efivarfs: finished resyncing variable state
+[ 1028.343879] 10:36:08 PM: suspend exit
+[ 1029.065416] 10:36:09 usb 3-1: new SuperSpeed USB device number 4 using xhci-hcd
+[ 1029.076744] 10:36:09 usb 3-1: New USB device found: idVendor=0781, idProduct=558a, bcdDevice=1.00
+[ 1029.077277] 10:36:09 usb 3-1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[ 1029.077279] 10:36:09 usb 3-1: Product: Ultra
+[ 1029.077280] 10:36:09 usb 3-1: Manufacturer: SanDisk
+[ 1029.077281] 10:36:09 usb 3-1: SerialNumber: <serial>
+[ 1029.078152] 10:36:09 usb-storage 3-1:1.0: USB Mass Storage device detected
+[ 1029.079206] 10:36:09 scsi host0: usb-storage 3-1:1.0
+[ 1030.106052] 10:36:10 scsi 0:0:0:0: Direct-Access     SanDisk  Ultra            1.00 PQ: 0 ANSI: 6
+[ 1030.106319] 10:36:10 sd 0:0:0:0: Attached scsi generic sg0 type 0
+[ 1030.107691] 10:36:10 sd 0:0:0:0: [sda] 120176640 512-byte logical blocks: (61.5 GB/57.3 GiB)
+[ 1030.108085] 10:36:10 sd 0:0:0:0: [sda] Write Protect is off
+[ 1030.108087] 10:36:10 sd 0:0:0:0: [sda] Mode Sense: 43 00 00 00
+[ 1030.108429] 10:36:10 sd 0:0:0:0: [sda] Write cache: disabled, read cache: enabled, doesn't support DPO or FUA
+[ 1030.134702] 10:36:10  sda: sda1 sda2 sda3 < sda5 > sda4
+[ 1030.134996] 10:36:10 sd 0:0:0:0: [sda] Attached SCSI removable disk
+[ 1030.383844] 10:36:10 FAT-fs (sda1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+[ 1030.387033] 10:36:10 FAT-fs (sda2): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+[ 1030.388395] 10:36:10 FAT-fs (sda5): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+[ 1030.530255] 10:36:10 Received client request to sync journal (with offlining).
+[ 1030.539706] 10:36:10 PM: suspend entry (s2idle)
+[ 1030.540266] 10:36:10 Filesystems sync: 0.000 seconds
+[ 1030.550537] 10:36:13 Freezing user space processes
+[ 1030.552277] 10:36:13 Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1030.552280] 10:36:13 OOM killer disabled.
+[ 1030.552280] 10:36:13 Freezing remaining freezable tasks
+[ 1030.553435] 10:36:13 Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[ 1030.553437] 10:36:13 printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1030.722660] 10:36:13 GFP mask restricted
+[ 1030.758345] 10:36:13 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[ 1030.759136] 10:36:13 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[ 1030.759729] 10:36:13 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[ 1030.761433] 10:36:13 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[ 1030.784708] 10:36:13 PM: suspend of devices complete after 62.045 msecs
+[ 1030.784711] 10:36:13 PM: start suspend of devices complete after 231.253 msecs
+[ 1030.785213] 10:36:13 PM: late suspend of devices complete after 0.501 msecs
+[ 1030.821682] 10:36:13 PM: noirq suspend of devices complete after 35.984 msecs
+[ 1030.821685] 10:36:13 PM: suspend debug: Waiting for 1 second(s).
+[ 1032.145509] 10:36:13 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[ 1032.457422] 10:36:13 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[ 1032.458506] 10:36:13 PM: noirq resume of devices complete after 624.993 msecs
+[ 1032.459739] 10:36:13 PM: early resume of devices complete after 0.791 msecs
+[ 1032.467387] 10:36:13 usb usb1: root hub lost power or was reset
+[ 1032.467389] 10:36:13 usb usb3: root hub lost power or was reset
+[ 1032.469401] 10:36:13 nvme nvme0: D3 entry latency set to 10 seconds
+[ 1032.470018] 10:36:13 usb usb2: root hub lost power or was reset
+[ 1032.600001] 10:36:13 nvme nvme0: 12/0/0 default/read/poll queues
+[ 1032.716475] 10:36:13 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1032.804584] 10:36:13 usb 3-1: reset SuperSpeed USB device number 4 using xhci-hcd
+[ 1032.851938] 10:36:13 PM: resume of devices complete after 392.194 msecs
+[ 1032.852998] 10:36:13 GFP mask restored
+[ 1033.308322] 10:36:13 OOM killer enabled.
+[ 1033.308323] 10:36:13 Restarting tasks: Starting
+[ 1033.310197] 10:36:13 Restarting tasks: Done
+[ 1033.310207] 10:36:13 efivarfs: resyncing variable state
+[ 1033.490826] 10:36:13 efivarfs: finished resyncing variable state
+[ 1033.499659] 10:36:13 PM: suspend exit
+[ 1035.588268] 10:36:15 Received client request to sync journal (with offlining).
+[ 1035.597783] 10:36:15 PM: suspend entry (s2idle)
+[ 1035.598349] 10:36:15 Filesystems sync: 0.000 seconds
+[ 1035.608519] 10:36:18 Freezing user space processes
+[ 1035.610263] 10:36:18 Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1035.610266] 10:36:18 OOM killer disabled.
+[ 1035.610267] 10:36:18 Freezing remaining freezable tasks
+[ 1035.611441] 10:36:18 Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[ 1035.611442] 10:36:18 printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1035.770767] 10:36:18 GFP mask restricted
+[ 1035.806451] 10:36:18 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[ 1035.807080] 10:36:18 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[ 1035.807702] 10:36:18 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[ 1035.809394] 10:36:18 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[ 1035.911161] 10:36:18 PM: suspend of devices complete after 140.390 msecs
+[ 1035.911163] 10:36:18 PM: start suspend of devices complete after 299.700 msecs
+[ 1035.912442] 10:36:18 PM: late suspend of devices complete after 1.276 msecs
+[ 1035.949158] 10:36:18 PM: noirq suspend of devices complete after 36.309 msecs
+[ 1035.949161] 10:36:18 PM: suspend debug: Waiting for 1 second(s).
+[ 1037.265506] 10:36:18 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[ 1037.577491] 10:36:18 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[ 1037.578623] 10:36:18 PM: noirq resume of devices complete after 625.027 msecs
+[ 1037.579902] 10:36:18 PM: early resume of devices complete after 0.797 msecs
+[ 1037.587443] 10:36:18 usb usb1: root hub lost power or was reset
+[ 1037.587446] 10:36:18 usb usb3: root hub lost power or was reset
+[ 1037.590032] 10:36:18 usb usb2: root hub lost power or was reset
+[ 1037.591954] 10:36:18 nvme nvme0: D3 entry latency set to 10 seconds
+[ 1037.715341] 10:36:18 nvme nvme0: 12/0/0 default/read/poll queues
+[ 1037.836533] 10:36:18 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1037.924658] 10:36:18 usb 3-1: reset SuperSpeed USB device number 4 using xhci-hcd
+[ 1037.971916] 10:36:18 PM: resume of devices complete after 392.007 msecs
+[ 1037.972314] 10:36:18 GFP mask restored
+[ 1038.428031] 10:36:18 OOM killer enabled.
+[ 1038.428034] 10:36:18 Restarting tasks: Starting
+[ 1038.429735] 10:36:18 Restarting tasks: Done
+[ 1038.429756] 10:36:18 efivarfs: resyncing variable state
+[ 1038.625681] 10:36:18 efivarfs: finished resyncing variable state
+[ 1038.634377] 10:36:18 PM: suspend exit
+[ 1040.723381] 10:36:20 Received client request to sync journal (with offlining).
+[ 1040.732106] 10:36:20 PM: suspend entry (s2idle)
+[ 1040.732710] 10:36:20 Filesystems sync: 0.000 seconds
+[ 1040.742968] 10:36:23 Freezing user space processes
+[ 1040.744515] 10:36:23 Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1040.744517] 10:36:23 OOM killer disabled.
+[ 1040.744518] 10:36:23 Freezing remaining freezable tasks
+[ 1040.745474] 10:36:23 Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[ 1040.745476] 10:36:23 printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1040.958541] 10:36:23 [drm:dpu_crtc_disable [msm]] *ERROR* frame done wait timed out, ret:0
+[ 1040.958563] 10:36:23 [drm:dpu_crtc_disable:1280] [dpu error]crtc112 wait for frame done failed;frame_pending1
+[ 1040.959768] 10:36:23 GFP mask restricted
+[ 1040.995620] 10:36:23 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[ 1040.996156] 10:36:23 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[ 1040.996825] 10:36:23 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[ 1040.998562] 10:36:23 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[ 1041.102393] 10:36:23 PM: suspend of devices complete after 142.622 msecs
+[ 1041.102397] 10:36:23 PM: start suspend of devices complete after 356.898 msecs
+[ 1041.103248] 10:36:23 PM: late suspend of devices complete after 0.848 msecs
+[ 1041.139360] 10:36:23 PM: noirq suspend of devices complete after 35.621 msecs
+[ 1041.139363] 10:36:23 PM: suspend debug: Waiting for 1 second(s).
+[ 1042.513582] 10:36:23 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[ 1042.825530] 10:36:23 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[ 1042.826663] 10:36:23 PM: noirq resume of devices complete after 625.072 msecs
+[ 1042.827888] 10:36:23 PM: early resume of devices complete after 0.745 msecs
+[ 1042.835610] 10:36:23 usb usb1: root hub lost power or was reset
+[ 1042.835612] 10:36:23 usb usb3: root hub lost power or was reset
+[ 1042.837583] 10:36:23 nvme nvme0: D3 entry latency set to 10 seconds
+[ 1042.838181] 10:36:23 usb usb2: root hub lost power or was reset
+[ 1042.963787] 10:36:23 nvme nvme0: 12/0/0 default/read/poll queues
+[ 1043.084549] 10:36:23 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1043.172650] 10:36:23 usb 3-1: reset SuperSpeed USB device number 4 using xhci-hcd
+[ 1043.223963] 10:36:23 PM: resume of devices complete after 396.068 msecs
+[ 1043.224399] 10:36:23 GFP mask restored
+[ 1043.676742] 10:36:23 OOM killer enabled.
+[ 1043.676743] 10:36:23 Restarting tasks: Starting
+[ 1043.678311] 10:36:23 Restarting tasks: Done
+[ 1043.678320] 10:36:23 efivarfs: resyncing variable state
+[ 1043.863308] 10:36:23 efivarfs: finished resyncing variable state
+[ 1043.873474] 10:36:23 PM: suspend exit
+[ 1043.958961] 10:36:23 IPv6: MLD: clamping QRV from 1 to 2!
+[ 1045.954941] 10:36:25 Received client request to sync journal (with offlining).
+[ 1045.962015] 10:36:25 PM: suspend entry (s2idle)
+[ 1045.963926] 10:36:25 Filesystems sync: 0.001 seconds
+[ 1045.977835] 10:36:28 Freezing user space processes
+[ 1045.979551] 10:36:28 Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1045.979554] 10:36:28 OOM killer disabled.
+[ 1045.979554] 10:36:28 Freezing remaining freezable tasks
+[ 1045.980505] 10:36:28 Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[ 1045.980507] 10:36:28 printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1046.138845] 10:36:28 GFP mask restricted
+[ 1046.175435] 10:36:28 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[ 1046.176244] 10:36:28 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[ 1046.176829] 10:36:28 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[ 1046.178546] 10:36:28 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[ 1046.277370] 10:36:28 PM: suspend of devices complete after 138.521 msecs
+[ 1046.277372] 10:36:28 PM: start suspend of devices complete after 296.845 msecs
+[ 1046.277857] 10:36:28 PM: late suspend of devices complete after 0.483 msecs
+[ 1046.314817] 10:36:28 PM: noirq suspend of devices complete after 36.509 msecs
+[ 1046.314819] 10:36:28 PM: suspend debug: Waiting for 1 second(s).
+[ 1047.633545] 10:36:28 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[ 1047.945560] 10:36:28 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[ 1047.946638] 10:36:28 PM: noirq resume of devices complete after 625.008 msecs
+[ 1047.947774] 10:36:28 PM: early resume of devices complete after 0.690 msecs
+[ 1047.954436] 10:36:28 usb usb1: root hub lost power or was reset
+[ 1047.954438] 10:36:28 usb usb3: root hub lost power or was reset
+[ 1047.957149] 10:36:28 usb usb2: root hub lost power or was reset
+[ 1047.959450] 10:36:28 nvme nvme0: D3 entry latency set to 10 seconds
+[ 1048.100345] 10:36:28 nvme nvme0: 12/0/0 default/read/poll queues
+[ 1048.201667] 10:36:28 usb 3-1: reset SuperSpeed USB device number 4 using xhci-hcd
+[ 1048.204558] 10:36:28 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1048.342979] 10:36:28 PM: resume of devices complete after 395.199 msecs
+[ 1048.343709] 10:36:28 GFP mask restored
+[ 1048.796118] 10:36:28 OOM killer enabled.
+[ 1048.796120] 10:36:28 Restarting tasks: Starting
+[ 1048.797107] 10:36:28 Restarting tasks: Done
+[ 1048.797117] 10:36:28 efivarfs: resyncing variable state
+[ 1048.982394] 10:36:28 efivarfs: finished resyncing variable state
+[ 1048.989484] 10:36:28 PM: suspend exit
+[ 1051.072157] 10:36:31 Received client request to sync journal (with offlining).
+[ 1051.079446] 10:36:31 PM: suspend entry (s2idle)
+[ 1051.082633] 10:36:31 Filesystems sync: 0.003 seconds
+[ 1051.092695] 10:36:33 Freezing user space processes
+[ 1051.094357] 10:36:33 Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1051.094360] 10:36:33 OOM killer disabled.
+[ 1051.094360] 10:36:33 Freezing remaining freezable tasks
+[ 1051.095491] 10:36:33 Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[ 1051.095492] 10:36:33 printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1051.250847] 10:36:33 GFP mask restricted
+[ 1051.289458] 10:36:33 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[ 1051.289999] 10:36:33 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[ 1051.290555] 10:36:33 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[ 1051.292259] 10:36:33 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[ 1051.407615] 10:36:33 PM: suspend of devices complete after 156.764 msecs
+[ 1051.407617] 10:36:33 PM: start suspend of devices complete after 312.102 msecs
+[ 1051.408107] 10:36:33 PM: late suspend of devices complete after 0.489 msecs
+[ 1051.444691] 10:36:33 PM: noirq suspend of devices complete after 36.119 msecs
+[ 1051.444693] 10:36:33 PM: suspend debug: Waiting for 1 second(s).
+[ 1052.817594] 10:36:33 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[ 1053.129565] 10:36:33 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[ 1053.130684] 10:36:33 PM: noirq resume of devices complete after 625.036 msecs
+[ 1053.131880] 10:36:33 PM: early resume of devices complete after 0.761 msecs
+[ 1053.138260] 10:36:33 usb usb1: root hub lost power or was reset
+[ 1053.138262] 10:36:33 usb usb3: root hub lost power or was reset
+[ 1053.140358] 10:36:33 nvme nvme0: D3 entry latency set to 10 seconds
+[ 1053.140981] 10:36:33 usb usb2: root hub lost power or was reset
+[ 1053.278643] 10:36:33 nvme nvme0: 12/0/0 default/read/poll queues
+[ 1053.385728] 10:36:33 usb 3-1: reset SuperSpeed USB device number 4 using xhci-hcd
+[ 1053.388628] 10:36:33 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1053.526880] 10:36:33 PM: resume of devices complete after 394.995 msecs
+[ 1053.527800] 10:36:33 GFP mask restored
+[ 1053.981054] 10:36:33 OOM killer enabled.
+[ 1053.981055] 10:36:33 Restarting tasks: Starting
+[ 1053.982183] 10:36:33 Restarting tasks: Done
+[ 1053.982189] 10:36:33 efivarfs: resyncing variable state
+[ 1054.169254] 10:36:34 efivarfs: finished resyncing variable state
+[ 1054.177963] 10:36:34 PM: suspend exit
+[ 1056.269918] 10:36:36 Received client request to sync journal (with offlining).
+[ 1056.277022] 10:36:36 PM: suspend entry (s2idle)
+[ 1056.279075] 10:36:36 Filesystems sync: 0.002 seconds
+[ 1056.291046] 10:36:39 Freezing user space processes
+[ 1056.292620] 10:36:39 Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1056.292623] 10:36:39 OOM killer disabled.
+[ 1056.292623] 10:36:39 Freezing remaining freezable tasks
+[ 1056.293581] 10:36:39 Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[ 1056.293582] 10:36:39 printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1056.450828] 10:36:39 GFP mask restricted
+[ 1056.488424] 10:36:39 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[ 1056.489122] 10:36:39 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[ 1056.489717] 10:36:39 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[ 1056.491422] 10:36:39 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[ 1056.591343] 10:36:39 PM: suspend of devices complete after 140.511 msecs
+[ 1056.591345] 10:36:39 PM: start suspend of devices complete after 297.740 msecs
+[ 1056.591884] 10:36:39 PM: late suspend of devices complete after 0.537 msecs
+[ 1056.628983] 10:36:39 PM: noirq suspend of devices complete after 36.628 msecs
+[ 1056.628985] 10:36:39 PM: suspend debug: Waiting for 1 second(s).
+[ 1058.001618] 10:36:39 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[ 1058.313602] 10:36:39 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[ 1058.314690] 10:36:39 PM: noirq resume of devices complete after 625.011 msecs
+[ 1058.315284] 10:36:39 amba 11c09000.tpdm: Unbalanced pm_runtime_enable!
+[ 1058.315286] 10:36:39 amba 11c0a000.tpdm: Unbalanced pm_runtime_enable!
+[ 1058.315287] 10:36:39 amba 11c0b000.tpdm: Unbalanced pm_runtime_enable!
+[ 1058.315287] 10:36:39 amba 11c0c000.tpdm: Unbalanced pm_runtime_enable!
+[ 1058.315288] 10:36:39 amba 11c0d000.tpdm: Unbalanced pm_runtime_enable!
+[ 1058.315930] 10:36:39 PM: early resume of devices complete after 0.784 msecs
+[ 1058.322305] 10:36:39 usb usb1: root hub lost power or was reset
+[ 1058.322306] 10:36:39 usb usb3: root hub lost power or was reset
+[ 1058.324667] 10:36:39 nvme nvme0: D3 entry latency set to 10 seconds
+[ 1058.325162] 10:36:39 usb usb2: root hub lost power or was reset
+[ 1058.456247] 10:36:39 nvme nvme0: 12/0/0 default/read/poll queues
+[ 1058.569719] 10:36:39 usb 3-1: reset SuperSpeed USB device number 4 using xhci-hcd
+[ 1058.572607] 10:36:39 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1058.710857] 10:36:39 PM: resume of devices complete after 394.921 msecs
+[ 1058.711254] 10:36:39 GFP mask restored
+[ 1059.164090] 10:36:39 OOM killer enabled.
+[ 1059.164091] 10:36:39 Restarting tasks: Starting
+[ 1059.166149] 10:36:39 Restarting tasks: Done
+[ 1059.166155] 10:36:39 efivarfs: resyncing variable state
+[ 1059.341957] 10:36:39 efivarfs: finished resyncing variable state
+[ 1059.349377] 10:36:39 PM: suspend exit
+[ 1061.433250] 10:36:41 Received client request to sync journal (with offlining).
+[ 1061.440768] 10:36:41 PM: suspend entry (s2idle)
+[ 1061.442750] 10:36:41 Filesystems sync: 0.001 seconds
+[ 1061.454527] 10:36:41 Freezing user space processes
+[ 1061.456276] 10:36:44 Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1061.456279] 10:36:44 OOM killer disabled.
+[ 1061.456279] 10:36:44 Freezing remaining freezable tasks
+[ 1061.457429] 10:36:44 Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[ 1061.457431] 10:36:44 printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1061.610701] 10:36:44 GFP mask restricted
+[ 1061.649490] 10:36:44 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[ 1061.650057] 10:36:44 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[ 1061.650642] 10:36:44 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[ 1061.652361] 10:36:44 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[ 1061.753393] 10:36:44 PM: suspend of devices complete after 142.689 msecs
+[ 1061.753395] 10:36:44 PM: start suspend of devices complete after 295.945 msecs
+[ 1061.753875] 10:36:44 PM: late suspend of devices complete after 0.478 msecs
+[ 1061.789768] 10:36:44 PM: noirq suspend of devices complete after 35.461 msecs
+[ 1061.789771] 10:36:44 PM: suspend debug: Waiting for 1 second(s).
+[ 1063.121674] 10:36:44 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[ 1063.433637] 10:36:44 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[ 1063.434728] 10:36:44 PM: noirq resume of devices complete after 624.965 msecs
+[ 1063.435993] 10:36:44 PM: early resume of devices complete after 0.804 msecs
+[ 1063.442752] 10:36:44 usb usb1: root hub lost power or was reset
+[ 1063.442754] 10:36:44 usb usb3: root hub lost power or was reset
+[ 1063.445227] 10:36:44 usb usb2: root hub lost power or was reset
+[ 1063.445271] 10:36:44 nvme nvme0: D3 entry latency set to 10 seconds
+[ 1063.568345] 10:36:44 nvme nvme0: 12/0/0 default/read/poll queues
+[ 1063.690796] 10:36:44 usb 3-1: reset SuperSpeed USB device number 4 using xhci-hcd
+[ 1063.693652] 10:36:44 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1063.831052] 10:36:44 PM: resume of devices complete after 395.053 msecs
+[ 1063.831724] 10:36:44 GFP mask restored
+[ 1064.284055] 10:36:44 OOM killer enabled.
+[ 1064.284056] 10:36:44 Restarting tasks: Starting
+[ 1064.284960] 10:36:44 Restarting tasks: Done
+[ 1064.284970] 10:36:44 efivarfs: resyncing variable state
+[ 1064.475268] 10:36:44 efivarfs: finished resyncing variable state
+[ 1064.483850] 10:36:44 PM: suspend exit
+[ 1066.569532] 10:36:46 Received client request to sync journal (with offlining).
+[ 1066.578594] 10:36:46 PM: suspend entry (s2idle)
+[ 1066.579868] 10:36:46 Filesystems sync: 0.001 seconds
+[ 1066.590217] 10:36:49 Freezing user space processes
+[ 1066.591690] 10:36:49 Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1066.591692] 10:36:49 OOM killer disabled.
+[ 1066.591693] 10:36:49 Freezing remaining freezable tasks
+[ 1066.592653] 10:36:49 Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[ 1066.592654] 10:36:49 printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1066.746953] 10:36:49 GFP mask restricted
+[ 1066.785483] 10:36:49 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[ 1066.786223] 10:36:49 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[ 1066.786821] 10:36:49 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[ 1066.788527] 10:36:49 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[ 1066.888805] 10:36:49 PM: suspend of devices complete after 141.849 msecs
+[ 1066.888807] 10:36:49 PM: start suspend of devices complete after 296.135 msecs
+[ 1066.889285] 10:36:49 PM: late suspend of devices complete after 0.476 msecs
+[ 1066.925919] 10:36:49 PM: noirq suspend of devices complete after 36.174 msecs
+[ 1066.925922] 10:36:49 PM: suspend debug: Waiting for 1 second(s).
+[ 1068.241754] 10:36:49 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[ 1068.553674] 10:36:49 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[ 1068.554730] 10:36:49 PM: noirq resume of devices complete after 624.947 msecs
+[ 1068.555997] 10:36:49 PM: early resume of devices complete after 0.803 msecs
+[ 1068.562572] 10:36:49 usb usb1: root hub lost power or was reset
+[ 1068.562573] 10:36:49 usb usb3: root hub lost power or was reset
+[ 1068.565152] 10:36:49 usb usb2: root hub lost power or was reset
+[ 1068.565256] 10:36:49 nvme nvme0: D3 entry latency set to 10 seconds
+[ 1068.700184] 10:36:49 nvme nvme0: 12/0/0 default/read/poll queues
+[ 1068.809881] 10:36:49 usb 3-1: reset SuperSpeed USB device number 4 using xhci-hcd
+[ 1068.813693] 10:36:49 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1068.950984] 10:36:49 PM: resume of devices complete after 394.981 msecs
+[ 1068.951725] 10:36:49 GFP mask restored
+[ 1069.404642] 10:36:49 OOM killer enabled.
+[ 1069.404643] 10:36:49 Restarting tasks: Starting
+[ 1069.405341] 10:36:49 Restarting tasks: Done
+[ 1069.405349] 10:36:49 efivarfs: resyncing variable state
+[ 1069.588423] 10:36:49 efivarfs: finished resyncing variable state
+[ 1069.598889] 10:36:49 PM: suspend exit
+[ 1071.691799] 10:36:51 Received client request to sync journal (with offlining).
+[ 1071.699201] 10:36:51 PM: suspend entry (s2idle)
+[ 1071.701242] 10:36:51 Filesystems sync: 0.002 seconds
+[ 1071.711574] 10:36:54 Freezing user space processes
+[ 1071.713313] 10:36:54 Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1071.713317] 10:36:54 OOM killer disabled.
+[ 1071.713317] 10:36:54 Freezing remaining freezable tasks
+[ 1071.714446] 10:36:54 Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[ 1071.714448] 10:36:54 printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1071.866904] 10:36:54 GFP mask restricted
+[ 1071.905504] 10:36:54 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[ 1071.906339] 10:36:54 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[ 1071.906939] 10:36:54 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[ 1071.908663] 10:36:54 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[ 1072.007476] 10:36:54 PM: suspend of devices complete after 140.569 msecs
+[ 1072.007478] 10:36:54 PM: start suspend of devices complete after 293.010 msecs
+[ 1072.007972] 10:36:54 PM: late suspend of devices complete after 0.492 msecs
+[ 1072.043950] 10:36:54 PM: noirq suspend of devices complete after 35.531 msecs
+[ 1072.043953] 10:36:54 PM: suspend debug: Waiting for 1 second(s).
+[ 1073.361741] 10:36:54 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[ 1073.673708] 10:36:54 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[ 1073.674733] 10:36:54 PM: noirq resume of devices complete after 624.983 msecs
+[ 1073.676067] 10:36:54 PM: early resume of devices complete after 0.873 msecs
+[ 1073.683213] 10:36:54 usb usb1: root hub lost power or was reset
+[ 1073.683215] 10:36:54 usb usb3: root hub lost power or was reset
+[ 1073.685243] 10:36:54 nvme nvme0: D3 entry latency set to 10 seconds
+[ 1073.685424] 10:36:54 usb usb2: root hub lost power or was reset
+[ 1073.822493] 10:36:54 nvme nvme0: 12/0/0 default/read/poll queues
+[ 1073.932773] 10:36:54 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1074.020868] 10:36:54 usb 3-1: reset SuperSpeed USB device number 4 using xhci-hcd
+[ 1074.071255] 10:36:54 PM: resume of devices complete after 395.182 msecs
+[ 1074.072149] 10:36:54 GFP mask restored
+[ 1074.524529] 10:36:54 OOM killer enabled.
+[ 1074.524529] 10:36:54 Restarting tasks: Starting
+[ 1074.525019] 10:36:54 Restarting tasks: Done
+[ 1074.525025] 10:36:54 efivarfs: resyncing variable state
+[ 1074.713455] 10:36:54 efivarfs: finished resyncing variable state
+[ 1074.722160] 10:36:54 PM: suspend exit
+[ 1076.805142] 10:36:56 Received client request to sync journal (with offlining).
+[ 1076.812144] 10:36:56 PM: suspend entry (s2idle)
+[ 1076.814246] 10:36:56 Filesystems sync: 0.002 seconds
+[ 1076.824457] 10:36:59 Freezing user space processes
+[ 1076.825773] 10:36:59 Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1076.825776] 10:36:59 OOM killer disabled.
+[ 1076.825777] 10:36:59 Freezing remaining freezable tasks
+[ 1076.826730] 10:36:59 Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[ 1076.826731] 10:36:59 printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1076.978935] 10:36:59 GFP mask restricted
+[ 1077.016581] 10:36:59 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[ 1077.017267] 10:36:59 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[ 1077.017859] 10:36:59 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[ 1077.019537] 10:36:59 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[ 1077.123341] 10:36:59 PM: suspend of devices complete after 144.403 msecs
+[ 1077.123343] 10:36:59 PM: start suspend of devices complete after 296.592 msecs
+[ 1077.123833] 10:36:59 PM: late suspend of devices complete after 0.488 msecs
+[ 1077.159991] 10:36:59 PM: noirq suspend of devices complete after 35.805 msecs
+[ 1077.159993] 10:36:59 PM: suspend debug: Waiting for 1 second(s).
+[ 1078.481761] 10:36:59 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[ 1078.793745] 10:36:59 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[ 1078.794653] 10:36:59 PM: noirq resume of devices complete after 624.825 msecs
+[ 1078.795759] 10:36:59 PM: early resume of devices complete after 0.647 msecs
+[ 1078.803333] 10:36:59 usb usb1: root hub lost power or was reset
+[ 1078.803335] 10:36:59 usb usb3: root hub lost power or was reset
+[ 1078.804975] 10:36:59 nvme nvme0: D3 entry latency set to 10 seconds
+[ 1078.805325] 10:36:59 usb usb2: root hub lost power or was reset
+[ 1078.943745] 10:36:59 nvme nvme0: 12/0/0 default/read/poll queues
+[ 1079.049916] 10:36:59 usb 3-1: reset SuperSpeed USB device number 4 using xhci-hcd
+[ 1079.052807] 10:36:59 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1079.191259] 10:36:59 PM: resume of devices complete after 395.493 msecs
+[ 1079.192142] 10:36:59 GFP mask restored
+[ 1079.644488] 10:36:59 OOM killer enabled.
+[ 1079.644489] 10:36:59 Restarting tasks: Starting
+[ 1079.645356] 10:36:59 Restarting tasks: Done
+[ 1079.645364] 10:36:59 efivarfs: resyncing variable state
+[ 1079.832963] 10:36:59 efivarfs: finished resyncing variable state
+[ 1079.844636] 10:36:59 PM: suspend exit
+[ 1080.003627] 10:36:59 IPv6: MLD: clamping QRV from 1 to 2!
+[ 1081.922865] 10:37:01 Received client request to sync journal (with offlining).
+[ 1081.930391] 10:37:01 PM: suspend entry (s2idle)
+[ 1081.932713] 10:37:01 Filesystems sync: 0.002 seconds
+[ 1081.944514] 10:37:04 Freezing user space processes
+[ 1081.945798] 10:37:04 Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1081.945801] 10:37:04 OOM killer disabled.
+[ 1081.945801] 10:37:04 Freezing remaining freezable tasks
+[ 1081.946768] 10:37:04 Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[ 1081.946769] 10:37:04 printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1082.099094] 10:37:04 GFP mask restricted
+[ 1082.137678] 10:37:04 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[ 1082.138403] 10:37:04 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[ 1082.138982] 10:37:04 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[ 1082.140712] 10:37:04 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[ 1082.239539] 10:37:04 PM: suspend of devices complete after 140.442 msecs
+[ 1082.239541] 10:37:04 PM: start suspend of devices complete after 292.752 msecs
+[ 1082.240024] 10:37:04 PM: late suspend of devices complete after 0.481 msecs
+[ 1082.276025] 10:37:04 PM: noirq suspend of devices complete after 35.559 msecs
+[ 1082.276028] 10:37:04 PM: suspend debug: Waiting for 1 second(s).
+[ 1083.601804] 10:37:04 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[ 1083.913781] 10:37:04 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[ 1083.914871] 10:37:04 PM: noirq resume of devices complete after 625.032 msecs
+[ 1083.916062] 10:37:04 PM: early resume of devices complete after 0.739 msecs
+[ 1083.923107] 10:37:04 usb usb1: root hub lost power or was reset
+[ 1083.923109] 10:37:04 usb usb3: root hub lost power or was reset
+[ 1083.925473] 10:37:04 usb usb2: root hub lost power or was reset
+[ 1083.928971] 10:37:04 nvme nvme0: D3 entry latency set to 10 seconds
+[ 1084.071471] 10:37:04 nvme nvme0: 12/0/0 default/read/poll queues
+[ 1084.172798] 10:37:04 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1084.260976] 10:37:04 usb 3-1: reset SuperSpeed USB device number 4 using xhci-hcd
+[ 1084.311215] 10:37:04 PM: resume of devices complete after 395.148 msecs
+[ 1084.311703] 10:37:04 GFP mask restored
+[ 1084.764116] 10:37:04 OOM killer enabled.
+[ 1084.764118] 10:37:04 Restarting tasks: Starting
+[ 1084.764753] 10:37:04 Restarting tasks: Done
+[ 1084.764761] 10:37:04 efivarfs: resyncing variable state
+[ 1084.953695] 10:37:04 efivarfs: finished resyncing variable state
+[ 1084.962370] 10:37:04 PM: suspend exit
+[ 1087.048711] 10:37:07 Received client request to sync journal (with offlining).
+[ 1087.057797] 10:37:07 PM: suspend entry (s2idle)
+[ 1087.058392] 10:37:07 Filesystems sync: 0.000 seconds
+[ 1087.067315] 10:37:09 Freezing user space processes
+[ 1087.068937] 10:37:09 Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1087.068942] 10:37:09 OOM killer disabled.
+[ 1087.068944] 10:37:09 Freezing remaining freezable tasks
+[ 1087.069874] 10:37:09 Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[ 1087.069877] 10:37:09 printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1087.227238] 10:37:09 GFP mask restricted
+[ 1087.264667] 10:37:09 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[ 1087.265335] 10:37:09 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[ 1087.265936] 10:37:09 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[ 1087.267668] 10:37:09 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[ 1087.369613] 10:37:09 PM: suspend of devices complete after 142.371 msecs
+[ 1087.369616] 10:37:09 PM: start suspend of devices complete after 299.720 msecs
+[ 1087.370291] 10:37:09 PM: late suspend of devices complete after 0.673 msecs
+[ 1087.407652] 10:37:09 PM: noirq suspend of devices complete after 36.807 msecs
+[ 1087.407655] 10:37:09 PM: suspend debug: Waiting for 1 second(s).
+[ 1088.721847] 10:37:09 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[ 1089.033822] 10:37:09 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[ 1089.034819] 10:37:09 PM: noirq resume of devices complete after 624.926 msecs
+[ 1089.035907] 10:37:09 PM: early resume of devices complete after 0.569 msecs
+[ 1089.042909] 10:37:09 usb usb1: root hub lost power or was reset
+[ 1089.042911] 10:37:09 usb usb3: root hub lost power or was reset
+[ 1089.045397] 10:37:09 usb usb2: root hub lost power or was reset
+[ 1089.047945] 10:37:09 nvme nvme0: D3 entry latency set to 10 seconds
+[ 1089.181478] 10:37:09 nvme nvme0: 12/0/0 default/read/poll queues
+[ 1089.289989] 10:37:09 usb 3-1: reset SuperSpeed USB device number 4 using xhci-hcd
+[ 1089.292837] 10:37:09 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1089.431335] 10:37:09 PM: resume of devices complete after 395.421 msecs
+[ 1089.431949] 10:37:09 GFP mask restored
+[ 1089.884300] 10:37:09 OOM killer enabled.
+[ 1089.884302] 10:37:09 Restarting tasks: Starting
+[ 1089.886146] 10:37:09 Restarting tasks: Done
+[ 1089.886153] 10:37:09 efivarfs: resyncing variable state
+[ 1090.070119] 10:37:10 efivarfs: finished resyncing variable state
+[ 1090.078857] 10:37:10 PM: suspend exit
+[ 1092.164125] 10:37:12 Received client request to sync journal (with offlining).
+[ 1092.171509] 10:37:12 PM: suspend entry (s2idle)
+[ 1092.173708] 10:37:12 Filesystems sync: 0.002 seconds
+[ 1092.182387] 10:37:14 Freezing user space processes
+[ 1092.183919] 10:37:14 Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1092.183921] 10:37:14 OOM killer disabled.
+[ 1092.183922] 10:37:14 Freezing remaining freezable tasks
+[ 1092.184866] 10:37:14 Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[ 1092.184868] 10:37:14 printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1092.339033] 10:37:14 GFP mask restricted
+[ 1092.377921] 10:37:14 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[ 1092.378573] 10:37:14 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[ 1092.379156] 10:37:14 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[ 1092.380874] 10:37:14 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[ 1092.481687] 10:37:14 PM: suspend of devices complete after 142.650 msecs
+[ 1092.481689] 10:37:14 PM: start suspend of devices complete after 296.799 msecs
+[ 1092.482238] 10:37:14 PM: late suspend of devices complete after 0.547 msecs
+[ 1092.519005] 10:37:14 PM: noirq suspend of devices complete after 36.297 msecs
+[ 1092.519010] 10:37:14 PM: suspend debug: Waiting for 1 second(s).
+[ 1093.841867] 10:37:14 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[ 1094.153852] 10:37:14 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[ 1094.154937] 10:37:14 PM: noirq resume of devices complete after 625.022 msecs
+[ 1094.156177] 10:37:14 PM: early resume of devices complete after 0.777 msecs
+[ 1094.163326] 10:37:14 usb usb1: root hub lost power or was reset
+[ 1094.163328] 10:37:14 usb usb3: root hub lost power or was reset
+[ 1094.165347] 10:37:14 usb usb2: root hub lost power or was reset
+[ 1094.167659] 10:37:14 nvme nvme0: D3 entry latency set to 10 seconds
+[ 1094.309059] 10:37:14 nvme nvme0: 12/0/0 default/read/poll queues
+[ 1094.412867] 10:37:14 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1094.501012] 10:37:14 usb 3-1: reset SuperSpeed USB device number 4 using xhci-hcd
+[ 1094.551242] 10:37:14 PM: resume of devices complete after 395.059 msecs
+[ 1094.551994] 10:37:14 GFP mask restored
+[ 1095.003971] 10:37:14 OOM killer enabled.
+[ 1095.003972] 10:37:14 Restarting tasks: Starting
+[ 1095.004809] 10:37:14 Restarting tasks: Done
+[ 1095.004820] 10:37:14 efivarfs: resyncing variable state
+[ 1095.189985] 10:37:15 efivarfs: finished resyncing variable state
+[ 1095.199965] 10:37:15 PM: suspend exit
+[ 1097.278080] 10:37:17 Received client request to sync journal (with offlining).
+[ 1097.285221] 10:37:17 PM: suspend entry (s2idle)
+[ 1097.287757] 10:37:17 Filesystems sync: 0.002 seconds
+[ 1097.299722] 10:37:20 Freezing user space processes
+[ 1097.301490] 10:37:20 Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1097.301492] 10:37:20 OOM killer disabled.
+[ 1097.301493] 10:37:20 Freezing remaining freezable tasks
+[ 1097.302626] 10:37:20 Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[ 1097.302627] 10:37:20 printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1097.459198] 10:37:20 GFP mask restricted
+[ 1097.498665] 10:37:20 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[ 1097.499201] 10:37:20 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[ 1097.499812] 10:37:20 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[ 1097.501542] 10:37:20 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[ 1097.605785] 10:37:20 PM: suspend of devices complete after 146.582 msecs
+[ 1097.605787] 10:37:20 PM: start suspend of devices complete after 303.137 msecs
+[ 1097.606271] 10:37:20 PM: late suspend of devices complete after 0.483 msecs
+[ 1097.643131] 10:37:20 PM: noirq suspend of devices complete after 36.395 msecs
+[ 1097.643133] 10:37:20 PM: suspend debug: Waiting for 1 second(s).
+[ 1098.961927] 10:37:20 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[ 1099.273888] 10:37:20 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[ 1099.275001] 10:37:20 PM: noirq resume of devices complete after 625.070 msecs
+[ 1099.276239] 10:37:20 PM: early resume of devices complete after 0.787 msecs
+[ 1099.283313] 10:37:20 usb usb1: root hub lost power or was reset
+[ 1099.283314] 10:37:20 usb usb3: root hub lost power or was reset
+[ 1099.285422] 10:37:20 usb usb2: root hub lost power or was reset
+[ 1099.285461] 10:37:20 nvme nvme0: D3 entry latency set to 10 seconds
+[ 1099.441335] 10:37:20 nvme nvme0: 12/0/0 default/read/poll queues
+[ 1099.532908] 10:37:20 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1099.621085] 10:37:20 usb 3-1: reset SuperSpeed USB device number 4 using xhci-hcd
+[ 1099.671356] 10:37:20 PM: resume of devices complete after 395.111 msecs
+[ 1099.672156] 10:37:20 GFP mask restored
+[ 1100.124323] 10:37:20 OOM killer enabled.
+[ 1100.124324] 10:37:20 Restarting tasks: Starting
+[ 1100.125047] 10:37:20 Restarting tasks: Done
+[ 1100.125056] 10:37:20 efivarfs: resyncing variable state
+[ 1100.312444] 10:37:20 efivarfs: finished resyncing variable state
+[ 1100.321140] 10:37:20 PM: suspend exit
+[ 1102.405405] 10:37:22 Received client request to sync journal (with offlining).
+[ 1102.412883] 10:37:22 PM: suspend entry (s2idle)
+[ 1102.415429] 10:37:22 Filesystems sync: 0.002 seconds
+[ 1102.424265] 10:37:25 Freezing user space processes
+[ 1102.425887] 10:37:25 Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1102.425889] 10:37:25 OOM killer disabled.
+[ 1102.425890] 10:37:25 Freezing remaining freezable tasks
+[ 1102.426926] 10:37:25 Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[ 1102.426928] 10:37:25 printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1102.579120] 10:37:25 GFP mask restricted
+[ 1102.615775] 10:37:25 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[ 1102.616447] 10:37:25 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[ 1102.617049] 10:37:25 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[ 1102.618758] 10:37:25 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[ 1102.729644] 10:37:25 PM: suspend of devices complete after 150.521 msecs
+[ 1102.729646] 10:37:25 PM: start suspend of devices complete after 302.698 msecs
+[ 1102.730144] 10:37:25 PM: late suspend of devices complete after 0.497 msecs
+[ 1102.767169] 10:37:25 PM: noirq suspend of devices complete after 36.566 msecs
+[ 1102.767172] 10:37:25 PM: suspend debug: Waiting for 1 second(s).
+[ 1104.081974] 10:37:25 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[ 1104.393921] 10:37:25 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[ 1104.395013] 10:37:25 PM: noirq resume of devices complete after 625.061 msecs
+[ 1104.396252] 10:37:25 PM: early resume of devices complete after 0.783 msecs
+[ 1104.403220] 10:37:25 usb usb1: root hub lost power or was reset
+[ 1104.403221] 10:37:25 usb usb3: root hub lost power or was reset
+[ 1104.405510] 10:37:25 usb usb2: root hub lost power or was reset
+[ 1104.405734] 10:37:25 nvme nvme0: D3 entry latency set to 10 seconds
+[ 1104.562367] 10:37:25 nvme nvme0: 12/0/0 default/read/poll queues
+[ 1104.652985] 10:37:25 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1104.741093] 10:37:25 usb 3-1: reset SuperSpeed USB device number 4 using xhci-hcd
+[ 1104.791249] 10:37:25 PM: resume of devices complete after 394.991 msecs
+[ 1104.791729] 10:37:25 GFP mask restored
+[ 1105.244671] 10:37:25 OOM killer enabled.
+[ 1105.244673] 10:37:25 Restarting tasks: Starting
+[ 1105.245504] 10:37:25 Restarting tasks: Done
+[ 1105.245512] 10:37:25 efivarfs: resyncing variable state
+[ 1105.432592] 10:37:25 efivarfs: finished resyncing variable state
+[ 1105.441252] 10:37:25 PM: suspend exit
+[ 1107.528891] 10:37:27 Received client request to sync journal (with offlining).
+[ 1107.538577] 10:37:27 PM: suspend entry (s2idle)
+[ 1107.539152] 10:37:27 Filesystems sync: 0.000 seconds
+[ 1107.548043] 10:37:30 Freezing user space processes
+[ 1107.549802] 10:37:30 Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1107.549805] 10:37:30 OOM killer disabled.
+[ 1107.549805] 10:37:30 Freezing remaining freezable tasks
+[ 1107.550934] 10:37:30 Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[ 1107.550935] 10:37:30 printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1107.707265] 10:37:30 GFP mask restricted
+[ 1107.745780] 10:37:30 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[ 1107.746523] 10:37:30 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[ 1107.747126] 10:37:30 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[ 1107.748824] 10:37:30 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[ 1107.849827] 10:37:30 PM: suspend of devices complete after 142.559 msecs
+[ 1107.849830] 10:37:30 PM: start suspend of devices complete after 298.874 msecs
+[ 1107.850347] 10:37:30 PM: late suspend of devices complete after 0.515 msecs
+[ 1107.886636] 10:37:30 PM: noirq suspend of devices complete after 35.821 msecs
+[ 1107.886639] 10:37:30 PM: suspend debug: Waiting for 1 second(s).
+[ 1109.202002] 10:37:30 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[ 1109.513956] 10:37:30 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[ 1109.515044] 10:37:30 PM: noirq resume of devices complete after 625.048 msecs
+[ 1109.516290] 10:37:30 PM: early resume of devices complete after 0.787 msecs
+[ 1109.523715] 10:37:30 usb usb1: root hub lost power or was reset
+[ 1109.523717] 10:37:30 usb usb3: root hub lost power or was reset
+[ 1109.526502] 10:37:30 usb usb2: root hub lost power or was reset
+[ 1109.528331] 10:37:30 nvme nvme0: D3 entry latency set to 10 seconds
+[ 1109.688716] 10:37:30 nvme nvme0: 12/0/0 default/read/poll queues
+[ 1109.773029] 10:37:30 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1109.861121] 10:37:30 usb 3-1: reset SuperSpeed USB device number 4 using xhci-hcd
+[ 1109.908215] 10:37:30 PM: resume of devices complete after 391.919 msecs
+[ 1109.908701] 10:37:30 GFP mask restored
+[ 1110.364485] 10:37:30 OOM killer enabled.
+[ 1110.364486] 10:37:30 Restarting tasks: Starting
+[ 1110.365113] 10:37:30 Restarting tasks: Done
+[ 1110.365120] 10:37:30 efivarfs: resyncing variable state
+[ 1110.552590] 10:37:30 efivarfs: finished resyncing variable state
+[ 1110.561300] 10:37:30 PM: suspend exit
+[ 1112.654909] 10:37:32 Received client request to sync journal (with offlining).
+[ 1112.664013] 10:37:32 PM: suspend entry (s2idle)
+[ 1112.664583] 10:37:32 Filesystems sync: 0.000 seconds
+[ 1112.673570] 10:37:35 Freezing user space processes
+[ 1112.675020] 10:37:35 Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1112.675022] 10:37:35 OOM killer disabled.
+[ 1112.675023] 10:37:35 Freezing remaining freezable tasks
+[ 1112.675990] 10:37:35 Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[ 1112.675993] 10:37:35 printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1112.835314] 10:37:35 GFP mask restricted
+[ 1112.872910] 10:37:35 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[ 1112.873509] 10:37:35 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[ 1112.874092] 10:37:35 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[ 1112.875855] 10:37:35 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[ 1112.977755] 10:37:35 PM: suspend of devices complete after 142.439 msecs
+[ 1112.977757] 10:37:35 PM: start suspend of devices complete after 301.743 msecs
+[ 1112.978294] 10:37:35 PM: late suspend of devices complete after 0.535 msecs
+[ 1113.014867] 10:37:35 PM: noirq suspend of devices complete after 36.122 msecs
+[ 1113.014870] 10:37:35 PM: suspend debug: Waiting for 1 second(s).
+[ 1114.386022] 10:37:35 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[ 1114.697994] 10:37:35 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[ 1114.699094] 10:37:35 PM: noirq resume of devices complete after 624.996 msecs
+[ 1114.700344] 10:37:35 PM: early resume of devices complete after 0.799 msecs
+[ 1114.706909] 10:37:35 usb usb1: root hub lost power or was reset
+[ 1114.706911] 10:37:35 usb usb3: root hub lost power or was reset
+[ 1114.709567] 10:37:35 usb usb2: root hub lost power or was reset
+[ 1114.711881] 10:37:35 nvme nvme0: D3 entry latency set to 10 seconds
+[ 1114.881798] 10:37:35 nvme nvme0: 12/0/0 default/read/poll queues
+[ 1114.954130] 10:37:35 usb 3-1: reset SuperSpeed USB device number 4 using xhci-hcd
+[ 1114.957021] 10:37:35 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1115.095468] 10:37:35 PM: resume of devices complete after 395.119 msecs
+[ 1115.096136] 10:37:35 GFP mask restored
+[ 1115.548796] 10:37:35 OOM killer enabled.
+[ 1115.548797] 10:37:35 Restarting tasks: Starting
+[ 1115.549591] 10:37:35 Restarting tasks: Done
+[ 1115.549598] 10:37:35 efivarfs: resyncing variable state
+[ 1115.736638] 10:37:35 efivarfs: finished resyncing variable state
+[ 1115.749062] 10:37:35 PM: suspend exit
+[ 1115.843574] 10:37:35 IPv6: MLD: clamping QRV from 1 to 2!
+[ 1117.831812] 10:37:37 Received client request to sync journal (with offlining).
+[ 1117.839162] 10:37:37 PM: suspend entry (s2idle)
+[ 1117.841586] 10:37:37 Filesystems sync: 0.002 seconds
+[ 1117.853677] 10:37:40 Freezing user space processes
+[ 1117.855054] 10:37:40 Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1117.855056] 10:37:40 OOM killer disabled.
+[ 1117.855056] 10:37:40 Freezing remaining freezable tasks
+[ 1117.856006] 10:37:40 Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[ 1117.856007] 10:37:40 printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1118.011343] 10:37:40 GFP mask restricted
+[ 1118.048887] 10:37:40 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[ 1118.049554] 10:37:40 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[ 1118.050149] 10:37:40 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[ 1118.051869] 10:37:40 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[ 1118.155838] 10:37:40 PM: suspend of devices complete after 144.492 msecs
+[ 1118.155840] 10:37:40 PM: start suspend of devices complete after 299.812 msecs
+[ 1118.156339] 10:37:40 PM: late suspend of devices complete after 0.497 msecs
+[ 1118.192747] 10:37:40 PM: noirq suspend of devices complete after 35.941 msecs
+[ 1118.192750] 10:37:40 PM: suspend debug: Waiting for 1 second(s).
+[ 1119.506058] 10:37:40 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[ 1119.818031] 10:37:40 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[ 1119.819150] 10:37:40 PM: noirq resume of devices complete after 624.978 msecs
+[ 1119.820641] 10:37:40 PM: early resume of devices complete after 1.041 msecs
+[ 1119.828730] 10:37:40 usb usb1: root hub lost power or was reset
+[ 1119.828733] 10:37:40 usb usb3: root hub lost power or was reset
+[ 1119.830891] 10:37:40 nvme nvme0: D3 entry latency set to 10 seconds
+[ 1119.831603] 10:37:40 usb usb2: root hub lost power or was reset
+[ 1120.001992] 10:37:40 nvme nvme0: 12/0/0 default/read/poll queues
+[ 1120.077102] 10:37:40 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1120.165236] 10:37:40 usb 3-1: reset SuperSpeed USB device number 4 using xhci-hcd
+[ 1120.213517] 10:37:40 PM: resume of devices complete after 392.867 msecs
+[ 1120.214390] 10:37:40 GFP mask restored
+[ 1120.668826] 10:37:40 OOM killer enabled.
+[ 1120.668828] 10:37:40 Restarting tasks: Starting
+[ 1120.669872] 10:37:40 Restarting tasks: Done
+[ 1120.669877] 10:37:40 efivarfs: resyncing variable state
+[ 1120.864570] 10:37:40 efivarfs: finished resyncing variable state
+[ 1120.875833] 10:37:40 PM: suspend exit
+[ 1122.966399] 10:37:42 Received client request to sync journal (with offlining).
+[ 1122.973744] 10:37:42 PM: suspend entry (s2idle)
+[ 1122.975801] 10:37:42 Filesystems sync: 0.002 seconds
+[ 1122.984572] 10:37:45 Freezing user space processes
+[ 1122.986092] 10:37:45 Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1122.986095] 10:37:45 OOM killer disabled.
+[ 1122.986095] 10:37:45 Freezing remaining freezable tasks
+[ 1122.987041] 10:37:45 Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[ 1122.987043] 10:37:45 printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1123.147352] 10:37:45 GFP mask restricted
+[ 1123.185963] 10:37:45 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[ 1123.186530] 10:37:45 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[ 1123.187184] 10:37:45 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[ 1123.188909] 10:37:45 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[ 1123.295607] 10:37:45 PM: suspend of devices complete after 148.251 msecs
+[ 1123.295608] 10:37:45 PM: start suspend of devices complete after 308.545 msecs
+[ 1123.296096] 10:37:45 PM: late suspend of devices complete after 0.486 msecs
+[ 1123.332250] 10:37:45 PM: noirq suspend of devices complete after 35.696 msecs
+[ 1123.332252] 10:37:45 PM: suspend debug: Waiting for 1 second(s).
+[ 1124.690094] 10:37:45 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[ 1125.002068] 10:37:45 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[ 1125.002981] 10:37:45 PM: noirq resume of devices complete after 624.892 msecs
+[ 1125.004175] 10:37:45 PM: early resume of devices complete after 0.766 msecs
+[ 1125.011034] 10:37:45 usb usb1: root hub lost power or was reset
+[ 1125.011039] 10:37:45 usb usb3: root hub lost power or was reset
+[ 1125.013929] 10:37:45 usb usb2: root hub lost power or was reset
+[ 1125.015566] 10:37:45 nvme nvme0: D3 entry latency set to 10 seconds
+[ 1125.156584] 10:37:45 nvme nvme0: 12/0/0 default/read/poll queues
+[ 1125.258279] 10:37:45 usb 3-1: reset SuperSpeed USB device number 4 using xhci-hcd
+[ 1125.261091] 10:37:45 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1125.399798] 10:37:45 PM: resume of devices complete after 395.616 msecs
+[ 1125.400709] 10:37:45 GFP mask restored
+[ 1125.853368] 10:37:45 OOM killer enabled.
+[ 1125.853370] 10:37:45 Restarting tasks: Starting
+[ 1125.854366] 10:37:45 Restarting tasks: Done
+[ 1125.854372] 10:37:45 efivarfs: resyncing variable state
+[ 1126.046388] 10:37:46 efivarfs: finished resyncing variable state
+[ 1126.055028] 10:37:46 PM: suspend exit
+[ 1140.010226] 10:37:59 IPv6: MLD: clamping QRV from 1 to 2!
+[ 1145.950535] 10:38:05 IPv6: MLD: clamping QRV from 1 to 2!
+[ 1151.888599] 10:38:11 IPv6: MLD: clamping QRV from 1 to 2!
+[ 1158.032410] 10:38:18 IPv6: MLD: clamping QRV from 1 to 2!
+[ 1181.994515] 10:38:41 IPv6: MLD: clamping QRV from 1 to 2!
+[ 1205.955692] 10:39:05 IPv6: MLD: clamping QRV from 1 to 2!
+[ 1320.029410] 10:40:59 IPv6: MLD: clamping QRV from 1 to 2!
+[ 1325.968665] 10:41:05 IPv6: MLD: clamping QRV from 1 to 2!
+[ 1332.112640] 10:41:12 IPv6: MLD: clamping QRV from 1 to 2!
+[ 1367.952598] 10:41:47 IPv6: MLD: clamping QRV from 1 to 2!
+[ 1374.096640] 10:41:53 IPv6: MLD: clamping QRV from 1 to 2!
+[ 1408.499870] 10:42:28 PM: suspend entry (s2idle)
+[ 1408.549942] 10:42:28 Filesystems sync: 0.050 seconds
+[ 1408.581072] 10:42:29 Freezing user space processes
+[ 1408.582636] 10:42:29 Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1408.582640] 10:42:29 OOM killer disabled.
+[ 1408.582641] 10:42:29 Freezing remaining freezable tasks
+[ 1408.583814] 10:42:29 Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[ 1408.583816] 10:42:29 printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1408.585458] 10:42:29 GFP mask restricted
+[ 1408.621654] 10:42:29 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[ 1408.622367] 10:42:29 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[ 1408.623380] 10:42:29 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[ 1408.625073] 10:42:29 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[ 1408.758639] 10:42:29 PM: suspend of devices complete after 173.177 msecs
+[ 1408.758642] 10:42:29 PM: start suspend of devices complete after 174.807 msecs
+[ 1408.759256] 10:42:29 PM: late suspend of devices complete after 0.612 msecs
+[ 1408.791820] 10:42:29 PM: Triggering wakeup from IRQ 231
+[ 1408.795447] 10:42:29 PM: noirq suspend of devices complete after 35.676 msecs
+[ 1408.795450] 10:42:29 PM: suspend-to-idle
+[ 1408.795451] 10:42:29 PM: resume from suspend-to-idle
+[ 1409.106831] 10:42:29 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[ 1409.418823] 10:42:29 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[ 1409.419949] 10:42:29 PM: noirq resume of devices complete after 624.491 msecs
+[ 1409.421227] 10:42:29 PM: early resume of devices complete after 0.780 msecs
+[ 1409.429134] 10:42:29 nvme nvme0: D3 entry latency set to 10 seconds
+[ 1409.429147] 10:42:29 usb usb1: root hub lost power or was reset
+[ 1409.429149] 10:42:29 usb usb3: root hub lost power or was reset
+[ 1409.431384] 10:42:29 usb usb2: root hub lost power or was reset
+[ 1409.591260] 10:42:29 nvme nvme0: 12/0/0 default/read/poll queues
+[ 1409.677848] 10:42:29 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1409.765950] 10:42:29 usb 3-1: reset SuperSpeed USB device number 4 using xhci-hcd
+[ 1409.817252] 10:42:29 PM: resume of devices complete after 396.019 msecs
+[ 1409.818155] 10:42:29 GFP mask restored
+[ 1409.820618] 10:42:29 OOM killer enabled.
+[ 1409.820619] 10:42:29 Restarting tasks: Starting
+[ 1409.821031] 10:42:29 Restarting tasks: Done
+[ 1409.821040] 10:42:29 efivarfs: resyncing variable state
+[ 1410.006008] 10:42:29 efivarfs: finished resyncing variable state
+[ 1410.014833] 10:42:29 PM: suspend exit
+[ 1410.043675] 10:42:29 wlo1: deauthenticating from xx:xx:xx:xx:xx:xx by local choice (Reason: 3=DEAUTH_LEAVING)
+[ 1416.688457] 10:42:36 wlo1: authenticate with xx:xx:xx:xx:xx:xx (local address=xx:xx:xx:xx:xx:xx)
+[ 1416.688465] 10:42:36 wlo1: send auth to xx:xx:xx:xx:xx:xx (try 1/3)
+[ 1416.691208] 10:42:36 wlo1: authenticated
+[ 1416.692808] 10:42:36 wlo1: associate with xx:xx:xx:xx:xx:xx (try 1/3)
+[ 1416.695731] 10:42:36 wlo1: RX AssocResp from xx:xx:xx:xx:xx:xx (capab=0x1011 status=0 aid=3)
+[ 1416.707814] 10:42:36 wlo1: associated
+[ 1416.800349] 10:42:36 wlo1: Limiting TX power to 30 (30 - 0) dBm as advertised by xx:xx:xx:xx:xx:xx
+[ 1422.019816] 10:42:41 IPv6: MLD: clamping QRV from 1 to 2!
+[ 1438.602404] 10:42:58 PM: suspend entry (s2idle)
+[ 1438.619490] 10:42:58 Filesystems sync: 0.017 seconds
+[ 1438.645285] 10:44:00 Freezing user space processes
+[ 1438.646346] 10:44:00 Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1438.646350] 10:44:00 OOM killer disabled.
+[ 1438.646350] 10:44:00 Freezing remaining freezable tasks
+[ 1438.647300] 10:44:00 Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[ 1438.647302] 10:44:00 printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1438.648845] 10:44:00 GFP mask restricted
+[ 1438.681177] 10:44:00 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[ 1438.681824] 10:44:00 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[ 1438.682416] 10:44:00 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[ 1438.684147] 10:44:00 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[ 1438.790440] 10:44:00 PM: suspend of devices complete after 141.592 msecs
+[ 1438.790442] 10:44:00 PM: start suspend of devices complete after 143.119 msecs
+[ 1438.790943] 10:44:00 PM: late suspend of devices complete after 0.499 msecs
+[ 1438.827710] 10:44:00 PM: noirq suspend of devices complete after 36.331 msecs
+[ 1438.827713] 10:44:00 PM: suspend-to-idle
+[ 1438.827857] 10:44:00 Timekeeping suspended for 0.124 seconds
+[ 1438.827885] 10:44:00 Timekeeping suspended for 1.626 seconds
+[ 1438.827935] 10:44:00 Timekeeping suspended for 8.495 seconds
+[ 1438.828004] 10:44:00 Timekeeping suspended for 50.912 seconds
+[ 1438.828044] 10:44:00 PM: Triggering wakeup from IRQ 163
+[ 1438.829928] 10:44:00 PM: resume from suspend-to-idle
+[ 1439.140126] 10:44:00 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[ 1439.452091] 10:44:00 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[ 1439.453177] 10:44:00 PM: noirq resume of devices complete after 623.232 msecs
+[ 1439.454319] 10:44:00 PM: early resume of devices complete after 0.645 msecs
+[ 1439.461823] 10:44:00 usb usb1: root hub lost power or was reset
+[ 1439.461824] 10:44:00 usb usb3: root hub lost power or was reset
+[ 1439.464587] 10:44:00 usb usb2: root hub lost power or was reset
+[ 1439.466205] 10:44:00 nvme nvme0: D3 entry latency set to 10 seconds
+[ 1439.598001] 10:44:00 nvme nvme0: 12/0/0 default/read/poll queues
+[ 1439.711103] 10:44:00 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1439.799247] 10:44:00 usb 3-1: reset SuperSpeed USB device number 4 using xhci-hcd
+[ 1439.850447] 10:44:00 PM: resume of devices complete after 396.123 msecs
+[ 1439.851344] 10:44:00 GFP mask restored
+[ 1439.853768] 10:44:00 OOM killer enabled.
+[ 1439.853769] 10:44:00 Restarting tasks: Starting
+[ 1439.854489] 10:44:00 Restarting tasks: Done
+[ 1439.854499] 10:44:00 efivarfs: resyncing variable state
+[ 1440.043702] 10:44:01 efivarfs: finished resyncing variable state
+[ 1440.052521] 10:44:01 PM: suspend exit
+[ 1440.081931] 10:44:01 wlo1: deauthenticating from xx:xx:xx:xx:xx:xx by local choice (Reason: 3=DEAUTH_LEAVING)
+[ 1446.634179] 10:44:07 wlo1: authenticate with xx:xx:xx:xx:xx:xx (local address=xx:xx:xx:xx:xx:xx)
+[ 1446.634184] 10:44:07 wlo1: send auth to xx:xx:xx:xx:xx:xx (try 1/3)
+[ 1446.637613] 10:44:07 wlo1: authenticated
+[ 1446.639094] 10:44:07 wlo1: associate with xx:xx:xx:xx:xx:xx (try 1/3)
+[ 1446.642198] 10:44:07 wlo1: RX AssocResp from xx:xx:xx:xx:xx:xx (capab=0x1011 status=0 aid=3)
+[ 1446.653981] 10:44:07 wlo1: associated
+[ 1446.678659] 10:44:07 wlo1: Limiting TX power to 30 (30 - 0) dBm as advertised by xx:xx:xx:xx:xx:xx
+[ 1450.973286] 10:44:12 IPv6: MLD: clamping QRV from 1 to 2!
+[ 1469.625625] 10:44:30 PM: suspend entry (s2idle)
+[ 1469.635170] 10:44:30 Filesystems sync: 0.009 seconds
+[ 1469.658855] 10:55:58 Freezing user space processes
+[ 1469.660126] 10:55:58 Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1469.660128] 10:55:58 OOM killer disabled.
+[ 1469.660129] 10:55:58 Freezing remaining freezable tasks
+[ 1469.661136] 10:55:58 Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[ 1469.661138] 10:55:58 printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1469.662709] 10:55:58 GFP mask restricted
+[ 1469.705781] 10:55:58 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[ 1469.706136] 10:55:58 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[ 1469.706746] 10:55:58 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[ 1469.708446] 10:55:58 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[ 1469.811106] 10:55:58 PM: suspend of devices complete after 148.395 msecs
+[ 1469.811108] 10:55:58 PM: start suspend of devices complete after 149.900 msecs
+[ 1469.811575] 10:55:58 PM: late suspend of devices complete after 0.466 msecs
+[ 1469.848249] 10:55:58 PM: noirq suspend of devices complete after 36.213 msecs
+[ 1469.848252] 10:55:58 PM: suspend-to-idle
+[ 1469.848389] 10:55:58 Timekeeping suspended for 19.970 seconds
+[ 1469.848419] 10:55:58 Timekeeping suspended for 100.717 seconds
+[ 1469.848493] 10:55:58 Timekeeping suspended for 91.220 seconds
+[ 1469.848567] 10:55:58 Timekeeping suspended for 81.352 seconds
+[ 1469.848638] 10:55:58 Timekeeping suspended for 91.221 seconds
+[ 1469.848712] 10:55:58 Timekeeping suspended for 91.231 seconds
+[ 1469.848828] 10:55:58 Timekeeping suspended for 91.225 seconds
+[ 1469.848901] 10:55:58 Timekeeping suspended for 91.226 seconds
+[ 1469.848973] 10:55:58 Timekeeping suspended for 28.551 seconds
+[ 1469.849013] 10:55:58 PM: Triggering wakeup from IRQ 231
+[ 1469.850718] 10:55:58 PM: resume from suspend-to-idle
+[ 1470.165619] 10:55:58 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[ 1470.477530] 10:55:58 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[ 1470.478613] 10:55:58 PM: noirq resume of devices complete after 627.884 msecs
+[ 1470.479897] 10:55:58 PM: early resume of devices complete after 0.787 msecs
+[ 1470.487039] 10:55:58 usb usb1: root hub lost power or was reset
+[ 1470.487041] 10:55:58 usb usb3: root hub lost power or was reset
+[ 1470.489135] 10:55:58 usb usb2: root hub lost power or was reset
+[ 1470.489571] 10:55:58 nvme nvme0: D3 entry latency set to 10 seconds
+[ 1470.666833] 10:55:58 nvme nvme0: 12/0/0 default/read/poll queues
+[ 1470.736592] 10:55:58 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1470.824708] 10:55:58 usb 3-1: reset SuperSpeed USB device number 4 using xhci-hcd
+[ 1470.874792] 10:55:58 PM: resume of devices complete after 394.889 msecs
+[ 1470.875340] 10:55:58 GFP mask restored
+[ 1470.877044] 10:55:58 OOM killer enabled.
+[ 1470.877045] 10:55:58 Restarting tasks: Starting
+[ 1470.877678] 10:55:58 Restarting tasks: Done
+[ 1470.877686] 10:55:58 efivarfs: resyncing variable state
+[ 1471.054077] 10:55:58 efivarfs: finished resyncing variable state
+[ 1471.063045] 10:55:58 PM: suspend exit
+[ 1471.095526] 10:55:58 wlo1: deauthenticating from xx:xx:xx:xx:xx:xx by local choice (Reason: 3=DEAUTH_LEAVING)
+[ 1499.915819] 10:56:27 PM: suspend entry (s2idle)
+[ 1499.925636] 10:56:27 Filesystems sync: 0.009 seconds
+[ 1499.950122] 10:56:29 Freezing user space processes
+[ 1499.973965] 10:56:29 Freezing user space processes completed (elapsed 0.023 seconds)
+[ 1499.973968] 10:56:29 OOM killer disabled.
+[ 1499.973969] 10:56:29 Freezing remaining freezable tasks
+[ 1499.974723] 10:56:29 Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[ 1499.974725] 10:56:29 printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1499.976336] 10:56:29 GFP mask restricted
+[ 1500.011666] 10:56:29 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[ 1500.012289] 10:56:29 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[ 1500.013155] 10:56:29 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[ 1500.014810] 10:56:29 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[ 1500.219074] 10:56:29 PM: suspend of devices complete after 242.734 msecs
+[ 1500.219076] 10:56:29 PM: start suspend of devices complete after 244.282 msecs
+[ 1500.219598] 10:56:29 PM: late suspend of devices complete after 0.520 msecs
+[ 1500.251775] 10:56:29 PM: Triggering wakeup from IRQ 231
+[ 1500.256034] 10:56:29 PM: noirq suspend of devices complete after 35.986 msecs
+[ 1500.256037] 10:56:29 PM: suspend-to-idle
+[ 1500.256038] 10:56:29 PM: resume from suspend-to-idle
+[ 1500.565796] 10:56:29 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[ 1500.877780] 10:56:29 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[ 1500.878810] 10:56:29 PM: noirq resume of devices complete after 622.766 msecs
+[ 1500.880198] 10:56:29 PM: early resume of devices complete after 0.939 msecs
+[ 1500.883532] 10:56:29 ------------[ cut here ]------------
+[ 1500.883533] 10:56:29 phy0: resume with hardware scan still in progress
+[ 1500.883552] 10:56:29 WARNING: net/mac80211/ieee80211_i.h:2481 at ieee80211_resume+0x4c/0x90 [mac80211], CPU#8: kworker/u50:1/13896
+[ 1500.883569] 10:56:29 Modules linked in: unix_diag ntfs3 nls_iso8859_1 aes_ce_ccm snd_seq_dummy snd_hrtimer rfcomm snd_seq_midi snd_seq_midi_event snd_rawmidi snd_seq snd_seq_device bnep binfmt_misc qrtr_mhi reset_gpio snd_soc_wsa884x regmap_sdw gpio_shared_proxy q6apm_dai q6apm_lpass_dais q6prm_clocks snd_q6dsp_common snd_ctl_led uvcvideo uvc videobuf2_vmalloc videobuf2_memops videobuf2_v4l2 videobuf2_common hci_uart videodev pm8941_pwrkey qcom_spmi_adc5_gen3 qcom_vadc_common qcom_spmi_temp_alarm btqca industrialio mc ath12k_wifi7 btrtl btbcm ath12k btintel snd_soc_x1e80100 snd_soc_qcom_sdw snd_soc_qcom_common qcom_spel bluetooth mac80211 snd_soc_hdmi_codec soundwire_qcom slimbus qcom_tsens soundwire_bus q6prm snd_soc_lpass_va_macro hp_omnibook_5_ec snd_soc_lpass_tx_macro snd_soc_lpass_wsa_macro snd_soc_lpass_rx_macro snd_soc_sdca snd_q6apm sparse_keymap snd_soc_lpass_macro_common snd_soc_core cfg80211 snd_compress ac97_bus snd_pcm_dmaengine fastrpc mhi libarc4 qcomtee qcom_rng joydev input_leds sg sch_fq_codel efi_pstore
+[ 1500.883598] 10:56:29  hid_multitouch hid_generic qcom_pon uas usb_storage apr rtc_pm8xxx reboot_mode panel_samsung_atna33xc20 i2c_hid_of ucsi_glink phy_qcom_eusb2_repeater nvmem_qcom_spmi_sdam pinctrl_spmi_gpio qcom_bcl_hwmon pmic_glink_altmode i2c_hid_acpi_prp0001 rpmsg_ctrl xhci_plat_hcd i2c_hid qcom_spmi_pmic qrtr_smd qcom_pd_mapper rpmsg_char hid regmap_spmi typec_ucsi aux_hpd_bridge qcom_battmgr socinfo msm ubwc_config ocmem drm_gpuvm spmi_pmic_arb dwc3_qcom drm_exec gpu_sched qcom_eud spmi_devres qcom_q6v5_pas phy_qcom_edp dispcc_glymur i2c_qcom_geni spmi qcom_pil_info qcom_stats drm_display_helper dwc3 qmi_tmd qcom_common qcom_glink_smem ulpi phy_qcom_qmp_combo qcom_glink cec aes_ce_blk udc_core aux_bridge qcom_q6v5 ghash_ce typec gf128mul qcom_sysmon rc_core sm4_ce_gcm pinctrl_sm8650_lpass_lpi mdt_loader thunderbolt camcc_glymur evacc_glymur drm_dp_aux_bus qcom_smd gpi phy_qcom_m31_eusb2 pinctrl_lpass_lpi videocc_glymur bam_dma lpasscc_glymur qcom_hwspinlock nvmem_qfprom qcom_rpmh_regulator qcom_aoss qce_core
+[ 1500.883631] 10:56:29  qcom_cpucp_mbox llcc_qcom qrtr sm4_ce_ccm sm4_ce pmic_glink icc_bwmon sm4_ce_cipher pdr_interface qcom_pdr_msg sm4 qmi_helpers smp2p rpmsg_core qcom_smem fixed gpio_keys dmi_sysfs autofs4
+[ 1500.883641] 10:56:29 CPU: 8 UID: 0 PID: 13896 Comm: kworker/u50:1 Not tainted 7.4.0-glymur-37 #1 PREEMPT(lazy) 
+[ 1500.883642] 10:56:29 Hardware name: HP HP OmniBook 5 Laptop 16-bf1xxx/8F47, BIOS F.06 07/14/2026
+[ 1500.883643] 10:56:29 Workqueue: async async_run_entry_fn
+[ 1500.883648] 10:56:29 pstate: 61400009 (nZCv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+[ 1500.883650] 10:56:29 pc : ieee80211_resume+0x4c/0x90 [mac80211]
+[ 1500.883661] 10:56:29 lr : ieee80211_resume+0x4c/0x90 [mac80211]
+[ 1500.883671] 10:56:29 sp : ffff800095fabc20
+[ 1500.883672] 10:56:29 x29: ffff800095fabc20 x28: 0000000000000000 x27: 0000000000000000
+[ 1500.883673] 10:56:29 x26: 0000000000000000 x25: 0000000000000000 x24: 0000000000000000
+[ 1500.883675] 10:56:29 x23: ffffb0f90fea6eb8 x22: 0000000000000001 x21: 0000000000000010
+[ 1500.883676] 10:56:29 x20: ffff000840440000 x19: ffff000840440598 x18: ffff800092135048
+[ 1500.883677] 10:56:29 x17: 0000000000000000 x16: 0000000000000000 x15: 0000000000000000
+[ 1500.883678] 10:56:29 x14: 0000000000000000 x13: 0000000000000000 x12: 0000000000000000
+[ 1500.883679] 10:56:29 x11: 0000000000000000 x10: 0000000000000000 x9 : ffffb0f96ecb7ba8
+[ 1500.883681] 10:56:29 x8 : 0000000000000000 x7 : 0000000000000000 x6 : 0000000000000000
+[ 1500.883682] 10:56:29 x5 : 0000000000000000 x4 : 0000000000000000 x3 : 0000000000000000
+[ 1500.883683] 10:56:29 x2 : 0000000000000000 x1 : 0000000000000000 x0 : 0000000000000000
+[ 1500.883684] 10:56:29 Call trace:
+[ 1500.883685] 10:56:29  ieee80211_resume+0x4c/0x90 [mac80211] (P)
+[ 1500.883696] 10:56:29  wiphy_resume+0x90/0x2c0 [cfg80211]
+[ 1500.883709] 10:56:29  dpm_run_callback+0x6c/0x300
+[ 1500.883712] 10:56:29  device_resume+0x124/0x370
+[ 1500.883714] 10:56:29  async_resume+0x2c/0x60
+[ 1500.883715] 10:56:29  async_run_entry_fn+0x40/0x1e8
+[ 1500.883717] 10:56:29  process_one_work+0x1d0/0x508
+[ 1500.883719] 10:56:29  worker_thread+0x19c/0x338
+[ 1500.883720] 10:56:29  kthread+0x12c/0x148
+[ 1500.883722] 10:56:29  ret_from_fork+0x10/0x20
+[ 1500.883724] 10:56:29 ---[ end trace 0000000000000000 ]---
+[ 1500.887764] 10:56:29 usb usb1: root hub lost power or was reset
+[ 1500.887767] 10:56:29 usb usb3: root hub lost power or was reset
+[ 1500.890413] 10:56:29 usb usb2: root hub lost power or was reset
+[ 1500.890446] 10:56:29 nvme nvme0: D3 entry latency set to 10 seconds
+[ 1501.085274] 10:56:29 nvme nvme0: 12/0/0 default/read/poll queues
+[ 1501.136761] 10:56:29 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1501.224874] 10:56:29 usb 3-1: reset SuperSpeed USB device number 4 using xhci-hcd
+[ 1501.276200] 10:56:29 PM: resume of devices complete after 395.995 msecs
+[ 1501.277131] 10:56:29 GFP mask restored
+[ 1501.281299] 10:56:29 OOM killer enabled.
+[ 1501.281301] 10:56:29 Restarting tasks: Starting
+[ 1501.282164] 10:56:29 Restarting tasks: Done
+[ 1501.282173] 10:56:29 efivarfs: resyncing variable state
+[ 1501.479126] 10:56:29 efivarfs: finished resyncing variable state
+[ 1501.487776] 10:56:29 PM: suspend exit
+[ 1530.097427] 10:56:57 PM: suspend entry (s2idle)
+[ 1530.104385] 10:56:57 Filesystems sync: 0.006 seconds
+[ 1530.129528] 11:09:32 Freezing user space processes
+[ 1530.131032] 11:09:32 Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1530.131036] 11:09:32 OOM killer disabled.
+[ 1530.131037] 11:09:32 Freezing remaining freezable tasks
+[ 1530.131981] 11:09:32 Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[ 1530.131983] 11:09:32 printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1530.133619] 11:09:32 GFP mask restricted
+[ 1530.165895] 11:09:32 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[ 1530.166492] 11:09:32 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[ 1530.167100] 11:09:32 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[ 1530.168872] 11:09:32 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[ 1530.307703] 11:09:32 PM: suspend of devices complete after 174.081 msecs
+[ 1530.307706] 11:09:32 PM: start suspend of devices complete after 175.706 msecs
+[ 1530.308884] 11:09:32 PM: late suspend of devices complete after 1.175 msecs
+[ 1530.346252] 11:09:32 PM: noirq suspend of devices complete after 36.886 msecs
+[ 1530.346255] 11:09:32 PM: suspend-to-idle
+[ 1530.346407] 11:09:32 Timekeeping suspended for 32.797 seconds
+[ 1530.346443] 11:09:32 Timekeeping suspended for 91.032 seconds
+[ 1530.346513] 11:09:32 Timekeeping suspended for 91.220 seconds
+[ 1530.346550] 11:09:32 Timekeeping suspended for 90.848 seconds
+[ 1530.346620] 11:09:32 Timekeeping suspended for 91.029 seconds
+[ 1530.346739] 11:09:32 Timekeeping suspended for 91.227 seconds
+[ 1530.346811] 11:09:32 Timekeeping suspended for 91.230 seconds
+[ 1530.346883] 11:09:32 Timekeeping suspended for 81.348 seconds
+[ 1530.346952] 11:09:32 Timekeeping suspended for 91.234 seconds
+[ 1530.347023] 11:09:32 Timekeeping suspended for 1.788 seconds
+[ 1530.347044] 11:09:32 PM: Triggering wakeup from IRQ 163
+[ 1530.348631] 11:09:32 PM: resume from suspend-to-idle
+[ 1530.661352] 11:09:32 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[ 1530.973322] 11:09:32 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[ 1530.974396] 11:09:32 PM: noirq resume of devices complete after 625.753 msecs
+[ 1530.975784] 11:09:32 PM: early resume of devices complete after 0.889 msecs
+[ 1530.978690] 11:09:32 gpi a00000.dma-controller: Error in Transaction
+[ 1530.978694] 11:09:32 geni_i2c a84000.i2c: DMA txn failed:3
+[ 1530.978697] 11:09:32 geni_i2c a84000.i2c: GPI transfer failed: -5
+[ 1530.978972] 11:09:32 ------------[ cut here ]------------
+[ 1530.978973] 11:09:32 phy0: resume with hardware scan still in progress
+[ 1530.979001] 11:09:32 WARNING: net/mac80211/ieee80211_i.h:2481 at ieee80211_resume+0x4c/0x90 [mac80211], CPU#5: kworker/u49:4/10863
+[ 1530.979031] 11:09:32 Modules linked in: unix_diag ntfs3 nls_iso8859_1 aes_ce_ccm snd_seq_dummy snd_hrtimer rfcomm snd_seq_midi snd_seq_midi_event snd_rawmidi snd_seq snd_seq_device bnep binfmt_misc qrtr_mhi reset_gpio snd_soc_wsa884x regmap_sdw gpio_shared_proxy q6apm_dai q6apm_lpass_dais q6prm_clocks snd_q6dsp_common snd_ctl_led uvcvideo uvc videobuf2_vmalloc videobuf2_memops videobuf2_v4l2 videobuf2_common hci_uart videodev pm8941_pwrkey qcom_spmi_adc5_gen3 qcom_vadc_common qcom_spmi_temp_alarm btqca industrialio mc ath12k_wifi7 btrtl btbcm ath12k btintel snd_soc_x1e80100 snd_soc_qcom_sdw snd_soc_qcom_common qcom_spel bluetooth mac80211 snd_soc_hdmi_codec soundwire_qcom slimbus qcom_tsens soundwire_bus q6prm snd_soc_lpass_va_macro hp_omnibook_5_ec snd_soc_lpass_tx_macro snd_soc_lpass_wsa_macro snd_soc_lpass_rx_macro snd_soc_sdca snd_q6apm sparse_keymap snd_soc_lpass_macro_common snd_soc_core cfg80211 snd_compress ac97_bus snd_pcm_dmaengine fastrpc mhi libarc4 qcomtee qcom_rng joydev input_leds sg sch_fq_codel efi_pstore
+[ 1530.979076] 11:09:32  hid_multitouch hid_generic qcom_pon uas usb_storage apr rtc_pm8xxx reboot_mode panel_samsung_atna33xc20 i2c_hid_of ucsi_glink phy_qcom_eusb2_repeater nvmem_qcom_spmi_sdam pinctrl_spmi_gpio qcom_bcl_hwmon pmic_glink_altmode i2c_hid_acpi_prp0001 rpmsg_ctrl xhci_plat_hcd i2c_hid qcom_spmi_pmic qrtr_smd qcom_pd_mapper rpmsg_char hid regmap_spmi typec_ucsi aux_hpd_bridge qcom_battmgr socinfo msm ubwc_config ocmem drm_gpuvm spmi_pmic_arb dwc3_qcom drm_exec gpu_sched qcom_eud spmi_devres qcom_q6v5_pas phy_qcom_edp dispcc_glymur i2c_qcom_geni spmi qcom_pil_info qcom_stats drm_display_helper dwc3 qmi_tmd qcom_common qcom_glink_smem ulpi phy_qcom_qmp_combo qcom_glink cec aes_ce_blk udc_core aux_bridge qcom_q6v5 ghash_ce typec gf128mul qcom_sysmon rc_core sm4_ce_gcm pinctrl_sm8650_lpass_lpi mdt_loader thunderbolt camcc_glymur evacc_glymur drm_dp_aux_bus qcom_smd gpi phy_qcom_m31_eusb2 pinctrl_lpass_lpi videocc_glymur bam_dma lpasscc_glymur qcom_hwspinlock nvmem_qfprom qcom_rpmh_regulator qcom_aoss qce_core
+[ 1530.979127] 11:09:32  qcom_cpucp_mbox llcc_qcom qrtr sm4_ce_ccm sm4_ce pmic_glink icc_bwmon sm4_ce_cipher pdr_interface qcom_pdr_msg sm4 qmi_helpers smp2p rpmsg_core qcom_smem fixed gpio_keys dmi_sysfs autofs4
+[ 1530.979141] 11:09:32 CPU: 5 UID: 0 PID: 10863 Comm: kworker/u49:4 Tainted: G        W           7.4.0-glymur-37 #1 PREEMPT(lazy) 
+[ 1530.979144] 11:09:32 Tainted: [W]=WARN
+[ 1530.979145] 11:09:32 Hardware name: HP HP OmniBook 5 Laptop 16-bf1xxx/8F47, BIOS F.06 07/14/2026
+[ 1530.979146] 11:09:32 Workqueue: async async_run_entry_fn
+[ 1530.979152] 11:09:32 pstate: 61400009 (nZCv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+[ 1530.979153] 11:09:32 pc : ieee80211_resume+0x4c/0x90 [mac80211]
+[ 1530.979175] 11:09:32 lr : ieee80211_resume+0x4c/0x90 [mac80211]
+[ 1530.979197] 11:09:32 sp : ffff800088e7bc20
+[ 1530.979197] 11:09:32 x29: ffff800088e7bc20 x28: 0000000000000000 x27: 0000000000000000
+[ 1530.979200] 11:09:32 x26: ffff00080030cc28 x25: 0000000000000000 x24: 0000000000000000
+[ 1530.979202] 11:09:32 x23: ffffb0f90fea6eb8 x22: 0000000000000001 x21: 0000000000000010
+[ 1530.979204] 11:09:32 x20: ffff000840440000 x19: ffff000840440598 x18: ffff800081b5b048
+[ 1530.979206] 11:09:32 x17: 0000000000000000 x16: 0000000000000000 x15: 0000000000000000
+[ 1530.979208] 11:09:32 x14: 0000000000000000 x13: 0000000000000000 x12: 0000000000000000
+[ 1530.979209] 11:09:32 x11: 0000000000000000 x10: 0000000000000000 x9 : ffffb0f96ecb7ba8
+[ 1530.979211] 11:09:32 x8 : 0000000000000000 x7 : 0000000000000000 x6 : 0000000000000000
+[ 1530.979213] 11:09:32 x5 : 0000000000000000 x4 : 0000000000000000 x3 : 0000000000000000
+[ 1530.979215] 11:09:32 x2 : 0000000000000000 x1 : 0000000000000000 x0 : 0000000000000000
+[ 1530.979217] 11:09:32 Call trace:
+[ 1530.979219] 11:09:32  ieee80211_resume+0x4c/0x90 [mac80211] (P)
+[ 1530.979242] 11:09:32  wiphy_resume+0x90/0x2c0 [cfg80211]
+[ 1530.979267] 11:09:32  dpm_run_callback+0x6c/0x300
+[ 1530.979271] 11:09:32  device_resume+0x124/0x370
+[ 1530.979274] 11:09:32  async_resume+0x2c/0x60
+[ 1530.979276] 11:09:32  async_run_entry_fn+0x40/0x1e8
+[ 1530.979278] 11:09:32  process_one_work+0x1d0/0x508
+[ 1530.979281] 11:09:32  worker_thread+0x19c/0x338
+[ 1530.979282] 11:09:32  kthread+0x12c/0x148
+[ 1530.979284] 11:09:32  ret_from_fork+0x10/0x20
+[ 1530.979287] 11:09:32 ---[ end trace 0000000000000000 ]---
+[ 1530.983276] 11:09:32 usb usb1: root hub lost power or was reset
+[ 1530.983278] 11:09:32 usb usb3: root hub lost power or was reset
+[ 1530.983318] 11:09:32 nvme nvme0: D3 entry latency set to 10 seconds
+[ 1530.985997] 11:09:32 usb usb2: root hub lost power or was reset
+[ 1531.156830] 11:09:32 nvme nvme0: 12/0/0 default/read/poll queues
+[ 1531.232387] 11:09:32 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1531.320523] 11:09:32 usb 3-1: reset SuperSpeed USB device number 4 using xhci-hcd
+[ 1531.371774] 11:09:32 PM: resume of devices complete after 395.982 msecs
+[ 1531.372386] 11:09:32 GFP mask restored
+[ 1531.374685] 11:09:32 OOM killer enabled.
+[ 1531.374686] 11:09:32 Restarting tasks: Starting
+[ 1531.375497] 11:09:32 Restarting tasks: Done
+[ 1531.375509] 11:09:32 efivarfs: resyncing variable state
+[ 1531.558297] 11:09:33 efivarfs: finished resyncing variable state
+[ 1531.567206] 11:09:33 PM: suspend exit
+[ 1538.169641] 11:09:39 wlo1: authenticate with xx:xx:xx:xx:xx:xx (local address=xx:xx:xx:xx:xx:xx)
+[ 1538.169649] 11:09:39 wlo1: send auth to xx:xx:xx:xx:xx:xx (try 1/3)
+[ 1538.176275] 11:09:39 wlo1: authenticated
+[ 1538.178335] 11:09:39 wlo1: associate with xx:xx:xx:xx:xx:xx (try 1/3)
+[ 1538.185847] 11:09:39 wlo1: RX AssocResp from xx:xx:xx:xx:xx:xx (capab=0x1511 status=0 aid=4)
+[ 1538.202750] 11:09:39 wlo1: associated
+[ 1538.304760] 11:09:39 wlo1: Limiting TX power to 30 (30 - 0) dBm as advertised by xx:xx:xx:xx:xx:xx

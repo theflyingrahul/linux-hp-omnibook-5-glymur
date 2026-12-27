@@ -1,0 +1,25 @@
+7.4.0-glymur-37, battery Discharging 46 %, WoWLAN is enabled:  * wake up on magic packet 
+
+>>> Sleep 1 of 3: ready. Do not close the lid again before the next 'ready'.
+asleep 0 s; deepest state 0 s; memory asleep 0 s; battery 120 mWh
+wake to running programs: 1.0 s
+Wi-Fi answers after 8 s; firmware loads 0; wake-ups on the way: 0
+woken by IRQ 231: msmgpio 148 Level 0004:00:00.0:wakeup
+
+>>> Sleep 2 of 3: ready. Do not close the lid again before the next 'ready'.
+asleep 61 s; deepest state 57 s; memory asleep 57 s; battery 50 mWh
+wake to running programs: 1.0 s
+Wi-Fi answers after 7 s; firmware loads 0; wake-ups on the way: 4
+woken by IRQ 163: msmgpio 92 Edge lid
+
+>>> Sleep 3 of 3: ready. Do not close the lid again before the next 'ready'.
+asleep 1440 s; deepest state 1346 s; memory asleep 1347 s; battery 320 mWh
+wake to running programs: 1.0 s
+Wi-Fi NOT back after 60 s; firmware loads 0; wake-ups on the way: 19
+woken by IRQ 231: msmgpio 148 Level 0004:00:00.0:wakeup
+woken by IRQ 231: msmgpio 148 Level 0004:00:00.0:wakeup
+woken by IRQ 163: msmgpio 92 Edge lid
+[ 1500.883552] WARNING: net/mac80211/ieee80211_i.h:2481 at ieee80211_resume+0x4c/0x90 [mac80211], CPU#8: kworker/u50:1/13896
+[ 1530.979001] WARNING: net/mac80211/ieee80211_i.h:2481 at ieee80211_resume+0x4c/0x90 [mac80211], CPU#5: kworker/u49:4/10863
+STOP: Wi-Fi is not back. Do not close the lid; restart.
+WoWLAN off again. Log: /var/log/glymur/wow-sleep-20261227T104120.txt
