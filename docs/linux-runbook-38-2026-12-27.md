@@ -48,14 +48,43 @@ Then plug everything in, close the lid for 5 minutes, open it, and run:
 
     powershell -ExecutionPolicy Bypass -File scripts\windows\power-profile.ps1 -Connected
 
-## 4. One boot of linux-next
+## 4. The GPU monitor
+
+From a terminal of the desktop, hands off while each runs:
+
+    sudo python3 ~/check-adrenotop.py
+    sudo python3 ~/check-adrenotop.py --video
+    sudo python3 ~/check-adrenotop.py --idle
+
+About 1, 2.5 and 2 minutes; minimise all windows for the last one.
+
+**A look by hand,** two minutes. Do not press `k` and `y` on anything you did not start
+yourself.
+
+1. `sudo adrenotop`: `gnome-shell` has the desktop's memory, `systemd` none. "Video" changes
+   while you play a video. `s` and `S` change the sorting, the arrows move through the list,
+   `h` shows the help, `q` leaves the terminal clean.
+2. `adrenotop` without `sudo`: `gnome-shell` still has its memory, power is "-".
+3. If convenient, in a text console (Ctrl+Alt+F3, back with Ctrl+Alt+F2): `adrenotop` is
+   readable in plain characters, and `q` leaves it clean.
+
+**One sleep with it recording,** after `test-38.sh` is done with its own sleeps. In a terminal:
+
+    sudo sh -c 'adrenotop -l -d 10 > /var/log/glymur/adrenotop-sleep.json'
+
+Close the lid for a minute, open it, wait 10 s, then press Ctrl+C. The file goes into the
+archive below. It is read later: right after the wake no load above 100 %, no power far
+above 12.5 W, and values that move again. It holds the command lines of your programs, so it
+stays private like the rest.
+
+## 5. One boot of linux-next
 
 The device tree cannot be offered to the kernel before it has run on a plain kernel. The
 installer puts one next to the others (`-n3`). Boot **"Ubuntu on SSD: linux-next, upstream
 device tree (test)"** once, log in if it comes up, wait two minutes, and restart into "Ubuntu
 on SSD". If the screen stays dark for two minutes, hold the power button; that is a result too.
 
-## 5. Collect the logs
+## 6. Collect the logs
 
 With the boot stick plugged in:
 
@@ -63,7 +92,7 @@ With the boot stick plugged in:
 
 **Keep the archive private;** do not push it.
 
-## 6. Please note down
+## 7. Please note down
 
 - Pops: does the end of a sound still pop in normal use? Do not provoke one.
 - Does the laptop wake by itself with the lid closed?
