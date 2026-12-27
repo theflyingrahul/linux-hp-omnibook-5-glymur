@@ -1,0 +1,34 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Rahul Pon <theflyingrahul@gmail.com>
+Date: Sun, 27 Dec 2026 12:00:00 +0530
+Subject: [PATCH] wifi: ath12k: complete a cancelled hardware scan before
+ suspend
+
+ath12k_mac_op_cancel_hw_scan() stops the scan in the firmware, but tells
+mac80211 from vdev_clean_wk. When mac80211 cancels a scan because the
+system suspends, that work does not run before the suspend. mac80211 then
+warns "resume with hardware scan still in progress", and the late event
+can end the sleep.
+
+Flush the work in the cancel, as mac80211 expects the scan to be complete
+when the callback returns.
+---
+ drivers/net/wireless/ath/ath12k/mac.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
+index 764b11599510..22f672d3dc81 100644
+--- a/drivers/net/wireless/ath/ath12k/mac.c
++++ b/drivers/net/wireless/ath/ath12k/mac.c
+@@ -6098,6 +6098,11 @@ void ath12k_mac_op_cancel_hw_scan(struct ieee80211_hw *hw,
+ 		ath12k_scan_abort(ar);
+ 
+ 		cancel_delayed_work_sync(&ar->scan.timeout);
++
++		/* Complete the scan now: a suspend does not run the work
++		 * before the firmware is put to sleep.
++		 */
++		wiphy_work_flush(hw->wiphy, &ar->scan.vdev_clean_wk);
+ 	}
+ }
+ EXPORT_SYMBOL(ath12k_mac_op_cancel_hw_scan);

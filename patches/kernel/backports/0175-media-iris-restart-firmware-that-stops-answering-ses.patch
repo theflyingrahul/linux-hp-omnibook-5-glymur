@@ -1,0 +1,64 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 13:55:31 +0200
+Subject: [PATCH] media: iris: restart firmware that stops answering session
+ commands
+
+Some streams deadlock the firmware without it reporting anything. On
+QCM2290, HEVC conformance vector TILES_A_Cisco_2 hangs the VPP block on
+every frame; the firmware resets the block each time, and after the last
+frame it sits idle and never answers another command. With the core
+idle, the watchdog does not fire and no system error arrives. The driver
+only fails the waiting session with -ETIMEDOUT, so every later session
+open fails until the next reboot.
+
+Treat a session command timeout like a system error and restart the
+firmware through the existing recovery work. As in the system error handlers,
+this puts every session of that firmware boot in the error state. Leave the
+firmware alone if it has already reported an error for the session: it is
+alive then, and other sessions may still be decoding.
+
+Fixes: 38fc8beaba55 ("media: iris: implement reqbuf ioctl with vb2_queue_setup")
+Cc: stable@vger.kernel.org
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+[v2 08/26, 2026-12-18; context]
+---
+ drivers/media/platform/qcom/iris/iris_utils.c | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/drivers/media/platform/qcom/iris/iris_utils.c b/drivers/media/platform/qcom/iris/iris_utils.c
+index d94be3104142..b6abf5847f1e 100644
+--- a/drivers/media/platform/qcom/iris/iris_utils.c
++++ b/drivers/media/platform/qcom/iris/iris_utils.c
+@@ -75,6 +75,22 @@ void iris_helper_buffers_done(struct iris_inst *inst, unsigned int type,
+ 	}
+ }
+ 
++static void iris_restart_firmware(struct iris_inst *inst)
++{
++	struct iris_core *core = inst->core;
++	struct iris_inst *instance;
++
++	mutex_lock(&core->lock);
++	if (core->state == IRIS_CORE_INIT && inst->fw_boot == core->fw_boot) {
++		dev_err(core->dev, "firmware not responding, restarting it\n");
++		core->state = IRIS_CORE_ERROR;
++		list_for_each_entry(instance, &core->instances, list)
++			iris_inst_change_state(instance, IRIS_INST_ERROR);
++		schedule_delayed_work(&core->sys_error_handler, msecs_to_jiffies(10));
++	}
++	mutex_unlock(&core->lock);
++}
++
+ int iris_wait_for_session_response(struct iris_inst *inst, bool is_flush)
+ {
+ 	struct completion *done;
+@@ -88,6 +104,8 @@ int iris_wait_for_session_response(struct iris_inst *inst, bool is_flush)
+ 	ret = wait_for_completion_timeout(done, msecs_to_jiffies(timeout));
+ 	mutex_lock(&inst->lock);
+ 	if (!ret) {
++		if (inst->state != IRIS_INST_ERROR)
++			iris_restart_firmware(inst);
+ 		iris_inst_change_state(inst, IRIS_INST_ERROR);
+ 		return -ETIMEDOUT;
+ 	}

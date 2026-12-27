@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Rahul Pon <theflyingrahul@gmail.com>
-Date: Sun, 27 Dec 2026 02:12:29 +0530
+Date: Sun, 27 Dec 2026 12:00:00 +0530
 Subject: [PATCH] media: iris: send an encoder's drain only when it can finish,
  on Mahua
 
@@ -28,20 +28,23 @@ covers that.
 The end of each encode comes 50 ms later. Only for Mahua; other chips
 were not tested.
 
-Only a syntax check so far, no build and no run.
+If the late drain cannot be sent, fail the queues, so that nobody waits
+for the end.
+
+Not run yet.
 ---
  .../media/platform/qcom/iris/iris_common.c    |  3 +
  .../qcom/iris/iris_hfi_gen2_response.c        |  5 +-
  .../media/platform/qcom/iris/iris_instance.h  |  5 +
  .../platform/qcom/iris/iris_platform_common.h |  2 +
  .../platform/qcom/iris/iris_platform_vpu3x.c  |  1 +
- drivers/media/platform/qcom/iris/iris_venc.c  | 94 ++++++++++++++++++-
+ drivers/media/platform/qcom/iris/iris_venc.c  | 96 ++++++++++++++++++-
  drivers/media/platform/qcom/iris/iris_venc.h  |  3 +
- drivers/media/platform/qcom/iris/iris_vidc.c  |  5 +
+ drivers/media/platform/qcom/iris/iris_vidc.c  |  3 +
  8 files changed, 116 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/media/platform/qcom/iris/iris_common.c b/drivers/media/platform/qcom/iris/iris_common.c
-index 003547e..c32b0cf 100644
+index e525df3a957e..1d92bff19187 100644
 --- a/drivers/media/platform/qcom/iris/iris_common.c
 +++ b/drivers/media/platform/qcom/iris/iris_common.c
 @@ -10,6 +10,7 @@
@@ -52,7 +55,7 @@ index 003547e..c32b0cf 100644
  
  int iris_vb2_buffer_to_driver(struct vb2_buffer *vb2, struct iris_buffer *buf)
  {
-@@ -231,6 +232,8 @@ int iris_session_streamoff(struct iris_inst *inst, u32 plane)
+@@ -249,6 +250,8 @@ int iris_session_streamoff(struct iris_inst *inst, u32 plane)
  		return -EINVAL;
  	}
  
@@ -62,7 +65,7 @@ index 003547e..c32b0cf 100644
  	if (ret)
  		goto error;
 diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c b/drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c
-index cff1bcf..5eaf2d9 100644
+index 2d36f564b3ab..2e14e2d74011 100644
 --- a/drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c
 +++ b/drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c
 @@ -9,6 +9,7 @@
@@ -73,7 +76,7 @@ index cff1bcf..5eaf2d9 100644
  #include "iris_vpu_buffer.h"
  #include "iris_vpu_common.h"
  
-@@ -1006,8 +1007,10 @@ static int iris_hfi_gen2_handle_session_response(struct iris_core *core,
+@@ -1000,8 +1001,10 @@ static int iris_hfi_gen2_handle_session_response(struct iris_core *core,
  		}
  	}
  
@@ -83,10 +86,10 @@ index cff1bcf..5eaf2d9 100644
 +		iris_venc_update_drain(inst);
 +	}
  
+ unlock:
  	mutex_unlock(&inst->lock);
- 	iris_inst_put(inst);
 diff --git a/drivers/media/platform/qcom/iris/iris_instance.h b/drivers/media/platform/qcom/iris/iris_instance.h
-index d851ab6..86f0414 100644
+index 4567a93275c2..4a5acaf41bf5 100644
 --- a/drivers/media/platform/qcom/iris/iris_instance.h
 +++ b/drivers/media/platform/qcom/iris/iris_instance.h
 @@ -7,6 +7,7 @@
@@ -97,7 +100,7 @@ index d851ab6..86f0414 100644
  
  #include <media/v4l2-ctrls.h>
  
-@@ -68,6 +69,8 @@ struct iris_hfi_session_ops;
+@@ -69,6 +70,8 @@ struct iris_hfi_session_ops;
   * @enc_scale_height: scale height for encoder instance
   * @hfi_layer_type: hierarchical coding layer type
   * @hfi_layer_count: hierarchical coding layer count
@@ -106,7 +109,7 @@ index d851ab6..86f0414 100644
   */
  
  struct iris_inst {
-@@ -117,6 +120,8 @@ struct iris_inst {
+@@ -119,6 +122,8 @@ struct iris_inst {
  	u32				enc_scale_height;
  	u32				hfi_layer_type;
  	u32				hfi_layer_count;
@@ -116,7 +119,7 @@ index d851ab6..86f0414 100644
  
  #endif
 diff --git a/drivers/media/platform/qcom/iris/iris_platform_common.h b/drivers/media/platform/qcom/iris/iris_platform_common.h
-index 400eaa5..033c57d 100644
+index 400eaa5359fc..033c57d3ea15 100644
 --- a/drivers/media/platform/qcom/iris/iris_platform_common.h
 +++ b/drivers/media/platform/qcom/iris/iris_platform_common.h
 @@ -348,6 +348,8 @@ struct iris_platform_data {
@@ -129,7 +132,7 @@ index 400eaa5..033c57d 100644
  	u32 icc_ib_multiplier;
  	u32 max_session_count;
 diff --git a/drivers/media/platform/qcom/iris/iris_platform_vpu3x.c b/drivers/media/platform/qcom/iris/iris_platform_vpu3x.c
-index aefd8da..51d9339 100644
+index aefd8da481a0..51d9339a4949 100644
 --- a/drivers/media/platform/qcom/iris/iris_platform_vpu3x.c
 +++ b/drivers/media/platform/qcom/iris/iris_platform_vpu3x.c
 @@ -128,6 +128,7 @@ const struct iris_platform_data mahua_data = {
@@ -141,7 +144,7 @@ index aefd8da..51d9339 100644
  	.max_core_mbpf = NUM_MBS_8K * 2,
  	.max_core_mbps = ((7680 * 4320) / 256) * 60,
 diff --git a/drivers/media/platform/qcom/iris/iris_venc.c b/drivers/media/platform/qcom/iris/iris_venc.c
-index 2f2c56b..31bfdd8 100644
+index 2f2c56bf9122..fd29b390523b 100644
 --- a/drivers/media/platform/qcom/iris/iris_venc.c
 +++ b/drivers/media/platform/qcom/iris/iris_venc.c
 @@ -15,6 +15,9 @@
@@ -154,7 +157,7 @@ index 2f2c56b..31bfdd8 100644
  int iris_venc_inst_init(struct iris_inst *inst)
  {
  	struct iris_core *core = inst->core;
-@@ -545,6 +548,71 @@ error:
+@@ -545,6 +548,73 @@ int iris_venc_streamon_output(struct iris_inst *inst)
  	return ret;
  }
  
@@ -218,15 +221,17 @@ index 2f2c56b..31bfdd8 100644
 +
 +	mutex_lock(&inst->lock);
 +	if (inst->drain_deferred && inst->state != IRIS_INST_ERROR &&
-+	    iris_venc_can_drain(inst) && iris_venc_send_drain(inst))
++	    iris_venc_can_drain(inst) && iris_venc_send_drain(inst)) {
 +		iris_inst_change_state(inst, IRIS_INST_ERROR);
++		iris_vb2_queue_error(inst);
++	}
 +	mutex_unlock(&inst->lock);
 +}
 +
  int iris_venc_qbuf(struct iris_inst *inst, struct vb2_v4l2_buffer *vbuf)
  {
  	struct iris_buffer *buf = to_iris_buffer(vbuf);
-@@ -567,7 +635,20 @@ int iris_venc_qbuf(struct iris_inst *inst, struct vb2_v4l2_buffer *vbuf)
+@@ -567,7 +637,20 @@ int iris_venc_qbuf(struct iris_inst *inst, struct vb2_v4l2_buffer *vbuf)
  
  	iris_scale_power(inst);
  
@@ -248,7 +253,7 @@ index 2f2c56b..31bfdd8 100644
  }
  
  int iris_venc_start_cmd(struct iris_inst *inst)
-@@ -617,6 +698,17 @@ int iris_venc_stop_cmd(struct iris_inst *inst)
+@@ -617,6 +700,17 @@ int iris_venc_stop_cmd(struct iris_inst *inst)
  	const struct iris_hfi_session_ops *hfi_ops = inst->hfi_session_ops;
  	int ret;
  
@@ -267,7 +272,7 @@ index 2f2c56b..31bfdd8 100644
  	if (ret)
  		return ret;
 diff --git a/drivers/media/platform/qcom/iris/iris_venc.h b/drivers/media/platform/qcom/iris/iris_venc.h
-index 00c1716..62a2f17 100644
+index 00c1716b2747..62a2f17a7791 100644
 --- a/drivers/media/platform/qcom/iris/iris_venc.h
 +++ b/drivers/media/platform/qcom/iris/iris_venc.h
 @@ -22,5 +22,8 @@ int iris_venc_streamon_output(struct iris_inst *inst);
@@ -280,10 +285,10 @@ index 00c1716..62a2f17 100644
  
  #endif
 diff --git a/drivers/media/platform/qcom/iris/iris_vidc.c b/drivers/media/platform/qcom/iris/iris_vidc.c
-index 0d3d914..66e39a9 100644
+index 017da2cc5c06..6e09f63afc9e 100644
 --- a/drivers/media/platform/qcom/iris/iris_vidc.c
 +++ b/drivers/media/platform/qcom/iris/iris_vidc.c
-@@ -208,6 +208,7 @@ int iris_open(struct file *filp)
+@@ -209,6 +209,7 @@ int iris_open(struct file *filp)
  	INIT_LIST_HEAD(&inst->buffers[BUF_PARTIAL].list);
  	init_completion(&inst->completion);
  	init_completion(&inst->flush_completion);
@@ -291,17 +296,19 @@ index 0d3d914..66e39a9 100644
  
  	iris_v4l2_fh_init(inst, filp);
  
-@@ -318,6 +319,10 @@ int iris_close(struct file *filp)
- 	struct iris_inst *inst = iris_get_inst(filp);
- 
- 	v4l2_ctrl_handler_free(&inst->ctrl_handler);
-+	mutex_lock(&inst->lock);
+@@ -304,6 +305,7 @@ int iris_close(struct file *filp)
+ 	vb2_streamoff(dst_q, dst_q->type);
+ 	vb2_streamoff(src_q, src_q->type);
+ 	mutex_lock(&inst->lock);
 +	iris_venc_drop_drain(inst);
-+	mutex_unlock(&inst->lock);
+ 	iris_session_close(inst);
+ 	iris_inst_change_state(inst, IRIS_INST_DEINIT);
+ 	iris_v4l2_fh_deinit(inst, filp);
+@@ -313,6 +315,7 @@ int iris_close(struct file *filp)
+ 	iris_check_num_queued_internal_buffers(inst, V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
+ 	iris_remove_session(inst);
+ 	mutex_unlock(&inst->lock);
 +	cancel_delayed_work_sync(&inst->drain_work);
+ 	v4l2_ctrl_handler_free(&inst->ctrl_handler);
  	v4l2_m2m_ctx_release(inst->m2m_ctx);
  	v4l2_m2m_release(inst->m2m_dev);
- 	mutex_lock(&inst->lock);
--- 
-2.55.0
-

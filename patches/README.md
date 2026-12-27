@@ -32,7 +32,7 @@ in order:
 `upstream/qcom-next-acpi/0001–0003`, `upstream/qcom-next/0001` and
 `0003–0006`, `0009–0013` and `0015–0019`, `glymur-bringup/0001–0006`, `0008`,
 `0010` and `0011`, then `backports/` (`0001`, `0023–0025`, `0072–0079`, `0082`, `0084`, `0086`,
-`0088`, `0090`, `0097–0163`) (`scripts/linux/prepare-qcom-next-glymur.sh`). Kernel `-4` carried
+`0088`, `0090`, `0097–0183`) (`scripts/linux/prepare-qcom-next-glymur.sh`). Kernel `-4` carried
 backports 0001–0002; `-5` carries all twelve; `-6` adds
 `upstream/qcom-next/0001`; `-7` adds `upstream/qcom-next/0002`; `-8` moves
 to the new base and adds `upstream/qcom-next/0003`; `-9` adds `0004`–`0005`
@@ -123,6 +123,26 @@ tree. `0005` reads the EC's pending event from register `0x00`, where HP's
 `IC10.INTR` reads it (field `CMD5`, no offset), instead of `0x05`; the old
 value left a fan notice unacknowledged and the event line firing about nine
 times a second (`docs/audit-2026-10-22.md`).
+
+For kernel `-38` (`7.4.0-glymur-38`, 2026-12-27, package sha256 `8a02b66c…`, same base `8f886faff6c7`, fetched the same
+day and still the newest). Not booted. Reasons: `docs/kernel-38-review-2026-12-27.md`. A fresh
+`prepare` reproduces the built tree (`b134bb72…`). The fixes of ours that build on somebody
+else's patch are in `backports/` as well, in the order they apply:
+- `backports/0164`, `0165` (Fenglin Wu, v7 of 2026-12-25): the charger firmware's register space
+  over PMIC GLink. `0166`, ours: standby and its end are written there, as Windows does.
+- `0167`, `0168` (Christopher Griffin): two oopses while the Wi-Fi firmware recovers.
+- `0169`, ours: no suspend during such a recovery. `0170`, ours: a cancelled scan is complete
+  before the suspend.
+- `0171`, ours: the amplifiers' start and stop in the order of Qualcomm's Windows driver.
+- `0172` to `0178` (Dmitry Baryshkov, 7 of the 26 patches of 2026-12-18): restart of video firmware
+  that stops answering, and `ffmpeg`'s end of stream. The others are for older firmware or did
+  not matter here.
+- `0179`, `0180`, ours: the core ID and the encoder's drain on Mahua. They were drafts `0006` and
+  `0008`; `0007` is replaced by `0175`, `0009` and `0011` were dropped
+  (`docs/windows-answers-2026-12-27.md`).
+- `0181`, ours: the PCIe controllers resume at the same time.
+- `0182` (Gianfranco Mariotti, v4 5/5 of 2026-12-25): a deadlock when a DisplayPort monitor
+  goes away. `0183` (Liviu Nicoara): a clock released twice when a USB-C PHY does not start.
 
 For kernel `-37` (`7.4.0-glymur-37`, 2026-12-26, package sha256 `e12b4469…`,
 same base, not booted; `docs/linux-runbook-37-2026-12-26.md`). Reasons and what was

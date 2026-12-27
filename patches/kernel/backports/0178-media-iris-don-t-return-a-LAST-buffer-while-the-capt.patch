@@ -1,0 +1,41 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 13:55:41 +0200
+Subject: [PATCH] media: iris: don't return a LAST buffer while the capture
+ queue starts
+
+FFmpeg ends a VP9 stream early after a resolution change on Gen2
+firmware. FFmpeg stops the capture queue as soon as it gets the source
+change event, so it never dequeues the LAST buffer of the old sequence
+and last_buffer_dequeued stays false. When it then restarts the capture
+queue, vb2 hands the queued buffers to buf_queue() before calling
+start_streaming(). The resolution change is still marked as pending at
+that point, so buf_queue() completes the first buffer as an empty LAST
+buffer, and FFmpeg reads it as the end of the stream.
+
+A LAST buffer only makes sense while the queue is streaming:
+start_streaming() finishes the resolution change. Return the LAST buffer
+from buf_queue() only once the capture queue is streaming.
+
+Fixes: 84e17adae3e3 ("media: iris: add support for dynamic resolution change")
+Cc: stable@vger.kernel.org
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+[v2 18/26, 2026-12-18; as posted]
+---
+ drivers/media/platform/qcom/iris/iris_vb2.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/media/platform/qcom/iris/iris_vb2.c b/drivers/media/platform/qcom/iris/iris_vb2.c
+index fde5a8db1c9a..6ea8f7efc1c9 100644
+--- a/drivers/media/platform/qcom/iris/iris_vb2.c
++++ b/drivers/media/platform/qcom/iris/iris_vb2.c
+@@ -329,7 +329,8 @@ void iris_vb2_buf_queue(struct vb2_buffer *vb2)
+ 		goto exit;
+ 	}
+ 
+-	if (!inst->last_buffer_dequeued && V4L2_TYPE_IS_CAPTURE(vb2->vb2_queue->type)) {
++	if (!inst->last_buffer_dequeued && V4L2_TYPE_IS_CAPTURE(vb2->vb2_queue->type) &&
++	    vb2_is_streaming(vb2->vb2_queue)) {
+ 		if ((inst->sub_state & IRIS_INST_SUB_DRC &&
+ 		     inst->sub_state & IRIS_INST_SUB_DRC_LAST) ||
+ 		    (inst->sub_state & IRIS_INST_SUB_DRAIN &&

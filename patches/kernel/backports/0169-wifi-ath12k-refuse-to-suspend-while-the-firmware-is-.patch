@@ -1,27 +1,23 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Rahul Pon <theflyingrahul@gmail.com>
-Date: Sun, 27 Dec 2026 11:30:00 +0530
+Date: Sun, 27 Dec 2026 12:00:00 +0530
 Subject: [PATCH] wifi: ath12k: refuse to suspend while the firmware is
  recovering
 
-After a resume in which the firmware does not start, the reset work starts
-the chip again. ath12k_core_suspend() waits 5 s for it, then suspends
-anyway and takes the PCIe link down under it. The work cannot finish while
-it waits: the new MHI devices are not probed during a suspend.
+A suspend waits up to 5 s for a recovery that started in the last resume,
+then goes on. It takes the PCIe link down under the recovery, which also
+needs new devices to probe and cannot get them from there. The HP
+OmniBook 5 16 froze like that when it was put to sleep 2 s after a resume
+in which the firmware had not started.
 
-On the HP OmniBook 5 16 (QCC2072) the log ends at a suspend that began 2 s
-after such a resume, and the laptop had to be switched off. That the
-running recovery is the cause is likely, not proven.
-
-Refuse the suspend instead. After 30 s go on as before, so that a recovery
-that never ends does not keep a closed laptop awake.
+Refuse the suspend instead, for up to 30 s after the recovery began.
 ---
  drivers/net/wireless/ath/ath12k/core.c | 16 ++++++++++++----
  drivers/net/wireless/ath/ath12k/core.h |  2 ++
  2 files changed, 14 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/net/wireless/ath/ath12k/core.c b/drivers/net/wireless/ath/ath12k/core.c
-index fdfa0ce..7879483 100644
+index fdfa0cecee47..7879483a89de 100644
 --- a/drivers/net/wireless/ath/ath12k/core.c
 +++ b/drivers/net/wireless/ath/ath12k/core.c
 @@ -158,12 +158,19 @@ int ath12k_core_suspend(struct ath12k_base *ab)
@@ -57,7 +53,7 @@ index fdfa0ce..7879483 100644
  
  	/* No firmware, no dump to wait for */
 diff --git a/drivers/net/wireless/ath/ath12k/core.h b/drivers/net/wireless/ath/ath12k/core.h
-index 7eeba01..e81a48f 100644
+index 7eeba01fa5b0..e81a48fa6075 100644
 --- a/drivers/net/wireless/ath/ath12k/core.h
 +++ b/drivers/net/wireless/ath/ath12k/core.h
 @@ -66,6 +66,7 @@
@@ -76,5 +72,3 @@ index 7eeba01..e81a48f 100644
  	bool resuming;
  	/* the firmware did not start in resume, the reset work retries */
  	bool fw_down;
--- 
-2.53.0

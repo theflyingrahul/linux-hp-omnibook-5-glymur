@@ -1,0 +1,47 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 13:55:36 +0200
+Subject: [PATCH] media: iris: refuse decoder and encoder commands after a
+ session error
+
+When stopping a stream fails, iris_kill_session() closes the firmware
+session and moves the instance to the error state. Closing a Gen2 session
+frees its command packet buffer, but the source queue is still streaming,
+so iris_allow_cmd() keeps accepting V4L2_DEC_CMD_STOP. The drain command
+it sends then builds a packet in the freed buffer:
+
+  Unable to handle kernel NULL pointer dereference at virtual address 000000000000000c
+  Call trace:
+   iris_hfi_gen2_packet_session_command+0x34/0x64 (P)
+   iris_hfi_gen2_session_drain+0x60/0xc0
+   iris_vdec_stop_cmd+0x24/0x50
+   iris_dec_cmd+0x8c/0xec
+
+FFmpeg hits this on SC7280 with the Gen2 firmware after the firmware
+crashes in the VP9 suite of fluster.
+
+The buffer callbacks already refuse an instance in the error state with
+-EBUSY; do the same for the decoder and encoder commands.
+
+Fixes: d09100763bed ("media: iris: add support for drain sequence")
+Cc: stable@vger.kernel.org
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+[v2 13/26, 2026-12-18; context]
+---
+ drivers/media/platform/qcom/iris/iris_state.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/media/platform/qcom/iris/iris_state.c b/drivers/media/platform/qcom/iris/iris_state.c
+index 5552725c614e..0e70e7b1dbc1 100644
+--- a/drivers/media/platform/qcom/iris/iris_state.c
++++ b/drivers/media/platform/qcom/iris/iris_state.c
+@@ -263,6 +263,9 @@ bool iris_allow_cmd(struct iris_inst *inst, u32 cmd)
+ 	struct vb2_queue *src_q = v4l2_m2m_get_src_vq(inst->m2m_ctx);
+ 	struct vb2_queue *dst_q = v4l2_m2m_get_dst_vq(inst->m2m_ctx);
+ 
++	if (inst->state == IRIS_INST_ERROR)
++		return false;
++
+ 	if (cmd == V4L2_DEC_CMD_START || cmd == V4L2_ENC_CMD_START) {
+ 		if (vb2_is_streaming(src_q) || vb2_is_streaming(dst_q))
+ 			if (iris_drc_pending(inst) || iris_drain_pending(inst))

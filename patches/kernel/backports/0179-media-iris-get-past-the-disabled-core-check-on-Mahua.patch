@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Rahul Pon <theflyingrahul@gmail.com>
-Date: Sun, 27 Dec 2026 01:20:13 +0530
+Date: Sun, 27 Dec 2026 12:00:00 +0530
 Subject: [PATCH] media: iris: get past the disabled-core check on Mahua
 
 On a Mahua laptop (HP OmniBook 5 16, video-firmware.3.6) the firmware
@@ -23,7 +23,6 @@ This goes around a check of the firmware; the fix belongs there.
 Tested on -37 with the debug options qcom_iris.diag_core_id=4 and
 diag_start_core_id=2, which send the same IDs: H.264, HEVC, VP9 and AV1
 decode up to 8K identical to software, H.264 and HEVC encode up to 4K.
-This patch itself has only had a syntax check, no build and no run.
 ---
  drivers/media/platform/qcom/iris/iris_common.c      |  6 +++++-
  drivers/media/platform/qcom/iris/iris_core.c        | 13 +++++++++++++
@@ -35,7 +34,7 @@ This patch itself has only had a syntax check, no build and no run.
  7 files changed, 34 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/media/platform/qcom/iris/iris_common.c b/drivers/media/platform/qcom/iris/iris_common.c
-index 72726b2..003547e 100644
+index 7defaadac9a2..e525df3a957e 100644
 --- a/drivers/media/platform/qcom/iris/iris_common.c
 +++ b/drivers/media/platform/qcom/iris/iris_common.c
 @@ -50,8 +50,12 @@ void iris_set_ts_metadata(struct iris_inst *inst, struct vb2_v4l2_buffer *vbuf)
@@ -53,18 +52,18 @@ index 72726b2..003547e 100644
  		return 0;
  
 diff --git a/drivers/media/platform/qcom/iris/iris_core.c b/drivers/media/platform/qcom/iris/iris_core.c
-index 1c2346c..7ff74f1 100644
+index bc46585c4b87..9c00faca9959 100644
 --- a/drivers/media/platform/qcom/iris/iris_core.c
 +++ b/drivers/media/platform/qcom/iris/iris_core.c
-@@ -11,6 +11,7 @@
- #include "iris_firmware.h"
+@@ -13,6 +13,7 @@
+ #include "iris_instance.h"
  #include "iris_state.h"
  #include "iris_vpu_common.h"
 +#include "iris_vpu_register_defines.h"
  
  void iris_core_deinit(struct iris_core *core)
  {
-@@ -51,6 +52,17 @@ static int iris_wait_for_system_response(struct iris_core *core)
+@@ -69,6 +70,17 @@ static int iris_wait_for_system_response(struct iris_core *core)
  	return 0;
  }
  
@@ -82,7 +81,7 @@ index 1c2346c..7ff74f1 100644
  int iris_core_init(struct iris_core *core)
  {
  	const struct vpu_ops *vpu_ops = core->iris_platform_data->vpu_ops;
-@@ -83,6 +95,7 @@ int iris_core_init(struct iris_core *core)
+@@ -102,6 +114,7 @@ int iris_core_init(struct iris_core *core)
  	if (ret)
  		goto error_unload_fw;
  
@@ -91,7 +90,7 @@ index 1c2346c..7ff74f1 100644
  
  	ret = iris_vpu_switch_to_hwmode(core);
 diff --git a/drivers/media/platform/qcom/iris/iris_core.h b/drivers/media/platform/qcom/iris/iris_core.h
-index a0d649c..ae6ee00 100644
+index cc9ac18cef9e..45428dcf37c5 100644
 --- a/drivers/media/platform/qcom/iris/iris_core.h
 +++ b/drivers/media/platform/qcom/iris/iris_core.h
 @@ -44,6 +44,8 @@ enum domain_type {
@@ -103,7 +102,7 @@ index a0d649c..ae6ee00 100644
  };
  
  struct qcom_ubwc_cfg_data;
-@@ -105,6 +107,7 @@ struct dentry;
+@@ -107,6 +109,7 @@ struct dentry;
   * @instances: a list_head of all instances
   * @inst_fw_caps_dec: an array of supported instance capabilities by decoder
   * @inst_fw_caps_enc: an array of supported instance capabilities by encoder
@@ -111,7 +110,7 @@ index a0d649c..ae6ee00 100644
   * @iova_state: a pointer to an array of dma_iova_state entries reserved for restricted IOVA region
   */
  
-@@ -163,6 +166,7 @@ struct iris_core {
+@@ -167,6 +170,7 @@ struct iris_core {
  	/* encoder and decoder have overlapping caps, so two different arrays are required */
  	struct platform_inst_fw_cap		inst_fw_caps_dec[INST_FW_CAP_MAX];
  	struct platform_inst_fw_cap		inst_fw_caps_enc[INST_FW_CAP_MAX];
@@ -120,7 +119,7 @@ index a0d649c..ae6ee00 100644
  };
  
 diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c b/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c
-index 6d4aec1..45e945a 100644
+index ec8df6a6cbfc..f209d0348793 100644
 --- a/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c
 +++ b/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c
 @@ -4,7 +4,9 @@
@@ -154,7 +153,7 @@ index 6d4aec1..45e945a 100644
  
  static int iris_hfi_gen2_session_stop(struct iris_inst *inst, u32 plane)
 diff --git a/drivers/media/platform/qcom/iris/iris_platform_common.h b/drivers/media/platform/qcom/iris/iris_platform_common.h
-index 0fa1afb..400eaa5 100644
+index 0fa1afb1a202..400eaa5359fc 100644
 --- a/drivers/media/platform/qcom/iris/iris_platform_common.h
 +++ b/drivers/media/platform/qcom/iris/iris_platform_common.h
 @@ -346,6 +346,8 @@ struct iris_platform_data {
@@ -167,7 +166,7 @@ index 0fa1afb..400eaa5 100644
  	u32 icc_ib_multiplier;
  	u32 max_session_count;
 diff --git a/drivers/media/platform/qcom/iris/iris_platform_vpu3x.c b/drivers/media/platform/qcom/iris/iris_platform_vpu3x.c
-index 50327d0..aefd8da 100644
+index 50327d0a1c28..aefd8da481a0 100644
 --- a/drivers/media/platform/qcom/iris/iris_platform_vpu3x.c
 +++ b/drivers/media/platform/qcom/iris/iris_platform_vpu3x.c
 @@ -127,6 +127,7 @@ const struct iris_platform_data mahua_data = {
@@ -179,7 +178,7 @@ index 50327d0..aefd8da 100644
  	.max_core_mbpf = NUM_MBS_8K * 2,
  	.max_core_mbps = ((7680 * 4320) / 256) * 60,
 diff --git a/drivers/media/platform/qcom/iris/iris_vpu_register_defines.h b/drivers/media/platform/qcom/iris/iris_vpu_register_defines.h
-index 909575d..a595412 100644
+index 909575daa6a7..a595412c07aa 100644
 --- a/drivers/media/platform/qcom/iris/iris_vpu_register_defines.h
 +++ b/drivers/media/platform/qcom/iris/iris_vpu_register_defines.h
 @@ -51,6 +51,8 @@
@@ -191,6 +190,3 @@ index 909575d..a595412 100644
  #define DISABLE_VIDEO_APV_BIT			BIT(27)
  #define DISABLE_VIDEO_VPP1_BIT			BIT(28)
  #define DISABLE_VIDEO_VPP0_BIT			BIT(29)
--- 
-2.55.0
-

@@ -1,0 +1,76 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Rahul Pon <theflyingrahul@gmail.com>
+Date: Sun, 27 Dec 2026 12:00:00 +0530
+Subject: [PATCH] ASoC: codecs: wsa884x: order the start and stop as on Windows
+
+The mute path takes the gain away from the register before it switches the
+amplifier off, so the gain can jump while it still plays. Qualcomm's
+Windows driver (qcaucd8480.sys) switches the amplifier off first. It also
+sets PWRSTG_DBG and PDRV_HS_CTL to one value before the start and to
+another right after it, which Linux never does.
+
+Use the same order and values. The gain stays under the register's
+control, so the volume limits hold.
+
+Meant against the pops at the end of a stream on the HP OmniBook 5 16;
+not proven yet.
+---
+ sound/soc/codecs/wsa884x.c | 21 +++++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
+
+diff --git a/sound/soc/codecs/wsa884x.c b/sound/soc/codecs/wsa884x.c
+index a573a91927f4..bb7abc76be84 100644
+--- a/sound/soc/codecs/wsa884x.c
++++ b/sound/soc/codecs/wsa884x.c
+@@ -127,6 +127,8 @@
+ #define WSA884X_DRV_LF_LDO_SEL		(WSA884X_ANA_SPK_TOP_BASE + 0x0b)
+ #define WSA884X_OCP_CTL			(WSA884X_ANA_SPK_TOP_BASE + 0x0c)
+ #define WSA884X_PDRV_HS_CTL		(WSA884X_ANA_SPK_TOP_BASE + 0x0d)
++#define WSA884X_PDRV_HS_CTL_OFF				0x52
++#define WSA884X_PDRV_HS_CTL_ON				0x5a
+ #define WSA884X_PDRV_LS_CTL		(WSA884X_ANA_SPK_TOP_BASE + 0x0e)
+ #define WSA884X_SPK_TOP_SPARE_CTL_1	(WSA884X_ANA_SPK_TOP_BASE + 0x0f)
+ #define WSA884X_SPK_TOP_SPARE_CTL_2	(WSA884X_ANA_SPK_TOP_BASE + 0x10)
+@@ -153,6 +155,8 @@
+ #define WSA884X_DRV_OS_CAL_CTL		(WSA884X_ANA_SPK_TOP_BASE + 0x25)
+ #define WSA884X_DRV_OS_CAL_CTL1		(WSA884X_ANA_SPK_TOP_BASE + 0x26)
+ #define WSA884X_PWRSTG_DBG		(WSA884X_ANA_SPK_TOP_BASE + 0x27)
++#define WSA884X_PWRSTG_DBG_OFF				0x08
++#define WSA884X_PWRSTG_DBG_ON				0x0c
+ #define WSA884X_BBM_CTL			(WSA884X_ANA_SPK_TOP_BASE + 0x28)
+ #define WSA884X_TOP_MISC1		(WSA884X_ANA_SPK_TOP_BASE + 0x29)
+ #define WSA884X_DAC_VCM_CTRL_REG7	(WSA884X_ANA_SPK_TOP_BASE + 0x2a)
+@@ -1847,20 +1851,29 @@ static int wsa884x_mute_stream(struct snd_soc_dai *dai, int mute, int stream)
+ 	struct snd_soc_component *component = dai->component;
+ 
+ 	if (mute) {
+-		snd_soc_component_write_field(component, WSA884X_DRE_CTL_1,
+-					      WSA884X_DRE_CTL_1_CSR_GAIN_EN_MASK,
+-					      0x0);
++		/* The gain may only change once the amplifier is off */
+ 		snd_soc_component_write_field(component, WSA884X_PA_FSM_EN,
+ 					      WSA884X_PA_FSM_EN_GLOBAL_PA_EN_MASK,
+ 					      0x0);
+-
++		snd_soc_component_write_field(component, WSA884X_DRE_CTL_1,
++					      WSA884X_DRE_CTL_1_CSR_GAIN_EN_MASK,
++					      0x0);
+ 	} else {
++		/* Order and values of Qualcomm's Windows driver */
++		snd_soc_component_write(component, WSA884X_PWRSTG_DBG,
++					WSA884X_PWRSTG_DBG_OFF);
++		snd_soc_component_write(component, WSA884X_PDRV_HS_CTL,
++					WSA884X_PDRV_HS_CTL_OFF);
+ 		snd_soc_component_write_field(component, WSA884X_DRE_CTL_1,
+ 					      WSA884X_DRE_CTL_1_CSR_GAIN_EN_MASK,
+ 					      0x1);
+ 		snd_soc_component_write_field(component, WSA884X_PA_FSM_EN,
+ 					      WSA884X_PA_FSM_EN_GLOBAL_PA_EN_MASK,
+ 					      0x1);
++		snd_soc_component_write(component, WSA884X_PWRSTG_DBG,
++					WSA884X_PWRSTG_DBG_ON);
++		snd_soc_component_write(component, WSA884X_PDRV_HS_CTL,
++					WSA884X_PDRV_HS_CTL_ON);
+ 	}
+ 
+ 	return 0;
