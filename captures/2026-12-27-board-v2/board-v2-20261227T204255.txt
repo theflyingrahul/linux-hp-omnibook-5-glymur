@@ -1,0 +1,197 @@
+7.4.0-next-20261221-glymur-n3
+== platform type: 40 (40, or a name with CRD, is what HP's firmware sets)
+/sys/devices/soc0/family:Snapdragon
+/sys/devices/soc0/machine:HP OmniBook 5 Laptop 16-bf1xxx
+/sys/devices/soc0/revision:1.0
+/sys/devices/soc0/soc_id:693
+== deferred: none
+== rails
+ regulator                      use open bypass  opmode voltage current     min     max
+---------------------------------------------------------------------------------------
+ regulator-dummy                 24   32      0 unknown     0mV     0mA     0mV     0mV
+    3d00000.gpu-vddcx             0                                 0mA     0mV     0mV
+    3d00000.gpu-vdd               0                                 0mA     0mV     0mV
+    0-003a-vddl                   1                                 0mA     0mV     0mV
+    0-003a-vdd                    1                                 0mA     0mV     0mV
+    4-0015-vddl                   1                                 0mA     0mV     0mV
+    4-0015-vdd                    1                                 0mA     0mV     0mV
+    8-0010-vddl                   1                                 0mA     0mV     0mV
+    8-0010-vdd                    1                                 0mA     0mV     0mV
+    1b40000.pcie-vddpe-3v3        1                                 0mA     0mV     0mV
+    1b40000.pcie-vdda             1                                 0mA     0mV     0mV
+    1bf0000.pcie-vddpe-3v3        1                                 0mA     0mV     0mV
+    1bf0000.pcie-vdda             1                                 0mA     0mV     0mV
+    vreg_l1b0                     0    1      0    fast  1800mV     0mA  1800mV  1800mV
+       7660000.codec-vdd-micb     0                                 0mA     0mV     0mV
+    vreg_l1c1                     1    1      0    fast   912mV     0mA   912mV   912mV
+       1bf6000.phy-vdda-phy       1                                 0mA     0mV     0mV
+    vreg_l7b0                     2    2      0    fast  3072mV     0mA  3072mV  3072mV
+       c448000.spmi:pmic@a:phy@fd00-vdd3   1                                 0mA     0mV     0mV
+       c448000.spmi:pmic@9:phy@fd00-vdd3   1                                 0mA     0mV     0mV
+    vreg_l2c1                     0    0      0    fast  1216mV     0mA  1216mV  1216mV
+    vreg_l10b0                    0    0      0    fast  1800mV     0mA  1800mV  1800mV
+    vreg_l2f0                     3    3      0    fast   936mV     0mA   936mV   936mV
+       fde000.phy-refgen          1                                 3mA     0mV     0mV
+       fd5000.phy-refgen          1                                 3mA     0mV     0mV
+       1b50000.phy-vdda-phy       1                                 0mA     0mV     0mV
+    vreg_l1f1                    11   27      0    fast   904mV     0mA   904mV   904mV
+       1fd5000.clock-controller-vdda-qreftx1-0p9   1                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-refgen3-0p9   1                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrpt3-0p9   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qreftx1-0p9   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-refgen3-0p9   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrpt3-0p9   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qreftx1-0p9   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-refgen3-0p9   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qreftx1-0p9   1                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-refgen3-0p9   1                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrpt3-0p9   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qreftx1-0p9   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-refgen3-0p9   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrpt3-0p9   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qreftx1-0p9   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-refgen3-0p9   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrpt3-0p9   1                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qreftx1-0p9   1                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-refgen3-0p9   1                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qreftx1-0p9   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-refgen3-0p9   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qreftx1-0p9   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-refgen3-0p9   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qreftx1-0p9   1                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-refgen3-0p9   1                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qreftx1-0p9   1                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-refgen3-0p9   1                                 0mA     0mV     0mV
+    vreg_l1h0                     1    1      0    fast   936mV     0mA   936mV   936mV
+       fde000.phy-vdda-phy        1                                21mA     0mV     0mV
+    vreg_l3c1                     0    0      0    fast   952mV     0mA   952mV   952mV
+    vreg_l3f0                     3    3      0    fast   912mV     0mA   912mV   912mV
+       fd3000.phy-vdd             1                                 0mA     0mV     0mV
+       fdd000.phy-vdd             1                                 0mA     0mV     0mV
+       fd5000.phy-vdda-phy        1                                21mA     0mV     0mV
+    vreg_l2f1                    11   19      0    fast   880mV     0mA   880mV   880mV
+       faac00.phy-vdda-phy        1                                21mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrx1-0p9   1                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrpt1-0p9   1                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrpt0-0p9   1                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrx0-0p9   1                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrpt0-0p9   1                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrx2-0p9   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrpt2-0p9   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrpt1-0p9   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrpt0-0p9   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrx2-0p9   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrpt2-0p9   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrpt1-0p9   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrpt0-0p9   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrx1-0p9   1                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrpt1-0p9   1                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrpt0-0p9   1                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrx0-0p9   1                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrpt0-0p9   1                                 0mA     0mV     0mV
+    vreg_l11b0                    0    0      0    fast  1200mV     0mA  1200mV  1200mV
+    vreg_l4f1                    10   16      0    fast  1200mV     0mA  1200mV  1200mV
+       faac00.phy-vdda-pll        1                                36mA     0mV     0mV
+       88e1000.phy-refgen         1                                 3mA     0mV     0mV
+       88e1000.phy-vdda-pll       1                                36mA     0mV     0mV
+       88e0000.phy-vdda12         1                                 0mA     0mV     0mV
+       1bf6000.phy-vdda-pll       1                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-refgen3-1p2   1                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-refgen3-1p2   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-refgen3-1p2   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-refgen3-1p2   1                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-refgen3-1p2   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-refgen3-1p2   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-refgen3-1p2   1                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-refgen3-1p2   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-refgen3-1p2   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-refgen3-1p2   1                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-refgen3-1p2   1                                 0mA     0mV     0mV
+    vreg_l2h0                     4   16      0    fast   880mV     0mA   880mV   880mV
+       fa0000.phy-vdd             1                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrx3-0p9   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrpt5-0p9   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrpt4-0p9   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrx3-0p9   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrpt5-0p9   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrpt4-0p9   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrx3-0p9   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrpt5-0p9   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrpt4-0p9   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrx3-0p9   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrpt5-0p9   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrpt4-0p9   0                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrx3-0p9   1                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrpt5-0p9   1                                 0mA     0mV     0mV
+       1fd5000.clock-controller-vdda-qrefrpt4-0p9   1                                 0mA     0mV     0mV
+    vreg_l4c1                     2    2      0    fast   912mV     0mA   912mV   912mV
+       88e1000.phy-vdda-phy       1                                21mA     0mV     0mV
+       88e0000.phy-vdd            1                                 0mA     0mV     0mV
+    vreg_l15b0                    5    4      0    fast  1800mV     0mA  1800mV  1800mV
+       sdw:1:0:0217:0204:00:1-vdd-1p8   1                                 0mA     0mV     0mV
+       sdw:1:0:0217:0204:00:0-vdd-1p8   1                                 0mA     0mV     0mV
+       c448000.spmi:pmic@a:phy@fd00-vdd18   1                                 0mA     0mV     0mV
+       c448000.spmi:pmic@9:phy@fd00-vdd18   1                                 0mA     0mV     0mV
+    vreg_s9f0                     0    0      0    fast  1904mV     0mA  1904mV  1904mV
+    vreg_l3h0                     0    0      0    fast  1800mV     0mA  1800mV  1800mV
+    vreg_l18b0                    3    2      0    fast  1200mV     0mA  1200mV  1200mV
+       sdw:1:0:0217:0204:00:1-vdd-io   1                                 0mA     0mV     0mV
+       sdw:1:0:0217:0204:00:0-vdd-io   1                                 0mA     0mV     0mV
+    vreg_l4h0                     6    6      0    fast  1200mV     0mA  1200mV  1200mV
+       fd3000.phy-vdda12          1                                 0mA     0mV     0mV
+       fdd000.phy-vdda12          1                                 0mA     0mV     0mV
+       fde000.phy-vdda-pll        1                                36mA     0mV     0mV
+       fd5000.phy-vdda-pll        1                                36mA     0mV     0mV
+       fa0000.phy-vdda12          1                                 0mA     0mV     0mV
+       1b50000.phy-vdda-pll       1                                 0mA     0mV     0mV
+ VREG_EDP_3P3                     1    1      0 unknown  3300mV     0mA  3300mV  3300mV
+    aux-af6c000.displayport-controller-power   1                                 0mA     0mV     0mV
+== kernel errors
+integrity: Couldn't get size: 0x8000000000000003
+integrity: MODSIGN: Couldn't get UEFI db list
+integrity: Couldn't get size: 0x8000000000000003
+qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier fd5000.phy for /pmic-glink/connector@0
+qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier fde000.phy for /pmic-glink/connector@1
+aux_bridge.aux_bridge aux_bridge.aux_bridge.2: error -ENODEV: failed to acquire drm_bridge
+qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier a800000.usb for /pmic-glink/connector@1
+ MultiMedia3 Playback: ASoC: no backend DAIs enabled for MultiMedia3 Playback, possibly missing ALSA mixer-based routing or UCM profile
+qcom-soundwire 6c80000.soundwire: qcom_swrm_irq_handler: SWR bus clsh detected
+FAT-fs (sda4): unable to read boot sector to mark fs as dirty
+usb 4-1: device descriptor read/64, error -71
+usb 4-1: device descriptor read/64, error -71
+usb 4-1: device descriptor read/64, error -71
+usb 4-1: device descriptor read/64, error -71
+usb 4-1: device not accepting address 4, error -71
+usb 4-1: device not accepting address 5, error -71
+usb usb4-port1: unable to enumerate USB device
+usb 2-1: device descriptor read/64, error -71
+usb 2-1: device descriptor read/64, error -71
+usb 2-1: device descriptor read/64, error -71
+usb 2-1: device descriptor read/64, error -71
+usb usb2-port1: unable to enumerate USB device
+usb 4-1: device descriptor read/64, error -71
+usb usb2-port1: unable to enumerate USB device
+usb 4-1: device descriptor read/64, error -71
+usb 4-1: device descriptor read/64, error -71
+usb 4-1: device descriptor read/64, error -71
+usb 4-1: device descriptor read/64, error -71
+usb 4-1: device not accepting address 4, error -71
+usb 4-1: device not accepting address 5, error -71
+usb usb4-port1: unable to enumerate USB device
+usb 4-1: device descriptor read/64, error -71
+usb 4-1: device descriptor read/64, error -71
+usb 4-1: device descriptor read/64, error -71
+usb 4-1: device not accepting address 4, error -71
+usb 4-1: device not accepting address 5, error -71
+usb usb4-port1: unable to enumerate USB device
+usb 2-1: device not accepting address 14, error -71
+usb usb2-port1: unable to enumerate USB device
+== pins, started
+ gpio6   : in  high func3 4mA pull up
+ gpio7   : in  high func3 4mA pull up
+ gpio27  : in  low  func0 2mA pull down
+ gpio90  : in  low  func0 2mA pull down
+ gpio91  : in  low  func0 2mA pull down
+ gpio139 : in  low  func0 2mA pull down
+== pins, finished
+RESULT: PASS

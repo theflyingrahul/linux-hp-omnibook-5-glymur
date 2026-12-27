@@ -1,0 +1,112 @@
+--- 20:25:56
+<
+> usb 1-1 a200000.usb 30c9:00d9 480M HP True Vision FHD Camera
+> usb 3-1 a000000.usb 0781:558a 5000M Ultra
+> psy qcom-battmgr-ac status= online=0
+> psy qcom-battmgr-bat status=Discharging online=
+> psy qcom-battmgr-usb status= online=0
+> psy qcom-battmgr-wls status= online=0
+> psy ucsi-source-psy-pmic_glink.ucsi.01 status=Not charging online=0
+> psy ucsi-source-psy-pmic_glink.ucsi.02 status=Not charging online=0
+> upower discharging 'battery-full-symbolic'
+> brightness 830
+> wifi up
+--- 20:26:55
+< usb 3-1 a000000.usb 0781:558a 5000M Ultra
+--- 20:27:31
+< psy ucsi-source-psy-pmic_glink.ucsi.01 status=Not charging online=0
+> psy ucsi-source-psy-pmic_glink.ucsi.01 status=Discharging online=0
+--- 20:27:33
+> usb 4-1 a600000.usb 0781:558a 480M Ultra
+--- 20:27:38
+< usb 4-1 a600000.usb 0781:558a 480M Ultra
+< psy ucsi-source-psy-pmic_glink.ucsi.01 status=Discharging online=0
+> psy ucsi-source-psy-pmic_glink.ucsi.01 status=Not charging online=0
+--- 20:27:42
+< psy ucsi-source-psy-pmic_glink.ucsi.02 status=Not charging online=0
+> psy ucsi-source-psy-pmic_glink.ucsi.02 status=Discharging online=0
+--- 20:27:44
+> usb 5-1 a800000.usb 0781:558a 5000M Ultra
+--- 20:27:51
+< usb 5-1 a800000.usb 0781:558a 5000M Ultra
+--- 20:27:51
+< psy ucsi-source-psy-pmic_glink.ucsi.02 status=Discharging online=0
+> psy ucsi-source-psy-pmic_glink.ucsi.02 status=Not charging online=0
+--- 20:28:06
+< psy ucsi-source-psy-pmic_glink.ucsi.01 status=Not charging online=0
+> psy ucsi-source-psy-pmic_glink.ucsi.01 status=Not charging online=1
+--- 20:28:06
+< psy qcom-battmgr-bat status=Discharging online=
+< psy qcom-battmgr-usb status= online=0
+> psy qcom-battmgr-bat status=Charging online=
+> psy qcom-battmgr-usb status= online=1
+< upower discharging 'battery-full-symbolic'
+> upower charging 'battery-full-charging-symbolic'
+--- 20:28:12
+< psy qcom-battmgr-bat status=Charging online=
+< psy qcom-battmgr-usb status= online=1
+> psy qcom-battmgr-bat status=Discharging online=
+> psy qcom-battmgr-usb status= online=0
+< psy ucsi-source-psy-pmic_glink.ucsi.01 status=Not charging online=1
+> psy ucsi-source-psy-pmic_glink.ucsi.01 status=Not charging online=0
+< upower charging 'battery-full-charging-symbolic'
+> upower discharging 'battery-full-symbolic'
+--- 20:28:15
+< psy ucsi-source-psy-pmic_glink.ucsi.02 status=Not charging online=0
+> psy ucsi-source-psy-pmic_glink.ucsi.02 status=Not charging online=1
+--- 20:28:16
+< psy qcom-battmgr-bat status=Discharging online=
+< psy qcom-battmgr-usb status= online=0
+> psy qcom-battmgr-bat status=Charging online=
+> psy qcom-battmgr-usb status= online=1
+< upower discharging 'battery-full-symbolic'
+> upower charging 'battery-full-charging-symbolic'
+--- 20:28:21
+< psy qcom-battmgr-bat status=Charging online=
+< psy qcom-battmgr-usb status= online=1
+> psy qcom-battmgr-bat status=Discharging online=
+> psy qcom-battmgr-usb status= online=0
+< psy ucsi-source-psy-pmic_glink.ucsi.02 status=Not charging online=1
+< upower charging 'battery-full-charging-symbolic'
+> psy ucsi-source-psy-pmic_glink.ucsi.02 status=Not charging online=0
+> upower discharging 'battery-full-symbolic'
+--- 20:28:55
+> usb 3-1 a000000.usb 0781:558a 5000M Ultra
+--- 20:29:43
+< usb 3-1 a000000.usb 0781:558a 5000M Ultra
+--- 20:29:49
+< psy ucsi-source-psy-pmic_glink.ucsi.01 status=Not charging online=0
+> psy ucsi-source-psy-pmic_glink.ucsi.01 status=Discharging online=0
+--- 20:29:50
+> usb 4-1 a600000.usb 0781:558a 480M Ultra
+--- 20:31:30
+< wifi up
+> wifi down
+--- 20:31:37
+< wifi down
+> wifi up
+--- 20:32:26
+< usb 4-1 a600000.usb 0781:558a 480M Ultra
+--- 20:32:26
+< psy ucsi-source-psy-pmic_glink.ucsi.01 status=Discharging online=0
+> psy ucsi-source-psy-pmic_glink.ucsi.01 status=Not charging online=0
+--- 20:32:33
+< psy ucsi-source-psy-pmic_glink.ucsi.01 status=Not charging online=0
+> psy ucsi-source-psy-pmic_glink.ucsi.01 status=Discharging online=0
+--- 20:32:34
+> usb 5-1 a600000.usb 0781:558a 5000M Ultra
+--- 20:33:43
+< usb 5-1 a600000.usb 0781:558a 5000M Ultra
+< psy ucsi-source-psy-pmic_glink.ucsi.01 status=Discharging online=0
+> psy ucsi-source-psy-pmic_glink.ucsi.01 status=Not charging online=0
+--- 20:33:50
+< psy ucsi-source-psy-pmic_glink.ucsi.01 status=Not charging online=0
+> psy ucsi-source-psy-pmic_glink.ucsi.01 status=Discharging online=0
+--- 20:34:03
+> usb 5-1 a600000.usb 0781:558a 5000M Ultra
+--- 20:39:53
+< wifi up
+> wifi down
+--- 20:39:59
+< wifi down
+> wifi up

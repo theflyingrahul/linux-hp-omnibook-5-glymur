@@ -1,0 +1,60 @@
+Sun Dec 27 20:29:44 IST 2026
+/sys/power/suspend_stats/success:0
+/sys/power/suspend_stats/fail:0
+/sys/power/suspend_stats/last_failed_errno:0
+battery: 45240000 77
+== after
+Sun Dec 27 20:31:46 IST 2026
+/sys/power/suspend_stats/success:1
+/sys/power/suspend_stats/fail:0
+/sys/power/suspend_stats/last_failed_errno:0
+battery: 45140000 77
+10 packets transmitted, 10 received, 0% packet loss, time 2710ms
+rtt min/avg/max/mdev = 3.609/4.332/6.054/0.692 ms
+dpms On
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 001 Device 002: ID 30c9:00d9 Luxvisions Innotech Limited HP True Vision FHD Camera
+Bus 002 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 003 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 004 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 004 Device 003: ID 0781:558a SanDisk Corp. Ultra
+Bus 005 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Dec 27 20:30:05.169989 glymur kernel: PM: suspend entry (s2idle)
+Dec 27 20:30:05.180994 glymur kernel: Filesystems sync: 0.011 seconds
+Dec 27 20:31:30.539076 glymur kernel: Freezing user space processes
+Dec 27 20:31:30.539195 glymur kernel: Freezing user space processes completed (elapsed 0.001 seconds)
+Dec 27 20:31:30.539260 glymur kernel: OOM killer disabled.
+Dec 27 20:31:30.539291 glymur kernel: Freezing remaining freezable tasks
+Dec 27 20:31:30.539323 glymur kernel: Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+Dec 27 20:31:30.539340 glymur kernel: printk: Suspending console(s) (use no_console_suspend to debug)
+Dec 27 20:31:30.539352 glymur kernel: qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+Dec 27 20:31:30.539662 glymur kernel: qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+Dec 27 20:31:30.539787 glymur kernel: nvme nvme0: D3 entry latency set to 10 seconds
+Dec 27 20:31:30.540552 glymur kernel: nvme nvme0: 12/0/0 default/read/poll queues
+Dec 27 20:31:30.540900 glymur kernel: OOM killer enabled.
+Dec 27 20:31:30.540913 glymur kernel: Restarting tasks: Starting
+Dec 27 20:31:30.540927 glymur kernel: Restarting tasks: Done
+Dec 27 20:31:30.540940 glymur kernel: efivarfs: resyncing variable state
+Dec 27 20:31:30.718631 glymur kernel: efivarfs: finished resyncing variable state
+Dec 27 20:31:30.721288 glymur kernel: PM: suspend exit
+Dec 27 20:31:30.761443 glymur kernel: wlo1: deauthenticating from xx:xx:xx:xx:xx:xx by local choice (Reason: 3=DEAUTH_LEAVING)
+Dec 27 20:31:32.314341 glymur kernel: usb usb2-port1: attempt power cycle
+Dec 27 20:31:34.154303 glymur kernel: usb usb2-port1: unable to enumerate USB device
+Dec 27 20:31:37.364413 glymur kernel: wlo1: authenticate with xx:xx:xx:xx:xx:xx (local address=xx:xx:xx:xx:xx:xx)
+Dec 27 20:31:37.364602 glymur kernel: wlo1: send auth to xx:xx:xx:xx:xx:xx (try 1/3)
+Dec 27 20:31:37.370331 glymur kernel: wlo1: authenticated
+Dec 27 20:31:37.370355 glymur kernel: wlo1: associate with xx:xx:xx:xx:xx:xx (try 1/3)
+Dec 27 20:31:37.379325 glymur kernel: wlo1: RX AssocResp from xx:xx:xx:xx:xx:xx (capab=0x1511 status=0 aid=1)
+Dec 27 20:31:37.396326 glymur kernel: wlo1: associated
+Dec 27 20:31:37.459360 glymur kernel: wlo1: Limiting TX power to 24 (24 - 0) dBm as advertised by xx:xx:xx:xx:xx:xx
+== systemd
+Dec 27 20:30:04 glymur systemd-logind[1353]: suspend requested from client PID 29399 ('systemctl') (unit user@1000.service)...
+Dec 27 20:30:04 glymur systemd-logind[1353]: The system will suspend now!
+Dec 27 20:30:05 glymur systemd[1]: Starting systemd-suspend.service - System Suspend...
+Dec 27 20:30:05 glymur systemd-sleep[29517]: Successfully froze unit 'user.slice'.
+Dec 27 20:30:05 glymur systemd-sleep[29517]: Performing sleep operation 'suspend'...
+Dec 27 20:31:30 glymur systemd-sleep[29517]: System returned from sleep operation 'suspend'.
+Dec 27 20:31:30 glymur systemd-sleep[29517]: Successfully thawed unit 'user.slice'.
+Dec 27 20:31:30 glymur systemd[1]: systemd-suspend.service: Deactivated successfully.
+Dec 27 20:31:30 glymur systemd[1]: Finished systemd-suspend.service - System Suspend.
+Dec 27 20:31:30 glymur systemd-logind[1353]: Operation 'suspend' finished.

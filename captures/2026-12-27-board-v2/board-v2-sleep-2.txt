@@ -1,0 +1,22 @@
+before: Sun Dec 27 20:36:35 IST 2026 energy=44610000 suspended_total=84.2
+after: Sun Dec 27 20:39:52 IST 2026 slept=174.6 s energy=44510000 success=2 fail=0
+wake irq: 288
+ 288:       1362          0          0          0          0          0          0          0          0          0          0          0  msmgpio                     67 Level     hid-over-i2c
+Wi-Fi: yes at 20:39:59
+10 packets transmitted, 10 received, 0% packet loss, time 2709ms
+rtt min/avg/max/mdev = 3.747/4.710/6.192/0.821 ms
+dpms On
+USB changes:
+none
+Dec 27 20:36:55.966950 glymur systemd-logind[1353]: suspend requested from client PID 60549 ('systemctl') (unit user@1000.service)...
+Dec 27 20:36:55.967463 glymur systemd-logind[1353]: The system will suspend now!
+Dec 27 20:36:57.058289 glymur kernel: PM: suspend entry (s2idle)
+Dec 27 20:39:52.720819 glymur kernel: PM: suspend exit
+Dec 27 20:39:52.746177 glymur systemd-logind[1353]: Operation 'suspend' finished.
+Dec 27 20:39:56.407883 glymur kernel: usb 2-1: device not accepting address 14, error -71
+Dec 27 20:39:56.408085 glymur kernel: usb usb2-port1: unable to enumerate USB device
+Dec 27 20:39:59.321855 glymur kernel: wlo1: authenticate with xx:xx:xx:xx:xx:xx (local address=xx:xx:xx:xx:xx:xx)
+Dec 27 20:39:59.331854 glymur kernel: wlo1: authenticated
+Dec 27 20:39:59.331888 glymur kernel: wlo1: associate with xx:xx:xx:xx:xx:xx (try 1/3)
+Dec 27 20:39:59.356868 glymur kernel: wlo1: associated
+Dec 27 20:39:59.358012 glymur wpa_supplicant[1355]: wlo1: Associated with xx:xx:xx:xx:xx:xx
