@@ -589,6 +589,28 @@ without host name, user name and command lines: `/var/log/glymur/adrenotop-*/`.
 Power needs root: the kernel keeps `energy_uj` from normal users on purpose, so
 without `sudo` adrenotop shows none. The installer does not change that.
 
+`--idle` measures only whether the GPU still goes idle beside it: minimise all
+windows and wait two minutes. "Shared with systemd" is what `-36` got wrong: a client
+that process 1 or logind only keeps open belongs to the other process that holds it.
+
+### `check-power.sh`
+
+    sudo bash check-power.sh [--connected]
+
+Watts from the battery: idle at the darkest screen, with Wi-Fi off, at the brightest screen,
+and with all 12 cores busy. With `--connected`, one sleep of 5 minutes with everything
+plugged in: errors, power, and whether every device is back. The Windows twin is
+`scripts/windows/power-profile.ps1` (`docs/power-comparison-2026-12-27.md`).
+
+### `check-idle.sh`
+
+    sudo bash check-idle.sh
+
+Which devices save power while the laptop is awake: the state and speed of both PCIe
+links and how often they entered L1 and L1.2, the SSD's own power states, power by
+domain, and every device that never slept in 50 s. Reads only. Run it once after a
+fresh boot and once after a sleep (`docs/device-power-2026-12-27.md`).
+
 ### `check-gpu-test.sh`, `check-mesa.sh`
 
     sudo bash check-gpu-test.sh [--charging] [--cpufreq]

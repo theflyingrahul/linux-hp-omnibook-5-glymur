@@ -28,3 +28,10 @@ If `acpidump.exe` and `iasl.exe` are in a tools directory, add `-AcpiToolsPath <
 ```
 
 **Note:** The generated output may contain sensitive serials or proprietary blobs. Keep it secure and do not commit it to public version control.
+
+## `power-profile.ps1`
+
+Watts on battery, the twin of `scripts/linux/glymur-ssd/check-power.sh`: idle at the darkest
+and the brightest screen, and with all cores busy, about 4 minutes. `-Connected` measures a
+minute with everything plugged in and prints what the last sleeps cost and which devices
+reported errors. It changes only the screen's brightness, and puts it back.
