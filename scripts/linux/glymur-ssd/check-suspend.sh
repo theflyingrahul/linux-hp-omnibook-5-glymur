@@ -14,6 +14,7 @@ set -u
 # Suspend stays enabled only when all passed with --drain, and is masked
 # otherwise. If a resume hangs and the laptop is powered off, a one-shot unit masks it at the next
 # boot. Not repeated here: unplugging the charger while asleep, the LEDs.
+# Wi-Fi firmware that starts only at a later try is a note, not a failure.
 # --drain: also 10 minutes on battery (froze on -21, -26 and -31).
 # --no-audio: stop the desktop's audio services for the test. On -36 the audio
 # DSP stopped answering in a practice round on battery, and the laptop froze.
@@ -297,8 +298,10 @@ judge() {
     [ "$(usbcount)" -lt "$usb0" ] && bad="$bad USB devices $usb0 -> $(usbcount);"
     echo "$log" | grep -qE 'error -71|Device offlined' && bad="$bad USB errors;"
     echo "$log" | grep -E 'no mission mode|failed to start mhi|failed to power up hif|recovered from the failed resume' &&
-        bad="$bad Wi-Fi firmware start failed (above);"
-    echo "$log" | grep -qE 'Oops|BUG:|WARNING:|DP display prepare failed|vblank timeout' && bad="$bad kernel or display errors;"
+        { wifi_up && echo "$name: note: Wi-Fi's firmware failed to start at first (above), and came back" ||
+            bad="$bad Wi-Fi firmware start failed (above);"; }
+    # mac80211 warns when the firmware needs a full reset; Wi-Fi is judged above.
+    echo "$log" | grep -vE 'WARNING: net/mac80211/(util|driver-ops)\.c' | grep -qE 'Oops|BUG:|WARNING:|DP display prepare failed|vblank timeout' && bad="$bad kernel or display errors;"
     RES[$name]=${bad:-pass}
     echo "$name: ${RES[$name]} (drivers resumed in $ms ms, Wi-Fi back after $w s)"
 }
@@ -415,6 +418,10 @@ cycle() {
     w=$(cat /sys/power/pm_wakeup_irq 2>/dev/null)
     w="${w:-none}${w:+ ($(awk -v i="$w:" '$1 == i {$1 = ""; print}' /proc/interrupts | tr -s ' ' | cut -c1-120))}"
     echo "wake IRQ: $w"
+    # The kernel's own times: the journal's are those of the thaw.
+    echo "from the wake-up to running programs: $(dmesg | awk -F'[][]' '
+        /PM: resume from suspend-to-idle/ {a = $2} /PM: suspend exit/ {b = $2}
+        END {if (b > a && a) printf "%.1f s", b - a; else print "not in the kernel log"}'); the lock screen comes after that"
     case "$name" in lid) min=60 ;; drain) min=300 ;; esac
     [ "$z" -lt $(( min * 1000 )) ] && self=" woke by itself after $(( z / 1000 )) s;"
     case "$name:$w" in key*lid*) self=" woke by itself on the lid line after $(( z / 1000 )) s;" ;; esac
@@ -484,6 +491,6 @@ elif [ "$ok" = 1 ]; then
     echo 'RESULT: suspend PASS; masked again until 10 minutes on battery pass too (--drain)'
 else
     systemctl mask $TARGETS
-    echo 'RESULT: suspend FAIL (above); masked again'
+    echo "RESULT: suspend FAIL (above); masked again: the lid no longer puts the laptop to sleep (on again: sudo systemctl unmask $TARGETS)"
 fi
 echo "log: $OUT and $OUT.log"
