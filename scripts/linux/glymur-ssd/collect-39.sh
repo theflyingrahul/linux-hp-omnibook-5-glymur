@@ -3,7 +3,7 @@ set -u
 
 # Everything the fixes for kernel -39 still need from Linux, on kernel -38.
 #   sudo bash scripts/linux/glymur-ssd/collect-39.sh     goes on where it stopped
-#   sudo bash .../collect-39.sh --status | --again STEP
+#   sudo bash .../collect-39.sh --status | --again STEP | --only STEP
 # On linux-next it asks its own few questions instead.
 # While it is in use, a small recorder also waits for the audio DSP to stop
 # answering and saves the messages before that; it ends with the next restart.
@@ -51,7 +51,7 @@ arm() {
     echo 1 > "$INST/events/glymur/enable" 2>/dev/null || bad="$bad commands"
     echo "recorder on${bad:+, but without:$bad}"
     systemctl reset-failed glymur-dsp-watch 2>/dev/null
-    systemd-run -q --unit=glymur-dsp-watch bash "$HERE/collect-39.sh" --watch
+    systemd-run -q --unit=glymur-dsp-watch --setenv=SUDO_USER="$SUDO_USER" bash "$HERE/collect-39.sh" --watch
 }
 savetrace() {
     local f; f=$LOG/dsp-messages-$1-$(date +%H%M%S).txt
@@ -71,8 +71,10 @@ case "${1:-}" in
     --status) status; exit 0 ;;
     --again)
         case " $STEPS " in *" ${2:-?} "*) rm -f -- "${S:?}/$2.done" ;; *) echo "steps: $STEPS"; exit 1 ;; esac ;;
+    --only)
+        case " $STEPS " in *" ${2:-?} "*) ONLY=$2 ;; *) echo "steps: $STEPS"; exit 1 ;; esac ;;
     '') ;;
-    *) echo 'usage: collect-39.sh [--status | --again STEP]'; exit 1 ;;
+    *) echo 'usage: collect-39.sh [--status | --again STEP | --only STEP]'; exit 1 ;;
 esac
 
 ask() { local a; read -r -p "$1 y/n " a; echo "$1 -> $a" >> "$2"; }
@@ -98,6 +100,11 @@ case "$(uname -r)" in
     *) echo "this is $(uname -r); boot 7.4.0-glymur-38 (\"Ubuntu on SSD\")"; exit 1 ;;
 esac
 modprobe qcom_stats 2>/dev/null
+
+# What a step has changed, put back even if it is ended with Ctrl+C
+UNDO=
+undo() { local u=$UNDO; UNDO=; [ -z "$u" ] || eval "$u"; }
+trap undo EXIT; trap 'exit 130' INT TERM
 
 # ---- Steps
 dump() {
@@ -142,24 +149,26 @@ sleep_() {
     local mask m w
     # What Wi-Fi's firmware reports as it wakes the laptop; the bytes need both
     mask=/sys/module/ath12k/parameters/debug_mask; w=$(cat $mask)
+    m=$(cat /sys/power/pm_debug_messages)
+    UNDO="audio start; echo $m > /sys/power/pm_debug_messages; echo $w > $mask; echo 'func ath12k_dbg_dump -p' > /sys/kernel/debug/dynamic_debug/control"
     echo $((w | 2)) > $mask; echo 'func ath12k_dbg_dump +p' > /sys/kernel/debug/dynamic_debug/control
-    m=$(cat /sys/power/pm_debug_messages); echo 1 > /sys/power/pm_debug_messages
+    echo 1 > /sys/power/pm_debug_messages
     sleep_on; audio stop; sleep 6
     echo; echo '>>> Close the lid now and leave it closed for at least an hour, best overnight.'
     echo '>>> Then open it and wait half a minute. Nothing else to press.'
     python3 "$HERE/record-sleeps.py" | tee "$S/sleep.txt"
-    audio start; echo "$m" > /sys/power/pm_debug_messages; echo "$w" > $mask
+    undo
     if grep -q '^RESULT: recorded' "$S/sleep.txt"; then finish sleep "$(grep ' sleeps, ' "$S/sleep.txt")"; else return 1; fi
 }
 connected() {
     local t0; t0=$(date +%s)
+    UNDO="python3 '$HERE/check-pdp-table.py' --set 3090,3450 | tail -2; audio start"
     sleep_on; audio stop; sleep 3
     # Does the speed asked for outlast a sleep? The driver must know.
     python3 "$HERE/check-pdp-table.py" --set 2000,2000 | tail -2 | tee "$S/connected.txt"
     bash "$HERE/check-power.sh" --connected | tee -a "$S/connected.txt"
     { echo 'after the sleep, asked for 2000 before it:'; python3 "$HERE/check-pdp-table.py" --speed | tail -1; } | tee -a "$S/connected.txt"
-    python3 "$HERE/check-pdp-table.py" --set 3090,3450 | tail -2
-    audio start
+    undo
     journalctl -k --no-pager -o short-monotonic --since "@$t0" | grep -v ath12k > "$S/connected-kernel.txt"
     grep -q '^asleep' "$S/connected.txt" || return 1
     finish connected "$(grep '^asleep' "$S/connected.txt"); $(grep '^RESULT' "$S/connected.txt" | tail -1)"
@@ -187,24 +196,26 @@ dsp() {
     local card n=0 end r t
     if dead; then echo 'The DSP has already stopped answering: taking what there is.'; audio stop
     else
-        audio stop; sleep 6
+        UNDO='audio start'; audio stop; sleep 6
         card=$(awk '/OmniBook/ {print $1; exit}' /proc/asound/cards)
-        for r in 'RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia5' 'MultiMedia2 Mixer VA_CODEC_DMA_TX_0'; do amixer -q -c "$card" cset "name='$r'" 1; done
-        out() { timeout -k 8 -s INT "$1" aplay -q -D "plughw:$card,4" -t raw -f S16_LE -r 48000 -c 2 /dev/zero 2>> "$S/dsp-err.txt"; }
-        in_() { timeout -k 8 -s INT "$1" arecord -q -D "plughw:$card,1" -t raw -f S16_LE -r 48000 -c 2 /dev/null 2>> "$S/dsp-err.txt"; }
-        # timeout's 124 is the good case: the stream ran until it was ended
-        : > "$S/dsp-err.txt"; out 0.5; t=$?; in_ 0.5; echo "headphone stream $t, microphone stream $? (124 is good)" | tee "$S/dsp.txt"
-        [ "$t" = 124 ] || out() { in_ "$1"; }
+        for r in 'RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia5' 'MultiMedia2 Mixer VA_CODEC_DMA_TX_0'; do amixer -q -D "hw:$card" cset "name='$r'" 1; done
+        out() { timeout -k 8 15 aplay -q -D "plughw:$card,4" -t raw -f S16_LE -r 48000 -c 2 -s 9600 /dev/zero 2>> "$S/dsp-err.txt"; }
+        in_() { timeout -k 8 15 arecord -q -D "plughw:$card,1" -t raw -f S16_LE -r 48000 -c 2 -s 9600 /dev/null 2>> "$S/dsp-err.txt"; }
+        # A fixed length: aplay hangs when a signal ends it
+        : > "$S/dsp-err.txt"; out; t=$?; in_; r=$?; echo "headphone stream $t, microphone stream $r (0 is good)" | tee "$S/dsp.txt"
+        if [ "$r" != 0 ]; then echo 'the test streams do not run:'; tail -5 "$S/dsp-err.txt"; undo; return 1; fi
+        [ "$t" = 0 ] || out() { in_; }
         echo 'Opening and closing them for up to 10 minutes. The speakers are not used.'
         end=$((SECONDS + 600))
         while [ $SECONDS -lt $end ] && [ ! -e "$STALLED" ]; do
-            out 0.2; sleep "0.$(printf %03d $((RANDOM % 310 + 40)))"
-            in_ 0.2; sleep "0.$(printf %03d $((RANDOM % 310 + 40)))"
+            out; sleep "0.$(printf %03d $((RANDOM % 310 + 40)))"
+            in_; sleep "0.$(printf %03d $((RANDOM % 310 + 40)))"
             n=$((n + 1)); [ $((n % 100)) = 0 ] && echo "$n rounds"
         done
     fi
     # The recorder needs a moment after the time-out
     if dead; then
+        UNDO=
         for r in $(seq 40); do [ -e "$STALLED" ] && break; sleep 1; done
         t="STOPPED ANSWERING after $n rounds"; echo "$t" | tee -a "$S/dsp.txt"
         sleep 32; memdump | tee -a "$S/dsp.txt"
@@ -212,7 +223,7 @@ dsp() {
         echo '>>> Restart the laptop now: sound will not work until then. Then run this once more, for the last step.'
         exit 0
     fi
-    savetrace good > /dev/null; audio start
+    savetrace good > /dev/null; undo
     finish dsp "no stall in $n rounds"
 }
 pack() {
@@ -222,6 +233,10 @@ pack() {
 }
 
 arm
+if [ -n "${ONLY:-}" ]; then
+    f=$ONLY; [ "$f" = sleep ] && f=sleep_
+    title "$ONLY"; "$f"; exit
+fi
 done_ dump || { title 'the memory dump and the log of the last stall'; dump; }
 if ! done_ power || ! done_ votes || ! done_ load; then
     until discharging; do read -r -p 'Pull out the charger and everything on USB, close all programs, then Enter. ' _; sleep 3; done
@@ -232,6 +247,6 @@ done_ load || { title 'CPU speed: full load up to the highest level, 1 minute'; 
 done_ eyes || { title 'Night Light, 15 seconds'; eyes; }
 done_ sleep || { title 'a long sleep on battery, nothing on USB'; read -r -p 'Nothing plugged in, work saved? Enter. ' _; sleep_ || exit 1; }
 done_ connected || { title 'a sleep with everything plugged in, 12 minutes'; read -r -p 'On battery: plug in the hub with monitor, stick, card reader and receiver, but NOT the phone. Enter. ' _; connected || exit 1; }
-done_ dsp || { title 'the audio DSP, up to 10 minutes'; read -r -p 'No headset plugged in, work saved? Enter. ' _; dsp; }
+done_ dsp || { title 'the audio DSP, up to 10 minutes'; read -r -p 'No headset plugged in, work saved? Enter. ' _; dsp || exit 1; }
 done_ pack || { title 'packing'; pack; }
 echo; status

@@ -242,7 +242,7 @@ carries `hwids.py` as `stubble-hwids.py`, pinned to ubuntu/stubble
 
 ### `collect-39.sh`
 
-    sudo bash collect-39.sh [--status | --again STEP]
+    sudo bash collect-39.sh [--status | --again STEP | --only STEP]
 
 Everything the fixes for `-39` still need from `-38`, in steps, resumable
 (`docs/linux-runbook-39-prep-2026-12-27.md`). It also records the messages to and from the audio
