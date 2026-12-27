@@ -5,8 +5,9 @@ except for the charger step. Runbook: `docs/linux-runbook-board-v2-2026-12-27.md
 
 1. **The six pins that are no longer reserved can be read** (6, 7, 27, 90, 91, 139); the laptop
    did not restart.
-2. **Nothing that was tested needs the nine always-on rails.** One item is open: USB 2 behind a
-   hub in the USB-A port (LDO7_B).
+2. **Nothing that was tested needs the nine always-on rails.** The first boot could not show it
+   for LDO3_F, which the USB-C ports held on; a second boot did, see "Second boot". LDO7_B is
+   always on again in that boot's tree, for the USB-A port.
 
 ## The check
 
@@ -45,7 +46,25 @@ with `PASS` (`board-v2-20261227T204255.txt`). Logs: `captures/2026-12-27-board-v
   EC, so nothing tells the EC about standby; not proven.
 - The power used in sleep was not measured: the battery counts in steps of 0.1 Wh.
 
-## Open before it is sent
+## Second boot: both USB-C ports asleep
 
-- USB 2 behind a hub in USB-A with both USB-C ports empty, or say in the patch notes that it is
-  untested.
+Same kernel, newer device tree (LDO7_B always on), runbook step 3a. HP powers the SSD from
+LDO3_F, but in this tree only the USB-C ports hold that rail.
+
+| | Before | Ports asleep (after 7 s) |
+| --- | --- | --- |
+| LDO3_F users | 3 | 0 |
+| LDO7_B users | 3 | 1 (always on) |
+
+**Pass:** with no user left on LDO3_F, three 1 GiB reads of the SSD over a minute succeeded, the
+picture stayed normal (owner), and the kernel logged nothing. So the SSD does not need Linux to
+hold LDO3_F. The test sees only Linux's side: whether other firmware still kept the rail
+on was not measured.
+
+It ran twice. The first run reads `FAIL: picture;` only because the question got an empty answer;
+its SSD reads passed too. The boot report taken during it also shows LDO3_F with 0 users.
+
+## Open
+
+- USB 2 behind a hub in USB-A, both USB-C ports empty: still not tried, for want of a hub. With
+  LDO7_B always on, its rail no longer depends on the USB-C ports.
