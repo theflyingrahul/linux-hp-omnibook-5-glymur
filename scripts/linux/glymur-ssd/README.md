@@ -240,11 +240,27 @@ with an EDID and the device tree's compatible to `chid-*.txt`. The kit
 carries `hwids.py` as `stubble-hwids.py`, pinned to ubuntu/stubble
 `14963a6` (LGPL-2.1); it is not in this repository.
 
+### `collect-39.sh`
+
+    sudo bash collect-39.sh [--status | --again STEP]
+
+Everything the fixes for `-39` still need from `-38`, in steps, resumable
+(`docs/linux-runbook-39-prep-2026-12-27.md`). It also records the messages to and from the audio
+DSP until the next restart, and saves them if the DSP stops answering. On linux-next it asks five
+questions about the device tree instead.
+
+### `record-sleeps.py`
+
+    sudo python3 record-sleeps.py
+
+Records each sleep until the lid is open again: length, lowest state, battery, what ended it.
+Used by `collect-39.sh`.
+
 ### `collect-logs.sh`
 
     sudo bash collect-logs.sh [RELEASE PATTERN]
 
-Packs the test logs and the journals of the last boots of `-36` and `-37` into one
+Packs the test logs, the DSP dumps and the journals of the last `-38` and linux-next boots into one
 archive in `glymur-logs/` on the boot stick, or in the home folder. Addresses and
 network names are replaced, but the archive is private: do not publish it.
 
@@ -603,7 +619,7 @@ kernel on which hardware video works (`-38` without options).
     sudo bash check-power.sh [--connected]
 
 Watts from the battery: idle at the darkest screen, with Wi-Fi off, at the brightest screen,
-and with all 12 cores busy. With `--connected`, one sleep of 5 minutes with everything
+and with all 12 cores busy. With `--connected`, one sleep of 10 minutes, lid open, with everything
 plugged in: errors, power, and whether every device is back. The Windows twin is
 `scripts/windows/power-profile.ps1` (`docs/power-comparison-2026-12-27.md`).
 

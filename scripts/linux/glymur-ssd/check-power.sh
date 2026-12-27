@@ -4,7 +4,7 @@ set -u
 # Power on battery, to compare with Windows (scripts/windows/power-profile.ps1
 # measures the same phases there). Hands off, 4 minutes:
 #   sudo bash check-power.sh             idle, bright screen, Wi-Fi off, full load
-#   sudo bash check-power.sh --connected one sleep of 5 minutes with everything
+#   sudo bash check-power.sh --connected one sleep of 10 minutes with everything
 #                                        plugged in: errors, power, all back?
 # Sets the screen's brightness and Wi-Fi for its phases and puts them back.
 # docs/power-comparison-2026-12-27.md
@@ -46,16 +46,19 @@ if [ "${1:-}" = --connected ]; then
     devices > "$T/d0"; m0=$(monitors); q=/sys/kernel/debug/qcom_stats/cxsd
     c0=$(awk -F': *' '/^Accumulated Duration/ {print $2}' $q); e0=$(cat $BAT/energy_now 2>/dev/null)
     s0=$(python3 -c 'import time; print(time.clock_gettime(time.CLOCK_BOOTTIME) - time.clock_gettime(time.CLOCK_MONOTONIC))')
-    # The lid itself starts the sleep: closed after one has begun, it ends it.
-    echo 'Now close the lid for 5 minutes, do not press Enter. Leave everything plugged in.'
+    # Not by the lid: logind ignores it while a second screen is connected, and
+    # closed after a sleep has begun, it ends that sleep.
+    echo 'It goes to sleep by itself in 5 s. Leave the lid OPEN and everything plugged in.'
+    echo 'After 10 minutes, HOLD one key for half a second.'
     t1=$(date +%s); sync; n0=$(cat /sys/power/suspend_stats/success)
+    (sleep 5; systemctl suspend) &
     for _ in $(seq 120); do sleep 1; [ "$(cat /sys/power/suspend_stats/success)" -gt "$n0" ] && break; done
     [ "$(cat /sys/power/suspend_stats/success)" -gt "$n0" ] || { echo 'RESULT: FAIL: no sleep within 2 minutes'; exit 1; }
     echo "woken by interrupt $(cat /sys/power/pm_wakeup_irq 2>/dev/null): $(grep -E "^ *$(cat /sys/power/pm_wakeup_irq 2>/dev/null):" /proc/interrupts | awk '{print $NF}')"
-    sleep 25
-    c1=$(awk -F': *' '/^Accumulated Duration/ {print $2}' $q); e1=$(cat $BAT/energy_now 2>/dev/null)
+    ew=$(cat $BAT/energy_now 2>/dev/null); sleep 25
+    c1=$(awk -F': *' '/^Accumulated Duration/ {print $2}' $q); e1=$ew
     s1=$(python3 -c 'import time; print(time.clock_gettime(time.CLOCK_BOOTTIME) - time.clock_gettime(time.CLOCK_MONOTONIC))')
-    awk -v a="$s0" -v b="$s1" -v c="$c0" -v d="$c1" -v e="${e0:-0}" -v f="${e1:-0}" 'BEGIN {z = b - a; printf "asleep %.0f s, deepest state %.1f %% of it, %.2f W on average (with 25 s awake)\n", z, z ? 100 * (d - c) / 19.2e6 / z : 0, z ? (e - f) * 3600 / (z + 25) / 1e6 : 0; exit z < 240}' ||
+    awk -v a="$s0" -v b="$s1" -v c="$c0" -v d="$c1" -v e="${e0:-0}" -v f="${e1:-0}" 'BEGIN {z = b - a; printf "asleep %.0f s, deepest state %.1f %% of it, %.2f W on average\n", z, z ? 100 * (d - c) / 19.2e6 / z : 0, z ? (e - f) * 3600 / z / 1e6 : 0; exit z < 240}' ||
         bad="$bad woke early;"
     devices > "$T/d1"; m1=$(monitors)
     if ! cmp -s "$T/d0" "$T/d1"; then echo 'USB devices differ after the sleep:'; diff "$T/d0" "$T/d1"; bad="$bad USB devices missing;"; fi
