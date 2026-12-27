@@ -1,0 +1,22 @@
+before: Sun Dec 27 21:06:21 IST 2026 touchpad=3732 touchscreen=119 keyboard=698 powerkey=2
+after: Sun Dec 27 21:07:26 IST 2026 touchpad=3732 touchscreen=119 keyboard=698 powerkey=3
+slept=43.2 s success=1 fail=0
+wake irq 298:  298: 3 0 0 0 0 0 0 0 0 0 0 0 pmic_arb 1303235 Edge pmic_pwrkey
+Wi-Fi: yes at 21:07:33; dpms On
+Dec 27 21:06:41.349397 glymur systemd-logind[1344]: suspend requested from client PID 13008 ('systemctl') (unit user@1000.service)...
+Dec 27 21:06:41.349804 glymur systemd-logind[1344]: The system will suspend now!
+Dec 27 21:06:41.349938 glymur ModemManager[1494]: <msg> [sleep-monitor-systemd] system is about to suspend
+Dec 27 21:06:42.474159 glymur systemd[1]: Starting systemd-suspend.service - System Suspend...
+Dec 27 21:06:42.490508 glymur systemd-sleep[13031]: Performing sleep operation 'suspend'...
+Dec 27 21:06:42.491442 glymur kernel: PM: suspend entry (s2idle)
+Dec 27 21:07:26.630294 glymur systemd-logind[1344]: Power key pressed short.
+Dec 27 21:07:26.630716 glymur kernel: printk: Suspending console(s) (use no_console_suspend to debug)
+Dec 27 21:07:26.823209 glymur kernel: PM: suspend exit
+Dec 27 21:07:26.823057 glymur systemd-sleep[13031]: System returned from sleep operation 'suspend'.
+Dec 27 21:07:26.842705 glymur systemd[1]: systemd-suspend.service: Deactivated successfully.
+Dec 27 21:07:26.843041 glymur systemd[1]: Finished systemd-suspend.service - System Suspend.
+Dec 27 21:07:26.843835 glymur systemd[1]: Reached target suspend.target - Suspend.
+Dec 27 21:07:26.843924 glymur systemd[1]: Stopped target suspend.target - Suspend.
+Dec 27 21:07:26.844165 glymur systemd-logind[1344]: Operation 'suspend' finished.
+Dec 27 21:07:33.448542 glymur kernel: wlo1: associated
+Dec 27 21:07:33.449968 glymur wpa_supplicant[1346]: wlo1: Associated with xx:xx:xx:xx:xx:xx

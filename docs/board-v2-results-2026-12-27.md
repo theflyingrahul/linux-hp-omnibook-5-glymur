@@ -27,7 +27,7 @@ with `PASS` (`board-v2-20261227T204255.txt`). Logs: `captures/2026-12-27-board-v
 | USB 2 device behind a hub in USB-A | **not run**, no hub |
 | USB stick in each USB-C port | pass at 5 Gb/s on both; see below |
 | Charger in and out | pass on both ports; battery state and icon name followed within about 1 s |
-| Touchscreen, brightness keys | not tested in this round |
+| Touchscreen, brightness keys | pass on the second boot, see below |
 | Sleep on battery, lid open | pass, twice: 84 s, then 175 s; no failed suspend. Wi-Fi was associated again about 7 s after each wake |
 
 ## Notes
@@ -41,7 +41,7 @@ with `PASS` (`board-v2-20261227T204255.txt`). Logs: `captures/2026-12-27-board-v
 - **A low- or full-speed device directly in USB-A** fails with `-71`, as linux-next did before
   this tree (`docs/linux-next-results-2026-12-27.md`).
 - **What woke it:** the touchpad (GPIO 3, touched) and the keyboard (GPIO 67). The power key is
-  seen when awake (two presses logged) and is enabled for wake-up; waking with it was not tried.
+  seen when awake (two presses logged) and is enabled for wake-up; it woke the laptop on the second boot.
 - **The power LED did not breathe** in the first sleep (owner). Probably because this tree has no
   EC, so nothing tells the EC about standby; not proven.
 - The power used in sleep was not measured: the battery counts in steps of 0.1 Wh.
@@ -63,6 +63,22 @@ on was not measured.
 
 It ran twice. The first run reads `FAIL: picture;` only because the question got an empty answer;
 its SSD reads passed too. The boot report taken during it also shows LDO3_F with 0 users.
+
+## Second boot: the rest
+
+| What | Result |
+| --- | --- |
+| Touchscreen | pass (owner) |
+| Brightness keys | pass (owner); the level followed each way, between 121 and 1337 of 2047 |
+| Sleep on battery, woken with the power key | pass: 43 s, wake interrupt `pmic_pwrkey`, no count on keyboard, touchpad or touchscreen. Wi-Fi was associated about 7 s after the wake |
+| GPU | pass: glmark2, four scenes, score 14841 |
+| Camera | pass: 300 frames of 1280x720 at 30 a second |
+| Speakers, microphones | pass: a tone of 1000 Hz on the left and 1700 Hz on the right, both heard by both microphones |
+
+The kernel logged nothing during the GPU, camera and sound tests.
+
+Not repeated: a monitor on USB-C and full-speed devices plugged in directly, which fail on
+linux-next (`docs/linux-next-results-2026-12-27.md`). Bluetooth and the EC have no node in this tree.
 
 ## Open
 
