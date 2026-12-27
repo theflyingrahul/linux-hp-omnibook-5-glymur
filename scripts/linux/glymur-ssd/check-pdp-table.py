@@ -145,8 +145,12 @@ def main():
             failed = 1
             continue
         reg = {c: Phys(regs[c], 4, write=True) for c in cores}
-        old = {c: reg[c].read() for c in cores}
-        print(f"cluster {d}: registers now " + " ".join(f"{old[c]:#x}" for c in cores) + f"; cpu{cores[0]} runs at {speed(cores[0])} MHz")
+        before = speed(cores[0])
+        print(f"cluster {d}: registers read " + " ".join(f"{reg[c].read():#x}" for c in cores) + f"; cpu{cores[0]} runs at {before} MHz")
+        if not before:
+            print("  not tried: the speed cannot be measured, so it could not be put back")
+            failed = 1
+            continue
         order = sorted(range(n), key=lambda i: freq[i])
         try:
             for i in (order[0], order[n // 2], order[-1]):
@@ -157,8 +161,11 @@ def main():
                 time.sleep(0.3)
                 print(f"  asked {freq[i]}, wrote {val:#x}, reads {reg[cores[0]].read():#x}: cpu{cores[0]} {speed(cores[0])} MHz, cpu{cores[-1]} {speed(cores[-1])} MHz")
         finally:
+            # The registers do not read back what is in force (always 0xf), so
+            # go back to the level nearest to the speed measured before.
+            i = min(range(n), key=lambda i: abs(freq[i] - before))
             for c in cores:
-                reg[c].write(old[c])
+                reg[c].write(sum(perf[i] << shift(m) & m for m in masks))
         print(f"  put back; cpu{cores[0]} runs at {speed(cores[0])} MHz")
     print(f"log: {out}")
     return failed
