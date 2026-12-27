@@ -28,7 +28,7 @@ had stayed black. Logs: `captures/2026-12-27-k38/linux-next/`. Checks from `docs
 
 | Item | Result | Cause |
 | --- | --- | --- |
-| Receiver (full speed) plugged in directly | fails on both USB-C ports and USB-A: taken for a low-speed device, `error -71`. Behind the hub it works | **probably missing fixes in linux-next.** The repeaters and their 3.07 V rail are on. The base of our kernels has, and linux-next lacks: the M31 PHY's SE0 time-out, the repeater's reset at init, its longer wait and its babble timer. Direct plugging is to be compared on `-38` |
+| Receiver (full speed) plugged in directly | fails on both USB-C ports and USB-A: taken for a low-speed device, `error -71`. Behind the hub it works | **probably missing fixes in linux-next.** The repeaters and their 3.07 V rail are on. The base of our kernels has, and linux-next lacks: the M31 PHY's SE0 time-out, the repeater's reset at init, its longer wait and its babble timer. On `-38` the same receiver works plugged in directly |
 | Monitor, both ports | no picture, see below | **most likely the combo PHY's DisplayPort settings in linux-next**, not the device tree |
 | Lid | the switch is seen (closed and opened); no sleep | expected: sleep was still masked from the failed test on `-38` |
 | F6 and F9 LEDs | not testable without sound; **pass** after the fix and a new login | the sound profile, fixed |

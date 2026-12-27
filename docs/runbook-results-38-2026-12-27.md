@@ -194,3 +194,53 @@ The Wi-Fi firmware stayed up in all four (0 s to come back), and the drivers res
 The brightest screen taking less than the darkest shows that the figures are not reliable.
 Under full load the clusters ran at 3.1 and 3.4 GHz, the speeds the firmware sets at the start:
 Linux cannot raise them until a driver uses Windows' registers (part 1).
+
+# Part 4: real sleeps, 15:32 to 15:39, with sound off
+
+Boot `07462655`, nothing on USB, on battery. **Five practice and five real sleeps, all came back;
+no stall, no freeze, and sound works afterwards.** The script still says FAIL, because the last
+sleep ended by itself after 35 s.
+
+| Sleep | Asleep | Ended by | Programs run again after | Lowest state (CXSD) |
+| --- | --- | --- | --- | --- |
+| key 1 to 3 | 45, 23, 25 s | a held key, each time | 0.9 s | 44, 22, 24 s |
+| lid | 83 s | the lid | 0.9 s | 82 s |
+| battery | 35 s | **Wi-Fi** | 0.9 s | 34 s |
+
+- **Waking is fast now:** 0.9 s against 4 to 7 s on `-37`; Wi-Fi is back 2 to 3 s after the wake.
+- **The lowest state:** all but about 1 s of each sleep, whatever its length (98.5 % of the longest),
+  against 93 % before. So the 5 s rhythm of the charger firmware seems to be gone. A long sleep
+  has to confirm it.
+- **Power asleep: still not measured.** These sleeps are too short for the battery's gauge.
+
+## Why Wi-Fi woke it
+
+The kernel now logs the reason: **`WOW_REASON_PAGE_FAULT` (58)**, with 32 bytes of data that were
+not kept. No packet from the network did it. By its name the Wi-Fi firmware needed memory that it
+keeps in the laptop's RAM, and that needs the laptop awake. `ath12k` only logs this reason.
+
+Before this sleep the firmware refused three times to go to sleep ("htc suspend not complete").
+That alone does not predict it: before key 3 it refused five times, and that sleep held.
+
+For the Windows side: does Windows' driver get this wake too, and what does it do, give the
+firmware the memory before the sleep, or serve it and sleep again?
+
+## The receiver plugged in directly
+
+Works on `-38`: found at full speed at the first try all three times, no `error -71`. The same
+receiver fails on linux-next on every port, so the device tree is not the reason there.
+
+## Everything plugged in, 15:51
+
+Hub with monitor, stick, card reader, receiver and a USB sound device, an iPhone on the other port,
+the boot stick; on battery.
+
+- **Awake: 16.2 W,** no errors in 40 s. The counter of the port with the phone and hub side shows
+  10.9 W of it (`usb2`), most likely the phone charging.
+- **One sleep: everything came back,** all USB devices, the monitor and the network, with no error.
+  It lasted only 2 s, though the drivers went through the whole way down and up.
+- **What woke it was the lid being closed** (`pm_wakeup_irq` 166, the lid's switch). The script
+  started the sleep at Enter and asked for the lid afterwards. The same happens in daily use if the
+  lid is closed just after choosing "Suspend" in the menu. `check-power.sh` now waits for the lid to
+  start the sleep, and names the interrupt that ended it.
+- A long sleep with everything plugged in is still not measured.
