@@ -1,0 +1,14 @@
+#!/usr/bin/bash
+# Names the laptop's device tree in the boot entry that 20-grub.install has
+# just written. Runs in the installer and for every kernel added later; a
+# kernel without this device tree (Fedora's own) is left alone.
+[ "$1" = add ] || exit 0
+K=$2
+DTB=dtb-$K/qcom/mahua-hp-omnibook-5-bf1xxx.dtb
+BLS=/boot/loader/entries/$KERNEL_INSTALL_MACHINE_ID-$K.conf
+[ -f "/boot/$DTB" ] && [ -f "$BLS" ] || exit 0
+# The path as the boot loader sees it: with /boot in front if it has no
+# partition of its own, just as for the kernel.
+P=$(sed -n "s,^linux[[:space:]]*\(.*\)/vmlinuz-.*,\1,p" "$BLS")
+sed -i '/^devicetree/d' "$BLS"
+echo "devicetree $P/$DTB" >> "$BLS"
