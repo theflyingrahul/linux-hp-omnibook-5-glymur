@@ -17,7 +17,7 @@ user=${SANITIZE_USER:-$(id -un)}
 for f in "$@"; do
     grep -Iq . "$f" 2>/dev/null || { echo "skipped (binary or empty): $f"; continue; }
     sed -E -i \
-        -e 's/\b([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}\b/xx:xx:xx:xx:xx:xx/g' \
+        -e 's/\b(0x)?([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}\b/xx:xx:xx:xx:xx:xx/g' \
         -e 's/\b[0-9A-Fa-f]{8}(-[0-9A-Fa-f]{4}){3}-[0-9A-Fa-f]{12}\b/<uuid>/g' \
         -e 's/\benx[0-9a-f]{12}\b/enx<mac>/g' \
         -e 's/[0-9A-Fa-f]{8}(\\x2d[0-9A-Fa-f]{4}){3}\\x2d[0-9A-Fa-f]{12}/<uuid>/g' \
