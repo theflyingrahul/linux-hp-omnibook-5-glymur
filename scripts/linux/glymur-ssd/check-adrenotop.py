@@ -2,6 +2,7 @@
 """adrenotop on the real Adreno, against the kernel's own counters. About a minute.
 
     sudo python3 check-adrenotop.py        (from a terminal of the desktop, which stays quiet meanwhile)
+    sudo python3 check-adrenotop.py --idle (only: does the GPU still go idle beside it? two minutes, windows minimised)
 
 See README.md. Results, without host name, user name and command lines: /var/log/glymur/adrenotop-<time>/
 """
@@ -109,6 +110,15 @@ class Kernel(threading.Thread):
             for pid in holders:
                 self.held[pid] = self.held.get(pid, 0) + size
                 self.alone[pid] = self.alone.get(pid, 0) + (size if len(holders) == 1 else 0)
+        # Clients that process 1 or logind keeps open for somebody else
+        keepers = {pid for holders, _, _ in last.values() for pid in holders
+                   if pid == 1 or read(f"/proc/{pid}/comm") == "systemd-logind"}
+        self.shared = [(sorted(holders & keepers), sorted(holders - keepers)) for holders, _, _ in last.values()
+                       if holders & keepers and holders - keepers]
+        own = {pid for holders, _, _ in last.values() if not holders - keepers for pid in holders}
+        self.bare = {pid for held, _ in self.shared for pid in held} - own
+        self.details = [{"client": key, "bytes": size, "holders": {pid: read(f"/proc/{pid}/comm") for pid in sorted(holders)}}
+                        for key, (holders, _, size) in last.items() if holders & keepers]
         self.power = None if energy is None or after is None or after < energy else (after - energy) / gone / 1000
 
     def finish(self):
@@ -185,7 +195,23 @@ def compare(phase, devices, kernel):
     # The total counts shared buffers once, so it may be lower than the sum.
     judge(f"{phase}: memory", not wrong and total <= kernel.total * 1.2 + slack and abs(listed - kernel.total) <= kernel.total / 5 + slack,
           f"{len(kernel.held)} processes, {len(wrong)} differ; in total {total >> 20} MiB, listed {listed >> 20} MiB, clients {kernel.total >> 20} MiB")
+    shared_with_systemd(phase, devices, kernel.shared, kernel.bare, kernel.details)
     return load, power
+
+
+def shared_with_systemd(phase, devices, shared, bare, details=()):
+    """What systemd or logind only keeps open belongs to the other holder"""
+    name = f"{phase}: shared with systemd"
+    if not shared or not bare:
+        return say(name, "SKIP", "neither process 1 nor logind shares a client here")
+    wrong = {}
+    for device in devices:
+        for process in device.get("processes", []):
+            values = {key: process[key] for key in ("gpu_mem_bytes_alloc", "gpu_usage") if process.get(key) is not None}
+            if process["pid"] in bare and values:
+                wrong[process["pid"]] = values
+    judge(name, bool(devices) and not wrong,
+          f"{len(shared)} shared clients; " + (f"shown at the wrong process: {wrong}; clients: {list(details)}" if wrong else "none shown at systemd or logind"))
 
 
 class Live:
@@ -242,6 +268,27 @@ def asleep(gpu, seconds, live=None):
     return None if before is None or after is None else (after - before) / (time.monotonic() - began) / 10
 
 
+def idle(program, user, gpu):
+    """In turns without and with adrenotop, which draws only into our own terminal"""
+    print("Minimise all windows and do not touch anything. Starts in 20 s, takes a minute and a half, prints nothing until then.", flush=True)
+    time.sleep(20)
+    without, beside = [], []
+    for _ in range(3):
+        without.append(asleep(gpu, 15))
+        live = Live(program, user)
+        live.shown(2)
+        beside.append(asleep(gpu, 15, live))
+        live.keys(b"q", 0.5)
+        live.end()
+    if None in without + beside:
+        return say("GPU goes idle beside it", "SKIP", "the kernel does not count the GPU's sleep")
+    detail = f"asleep without it {[round(share) for share in without]}, with it {[round(share) for share in beside]} % of the time"
+    if mean(without) < 20:
+        say("GPU goes idle beside it", "SKIP", detail + "; too busy to tell: once more with the screen locked and dark")
+    else:
+        judge("GPU goes idle beside it", mean(beside) >= mean(without) - 25, detail)
+
+
 def cost(program, user, gpu):
     without = asleep(gpu, 8)
     live = Live(program, user)
@@ -264,7 +311,9 @@ def keys(program, user, load):
     judge("live view", all(part in text for part in ("adrenotop", "Adreno", "Processes")))
     judge("help", "end the selected process" in live.keys(b"h", 1))
     live.keys(b"h", 0.5)
+    # s sorts by memory; S, one back, by load, which puts our load program first
     live.keys(b"s", 0.7)
+    live.keys(b"S", 0.7)
     live.keys(b"g", 0.5)
     live.size(8, 30)
     live.shown(1)
@@ -295,6 +344,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--program", default="/usr/local/bin/adrenotop")
     parser.add_argument("--load", default=LOAD, help="a program that keeps the GPU busy")
+    parser.add_argument("--idle", action="store_true", help="only: does the GPU still go idle beside it")
     parser.add_argument("--out", default="/var/log/glymur")
     options = parser.parse_args()
     if os.geteuid() or not os.environ.get("SUDO_USER"):
@@ -321,6 +371,21 @@ def main():
         with open(f"{out}/{name}", "w") as file:
             file.write(private(json.dumps(devices, indent=1)) + "\n")
 
+    def finish():
+        failed = [name for name, verdict, _ in results if verdict == "FAIL"]
+        line = f"RESULT: {'FAIL: ' + '; '.join(failed) if failed else 'PASS'} ({len(results)} checks, {sum(v == 'SKIP' for _, v, _ in results)} skipped)"
+        with open(f"{out}/summary.txt", "w") as file:
+            version = subprocess.run([options.program, "--version"], capture_output=True, text=True).stdout.splitlines()[0]
+            source = read(os.path.join(os.path.dirname(options.program), "../share/doc/adrenotop/SOURCE"), "source unknown")
+            file.write(f"{version}, kernel {os.uname().release}\n{source}\n")
+            file.writelines(private(f"{verdict:5} {name}: {detail}\n") for name, verdict, detail in results)
+            file.write(line + "\n")
+        print(f"\n{line}\nlogs: {out}")
+        return 1 if failed else 0
+
+    if options.idle:
+        idle(options.program, user, gpu)
+        return finish()
     print("Leave the laptop alone for a minute; a window with a landscape opens in between.\n")
     snapshot = subprocess.run([options.program, "-s", "-d", "10"], capture_output=True, text=True, env=user_environment(user), **as_user(user))
     try:
@@ -366,15 +431,7 @@ def main():
         if load.poll() is None:
             load.terminate()
 
-    failed = [name for name, verdict, _ in results if verdict == "FAIL"]
-    line = f"RESULT: {'FAIL: ' + '; '.join(failed) if failed else 'PASS'} ({len(results)} checks, {sum(v == 'SKIP' for _, v, _ in results)} skipped)"
-    with open(f"{out}/summary.txt", "w") as file:
-        version = subprocess.run([options.program, "--version"], capture_output=True, text=True).stdout.splitlines()[0]
-        file.write(f"{version}, kernel {os.uname().release}\n")
-        file.writelines(private(f"{verdict:5} {name}: {detail}\n") for name, verdict, detail in results)
-        file.write(line + "\n")
-    print(f"\n{line}\nlogs: {out}")
-    return 1 if failed else 0
+    return finish()
 
 
 if __name__ == "__main__":
