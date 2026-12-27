@@ -1,0 +1,14 @@
+  	Capabilities: [1e8 v1] Latency Tolerance Reporting
+  		Max snoop latency: 0ns
+  		Max no snoop latency: 0ns
+  	Capabilities: [1f0 v1] L1 PM Substates
+  --
+  		L1SubCtl1: PCI-PM_L1.2+ PCI-PM_L1.1+ ASPM_L1.2+ ASPM_L1.1+
+  			   T_CommonMode=0us LTR1.2_Threshold=156672ns
+  		L1SubCtl2: T_PwrOn=80us
+  	Capabilities: [374 v1] Data Link Feature <?>
+longest delay register 00000000; L1.2 entered 0 times in 25 s
+set to 10031003, 3 ms each
+L1.2 entered 8 times in 25 s
+536870912 bytes (537 MB, 512 MiB) copied, 1.12118 s, 479 MB/s
+RESULT: PASS: this was the reason; belongs into the kernel

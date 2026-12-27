@@ -1,0 +1,29 @@
+Copied from the terminal. scripts/linux/glymur-ssd/check-cpu-boost.sh, on battery.
+
+== first run: boost on, but scaling_max_freq still pinned at 4032 MHz by the old check-cpu-clock.sh
+boost 1, limit 4032000, governor ondemand, Discharging
+busy [6]: runs at 4049 MHz, asked 4032000, 57 C
+busy [6 7]: runs at 4049 MHz, asked 4032000, 59 C
+busy [6 7 8]: runs at 4051 MHz, asked 4032000, 62 C
+busy [6 7 8 9]: runs at 4050 MHz, asked 4032000, 65 C
+busy [6 7 8 9 10 11]: runs at 4051 MHz, asked 4032000, 76 C
+all 12 cores, 60 s: hottest 90 C; cpu6 4054 MHz at 2 s, 3605 MHz at 56 s
+burst 10 s later: 4051 MHz, 71 C
+
+== second run: limit 4723 MHz
+boost 1, limit 4723000, governor ondemand, Discharging
+busy [6]: runs at 4638 MHz, asked 4723000, 67 C
+busy [6 7]: runs at 4504 MHz, asked 4723000, 77 C
+busy [6 7 8]: runs at 4403 MHz, asked 4723000, 77 C
+busy [6 7 8 9]: runs at 4051 MHz, asked 4723000, 70 C
+busy [6 7 8 9 10 11]: runs at 4057 MHz, asked 4723000, 80 C
+== all 12 cores, 45 s
+1 s: cpu6 runs 4045, asked 4723000, cpu0 asked 3417000, 79 C, 11971 mW
+9 s: cpu6 runs 3966, asked 3801000, cpu0 asked 3417000, 87 C, 15550 mW
+16 s: cpu6 runs 3794, asked 4032000, cpu0 asked 3417000, 89 C, 37154 mW
+24 s: cpu6 runs 3725, asked 3801000, cpu0 asked 3417000, 90 C, 39863 mW
+32 s: cpu6 runs 3690, asked 3225000, cpu0 asked 3417000, 88 C, 44069 mW
+40 s: cpu6 runs 3626, asked 3628000, cpu0 asked 3417000, 88 C, 46046 mW
+hottest 90 C
+burst 10 s later: 4571 MHz, 84 C
+boost left at 1

@@ -1,0 +1,52 @@
+No headset plugged in? Then Enter (s and Enter to skip). -- before
+  'Headphone Jack'	 = on
+  'Mic Jack'	 = on
+  'GE 35 Detected Mode'
+  'GE 35 Selected Mode'
+  'IIR0 Band1'
+  codec interrupts:  337: 2 0 0 0 0 0 0 0 0 0 0 0 sdw-master-3-0 0 Edge sdca_irq; 340: 2 0 0 0 0 0 0 0 0 0 0 0 sdca_irq 4 Edge GE 35 Detected Mode;
+  bus registers: test-39-codec-before.txt, 463 lines
+Round 1 of 2: plug the headset in, then Enter. -- in-1
+  'Headphone Jack'	 = off
+  'Mic Jack'	 = off
+  'GE 35 Detected Mode'
+  'GE 35 Selected Mode'
+  'IIR0 Band1'
+  codec interrupts:  337: 3 0 0 0 0 0 0 0 0 0 0 0 sdw-master-3-0 0 Edge sdca_irq; 340: 3 0 0 0 0 0 0 0 0 0 0 0 sdca_irq 4 Edge GE 35 Detected Mode;
+  bus registers: test-39-codec-in-1.txt, 463 lines
+in: headphone jack on
+Keep the headset off your ears for the first tone.
+Did the headset play it? y/n answer: n played in speakers
+Speak into the headset for 4 s.
+/tmp/t39-mic.wav
+Was that your voice, without heavy noise? y/n answer: did not play
+Round 1 of 2: plug the headset out, then Enter. -- out-1
+  'Headphone Jack'	 = on
+  'Mic Jack'	 = on
+  'GE 35 Detected Mode'
+  'GE 35 Selected Mode'
+  'IIR0 Band1'
+  codec interrupts:  337: 4 0 0 0 0 0 0 0 0 0 0 0 sdw-master-3-0 0 Edge sdca_irq; 340: 4 0 0 0 0 0 0 0 0 0 0 0 sdca_irq 4 Edge GE 35 Detected Mode;
+  bus registers: test-39-codec-out-1.txt, 463 lines
+out: headphone jack off
+Round 2 of 2: plug the headset in, then Enter. -- in-2
+  'Headphone Jack'	 = off
+  'Mic Jack'	 = off
+  'GE 35 Detected Mode'
+  'GE 35 Selected Mode'
+  'IIR0 Band1'
+  codec interrupts:  337: 5 0 0 0 0 0 0 0 0 0 0 0 sdw-master-3-0 0 Edge sdca_irq; 340: 5 0 0 0 0 0 0 0 0 0 0 0 sdca_irq 4 Edge GE 35 Detected Mode;
+  bus registers: test-39-codec-in-2.txt, 463 lines
+in: headphone jack on
+Round 2 of 2: plug the headset out, then Enter. -- out-2
+  'Headphone Jack'	 = on
+  'Mic Jack'	 = on
+  'GE 35 Detected Mode'
+  'GE 35 Selected Mode'
+  'IIR0 Band1'
+  codec interrupts:  337: 6 0 0 0 0 0 0 0 0 0 0 0 sdw-master-3-0 0 Edge sdca_irq; 340: 6 0 0 0 0 0 0 0 0 0 0 0 sdca_irq 4 Edge GE 35 Detected Mode;
+  bus registers: test-39-codec-out-2.txt, 463 lines
+out: headphone jack off
+register accesses recorded: 15
+alert retries 0
+RESULT: FAIL: headphones silent; microphone;

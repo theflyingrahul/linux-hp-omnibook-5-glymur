@@ -5,6 +5,8 @@ The bring-up's dated log, newest first, moved here from the README on
 in [`status.md`](status.md); the detailed evidence is in the dated notes in
 this directory.
 
+**2026-12-27, night: `-39` runs.** The audio DSP no longer runs out of buffers, both CPU clusters follow the speeds asked for, and the laptop slows down at 86 C and stays at 90 C or below. Boost is on now: 4.64 GHz with one busy core. The SSD reaches its deepest link state once a delay is set, which the next kernel should do. The headset's jack is noticed only while its codec is awake; the device tree lacks the wake-up interrupt. Open: headset sound, the long sleep, everything plugged in. See [`runbook-results-39-2026-12-27.md`](runbook-results-39-2026-12-27.md).
+
 **2026-12-27, end of the day: `-39`'s device trees refreshed.** Before its first boot, the package got the short list of 9 reserved pins, and eight power rails that no longer stay on without a user, as tested on linux-next. Kernel and modules are unchanged. See [`kernel-39-2026-12-27.md`](kernel-39-2026-12-27.md).
 
 **2026-12-27, later that night: the second upstream device tree runs on linux-next.** The six freed pins can be read, and the screen, SSD, Wi-Fi, charger, both USB-C ports and two sleeps on battery work without the nine always-on rails. A second boot let both USB-C ports sleep, so that nothing in Linux held LDO3_F, and the SSD and the picture stayed fine; LDO7_B is always on again for the USB-A port. Touch, the brightness keys, the GPU, the camera, sound and waking with the power key work there too. Open: USB 2 behind a hub in that port, for want of a hub. See [`board-v2-results-2026-12-27.md`](board-v2-results-2026-12-27.md).

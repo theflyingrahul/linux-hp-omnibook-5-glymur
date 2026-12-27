@@ -25,7 +25,8 @@ New: `0184` the audio DSP's leaked capture buffers, `0185` and `0186` from
 upstream (dwc3 and the USB-C repeater's power leak), `0187` the CPU speed driver,
 `0188` the Wi-Fi firmware's memory lock in sleep, `0189` the headset codec's
 interrupts. The device tree takes the CPUs off SCMI and slows them down from
-86 C on. Not booted yet.
+86 C on. Booted on 2026-12-27; `0184` and `0187` work, `0189` only while the
+codec is awake (`docs/runbook-results-39-2026-12-27.md`).
 
 Apply to qcom-next `8f886faff6c7` (tag `qcom-next-7.4-20261224.1`, Linux 7.4,
 from kernel `-34`; it was `36a13cf6e949` (`qcom-next-7.4-20261222`) for `-33`,
