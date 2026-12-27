@@ -102,6 +102,11 @@ CONFIG_MMC_SDHCI_PLTFM=y
 CONFIG_MMC_SDHCI_MSM=y
 CONFIG_QCOM_INLINE_CRYPTO_ENGINE=y
 CONFIG_QCOM_ICE_TEE=y
+# From -38: the charger firmware's standby setting (PMIC GLink GPIO/IO
+# service, docs/windows-answers-2026-12-27.md), and ath12k's wake reasons.
+CONFIG_QCOM_PMIC_GIO=m
+CONFIG_QCOM_PMIC_GLINK_GIO=m
+CONFIG_ATH12K_DEBUG=y
 CFG
 
 cp "$UBUNTU_CONFIG" "$OUT/.config"
@@ -149,9 +154,11 @@ if compgen -G "$REPO_DIR/dts/qcom/*-hp-*.dts" >/dev/null; then
         dtb="$OUT/arch/arm64/boot/dts/qcom/$(basename "$dts" .dts).dtb"
         rm -f "$dtb"
         "${MAKE[@]}" "qcom/$(basename "$dtb")" >/dev/null
-        # The pin-test DTB reserves only the pins known to be protected.
-        args=()
-        case "$dts" in *-pins.dts) args=(--protected 4-7,10-11,27,44-47,65,90-91,139) ;; esac
+        # Only the pins known to be protected are reserved, plus, in the
+        # fallback, the three eDP pins that the firmware drives.
+        pins=4-7,10-11,27,44-47,65,90-91,139
+        case "$dts" in *-minimal.dts) pins=$pins,18,70,119 ;; esac
+        args=(--protected "$pins")
         if python3 -c 'import libfdt' 2>/dev/null && ! python3 "$CHECK" "${args[@]}" "$dtb" >/dev/null; then
             python3 "$CHECK" "${args[@]}" "$dtb" | grep FAIL >&2
             exit 1
