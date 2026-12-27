@@ -86,3 +86,39 @@
 &swr2 {
 	status = "disabled";
 };
+
+/*
+ * Here the firmware's display setup keeps the panel running, and Linux does
+ * not know which rails it needs. Keep all the shared ones on.
+ */
+&vreg_l1c1 {
+	regulator-always-on;
+};
+
+&vreg_l1f1 {
+	regulator-always-on;
+};
+
+&vreg_l2f0 {
+	regulator-always-on;
+};
+
+&vreg_l2f1 {
+	regulator-always-on;
+};
+
+&vreg_l3f0 {
+	regulator-always-on;
+};
+
+&vreg_l4c1 {
+	regulator-always-on;
+};
+
+&vreg_l4f1 {
+	regulator-always-on;
+};
+
+&vreg_l4h0 {
+	regulator-always-on;
+};

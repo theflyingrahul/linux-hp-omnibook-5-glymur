@@ -5,6 +5,8 @@ The bring-up's dated log, newest first, moved here from the README on
 in [`status.md`](status.md); the detailed evidence is in the dated notes in
 this directory.
 
+**2026-12-27, end of the day: `-39`'s device trees refreshed.** Before its first boot, the package got the short list of 9 reserved pins, and eight power rails that no longer stay on without a user, as tested on linux-next. Kernel and modules are unchanged. See [`kernel-39-2026-12-27.md`](kernel-39-2026-12-27.md).
+
 **2026-12-27, later that night: the second upstream device tree runs on linux-next.** The six freed pins can be read, and the screen, SSD, Wi-Fi, charger, both USB-C ports and two sleeps on battery work without the nine always-on rails. A second boot let both USB-C ports sleep, so that nothing in Linux held LDO3_F, and the SSD and the picture stayed fine; LDO7_B is always on again for the USB-A port. Touch, the brightness keys, the GPU, the camera, sound and waking with the power key work there too. Open: USB 2 behind a hub in that port, for want of a hub. See [`board-v2-results-2026-12-27.md`](board-v2-results-2026-12-27.md).
 
 **2026-12-27, late: the reserved pins, from HP's own firmware.** TrustZone's configuration in HP's BIOS file gives eight pins to other owners: 4, 5, 10, 11 and 44 to 47. The device trees now reserve only those and 65, the EC reset on the other HP laptops, not the 15 taken from other laptops. The six freed pins have not been read by Linux yet; `docs/linux-runbook-board-v2-2026-12-27.md` does that. See [`reserved-pins-2026-12-27.md`](reserved-pins-2026-12-27.md).

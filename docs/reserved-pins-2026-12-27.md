@@ -55,7 +55,7 @@ ACPI tables (`docs/dt-audit-2026-12-15.md`; the headset codec's reset is 191). N
 ## State
 
 - `-37`'s pin test read all pins outside the old list of 15 without a fault.
-- 6, 7, 27, 90, 91 and 139 have **not been read by Linux yet**. A wrong conclusion would show as
-  a restart when `/sys/kernel/debug/gpio` is read. Test: `docs/linux-runbook-board-v2-2026-12-27.md`.
-- In the full and the fallback device tree for the next kernel; `-39` still has the 15. The build
+- 6, 7, 27, 90, 91 and 139 were read on linux-next the same day without a restart
+  (`docs/board-v2-results-2026-12-27.md`).
+- In the full and the fallback device tree. `-39`'s package has it since its device trees were refreshed. The build
   refuses any other list.

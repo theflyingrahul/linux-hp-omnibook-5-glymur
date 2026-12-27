@@ -20,7 +20,7 @@ Wi-Fi board data, firmware) are not kernel code. They live in
 ## Boot series (built by `scripts/linux/build-qcom-next-glymur.sh`)
 
 Kernel `-39` (2026-12-27, `docs/kernel-39-2026-12-27.md`, package sha256
-`005e9d2b…`), same base as `-38`; qcom-next, mainline and linux-next had not moved.
+`642d7b42…`, device trees refreshed; first `005e9d2b…`), same base as `-38`; qcom-next, mainline and linux-next had not moved.
 New: `0184` the audio DSP's leaked capture buffers, `0185` and `0186` from
 upstream (dwc3 and the USB-C repeater's power leak), `0187` the CPU speed driver,
 `0188` the Wi-Fi firmware's memory lock in sleep, `0189` the headset codec's
