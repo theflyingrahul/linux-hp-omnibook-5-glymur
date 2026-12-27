@@ -1367,16 +1367,14 @@
 
 &tlmm {
 	/*
-	 * HP's ACPI does not name the secure world's pins: these are what the
-	 * Glymur and Mahua laptops in Linux reserve, proven here on -37.
+	 * The pins that HP's TrustZone configuration gives to other owners
+	 * (docs/reserved-pins-2026-12-27.md), and 65, which the firmware
+	 * leaves open: it is the EC reset on the other HP laptops.
 	 */
-	gpio-reserved-ranges = <4 4>,	/* EC, secure I3C */
+	gpio-reserved-ranges = <4 2>,	/* TrustZone I3C */
 			       <10 2>,	/* out-of-band UART */
-			       <27 1>,	/* TZ trigger on the ThinkPad T14s */
-			       <44 4>,	/* TPM, security SPI */
-			       <65 1>,	/* EC reset */
-			       <90 2>,	/* TPM on the Zenbooks */
-			       <139 1>;	/* TZ trigger on the ThinkPad T14s */
+			       <44 4>,	/* TrustZone SPI */
+			       <65 1>;	/* EC reset */
 
 	edp_bl_en: edp-bl-en-state {
 		pins = "gpio18";

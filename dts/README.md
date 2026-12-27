@@ -14,7 +14,8 @@ It must not be created by copying another machine's DTS wholesale. Every
 board value comes from this laptop's ACPI tables, PEP power tables, HP
 driver pack or Windows device tree. The evidence is in
 `docs/device-tree-evidence-2026-09-27.md`, corrected by
-`docs/device-tree-review-2026-09-28.md`.
+`docs/device-tree-review-2026-09-28.md`. The reserved GPIOs come from HP's
+TrustZone configuration (`docs/reserved-pins-2026-12-27.md`).
 
 `scripts/linux/build-qcom-next-glymur.sh` compiles these files against the
 kernel tree it builds, checks each DTB with

@@ -67,8 +67,8 @@
 
 &tlmm {
 	/* The daily list plus the eDP pins 18, 70 and 119: the firmware drives them */
-	gpio-reserved-ranges = <4 4>, <10 2>, <18 1>, <27 1>, <44 4>, <65 1>,
-			       <70 1>, <90 2>, <119 1>, <139 1>;
+	gpio-reserved-ranges = <4 2>, <10 2>, <18 1>, <44 4>, <65 1>,
+			       <70 1>, <119 1>;
 };
 
 &sound {

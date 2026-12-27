@@ -155,9 +155,9 @@ if compgen -G "$REPO_DIR/dts/qcom/*-hp-*.dts" >/dev/null; then
         dtb="$OUT/arch/arm64/boot/dts/qcom/$(basename "$dts" .dts).dtb"
         rm -f "$dtb"
         "${MAKE[@]}" "qcom/$(basename "$dtb")" >/dev/null
-        # Only the pins known to be protected are reserved, plus, in the
-        # fallback, the three eDP pins that the firmware drives.
-        pins=4-7,10-11,27,44-47,65,90-91,139
+        # Only the pins that HP's firmware protects and the EC reset are
+        # reserved, plus, in the fallback, the three eDP pins that the firmware drives.
+        pins=4-5,10-11,44-47,65
         case "$dts" in *-minimal.dts) pins=$pins,18,70,119 ;; esac
         args=(--protected "$pins")
         if python3 -c 'import libfdt' 2>/dev/null && ! python3 "$CHECK" "${args[@]}" "$dtb" >/dev/null; then
