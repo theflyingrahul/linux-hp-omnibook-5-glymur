@@ -3,6 +3,7 @@
 
     sudo python3 check-adrenotop.py        (from a terminal of the desktop, which stays quiet meanwhile)
     sudo python3 check-adrenotop.py --idle (only: does the GPU still go idle beside it? two minutes, windows minimised)
+    sudo python3 check-adrenotop.py --video (only: the line for the video unit; two and a half minutes, needs ffmpeg)
 
 See README.md. Results, without host name, user name and command lines: /var/log/glymur/adrenotop-<time>/
 """
@@ -289,6 +290,147 @@ def idle(program, user, gpu):
         judge("GPU goes idle beside it", mean(beside) >= mean(without) - 25, detail)
 
 
+def video_nodes():
+    """The video unit's decoder and encoder: number and device directory"""
+    found = {}
+    for path in sorted(glob.glob("/sys/class/video4linux/video*")):
+        kind = {"qcom-iris-decoder": "decode", "qcom-iris-encoder": "encode"}.get(read(f"{path}/name"))
+        if kind:
+            found[kind] = (os.path.basename(path), os.path.realpath(f"{path}/device"))
+    return found
+
+
+def video_line(program, user=None):
+    """The words of adrenotop's line for the video unit"""
+    more = as_user(user) if user else {}
+    env = user_environment(user) if user else dict(os.environ, LC_ALL="C.UTF-8")
+    text = subprocess.run([program, "-T"], capture_output=True, text=True, env=env, **more).stdout
+    lines = [" ".join(re.sub(r"\x1b\[[0-9;?]*[A-Za-z]", "", line).split()) for line in text.splitlines()]
+    return next((line[line.index("Video o"):].split("\u2502")[0].strip() for line in lines if "Video o" in line), "")
+
+
+def reads(line):
+    """'Video on decode a encode b +1' as (on, {"decode": "a", "encode": "b +1"})"""
+    parts = re.split(r"\b(decode|encode|dec|enc)\b", line)
+    words = {"dec": "decode", "enc": "encode"}
+    return line.startswith("Video on"), {words.get(key, key): value.strip() for key, value in zip(parts[1::2], parts[2::2])}
+
+
+def video(program, user):
+    nodes = video_nodes()
+    if set(nodes) != {"decode", "encode"}:
+        names = {os.path.basename(path): read(f"{path}/name") for path in glob.glob("/sys/class/video4linux/video*")}
+        return say("video: the unit", "SKIP", f"no Iris decoder and encoder here: {names}")
+    device = nodes["decode"][1]
+    status = lambda: read(f"{device}/power/runtime_status")
+    print(f"decoder {nodes['decode'][0]}, encoder {nodes['encode'][0]}, {device}; two and a half minutes, no other video please", flush=True)
+
+    def until_off(limit=15):
+        began = time.monotonic()
+        while status() != "suspended" and time.monotonic() - began < limit:
+            time.sleep(0.05)
+        return time.monotonic() - began
+
+    folder = tempfile.mkdtemp(prefix="adrenotop-video-")
+    os.chmod(folder, 0o755)
+    clip, ffmpeg = f"{folder}/clip.mp4", subprocess.run(["which", "ffmpeg"], capture_output=True, text=True).stdout.strip()
+    if not ffmpeg:
+        return say("video: the unit", "SKIP", "ffmpeg is missing")
+    for name in ("vid-a", "vid-b", "vid-c"):  # a name of its own for each, in the list
+        os.symlink(ffmpeg, f"{folder}/{name}")
+    # 736 lines: the driver pads to 32, and ffmpeg reads past a smaller picture
+    source = ["-f", "lavfi", "-i", "testsrc2=size=1280x736:rate=30"]
+    subprocess.run([ffmpeg, "-nostdin", "-y", "-v", "error", *source, "-t", "90", "-c:v", "libx264", "-preset", "ultrafast",
+                    "-pix_fmt", "yuv420p", clip], check=True)
+    started = []
+
+    def start(name, *arguments, root=False):
+        more = {} if root else as_user(user)
+        env = dict(os.environ) if root else user_environment(user)
+        started.append(subprocess.Popen([f"{folder}/{name}", "-nostdin", "-v", "error", "-re", *arguments, "-f", "null", "-"],
+                                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=env, **more))
+        time.sleep(3)
+        return started[-1]
+
+    def stop(*programs):
+        for one in programs:
+            one.send_signal(signal.SIGINT)
+        for one in programs:
+            try:
+                one.wait(timeout=8)
+            except subprocess.TimeoutExpired:
+                one.kill()
+
+    def compare_line(name, wanted, line=None):
+        line = video_line(program) if line is None else line
+        on, who = reads(line)
+        state = status()
+        judge(f"video: {name}", (on, who) == wanted if wanted[0] else line.startswith("Video off"), f"'{line}', kernel {state}")
+
+    decode = ["-c:v", "h264_v4l2m2m", "-i", clip]
+    encode = [*source, "-pix_fmt", "nv12", "-c:v", "h264_v4l2m2m", "-num_capture_buffers", "32", "-b:v", "4M"]
+    try:
+        until_off()
+        compare_line("at rest", (False, {}))
+        active = number(f"{device}/power/runtime_active_time")
+        live = Live(program, user)
+        live.shown(15)
+        live.keys(b"q", 0.5)
+        live.end()
+        grown = number(f"{device}/power/runtime_active_time") - active
+        judge("video: the live view leaves the unit off", grown == 0, f"{grown} ms on in 15 s")
+
+        one = start("vid-a", *decode)
+        if one.poll() is not None or status() != "active":
+            return say("video: decoding", "SKIP", f"the decoder did not start: exit code {one.poll()}, unit {status()}")
+        compare_line("a decode", (True, {"decode": "vid-a"}))
+        compare_line("a decode, seen by the same user", (True, {"decode": "vid-a"}), video_line(program, user))
+        root = pwd.getpwuid(0)
+        for who, label in ((root, "root"), (user, "the user")):
+            live = Live(program, who)
+            live.shown(2)
+            used, began = live.cpu(), time.monotonic()
+            live.shown(10)
+            used = 100 * (live.cpu() - used) / (time.monotonic() - began)
+            live.keys(b"q", 0.5)
+            live.end()
+            judge(f"video: its CPU use during a decode, as {label}", used < 10, f"{used:.1f} % of one core")
+        second = start("vid-c", *decode)
+        on, who = reads(video_line(program))
+        judge("video: two decodes", on and who.get("decode", "").endswith("+1"), f"{who}, kernel {status()}")
+        stop(second)
+        both = start("vid-b", *encode)
+        compare_line("a decode and an encode", (True, {"decode": "vid-a", "encode": "vid-b"}))
+        stop(one)
+        compare_line("an encode", (True, {"encode": "vid-b"}))
+        stop(both)
+        until_off()
+        compare_line("after the programs", (False, {}))
+
+        times = []
+        for beside in (False, True):
+            one = start("vid-a", *decode)
+            live = Live(program, user) if beside else None
+            if live:
+                live.shown(1)
+            stop(one)
+            times.append(until_off())
+            if live:
+                live.keys(b"q", 0.5)
+                live.end()
+        judge("video: goes off as fast beside it", times[1] <= times[0] + 1, f"{times[0]:.1f} s without, {times[1]:.1f} s with it")
+
+        one = start("vid-a", *decode, root=True)
+        line = video_line(program, user)
+        judge("video: a decode of root, seen by the user", line.startswith("Video on") and "no program seen" in line, f"'{line}'")
+        stop(one)
+    finally:
+        stop(*[one for one in started if one.poll() is None])
+        for path in glob.glob(f"{folder}/*"):
+            os.unlink(path)
+        os.rmdir(folder)
+
+
 def cost(program, user, gpu):
     without = asleep(gpu, 8)
     live = Live(program, user)
@@ -345,6 +487,7 @@ def main():
     parser.add_argument("--program", default="/usr/local/bin/adrenotop")
     parser.add_argument("--load", default=LOAD, help="a program that keeps the GPU busy")
     parser.add_argument("--idle", action="store_true", help="only: does the GPU still go idle beside it")
+    parser.add_argument("--video", action="store_true", help="only: the line for the video unit")
     parser.add_argument("--out", default="/var/log/glymur")
     options = parser.parse_args()
     if os.geteuid() or not os.environ.get("SUDO_USER"):
@@ -383,6 +526,9 @@ def main():
         print(f"\n{line}\nlogs: {out}")
         return 1 if failed else 0
 
+    if options.video:
+        video(options.program, user)
+        return finish()
     if options.idle:
         idle(options.program, user, gpu)
         return finish()

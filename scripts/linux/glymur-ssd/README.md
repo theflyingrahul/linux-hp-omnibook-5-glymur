@@ -593,6 +593,11 @@ without `sudo` adrenotop shows none. The installer does not change that.
 windows and wait two minutes. "Shared with systemd" is what `-36` got wrong: a client
 that process 1 or logind only keeps open belongs to the other process that holds it.
 
+`--video` measures only the line for the video unit (Iris): off at rest, who decodes and who
+encodes, off again soon after, and that adrenotop neither keeps the unit on nor needs much
+CPU while it looks for the programs. About two and a half minutes, needs `ffmpeg` and a
+kernel on which hardware video works (`-38` without options).
+
 ### `check-power.sh`
 
     sudo bash check-power.sh [--connected]

@@ -8,7 +8,7 @@ set -euo pipefail
 # Result: adrenotop.tar.gz, which install-from-usb.sh unpacks into /usr/local.
 
 OUT="$(realpath -m "${1:-./adrenotop-build}")"
-REF=1d165d0
+REF=44b7acb
 URL=https://github.com/theflyingrahul/adrenotop
 
 [ "$(uname -m)" = aarch64 ] || { echo 'build this on arm64' >&2; exit 1; }
