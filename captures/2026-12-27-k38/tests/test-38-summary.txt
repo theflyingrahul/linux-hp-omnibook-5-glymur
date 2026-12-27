@@ -6,9 +6,15 @@
 12-27 14:08  headset  FAIL: no result;
 12-27 14:12  dp       FAIL: messages above;
 12-27 14:24  headset  FAIL: round 1 in: jack off; round 2 in: jack off;
-12-27 14:29  sleep    suspend FAIL (above); masked again: the lid no longer puts the laptop to sleep (on again: sudo systemctl unmask sleep.target suspend.target); 
+12-27 14:29  sleep    suspend FAIL (above); masked again: the lid no longer puts the laptop to sleep (on again: sudo systemctl unmask sleep.target suspend.target);
 12-27 14:29  idle2    PASS: both PCIe links may use every power-saving state
 12-27 14:30  key      FAIL: suspend refused
 12-27 14:34  power    no result
 12-27 14:35  connected no result
-12-27 14:50  sleep    suspend FAIL (above); masked again: the lid no longer puts the laptop to sleep (on again: sudo systemctl unmask sleep.target suspend.target); 
+12-27 14:50  sleep    suspend FAIL (above); masked again: the lid no longer puts the laptop to sleep (on again: sudo systemctl unmask sleep.target suspend.target);
+12-27 15:39  sleep    suspend FAIL (above); masked again: the lid no longer puts the laptop to sleep (on again: sudo systemctl unmask sleep.target suspend.target); last sleep: CXSD 58.6 % of 58 s, battery line:
+12-27 15:49  sleep    PASS by hand: 5 real sleeps came back; the last ended by itself (Wi-Fi, page fault)
+12-27 15:49  idle2    PASS earlier today, not repeated
+12-27 15:49  key      PASS by hand: a held key woke it 3 of 3 times
+12-27 15:49  power    skipped: idle and full load known roughly, first run not reliable
+12-27 15:53  connected FAIL: woke early;

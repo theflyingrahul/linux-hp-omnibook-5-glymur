@@ -11,6 +11,7 @@ are left out. Files ending in `.xz`: `xzcat FILE`. Times in brackets are seconds
 | `06e9c149` | headset again; the boot stick stopped answering after a practice sleep | `kernel/` |
 | `9bd42a24` | the audio DSP stopped in practice sleep 4 (76 to 94 s) | `kernel/` |
 | `41b476ff` | 62 practice sleeps; the DSP stopped at a volume change (634 s); its restart (1045 s); the reset caused by unbinding drivers (1309 s) | `kernel/` |
+| `07462655` | five real sleeps with sound off, one with everything plugged in (`dmesg`, whose times stand still asleep) | `kernel/` |
 | `10320fa5` | linux-next with the upstream device tree | `linux-next/` |
 
 | Place | What it holds |
