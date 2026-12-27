@@ -4,6 +4,8 @@ Runbook: `docs/linux-runbook-38-2026-12-27.md`. First boots of `7.4.0-glymur-38`
 device tree, on the charger, no sleep yet. The steps that need a person (`dp`, `headset`,
 `sleep`, `key`, `power`, `connected`) are still to do.
 
+Logs: `captures/2026-12-27-k38/`.
+
 ## No sound at all: a fault in the new sound profile
 
 The desktop showed only "Dummy Output". The kernel, the sound card and the speakers' driver
@@ -147,22 +149,36 @@ which replaced its new ones. They are removed.
    (`CMD timeout for [1001004]`, closing a graph, while the programs were being frozen). The
    script then masks sleep, so `key` and `connected` could only fail.
 
-## The DSP stall comes with more audio work per sleep than on -37
+## The audio DSP stops answering, and not only around sleeps
 
-| | Boot `d5f6dfb0`, `-37` | Boot `9bd42a24`, `-38` |
+Three stalls are on record since `-36`:
+
+| Boot | First command without an answer | What was going on |
 | --- | --- | --- |
-| Sleeps, practice and real | 38, no stall | 4, stall in the last |
-| "Unable to get default sink" around a sleep | never | in the first three |
-| Headset bus (`7630000`) woken and stopped 3 to 4 s after the resume | never | in the first two |
+| `930e279d`, `-36` | `1001004`, close | practice sleep 4 of `check-suspend.sh` |
+| `9bd42a24`, `-38` | `1001004`, close | practice sleep 4 of `check-suspend.sh` |
+| `41b476ff`, `-38` | `1001002`, start, speakers | **no sleep:** the volume was changed at 14:50:20, GNOME played its short sound |
 
-So in this boot the desktop lost its sound card at the sleeps and built it up again. (Not in
-every boot of `-38`: three practice sleeps at 14:08 went without it.) PipeWire then opens every stream of the profile once, six instead of two since the HDMI and headset
-streams were added. **Suspected, not proven:** the next sleep meets one of these being closed.
-Over all of `-38` it is 1 stall in 9 sleeps; `-36` had 1 in about 180, `-37` none.
+In the third the sleep test began 13 s later, found the DSP dead and blamed the sleep. The
+boot had 62 practice sleeps behind it, the last one 106 s before; opening and preparing the stream was
+still answered.
 
-**To tell apart:** the same practice sleeps with the profile reduced to speakers and
-microphones, against the full one. The charger message (`backports/0166`) is a weaker suspect:
-it goes to the SOCCP, not to the audio DSP.
+What was ruled out or found on the way:
+
+- **The new HDMI and headset streams:** 24 practice sleeps each with and without them, pauses of
+  4.6 to 5.4 s, no stall in either. Too few to exclude a rare effect.
+- **The switch to a text console:** `check-suspend.sh` turned `console_suspend` off, which makes
+  the kernel switch at every sleep (`pm_vt_switch()`), so the desktop loses its sound card on
+  the way in. Both stalls in sleeps had that. It may make them more likely, but **it is not the
+  cause**: the third had none. The script no longer does it.
+- `check-dsp-stall.sh` had none in more than 280 rounds on `-36` and `-37`.
+
+**The cause is open.** Whether `-38` is worse than `-37` is not proven either: two stalls in one
+afternoon, none seen on `-37`. New in `-38` on this path: the amplifiers' start and stop order
+(`backports/0171`), the amplifiers' feedback in the daily device tree, the larger topology.
+The next question for the Windows side is what the DSP waits for in a graph start or close.
+
+The scripts now check the DSP before the sleep test, and `test-38.sh` runs it with audio off.
 
 The Wi-Fi firmware stayed up in all four (0 s to come back), and the drivers resumed in 0.7 s.
 
