@@ -47,8 +47,8 @@ check)
     sync
     echo "platform type: ${p:-not readable}"
     echo 'Reading the six pins that are no longer reserved. If the laptop restarts now, one of them is locked.'
-    # The PMICs and the audio DSP have pins of the same names; only the SoC's lines say func.
-    pins=$(grep -E '^ *gpio(6|7|27|90|91|139) .* func[0-9]' /sys/kernel/debug/gpio)
+    # The PMICs and the audio DSP have pins of the same names: read only the SoC's chip.
+    pins=$(awk '/^gpiochip/ { soc = /f100000\.pinctrl/ } soc && /^ *gpio(6|7|27|90|91|139) /' /sys/kernel/debug/gpio)
     printf '%s\n== pins, finished\n' "$pins" >> "$L"; sync
     echo "$pins"
     n=$(printf '%s\n' "$pins" | grep -c gpio)
