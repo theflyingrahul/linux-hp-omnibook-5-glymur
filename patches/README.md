@@ -763,7 +763,9 @@ Taken:
 Checked and already in our tree: the GPI DMA fix "Set IEOB on linked I2C
 GO TRE" (`f7d9c8c1bd`, as `3a16c3f71114`; the EC bus uses GPI DMA), and
 "eusb2-repeater: Fix SMB Power leakage issue" (`a6d71ecf65`; ours has the
-register base the SMB2370 needs). Peter Chen's M31 SE0 recovery v3
+register base the SMB2370 needs). **Lost since `-25`:**
+qcom-next reverted it on 2026-11-05 over a build error, unnoticed here until
+2026-12-27 (`docs/kernel-38-causes-2026-12-27.md`). Peter Chen's M31 SE0 recovery v3
 (2026-11-19) changes only the text of v2, which is `backports/0080`.
 
 Read and not taken:
@@ -925,8 +927,8 @@ for suspend, USB and the headset:
 
 Already carried, so not added again: Tyler Baker's battery-manager
 notifications and GPI fixes (`0023–0025`) and Oleg Keri's DP training
-result (`0031`). Already in the base: the repeater power-leak fix, the GPI
-register ordering, Glymur's `rpmh-stats` node, the CDSP FastRPC context
+result (`0031`). Already in the base: the repeater power-leak fix (lost
+since `-25`, see above), the GPI register ordering, Glymur's `rpmh-stats` node, the CDSP FastRPC context
 banks with the right numbers, and most of Qualcomm's Glymur DP PHY series
 (v6 patches 1–3 as FROMLIST `c202053823b5`, `45b4851e05b7`,
 `e154e22d9a0a`, and an earlier revision of its init and configure rework,
