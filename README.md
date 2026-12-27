@@ -45,7 +45,7 @@ the owner reviews and signs off on anything sent upstream.
 
 | Path | Contents |
 |---|---|
-| [`dts/`](dts/README.md) | the board device tree: daily, test and minimal variants |
+| [`dts/`](dts/README.md) | the board device tree, and a minimal fallback variant |
 | [`patches/`](patches/README.md) | kernel patches, layered by who benefits, and their status |
 | [`scripts/linux/`](scripts/linux/README.md) | kernel and Mesa builds, installers, check scripts, analysis tools |
 | [`scripts/windows/`](scripts/windows/README.md) | read-only evidence capture on Windows |
