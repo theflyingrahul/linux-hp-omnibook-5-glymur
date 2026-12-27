@@ -1,0 +1,45 @@
+7.4.0-glymur-38
+== 64 KB at 0x81e00000, lines of zeros left out
+== signature b'TCCP', length 1812
+core 0: type 1 length 62, shared memory 0x81e00714 + 0x64, doorbell 0x19980118, speed register 0x1998014c
+core 1: type 1 length 62, shared memory 0x81e00778 + 0x64, doorbell 0x19980120, speed register 0x19980154
+core 2: type 1 length 62, shared memory 0x81e007dc + 0x64, doorbell 0x19980128, speed register 0x1998015c
+core 3: type 1 length 62, shared memory 0x81e00840 + 0x64, doorbell 0x19980130, speed register 0x19980164
+core 4: type 1 length 62, shared memory 0x81e008a4 + 0x64, doorbell 0x19980138, speed register 0x1998016c
+core 5: type 1 length 62, shared memory 0x81e00908 + 0x64, doorbell 0x19980140, speed register 0x19980174
+core 6: type 1 length 62, shared memory 0x81e0096c + 0x64, doorbell 0x1a980118, speed register 0x1a98014c
+core 7: type 1 length 62, shared memory 0x81e009d0 + 0x64, doorbell 0x1a980120, speed register 0x1a980154
+core 8: type 1 length 62, shared memory 0x81e00a34 + 0x64, doorbell 0x1a980128, speed register 0x1a98015c
+core 9: type 1 length 62, shared memory 0x81e00a98 + 0x64, doorbell 0x1a980130, speed register 0x1a980164
+core 10: type 1 length 62, shared memory 0x81e00afc + 0x64, doorbell 0x1a980138, speed register 0x1a98016c
+core 11: type 1 length 62, shared memory 0x81e00b60 + 0x64, doorbell 0x1a980140, speed register 0x1a980174
+core 12: type 0 length 0, shared memory 0x0 + 0x0, doorbell 0x0
+core 13: type 0 length 0, shared memory 0x0 + 0x0, doorbell 0x0
+core 14: type 0 length 0, shared memory 0x0 + 0x0, doorbell 0x0
+core 15: type 0 length 0, shared memory 0x0 + 0x0, doorbell 0x0
+core 16: type 0 length 0, shared memory 0x0 + 0x0, doorbell 0x0
+core 17: type 0 length 0, shared memory 0x0 + 0x0, doorbell 0x0
+cluster 0: 19 levels, masks 0xff 0xff00 0xff0000, register 0x19980178
+  speed:level 3417:70 3225:66 3072:63 2918:59 2764:56 2630:53 2496:50 2342:47 2227:45 2073:41 1939:39 1785:35 1651:32 1536:30 1363:26 1209:23 1056:20 902:17 355:5
+cluster 1: 21 levels, masks 0xff 0xff00 0xff0000, register 0x1a980178
+  speed:level 4723:100 4569:96 4454:94 4032:85 3955:83 3801:80 3628:76 3436:72 3225:68 3033:64 2841:60 2611:55 2400:50 2208:46 1996:42 1785:37 1593:33 1382:29 1132:23 902:19 355:7
+cluster 2: 0 levels, masks 0x0 0x0 0x0, register 0x0
+  speed:level
+== asking for speeds as Windows does
+cluster 0 runs at 3092 MHz
+cluster 1 runs at 3469 MHz
+cluster 0: low 355, middle 2073, high 3417; the fields are taken as wanted, lowest, highest
+  all low, one core middle  : cpu0 2095, cpu5 624, cpu5 with cpu0 busy 2089 MHz
+  all middle, one core low  : cpu0 471, cpu5 2094, cpu5 with cpu0 busy 2094 MHz
+  wanted low, lowest middle : cpu0 370, cpu5 368, cpu5 with cpu0 busy 368 MHz
+  wanted high, highest middle: cpu0 3449, cpu5 3454, cpu5 with cpu0 busy 3448 MHz
+  wanted middle, free range : cpu0 2093, cpu5 2088, cpu5 with cpu0 busy 2095 MHz
+cluster 1: low 355, middle 2841, high 4723; the fields are taken as wanted, lowest, highest
+  all low, one core middle  : cpu6 2863, cpu11 477, cpu11 with cpu6 busy 2865 MHz
+  all middle, one core low  : cpu6 1184, cpu11 2863, cpu11 with cpu6 busy 2865 MHz
+  wanted low, lowest middle : cpu6 366, cpu11 366, cpu11 with cpu6 busy 366 MHz
+  wanted high, highest middle: cpu6 4718, cpu11 4683, cpu11 with cpu6 busy 4518 MHz
+  wanted middle, free range : cpu6 2863, cpu11 2864, cpu11 with cpu6 busy 2855 MHz
+put back; cluster 0 runs at 3090 MHz
+put back; cluster 1 runs at 3459 MHz
+log: /var/log/glymur/pdp-table-20261227T162511.txt
