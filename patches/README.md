@@ -1397,6 +1397,11 @@ that the board DT does not declare yet.
     - `0007`: a stop without an answer restarts the video firmware. For every chip.
     - `0008`: on Mahua an encoder's drain is sent only when it can finish; a stop during
       a drain locks up HP's firmware (`docs/video-encoder-more-2026-12-27.md`).
+- `drafts/0009` to `0011` (2026-12-27, not built): **proposals**, for the Windows side to
+  take or reject, with the case for and against in `docs/windows-wake-brief-2026-12-27.md`:
+    - `0009`: `i2c-hid` leaves this laptop's keyboard on in suspend; it misses key presses.
+    - `0010`: `ath12k` refuses a sleep while its firmware is recovering (a freeze).
+    - `0011`: `ath12k` starts its firmware after the resume, not in it. Needs `0010`.
 - `drafts/0120` (2026-12-24, never built): replaced by `backports/0128`.
 - `archive/0005`: the default-off `QCOM0F10` register inspection path, which
   the out-of-tree modules have superseded.
