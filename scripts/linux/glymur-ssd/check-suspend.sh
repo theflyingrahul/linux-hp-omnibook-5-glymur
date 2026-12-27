@@ -23,6 +23,8 @@ set -u
 # --sync-state first releases the providers still waiting for sync_state
 # (the clocks held by the unbound GPU management unit), whose boot votes
 # otherwise keep DDR and the SoC rails up in suspend.
+# --times: the kernel prints every driver's time; that alone adds 0.5 s to
+# each wake.
 # --deep: PSCI system suspend, which the firmware refuses (-95).
 # From -35 the kernel log also goes to RAM that may outlive a reset (ramoops);
 # the next boot moves it to /var/lib/systemd/pstore. --keep-ram: until the
@@ -37,6 +39,7 @@ BLOCKERS=0
 CONSOLE=0
 KEEPRAM=0
 NOAUDIO=0
+TIMES=0
 STALL=0
 for a in "$@"; do
     [ "$a" = --sync-state ] && SYNC=1
@@ -46,6 +49,7 @@ for a in "$@"; do
     [ "$a" = --console ] && CONSOLE=1
     [ "$a" = --keep-ram ] && KEEPRAM=1
     [ "$a" = --no-audio ] && NOAUDIO=1
+    [ "$a" = --times ] && TIMES=1
 done
 OUT="/var/log/glymur/suspend-test-$(date +%Y%m%dT%H%M%S).txt"
 mkdir -p /var/log/glymur
@@ -72,6 +76,11 @@ echo 'module hp_omnibook_5_ec +p' > /sys/kernel/debug/dynamic_debug/control 2>/d
 # On -33 the Wi-Fi firmware once did not start on resume: log MHI's steps.
 echo 'module mhi +p' > /sys/kernel/debug/dynamic_debug/control 2>/dev/null &&
     echo "MHI logging on" || echo "MHI logging not available"
+# From -38: why the Wi-Fi firmware woke the laptop (WMI messages, 0x2).
+WDBG=/sys/module/ath12k/parameters/debug_mask
+WDBG0=$(cat "$WDBG" 2>/dev/null)
+[ -n "$WDBG0" ] && echo $((WDBG0 | 2)) > "$WDBG" 2>/dev/null
+echo "wake-over-wireless: $(iw phy 2>/dev/null | awk '/Wiphy/ {print $2; exit}' | xargs -r -I{} iw phy {} wowlan show 2>/dev/null | tr '\n' ' ')"
 echo "mem_sleep: $(cat /sys/power/mem_sleep)   state: $(cat /sys/power/state)"
 systemctl is-enabled $TARGETS 2>&1 | paste -sd' ' | sed 's/^/targets: /'
 
@@ -231,7 +240,7 @@ if [ "$CONSOLE" = 1 ] || [ "$RAMLOG" = 1 ]; then
     echo 8 > /proc/sys/kernel/printk
 fi
 echo 1 > /sys/power/pm_debug_messages 2>/dev/null
-echo 1 > /sys/power/pm_print_times 2>/dev/null
+[ "$TIMES" = 1 ] && echo 1 > /sys/power/pm_print_times 2>/dev/null
 # If a resume hangs and the laptop is powered off, the next boot masks
 # suspend again before anyone can close the lid.
 GUARD=/etc/systemd/system/glymur-suspend-guard.service
@@ -418,6 +427,7 @@ cycle() {
     w=$(cat /sys/power/pm_wakeup_irq 2>/dev/null)
     w="${w:-none}${w:+ ($(awk -v i="$w:" '$1 == i {$1 = ""; print}' /proc/interrupts | tr -s ' ' | cut -c1-120))}"
     echo "wake IRQ: $w"
+    dmesg | grep -iE 'wow wakeup|wakeup reason|wow.*reason' | tail -2
     # The kernel's own times: the journal's are those of the thaw.
     echo "from the wake-up to running programs: $(dmesg | awk -F'[][]' '
         /PM: resume from suspend-to-idle/ {a = $2} /PM: suspend exit/ {b = $2}
@@ -444,8 +454,8 @@ CYCLES="key1 key2 key3 lid"
 echo; echo "power: $(cat /sys/class/power_supply/qcom-battmgr-bat/status 2>/dev/null)"
 for n in 1 2 3; do
     [ "$STALL" = 0 ] || break
-    echo; echo ">>> Sleep $n of 3 in 4 s. Wait until the power LED breathes, count to 10, press a key on the keyboard."
-    echo "    No reaction after 10 s? Use the touchpad. The log tells the two apart."
+    echo; echo ">>> Sleep $n of 3 in 4 s. Wait until the power LED breathes, count to 10, then HOLD one key for half a second."
+    echo "    The EC ignores a quick tap in standby. No reaction after 10 s? Use the touchpad. The log tells the two apart."
     cycle "key$n" 240; dspcheck "key$n"
     case "${RES[key$n]:-}" in *"lid line"*)
         [ "$LIDOFF" = 0 ] && [ -w "$LIDWAKE" ] && echo disabled > "$LIDWAKE" && LIDOFF=1 &&
@@ -475,6 +485,7 @@ systemctl disable glymur-suspend-guard.service >/dev/null 2>&1
 rm -f "$GUARD"
 systemctl daemon-reload
 [ -n "$PMDBG" ] && echo "$PMDBG" > /sys/power/pm_debug_messages
+[ -n "$WDBG0" ] && echo "$WDBG0" > "$WDBG" 2>/dev/null
 [ -n "$PMPT" ] && echo "$PMPT" > /sys/power/pm_print_times
 [ -n "$CSUSP" ] && echo "$CSUSP" > /sys/module/printk/parameters/console_suspend; [ -n "$PRK" ] && echo "$PRK" > /proc/sys/kernel/printk
 [ -n "${MEM_SLEEP_WAS:-}" ] && echo "$MEM_SLEEP_WAS" > /sys/power/mem_sleep 2>/dev/null

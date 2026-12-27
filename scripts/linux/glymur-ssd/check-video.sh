@@ -92,7 +92,7 @@ if [ "${1:-}" = --core-id ]; then
     P=/sys/module/qcom_iris/parameters/diag_core_id
     sect "one decode with core ID $ID"
     command -v ffmpeg >/dev/null || { echo 'ffmpeg missing: sudo apt install ffmpeg'; exit 1; }
-    [ -w "$P" ] || { echo "no $P (boot the test device tree)"; exit 1; }
+    [ -w "$P" ] || { echo "no $P (needs the Iris driver)"; exit 1; }
     if journalctl -k -b --no-pager | grep -qE 'qcom-iris.*(failed to suspend|error booting up)|SMMU may be deadlocked'; then
         echo 'the video core already failed in this boot: reboot first'; exit 1
     fi
@@ -134,7 +134,7 @@ if [ "${1:-}" = --late-core ]; then
     LVL=/sys/kernel/debug/iris/fw_level
     TROUBLE='failed to suspend|error booting up|SMMU may be deadlocked|Unhandled context fault|Internal error|Oops'
     command -v ffmpeg >/dev/null || { echo 'ffmpeg missing: sudo apt install ffmpeg'; exit 1; }
-    [ -w "$P/diag_start_core_id" ] || { echo "no $P/diag_start_core_id (needs kernel -34 and the test device tree)"; exit 1; }
+    [ -w "$P/diag_start_core_id" ] || { echo "no $P/diag_start_core_id (needs kernel -34 or later)"; exit 1; }
     if journalctl -k -b --no-pager | grep -E 'iris|smmu|Oops|Internal error' | grep -qE "$TROUBLE"; then
         echo 'the video core already failed in this boot: reboot first'; exit 1
     fi

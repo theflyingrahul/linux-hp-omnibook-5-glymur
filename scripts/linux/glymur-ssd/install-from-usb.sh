@@ -7,7 +7,7 @@ set -euo pipefail
 
 SYSTEM_MESA=1
 if [ "${1:-}" = --keep-ubuntu-mesa ]; then SYSTEM_MESA=0; shift; fi
-KREL="${1:-7.4.0-glymur-37}"
+KREL="${1:-7.4.0-glymur-38}"
 K="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 [ "$(id -u)" -ne 0 ] || { echo 'run as your normal user, not with sudo' >&2; exit 1; }
 [ "$(findmnt -n -o LABEL /)" = glymur-root ] || { echo 'not booted from the SSD install (glymur-root); refusing' >&2; exit 1; }
@@ -166,6 +166,51 @@ if [ ! -f "$SLEEP_CONF" ]; then
     printf '[Sleep]\nMemorySleepMode=s2idle\n' | sudo tee "$SLEEP_CONF" >/dev/null
 fi
 
+# From -38 the Wi-Fi firmware stays up during a sleep, as on Windows: a wake
+# is 3 s shorter (docs/windows-answers-2026-12-27.md). 8 = magic packet, the
+# condition that never comes by itself. Off: delete the file, restart.
+WOW=/etc/NetworkManager/conf.d/90-glymur-wowlan.conf
+if [ ! -f "$WOW" ]; then
+    echo "== Wi-Fi: the firmware stays up during sleep"
+    printf '[connection-glymur-wowlan]\nmatch-device=type:wifi\nwifi.wake-on-wlan=8\n' | sudo tee "$WOW" >/dev/null
+fi
+
+# The memory monitor asks every 2 ms, 2600 interrupts a second, only to report
+# what the hardware has already chosen; 1000 ms saved about 0.5 W when idle
+# (docs/runbook-results-31-2026-12-17.md). A timer: the attribute appears only
+# after the driver has started.
+echo "== memory monitor: every 1000 ms instead of 2 ms, 30 s after each boot"
+sudo tee /etc/systemd/system/glymur-memlat.service >/dev/null <<'UNIT'
+[Unit]
+Description=Glymur: ask the memory monitor every 1000 ms instead of 2 ms
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'for f in /sys/class/devfreq/*/polling_interval; do [ "$(cat "$f")" = 2 ] && echo 1000 > "$f"; done; true'
+UNIT
+sudo tee /etc/systemd/system/glymur-memlat.timer >/dev/null <<'UNIT'
+[Unit]
+Description=Glymur: memory monitor interval after boot
+
+[Timer]
+OnBootSec=30
+
+[Install]
+WantedBy=timers.target
+UNIT
+sudo systemctl daemon-reload
+sudo systemctl enable glymur-memlat.timer
+
+# Cameras: at login WirePlumber is faster than logind's access list and skips
+# them; the group does not depend on it (docs/not-wired-up-2026-12-25.md).
+if ! id -nG "$USER" | grep -qw video; then
+    echo "== cameras: $USER joins the group video"
+    sudo usermod -aG video "$USER"
+fi
+
+# The EC ignores a set backlight level, so systemd's restore fails each boot.
+sudo systemctl mask 'systemd-backlight@leds:platform::kbd_backlight.service' 2>/dev/null || true
+
 # libinput before 1.33 has no rule for I2C keyboards, so it does not ignore
 # the touchpad while typing (docs/camera-shutter-presence-2026-12-15.md).
 QUIRKS=/etc/libinput/local-overrides.quirks
@@ -259,7 +304,7 @@ for f in check-gpu-test.sh check-mesa.sh charging-watch.sh check-usb.sh check-ec
          check-display.sh check-hotkeys.sh ec-event-capture.sh dump-efivars.sh          check-suspend.sh check-dsp-stall.sh check-power-devices.sh check-cpu-clock.sh check-rtc.sh check-efivars-write.sh check-npu.sh setup-npu.sh npu-caps.c \
          check-chid.sh stubble-hwids.py check-dt-audit.sh check-scmi-raw.sh check-memlat-power.sh check-speaker-cycle.sh \
          check-tpm-read.sh glymur_tpm_read.ko \
-         check-npu-run.sh check-devices.sh check-adrenotop.py test-34.sh test-35.sh test-36.sh test-37.sh collect-logs.sh; do
+         check-npu-run.sh check-devices.sh check-adrenotop.py test-34.sh test-35.sh test-36.sh test-37.sh test-38.sh check-pdp-table.py check-idle.sh check-power.sh collect-logs.sh; do
     if [ -f "$K/$f" ]; then cp "$K/$f" "$HOME/$f"; fi
 done
 # The WirePlumber rule for a boot with Iris on: kept aside, never installed.
@@ -270,9 +315,9 @@ fi
 sync
 echo
 echo "Done. Reboot into \"Ubuntu on SSD\", log in, connect Wi-Fi and run"
-echo "  sudo bash ~/test-37.sh"
+echo "  sudo bash ~/test-38.sh"
 echo "It does everything this kernel needs and says what to boot next."
-echo "docs/linux-runbook-37-2026-12-26.md has the details."
+echo "docs/linux-runbook-38-2026-12-27.md has the details."
 [ ! -x /usr/local/bin/adrenotop ] || echo "The GPU monitor is adrenotop; its check, any time: sudo python3 ~/check-adrenotop.py"
 echo "If the desktop is still corrupted, press Ctrl+Alt+F3, log in, and run"
 echo "  bash ~/gpu-corruption-test.sh"

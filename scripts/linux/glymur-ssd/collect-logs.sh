@@ -36,8 +36,8 @@ done < <(journalctl --list-boots --no-pager 2>/dev/null | awk '{print $2}' | tai
 echo "$n boots"
 
 mkdir "$D/var-log-glymur"; cp -p /var/log/glymur/* "$D/var-log-glymur/" 2>/dev/null
-cp -rp /var/lib/glymur-test-3[67] "$D/" 2>/dev/null
-for d in "$H"/*/.work/k3[67]-* "$H"/*/*/.work/k3[67]-*; do [ -d "$d" ] && cp -rp "$d" "$D/$(basename "$d")" && echo "with $d"; done
+cp -rp /var/lib/glymur-test-3[678] "$D/" 2>/dev/null
+for d in "$H"/*/.work/k3[678]-* "$H"/*/*/.work/k3[678]-*; do [ -d "$d" ] && cp -rp "$d" "$D/$(basename "$d")" && echo "with $d"; done
 cp "$H"/power-devices-*.txt "$D/" 2>/dev/null
 find "$D" -type f -size +60M -print -delete | sed 's/^/left out, too large: /'
 
