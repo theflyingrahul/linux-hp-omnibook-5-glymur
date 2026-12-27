@@ -59,6 +59,9 @@ if [ "$NEXT" = 1 ]; then
 fi
 
 running="$(uname -r)"
+# The linux-next test kernel is never the previous kernel: keep the daily one.
+case "$running" in *-next-*) running="$(basename "$(readlink "$BOOT/vmlinuz-glymur")")"; running="${running#vmlinuz-}" ;; esac
+[ "$running" != "$krel" ] || { echo "$krel was already the newest; previous kernel unchanged"; running=none; }
 [ -f "$BOOT/vmlinuz-$running" ] && ln -sfn "vmlinuz-$running" "$BOOT/vmlinuz-glymur.old"
 ln -sfn "vmlinuz-$krel" "$BOOT/vmlinuz-glymur"
 if [ -d "$BOOT/dtbs/$krel/qcom" ]; then
