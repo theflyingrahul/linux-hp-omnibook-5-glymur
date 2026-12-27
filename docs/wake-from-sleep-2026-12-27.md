@@ -37,7 +37,8 @@ Seconds from the interrupt that wakes the laptop:
 wake-over-wireless is off here; with it on, `ath12k` keeps the firmware up. Windows probably
 does that (`wowEnable` = 1 in HP's driver, "Network Connected" standby). Proposals, with
 the case for and against, for the Windows side to decide:
-`docs/windows-wake-brief-2026-12-27.md`. None has been tried.
+`docs/windows-wake-brief-2026-12-27.md`. Wake-over-wireless was tried the same day: programs run
+1.0 s after a real wake and the firmware stays up, but Wi-Fi ended 3 of 5 real sleeps by itself.
 
 ## The keyboard misses key presses
 

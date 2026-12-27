@@ -5,7 +5,7 @@ at once, and what Linux does differently. Logs: `captures/2026-12-27-k37-wake/`,
 README says where each symptom is. Background: `docs/wake-from-sleep-2026-12-27.md`.
 
 **The decision is yours.** Four proposals are below, each with the case for and against;
-none is built, run or ruled out. Take, change or reject each on what Windows does, and
+none of the patches is built or run, and nothing is ruled out. Take, change or reject each on what Windows does, and
 say why. The owner's view: devices should be allowed to sleep, and preventing it is not a
 solution.
 
@@ -33,7 +33,7 @@ solution.
   at the wake, **but only while wake-over-wireless (WoWLAN) is off**, as it is here. With
   it on, `ath12k_wow_op_suspend()` keeps the firmware up and suspends MHI, and
   `ath12k_core_suspend_late()` skips the power-down. The chip offers it (`iw phy`: magic
-  packet, patterns, disconnect, GTK rekeying). Read from the code, not tried.
+  packet, patterns, disconnect, GTK rekeying). Tried on `-37`: see proposal A.
 - Windows reports "Standby (S0 Low Power Idle) **Network Connected**", and HP's
   `qcwlancol8480_1.inf` sets `wowEnable` = 1 with wake on pattern and magic packet. So the
   firmware probably stays up there. **That is an inference, not a measurement.**
@@ -43,7 +43,7 @@ solution.
 
 | # | Proposal | State |
 | --- | --- | --- |
-| A | Turn WoWLAN on, so that Wi-Fi sleeps with its firmware up | a setting, no patch; not tried |
+| A | Turn WoWLAN on, so that Wi-Fi sleeps with its firmware up | a setting, no patch; **tried, works, but Wi-Fi wakes the laptop** |
 | B | `drafts/0010`: refuse a sleep while the Wi-Fi firmware is recovering | applies, syntax-checked |
 | C | `drafts/0011`: start the Wi-Fi firmware after the resume (needs B) | applies, syntax-checked |
 | D | `drafts/0009`: leave the keyboard on in suspend | applies |
@@ -60,6 +60,21 @@ The patches go in number order after the whole `-37` series. No sign-off yet: th
   deepest sleep, or takes it to D3cold, where the chip needs its own power and WAKE#. The
   log already has `Timeout waiting for L2 entry` for this port. A dead chip at the wake
   would end in the same recovery as now.
+- *Tried on `-37`, on battery* (`captures/2026-12-27-k37-wake/wow/`): 31 practice sleeps and
+  5 real ones without a firmware load, a failed start or a freeze. Programs run 1.0 s after
+  a real wake (2.6 to 4.7 before), about 1.5 s after a practice one (2.6, or 3.8 with a
+  failed start). In 24 minutes asleep the SoC was in its deepest state 93 % of the time.
+  Power about 0.75 W over 25 minutes, a minute awake with the lid closed included.
+- *The fault:* **3 of the 5 real sleeps were ended by Wi-Fi's wake line** (IRQ 231, GPIO
+  148) with the lid closed and only magic packets asked for: twice after 0.3 s, once
+  after 11 minutes, perhaps when its network went out of range. logind put the laptop to
+  sleep again about 30 s later each time. One practice sleep also ended early, reason
+  unknown.
+- NetworkManager still dropped and rejoined the network at each wake (7 s), as WoWLAN was
+  set with `iw` behind its back; its own setting has not been tried. mac80211 warned
+  twice about a scan still running at the resume.
+- *New question 13:* what does Windows arm as a wake reason, what does it do with a
+  wake by a lost network while the lid is closed, and does it quiet the wake line first?
 - *Decided by:* questions 7 and 8. *Accept if* the SoC still reaches CX sleep, the power
   asleep stays near 0.6 W, and 30 practice sleeps and 10 real ones bring Wi-Fi back.
 
@@ -121,6 +136,14 @@ The patches go in number order after the whole `-37` series. No sign-off yet: th
 11. Time from the key or lid to the screen and to the lock screen, with a video or an ETW
     trace. Which devices does the screen wait for? A sleep study shows the slow ones.
 12. NVMe and Wi-Fi links take 0.3 s each in Linux, one after the other. In Windows?
+
+13. The question under proposal A: wake reasons, a lost network, and the wake line.
+14. **Standby power.** Windows' sleep study of this laptop (September, on battery) has 11
+    standby periods over half an hour: 0.17 to 0.25 W in seven of them, the 18 hour one
+    included, and 0.7 to 1.1 W in four; 0.32 W on average. Linux takes about 0.6 W, and
+    0.75 W with WoWLAN and its self-wakes, although the SoC is in its deepest state over 90 %
+    of the time. What does Windows switch off that Linux leaves on, and what were the
+    four expensive periods? Target: 0.2 W.
 
 **Wanted:** a table "step, Windows, Linux" for keyboard, EC and Wi-Fi; binary versions,
 hashes and function addresses; a decision on each of A to D with the reason; and the
