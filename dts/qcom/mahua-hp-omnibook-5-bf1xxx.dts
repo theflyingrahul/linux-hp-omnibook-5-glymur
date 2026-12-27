@@ -1210,8 +1210,6 @@
 		reg = <0x0 0x19980000 0x0 0x8000>,
 		      <0x0 0x1a980000 0x0 0x8000>;
 		memory-region = <&pdp_ns_shared_mem>;
-		/* Not reached with all six cores busy */
-		qcom,boost-above-khz = <0 4032000>;
 	};
 };
 
