@@ -13,10 +13,13 @@ command -v perf >/dev/null || { echo 'perf is missing'; exit 1; }
 P=/sys/devices/system/cpu/cpufreq
 OUT=/var/log/glymur/cpu-clock-$(date +%Y%m%dT%H%M%S).txt
 mkdir -p /var/log/glymur
-declare -A GOV MAX MIN
-for p in 0 6; do GOV[$p]=$(cat $P/policy$p/scaling_governor); MAX[$p]=$(cat $P/policy$p/scaling_max_freq); MIN[$p]=$(cat $P/policy$p/scaling_min_freq); done
-restore() { local p; for p in 0 6; do echo "${MAX[$p]}" > $P/policy$p/scaling_max_freq; echo "${MIN[$p]}" > $P/policy$p/scaling_min_freq; echo "${GOV[$p]}" > $P/policy$p/scaling_governor; done; }
+declare -A GOV MAX
+for p in 0 6; do GOV[$p]=$(cat $P/policy$p/scaling_governor); MAX[$p]=$(cat $P/policy$p/scaling_max_freq); done
+# Not the limits: writing them back would make them a limit of the user, which boost cannot pass
+restore() { local p; for p in 0 6; do echo "${GOV[$p]}" > $P/policy$p/scaling_governor; done; }
 trap restore EXIT
+# The nearest level the driver has: anything between two is rounded up
+level() { tr ' ' '\n' < $P/policy"$1"/scaling_available_frequencies | awk -v w="$2" 'NF { d = $1 > w ? $1 - w : w - $1; if (b == "" || d < b) { b = d; f = $1 } } END { print f }'; }
 real() {
     perf stat -x, -C "$1" -e cycles -- taskset -c "$1" timeout 1 sh -c 'while :; do :; done' 2>&1 | awk -F, '/cycles/ {printf "%.0f", $1 / 1e6}'
 }
@@ -25,7 +28,7 @@ real() {
     bad=0 seen=
     for p in 0 6; do
         echo userspace > $P/policy$p/scaling_governor
-        for f in 902400 "$([ $p = 0 ] && echo 2073600 || echo 2208000)" "${MAX[$p]}"; do
+        for f in $(level $p 902400) $(level $p "$([ $p = 0 ] && echo 2073600 || echo 2208000)") "${MAX[$p]}"; do
             echo "$f" > $P/policy$p/scaling_setspeed; sleep 0.3
             r=$(real "$p"); w=$((f / 1000))
             printf 'cpu%s: asked %4d MHz, runs at %4d MHz\n' "$p" "$w" "$r"

@@ -839,7 +839,14 @@ PipeWire, BlueZ and fwupd see. The runtime side of
 
 Asks both CPU clusters for three speeds each and measures the real one with the
 cycle counter, as the reported frequency is only the request. 15 s; the governor
-and the limits are put back. Run it after a fresh boot and after a suspend.
+is put back. Run it after a fresh boot and after a suspend.
+
+### `check-cpu-boost.sh`
+
+    sudo bash check-cpu-boost.sh
+
+Measures the fast cluster with one to six busy cores, then 45 s of full load and
+one more burst. 90 s, on battery; stops at 100 C and leaves boost on.
 
 ### `check-power-devices.sh`
 
