@@ -86,3 +86,52 @@ Reported as not working. Off in the settings when looked at, with the schedule 2
   hardware (register `0x17c0` of `dspp_0` is 1, also without Night Light).
 - Whether the picture turns warm: only visible by eye, still to be answered.
 - "Sunset to Sunrise" needs `geoclue`, which failed at this start.
+
+# Part 2: HDMI sound and the headset, 14:07 to 14:12
+
+## HDMI / DisplayPort sound: works on both USB-C ports
+
+The tone was heard on both, the jack controls went on and off with the cable, and the second
+port worked after the cable was pulled from the first while it played. The script said "FAIL"
+for two reasons:
+
+- three old messages: from streams opened with no monitor connected, one in the step's first run;
+- one new one, `audio comp timeout`, when a monitor was unplugged during playback. No effect
+  seen: display and sound worked afterwards.
+
+The step now counts only messages from its own time.
+
+**Does it crash?** Looked for because of a doubt, and not found: PipeWire has run since the
+login without a restart, no crash report, no DSP restart. A stream of Firefox to the monitor
+advanced by exactly 48,000 samples a second over 20 s, with 0 errors counted by PipeWire.
+Two things that may look like one:
+
+- when the monitor is unplugged during playback, the picture is set up anew and the sound moves
+  to the internal speakers, at their own volume;
+- playing to the output with no monitor connected fails (`snd_pcm_start: Invalid argument`).
+
+Both outputs are now called just "HDMI / DisplayPort"; only the connected one is offered.
+
+## Headset: the cause of the missing jack events
+
+At the first plug-in the codec **does** report the jack: `SDCA_INT1` (`0x58`) goes from `0x48`
+to `0x58`, bit 4 being "GE 35 Detected Mode", and `DP0_INT` shows the cascade bit (`0x08`).
+From then on nothing changes, plugged in or not. The jack stays "off", its interrupt has been
+handled 0 times, and "MAX_RETRY on alert read" repeats 13 times a second until a restart.
+
+`sdw_handle_slave_alerts()` (`drivers/soundwire/bus.c`, lines 1696 and 1836 of our base, the
+same in mainline today) looks at the cascade bit only `if (slave->id.class_id)`. **This codec
+reports class 0** (`sdw:m0217p0110v02c00`), so the bit is ignored:
+
+- the jack's interrupt handler is never called;
+- neither is the codec's callback, so `backports/0152`, which clears the latched bit there,
+  has never had any effect on this laptop.
+
+Seen on the bus during the flood (1.5 s, 203 rounds): `0x00` read exactly twice a round, by the
+port 0 handler alone, and written back with 0, never `0x08`; `0x58` never read; the callback
+called 0 times.
+
+**For the next kernel:** `patches/kernel/drafts/0012`, a proposal, not built: a flag in
+`sdw_slave_prop`, set by the codec's driver, is tested beside `class_id` in both places. Whether unplugging and the kind of headset are then right can only be seen after
+that. The sound of the headset was **not** tested: `test-38.sh` still held the steps of `-37`,
+which replaced its new ones. They are removed.
