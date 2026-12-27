@@ -240,6 +240,21 @@ with an EDID and the device tree's compatible to `chid-*.txt`. The kit
 carries `hwids.py` as `stubble-hwids.py`, pinned to ubuntu/stubble
 `14963a6` (LGPL-2.1); it is not in this repository.
 
+### `test-39.sh`
+
+    sudo bash test-39.sh [--status | --again STEP]
+
+Everything to test on `-39`, resumable: the audio DSP's buffers, CPU speed, heat under full load,
+the SSD's deepest link state, the headset, a long sleep with sound on, a sleep with everything
+plugged in (`docs/linux-runbook-39-2026-12-27.md`).
+
+### `check-dsp-leak.py`
+
+    sudo python3 check-dsp-leak.py [ROUNDS]
+
+Prepares and closes the microphone and headphone streams without starting them, as PipeWire does,
+and sees whether the audio DSP survives. Up to `-38` it does not. Sound programs must be stopped.
+
 ### `collect-39.sh`
 
     sudo bash collect-39.sh [--status | --again STEP | --only STEP]
@@ -260,7 +275,7 @@ Used by `collect-39.sh`.
 
     sudo bash collect-logs.sh [RELEASE PATTERN]
 
-Packs the test logs, the DSP dumps and the journals of the last `-38` and linux-next boots into one
+Packs the test logs, the DSP dumps and the journals of the last `-38`, `-39` and linux-next boots into one
 archive in `glymur-logs/` on the boot stick, or in the home folder. Addresses and
 network names are replaced, but the archive is private: do not publish it.
 
