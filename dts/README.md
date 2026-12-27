@@ -1,10 +1,11 @@
 The HP OmniBook 5 16-bf1xxx device tree is in `qcom/`:
 
 - `mahua-hp-omnibook-5-bf1xxx.dtsi`: the shared board description;
-- `mahua-hp-omnibook-5-bf1xxx-minimal.dts`: storage, input, lid, Wi-Fi and
-  Bluetooth on the firmware framebuffer, as a fallback;
-- `mahua-hp-omnibook-5-bf1xxx.dts`: adds the eDP OLED, ADSP/CDSP and PMIC
-  GLink (battery, AC) through the SoCCP.
+- `mahua-hp-omnibook-5-bf1xxx.dts`: the full tree, everything the laptop has
+  that works or is being worked on. Until kernel `-37` there were a daily and a
+  test variant, and one for the reserved pins; `-38` merged them;
+- `mahua-hp-omnibook-5-bf1xxx-minimal.dts`: the fallback, without the native
+  display, the GPU, audio and video, on the firmware framebuffer.
 
 The SoC is Mahua (HP's DSDT `SDFE` 0xA8), described by Qualcomm's
 `mahua.dtsi`, which itself builds on `glymur.dtsi`.

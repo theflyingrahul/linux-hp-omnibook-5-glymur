@@ -4,7 +4,7 @@
  * the native display and the GPU left out, so the firmware framebuffer
  * stays lit. The fallback when the display or the GPU does not come up.
  * USB and the EC stay on, so a kernel can still be installed from the
- * USB stick. Audio stays off in the fallback.
+ * USB stick. Audio and video decoding stay off in the fallback.
  */
 /dts-v1/;
 
@@ -56,15 +56,14 @@
 	status = "disabled";
 };
 
+&iris {
+	status = "disabled";
+};
+
 &tlmm {
-	/*
-	 * The daily allow-list with the eDP pins 18, 70 and 119 reserved: the
-	 * firmware drives them and nothing in this tree does. GPIO 66 is the
-	 * EC's event line, as in the daily tree.
-	 */
-	gpio-reserved-ranges = <2 1>, <4 12>, <18 14>, <34 2>, <38 13>,
-			       <52 4>, <60 6>, <68 24>, <93 23>, <117 29>,
-			       <149 3>, <155 96>;
+	/* The daily list plus the eDP pins 18, 70 and 119: the firmware drives them */
+	gpio-reserved-ranges = <4 4>, <10 2>, <18 1>, <27 1>, <44 4>, <65 1>,
+			       <70 1>, <90 2>, <119 1>, <139 1>;
 };
 
 &sound {
@@ -72,5 +71,13 @@
 };
 
 &swr0 {
+	status = "disabled";
+};
+
+&swr1 {
+	status = "disabled";
+};
+
+&swr2 {
 	status = "disabled";
 };

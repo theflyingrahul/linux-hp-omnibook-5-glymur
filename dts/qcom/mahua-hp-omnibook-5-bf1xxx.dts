@@ -104,7 +104,47 @@
 		audio-routing = "SpkrLeft IN", "WSA WSA_SPK1 OUT",
 				"SpkrRight IN", "WSA WSA_SPK2 OUT",
 				"VA DMIC0", "vdd-micb",
-				"VA DMIC1", "vdd-micb";
+				"VA DMIC1", "vdd-micb",
+				"IT 41 Playback", "HPHL_OUT",
+				"IT 41 Playback", "HPHR_OUT",
+				/* headset mic: WCD9378 OT 36 (DP2) into the TX macro */
+				"TX SWR_INPUT1", "OT 36 Capture";
+
+		/*
+		 * DisplayPort over the USB-C ports, 0 at the hinge. The card
+		 * waits for the display driver's two codecs.
+		 */
+		displayport-0-dai-link {
+			link-name = "DisplayPort0 Playback";
+
+			cpu {
+				sound-dai = <&q6apmbedai DISPLAY_PORT_RX_0>;
+			};
+
+			codec {
+				sound-dai = <&mdss_dp0>;
+			};
+
+			platform {
+				sound-dai = <&q6apm>;
+			};
+		};
+
+		displayport-1-dai-link {
+			link-name = "DisplayPort1 Playback";
+
+			cpu {
+				sound-dai = <&q6apmbedai DISPLAY_PORT_RX_1>;
+			};
+
+			codec {
+				sound-dai = <&mdss_dp1>;
+			};
+
+			platform {
+				sound-dai = <&q6apm>;
+			};
+		};
 
 		wsa-dai-link {
 			link-name = "WSA Playback";
@@ -114,8 +154,12 @@
 			};
 
 			codec {
-				sound-dai = <&spkr_left>, <&spkr_right>,
-					    <&swr0 0>, <&lpass_wsamacro 0>;
+				/* the second half: V/I feedback, as on the T14s Gen 7 */
+				sound-dai = <&spkr_left 0>, <&spkr_right 0>,
+					    <&swr0 0>, <&lpass_wsamacro 0>,
+					    <&spkr_left 1>, <&spkr_right 1>,
+					    <&swr0 12>, <&swr0 13>,
+					    <&lpass_wsamacro 2>;
 			};
 
 			platform {
@@ -132,6 +176,39 @@
 
 			codec {
 				sound-dai = <&lpass_vamacro 0>;
+			};
+
+			platform {
+				sound-dai = <&q6apm>;
+			};
+		};
+
+		/* headset: swr2 cell 0 is its playback port, cell 1 capture */
+		wcd-playback-dai-link {
+			link-name = "WCD Playback";
+
+			cpu {
+				sound-dai = <&q6apmbedai RX_CODEC_DMA_RX_0>;
+			};
+
+			codec {
+				sound-dai = <&wcd9378c 0>, <&swr2 0>, <&lpass_rxmacro 0>;
+			};
+
+			platform {
+				sound-dai = <&q6apm>;
+			};
+		};
+
+		wcd-capture-dai-link {
+			link-name = "WCD Capture";
+
+			cpu {
+				sound-dai = <&q6apmbedai TX_CODEC_DMA_TX_3>;
+			};
+
+			codec {
+				sound-dai = <&wcd9378c 18>, <&swr2 1>, <&lpass_txmacro 0>;
 			};
 
 			platform {
@@ -363,6 +440,20 @@
 	};
 };
 
+/*
+ * Iris video codec with HP's signed firmware; Qualcomm's own Mahua data:
+ * one core, vcodec 0, as Windows uses here (docs/video-late-core-2026-12-25.md).
+ */
+&iris {
+	firmware-name = "qcom/glymur/hp/omnibook-5-16-bf1xxx/qcvss8480.mbn";
+
+	status = "okay";
+
+	video-firmware {
+		iommus = <&apps_smmu 0x19e2 0x0>;
+	};
+};
+
 &lpass_vamacro {
 	pinctrl-0 = <&dmic01_default>;
 	pinctrl-names = "default";
@@ -513,7 +604,7 @@
 		compatible = "sdw20217020400";
 		reg = <0 0>;
 		reset-gpios = <&lpass_tlmm 12 GPIO_ACTIVE_LOW>;
-		#sound-dai-cells = <0>;
+		#sound-dai-cells = <1>;
 		sound-name-prefix = "SpkrLeft";
 		vdd-1p8-supply = <&vreg_l15b_e0_1p8>;
 		vdd-io-supply = <&vreg_l18b_e0_1p2>;
@@ -525,7 +616,7 @@
 		compatible = "sdw20217020400";
 		reg = <0 1>;
 		reset-gpios = <&lpass_tlmm 12 GPIO_ACTIVE_LOW>;
-		#sound-dai-cells = <0>;
+		#sound-dai-cells = <1>;
 		sound-name-prefix = "SpkrRight";
 		vdd-1p8-supply = <&vreg_l15b_e0_1p8>;
 		vdd-io-supply = <&vreg_l18b_e0_1p2>;
@@ -533,10 +624,104 @@
 	};
 };
 
+/*
+ * Headset jack (docs/audio-headset-path-2026-10-17.md,
+ * docs/kernel-19-plan-2026-11-05.md). The only SoundWire peripheral HP's
+ * ACPI lists besides the amplifiers is MAN_0217 PART_0110, the WCD9378. As
+ * on the Glymur CRD (whose audio configuration HP's Windows drivers run),
+ * swr2 is the bus master and swr1 adds data lanes 2 and 3; HP's QSJ0 maps
+ * lanes 1-4 to the manager's lanes 1-4, its data ports are 2 (capture) and
+ * 6, 7, 8 (playback), as below. The per-port values are the CRD's.
+ * From HP's evidence: reset on GPIO 191 (DSDT ASCD GpioIo), vdd-buck and
+ * vdd-rxtx on L15B 1.8 V (ACDResources.bin, ASCDResources.bin). vdd-io is
+ * L18B 1.2 V as on the CRD; no audio device votes it, but it is held on
+ * for the amplifiers anyway. Not described, because nothing here evidences
+ * them: the mic-bias supply (the CRD's BOB1; left as a dummy regulator,
+ * BOB stays on as the parent of the LDOs), HP's GpioInt on GPIO 193 (the
+ * codec signals jack events in band), and HP's GpioIo pin 2. The unique
+ * ID 3 is the CRD's; HP's _ADR does not give it.
+ */
+&swr1 {
+	/* data lanes only: no bus master and no peripherals of its own */
+	#qcom,swrm-lane-cells = <1>;
+
+	status = "okay";
+};
+
+&swr2 {
+	qcom,secondary-lanes = <&swr1 0>, <&swr1 1>;
+
+	qcom,ports-block-pack-mode =
+		/bits/ 8 <0xff 0xff 0xff 0xff 0xff 0xff 0x00
+			  0x01 0xff 0xff 0xff 0xff 0xff 0xff>;
+	qcom,ports-word-length =
+		/bits/ 8 <0xff 0x01 0xff 0xff 0xff 0x01 0x07
+			  0x04 0xff 0xff 0xff 0xff 0xff 0xff>;
+	qcom,ports-offset1 =
+		/bits/ 8 <0x00 0x01 0x02 0x00 0x00 0x00 0x00
+			  0x0b 0x00 0x00 0x00 0x00 0x00 0x00>;
+	qcom,ports-offset2 =
+		/bits/ 8 <0x00 0x00 0x00 0x00 0xff 0x00 0x00
+			  0x0b 0x00 0x00 0x00 0x00 0x00 0x00>;
+	qcom,ports-sinterval-low =
+		/bits/ 8 <0x00 0x01 0x03 0x03 0x00 0x03 0x1f
+			  0x1f 0x00 0x00 0x00 0x00 0x00 0x00>;
+	qcom,ports-hstart =
+		/bits/ 8 <0xff 0xff 0xff 0xff 0xff 0x00 0x00
+			  0x00 0xff 0xff 0xff 0xff 0xff 0xff>;
+	qcom,ports-hstop =
+		/bits/ 8 <0xff 0x0f 0xff 0xff 0xff 0x0f 0x0f
+			  0x0f 0xff 0xff 0xff 0xff 0xff 0xff>;
+	qcom,ports-lane-control =
+		/bits/ 8 <0xff 0x01 0x00 0x01 0xff 0x03 0x02
+			  0x02 0xff 0xff 0xff 0xff 0xff 0xff>;
+	qcom,ports-ch-mask =
+		/bits/ 8 <0xff 0x01 0xff 0xff 0xff 0x03 0x01
+			  0x03 0xff 0xff 0xff 0xff 0xff 0xff>;
+	qcom,ports-block-group-count =
+		/bits/ 8 <0xff 0xff 0xff 0xff 0xff 0xff 0xff
+			  0xff 0xff 0xff 0xff 0xff 0xff 0xff>;
+
+	status = "okay";
+
+	wcd9378c: codec@3,0 {
+		compatible = "sdw20217011000";
+		reg = <0 3>;
+
+		/*
+		 * From -26 (Linux 7.4): the SDCA driver binds only with this;
+		 * the same ID's non-SDCA variant has another driver. On -23 this
+		 * codec played and recorded through the SDCA class driver.
+		 */
+		qcom,sdca-compliant;
+
+		pinctrl-0 = <&wcd_default>;
+		pinctrl-names = "default";
+
+		qcom,port-mapping = <2 2 3 4 5 6 7 8>;
+
+		reset-gpios = <&tlmm 191 GPIO_ACTIVE_LOW>;
+
+		vdd-buck-supply = <&vreg_l15b_e0_1p8>;
+		vdd-rxtx-supply = <&vreg_l15b_e0_1p8>;
+		vdd-io-supply = <&vreg_l18b_e0_1p2>;
+
+		#sound-dai-cells = <1>;
+	};
+};
+
 &tlmm {
-	gpio-reserved-ranges = <2 1>, <4 12>, <19 13>, <34 2>, <38 13>,
-			       <52 4>, <60 6>, <68 2>, <71 21>, <93 23>,
-			       <117 2>, <120 26>, <149 3>, <155 96>;
+	/*
+	 * HP's ACPI does not name the secure world's pins: these are what the
+	 * Glymur and Mahua laptops in Linux reserve, proven here on -37.
+	 */
+	gpio-reserved-ranges = <4 4>,	/* EC, secure I3C */
+			       <10 2>,	/* out-of-band UART */
+			       <27 1>,	/* TZ trigger on the ThinkPad T14s */
+			       <44 4>,	/* TPM, security SPI */
+			       <65 1>,	/* EC reset */
+			       <90 2>,	/* TPM on the Zenbooks */
+			       <139 1>;	/* TZ trigger on the ThinkPad T14s */
 
 	edp_bl_en: edp-bl-en-state {
 		pins = "gpio18";
@@ -563,7 +748,15 @@
 		function = "gpio";
 		bias-pull-up;
 	};
-};
+
+	/* the CRD's state for the WCD9378 reset line */
+	wcd_default: wcd-reset-n-active-state {
+		pins = "gpio191";
+		function = "gpio";
+		drive-strength = <16>;
+		bias-disable;
+		output-low;
+	};};
 
 &usb_0 {
 	status = "okay";
