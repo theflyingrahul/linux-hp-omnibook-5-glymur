@@ -12,7 +12,9 @@ Makes a card with Fedora Workstation's live system and installer that starts on 
 5. `mksquashfs ROOT card/LiveOS/squashfs.img -comp zstd`, then add `grub.cfg` and Fedora's signed boot files
    from the image's `EFI/BOOT`.
 6. Write `card.sha256` next to `card/` (`find . -type f | sort | xargs sha256sum` inside it), then run
-   `scripts/windows/make-fedora-card.ps1`: it partitions the card, copies the files and checks them.
+   `scripts/windows/make-fedora-card.ps1`: it partitions the card, copies the files and checks them. With
+   `-Offset` it uses one partition of a stick that has other systems; that stick's own GRUB then needs an entry
+   that searches `/glymur-fedora/vmlinuz` and loads `/EFI/BOOT/grub.cfg` from there.
 
 | File | What it is |
 | --- | --- |

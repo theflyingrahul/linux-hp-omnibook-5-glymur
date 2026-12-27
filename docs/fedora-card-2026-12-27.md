@@ -1,4 +1,4 @@
-# Fedora 45 on an SD card: live system and installer, December 27, 2026
+# Fedora 45 on a card or stick: live system and installer, December 27, 2026
 
 Fedora Workstation 45 (1.4, aarch64), changed so that it runs on this laptop: kernel `-39` with its
 device tree, HP's firmware, the sound profile, our Mesa and the settings of the Ubuntu install. **Not
@@ -6,11 +6,14 @@ started on the laptop yet.** How it is made: `scripts/linux/fedora/`.
 
 ## Start it
 
-1. Put the card in its reader and plug that into the **right USB-A port**. The firmware starts from no
-   other port. Take the Ubuntu stick out.
-2. Switch on, press the key for the boot menu and choose the USB device.
-3. Take the first entry. If the card drops out while it runs, take the second: it copies everything to
-   RAM first.
+It is on the 16 GB partition `FEDORA45` of the Ubuntu stick; the SD card meant for it was faulty.
+
+1. Plug the stick into the **right USB-A port** and take the SD card out: it has the same label.
+2. Start from the stick as for Ubuntu and take the last entry, "Fedora 45 for this laptop: try or install".
+3. A second menu opens. Take its first entry. If the stick drops out while Fedora runs, take the second: it
+   copies everything to RAM first.
+
+A card of its own works the same way, without the first menu.
 
 Look around first: Wi-Fi, sound, touchpad, brightness, sleep. Nothing on the SSD is touched until the
 installer runs.
