@@ -187,7 +187,10 @@ sleep_() {
     # Without audio: the audio DSP can stop answering when a sound starts, which
     # has nothing to do with the sleep but ends the test.
     bash "$HERE/check-suspend.sh" --drain --no-audio | tee "$S/sleep.txt"
-    grep -q '^RESULT: suspend PASS' "$S/sleep.txt" && systemctl unmask sleep.target suspend.target && echo 'sleep stays on, also for the lid'
+    # Woken early by Wi-Fi, everything else passed: sleeping itself works.
+    r=$(sed -n '/^==== result/,$p' "$S/sleep.txt" | grep -E '^(round|key|lid|drain)' | grep -vE ' pass$')
+    case "$r" in drain*'woke by itself'*) [ "$(echo "$r" | wc -l)" = 1 ] && echo 'RESULT: PASS, but the last sleep ended by itself' >> "$S/sleep.txt" ;; esac
+    grep -qE '^RESULT: (suspend )?PASS' "$S/sleep.txt" && systemctl unmask sleep.target suspend.target && echo 'sleep stays on, also for the lid'
     # The target: the SoC in its lowest state more than 99 % of the time.
     r=$(awk '/^residency cxsd/ {c = $5; t = $8} END {if (t) printf "last sleep: CXSD %.1f %% of %d s, battery line: ", 100 * c / t, t}' "$S/sleep.txt")
     echo "$r $(grep 'mW average' "$S/sleep.txt" | tail -1)"

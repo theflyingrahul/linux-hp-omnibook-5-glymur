@@ -46,8 +46,12 @@ if [ "${1:-}" = --connected ]; then
     devices > "$T/d0"; m0=$(monitors); q=/sys/kernel/debug/qcom_stats/cxsd
     c0=$(awk -F': *' '/^Accumulated Duration/ {print $2}' $q); e0=$(cat $BAT/energy_now 2>/dev/null)
     s0=$(python3 -c 'import time; print(time.clock_gettime(time.CLOCK_BOOTTIME) - time.clock_gettime(time.CLOCK_MONOTONIC))')
-    read -r -p 'Enter, then close the lid for 5 minutes. Leave everything plugged in. ' _
-    t1=$(date +%s); sync; systemctl suspend || { echo 'RESULT: FAIL: suspend refused'; exit 1; }
+    # The lid itself starts the sleep: closed after one has begun, it ends it.
+    echo 'Now close the lid for 5 minutes, do not press Enter. Leave everything plugged in.'
+    t1=$(date +%s); sync; n0=$(cat /sys/power/suspend_stats/success)
+    for _ in $(seq 120); do sleep 1; [ "$(cat /sys/power/suspend_stats/success)" -gt "$n0" ] && break; done
+    [ "$(cat /sys/power/suspend_stats/success)" -gt "$n0" ] || { echo 'RESULT: FAIL: no sleep within 2 minutes'; exit 1; }
+    echo "woken by interrupt $(cat /sys/power/pm_wakeup_irq 2>/dev/null): $(grep -E "^ *$(cat /sys/power/pm_wakeup_irq 2>/dev/null):" /proc/interrupts | awk '{print $NF}')"
     sleep 25
     c1=$(awk -F': *' '/^Accumulated Duration/ {print $2}' $q); e1=$(cat $BAT/energy_now 2>/dev/null)
     s1=$(python3 -c 'import time; print(time.clock_gettime(time.CLOCK_BOOTTIME) - time.clock_gettime(time.CLOCK_MONOTONIC))')
