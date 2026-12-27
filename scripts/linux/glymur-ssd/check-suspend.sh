@@ -65,6 +65,11 @@ sect() { printf '\n==== %s\n' "$*"; }
 mark() { logger -t check-suspend "$*"; journalctl --sync 2>/dev/null; sync; }
 TARGETS="sleep.target suspend.target"
 
+if journalctl -k -b --no-pager | grep -qE 'qcom-(apm|prm) .*CMD timeout'; then
+    echo 'RESULT: not run: the audio DSP stopped answering before the test. Restart first.'
+    exit 1
+fi
+
 sect system
 uname -r
 tr -d '\0' < /sys/firmware/devicetree/base/model 2>/dev/null; echo
@@ -235,7 +240,10 @@ if [ "$RAMLOG" = 1 ]; then
         esac
     fi
 fi
-if [ "$CONSOLE" = 1 ] || [ "$RAMLOG" = 1 ]; then
+# Not for the RAM log alone: without console_suspend the kernel goes to a text
+# console at every sleep, and the desktop loses its sound card on the way in and
+# opens it again after. The audio DSP stopped in two such runs (-36, -38).
+if [ "$CONSOLE" = 1 ] || [ "$KEEPRAM" = 1 ]; then
     echo N > /sys/module/printk/parameters/console_suspend
     echo 8 > /proc/sys/kernel/printk
 fi

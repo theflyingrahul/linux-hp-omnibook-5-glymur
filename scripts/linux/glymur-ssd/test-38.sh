@@ -184,7 +184,10 @@ video() {
 sleep_() {
     local r
     echo 'For the 10 minutes on battery: pull out the boot stick and everything else on USB.'
-    bash "$HERE/check-suspend.sh" --drain | tee "$S/sleep.txt"
+    # Without audio: the audio DSP can stop answering when a sound starts, which
+    # has nothing to do with the sleep but ends the test.
+    bash "$HERE/check-suspend.sh" --drain --no-audio | tee "$S/sleep.txt"
+    grep -q '^RESULT: suspend PASS' "$S/sleep.txt" && systemctl unmask sleep.target suspend.target && echo 'sleep stays on, also for the lid'
     # The target: the SoC in its lowest state more than 99 % of the time.
     r=$(awk '/^residency cxsd/ {c = $5; t = $8} END {if (t) printf "last sleep: CXSD %.1f %% of %d s, battery line: ", 100 * c / t, t}' "$S/sleep.txt")
     echo "$r $(grep 'mW average' "$S/sleep.txt" | tail -1)"
@@ -212,9 +215,9 @@ done_ video || { title 'video (2 minutes)'; run video video; }
 done_ sleep || { title 'real sleeps (about 20 minutes)'; ready 'Save your work; no monitor, no phone on USB-C.'; run sleep sleep_; }
 # After a failed sleep test sleep is off, and with a dead audio DSP it may freeze
 # the laptop: the rest would only fail or measure the wrong thing.
-if [ "$(systemctl is-enabled suspend.target 2>/dev/null)" = masked ]; then
+if ! grep -q PASS "$S/sleep.done" 2>/dev/null; then
     rm -f -- "$S/sleep.done"
-    echo; echo 'The sleep test failed and sleep is off now. Nothing more is run: restart before the next try.'
+    echo; echo 'The sleep test did not pass. Nothing more is run: see above, and restart before the next try.'
     exit 1
 fi
 done_ idle2 || { title 'power saving after the sleeps (1 minute, hands off)'; run idle2 bash "$HERE/check-idle.sh"; }
