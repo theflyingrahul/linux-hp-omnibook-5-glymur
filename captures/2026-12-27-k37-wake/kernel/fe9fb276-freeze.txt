@@ -1,0 +1,222 @@
+[ 1488.553295] 10:14:33.682 PM: suspend entry (s2idle)
+[ 1488.554037] 10:14:33.683 Filesystems sync: 0.000 seconds
+[ 1488.579189] 10:14:39.924 Freezing user space processes
+[ 1488.581157] 10:14:39.924 Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1488.581161] 10:14:39.924 OOM killer disabled.
+[ 1488.581162] 10:14:39.924 Freezing remaining freezable tasks
+[ 1488.582085] 10:14:39.925 Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[ 1488.582087] 10:14:39.925 printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1488.742179] 10:14:39.925 wlo1: deauthenticating from xx:xx:xx:xx:xx:xx by local choice (Reason: 3=DEAUTH_LEAVING)
+[ 1488.778010] 10:14:39.925 dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[ 1488.778562] 10:14:39.925 dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[ 1488.779219] 10:14:39.925 dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[ 1488.803578] 10:14:39.925 dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[ 1488.868920] 10:14:39.925 mhi mhi0: State change event to state: M0
+[ 1488.871795] 10:14:39.926 mhi mhi0: Marking all events for chan: 21 as stale
+[ 1488.871797] 10:14:39.926 mhi mhi0: Finished marking events as stale events
+[ 1488.872609] 10:14:39.926 qcom_mhi_qrtr mhi0_IPCR: 21: successfully reset
+[ 1488.874903] 10:14:39.926 mhi mhi0: Marking all events for chan: 20 as stale
+[ 1488.874905] 10:14:39.926 mhi mhi0: Finished marking events as stale events
+[ 1488.874926] 10:14:39.926 qcom_mhi_qrtr mhi0_IPCR: 20: successfully reset
+[ 1488.878697] 10:14:39.926 mhi mhi0: State change event to state: M1
+[ 1488.880430] 10:14:39.926 mhi mhi0: Processing disable transition with PM state: SHUTDOWN Process
+[ 1488.880594] 10:14:39.926 mhi mhi0: Triggering MHI Reset in device
+[ 1488.906275] 10:14:39.926 mhi mhi0: Waiting for all pending event ring processing to complete
+[ 1488.906279] 10:14:39.926 mhi mhi0: Waiting for all pending threads to complete
+[ 1488.906280] 10:14:39.926 mhi mhi0: Resetting EV CTXT and CMD CTXT
+[ 1488.906281] 10:14:39.926 mhi mhi0: Exiting with PM state: DISABLE, MHI state: RESET
+[ 1489.007006] 10:14:39.927 qcom-pcie 1bf0000.pcie: Timeout waiting for L2 entry! LTSSM: 0x11
+[ 1489.016797] 10:14:39.927 PM: suspend debug: Waiting for 1 second(s).
+[ 1490.348095] 10:14:39.927 qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[ 1490.660074] 10:14:39.927 qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[ 1490.717618] 10:14:39.927 mhi mhi0: BHIe programming for RDDM
+[ 1490.717623] 10:14:39.927 mhi mhi0: Address: 00000000c0eefeec and len: 0xf0 sequence: 19284201
+[ 1490.717625] 10:14:39.927 mhi mhi0: Requested to power ON
+[ 1490.717630] 10:14:39.927 mhi mhi0: Attempting power on with EE: PRIMARY BOOTLOADER, state: RESET
+[ 1490.717634] 10:14:39.927 mhi mhi0: Power on setup success
+[ 1490.717711] 10:14:39.927 mhi mhi0: Starting image download via BHI. Session ID: 535193702
+[ 1490.816094] 10:14:39.927 mhi mhi0: Device in READY State
+[ 1490.816098] 10:14:39.927 mhi mhi0: Initializing MHI registers
+[ 1490.816123] 10:14:39.927 mhi mhi0: Bandwidth scaling setup complete with event ring: 2
+[ 1490.816130] 10:14:39.927 mhi mhi0: Wait for device to enter SBL or Mission mode
+[ 1490.816279] 10:14:39.927 mhi mhi0: State change event to state: M0
+[ 1491.764119] 10:14:39.928 ath12k_wifi7_pci 0004:01:00.0: no event from the boot loader in resume
+[ 1491.764125] 10:14:39.928 ath12k_wifi7_pci 0004:01:00.0: no mission mode in resume: ee 0, device ee 1, state 2
+[ 1491.764142] 10:14:39.928 ath12k_wifi7_pci 0004:01:00.0: boot status: pbl 0x5b1e21ed, bootstrap 0x0, errdbg 0x1868000 0x1000
+[ 1491.764166] 10:14:39.928 ath12k_wifi7_pci 0004:01:00.0: pbl log at 0x1403d98: 78 37 b8 c8 49 98 a7 75 db bd 3d d9 9d 6c 03 0a c6 6a 4f cb e2 97 3f 82 7a 2a 2f ea 52 8b 01 b9 d8 3d 40 01 4c 8d 20 01
+[ 1491.764243] 10:14:39.928 mhi mhi0: Processing disable transition with PM state: Linkdown or Error Fatal Detect
+[ 1491.764245] 10:14:39.928 mhi mhi0: Waiting for all pending event ring processing to complete
+[ 1491.764249] 10:14:39.928 mhi mhi0: Waiting for all pending threads to complete
+[ 1491.764249] 10:14:39.928 mhi mhi0: Resetting EV CTXT and CMD CTXT
+[ 1491.764250] 10:14:39.928 mhi mhi0: Exiting with PM state: DISABLE, MHI state: RESET
+[ 1491.764306] 10:14:39.928 ath12k_wifi7_pci 0004:01:00.0: failed to start mhi in resume: -110, resetting (try 1)
+[ 1491.832935] 10:14:39.928 mhi mhi0: BHIe programming for RDDM
+[ 1491.832940] 10:14:39.928 mhi mhi0: Address: 00000000c0eefeec and len: 0xf0 sequence: 316450559
+[ 1491.832942] 10:14:39.929 mhi mhi0: Requested to power ON
+[ 1491.832947] 10:14:39.929 mhi mhi0: Attempting power on with EE: PRIMARY BOOTLOADER, state: RESET
+[ 1491.832958] 10:14:39.929 mhi mhi0: Power on setup success
+[ 1491.833047] 10:14:39.929 mhi mhi0: Starting image download via BHI. Session ID: 1029966104
+[ 1491.931105] 10:14:39.929 mhi mhi0: Device in READY State
+[ 1491.931108] 10:14:39.929 mhi mhi0: Initializing MHI registers
+[ 1491.931132] 10:14:39.929 mhi mhi0: Bandwidth scaling setup complete with event ring: 2
+[ 1491.931139] 10:14:39.929 mhi mhi0: Wait for device to enter SBL or Mission mode
+[ 1491.931289] 10:14:39.929 mhi mhi0: State change event to state: M0
+[ 1492.852163] 10:14:39.929 ath12k_wifi7_pci 0004:01:00.0: no event from the boot loader in resume
+[ 1492.852169] 10:14:39.929 ath12k_wifi7_pci 0004:01:00.0: no mission mode in resume: ee 0, device ee 1, state 2
+[ 1492.852185] 10:14:39.930 ath12k_wifi7_pci 0004:01:00.0: boot status: pbl 0x5b1e21ed, bootstrap 0x0, errdbg 0x1868000 0x1000
+[ 1492.852209] 10:14:39.930 ath12k_wifi7_pci 0004:01:00.0: pbl log at 0x1403d98: 78 37 b8 c8 49 98 a7 75 db bd 3d d9 9d 6c 03 0a c6 6a 4f cb e2 97 3f 82 7a 2a 2f ea 52 8b 01 b9 d8 3d 40 01 4c 8d 20 01
+[ 1492.852299] 10:14:39.930 mhi mhi0: Processing disable transition with PM state: Linkdown or Error Fatal Detect
+[ 1492.852301] 10:14:39.930 mhi mhi0: Waiting for all pending event ring processing to complete
+[ 1492.852304] 10:14:39.930 mhi mhi0: Waiting for all pending threads to complete
+[ 1492.852305] 10:14:39.930 mhi mhi0: Resetting EV CTXT and CMD CTXT
+[ 1492.852306] 10:14:39.930 mhi mhi0: Exiting with PM state: DISABLE, MHI state: RESET
+[ 1492.852313] 10:14:39.930 ath12k_wifi7_pci 0004:01:00.0: failed to start mhi in resume: -110, resetting (try 2)
+[ 1492.920807] 10:14:39.930 mhi mhi0: BHIe programming for RDDM
+[ 1492.920811] 10:14:39.930 mhi mhi0: Address: 00000000c0eefeec and len: 0xf0 sequence: 260239414
+[ 1492.920812] 10:14:39.930 mhi mhi0: Requested to power ON
+[ 1492.920816] 10:14:39.930 mhi mhi0: Attempting power on with EE: PRIMARY BOOTLOADER, state: RESET
+[ 1492.920824] 10:14:39.930 mhi mhi0: Power on setup success
+[ 1492.920905] 10:14:39.931 mhi mhi0: Starting image download via BHI. Session ID: 156199663
+[ 1493.019116] 10:14:39.931 mhi mhi0: Device in READY State
+[ 1493.019119] 10:14:39.931 mhi mhi0: Initializing MHI registers
+[ 1493.019143] 10:14:39.931 mhi mhi0: Bandwidth scaling setup complete with event ring: 2
+[ 1493.019150] 10:14:39.931 mhi mhi0: Wait for device to enter SBL or Mission mode
+[ 1493.019295] 10:14:39.931 mhi mhi0: State change event to state: M0
+[ 1493.940231] 10:14:39.931 mhi mhi0: Processing disable transition with PM state: Linkdown or Error Fatal Detect
+[ 1493.940233] 10:14:39.931 mhi mhi0: Waiting for all pending event ring processing to complete
+[ 1493.940236] 10:14:39.931 mhi mhi0: Waiting for all pending threads to complete
+[ 1493.940237] 10:14:39.931 mhi mhi0: Reset all active channels and remove MHI devices
+[ 1493.940239] 10:14:39.931 mhi mhi0: destroy device for chan:IPCR
+[ 1493.940295] 10:14:39.931 mhi mhi0: Marking all events for chan: 21 as stale
+[ 1493.940296] 10:14:39.932 mhi mhi0: Finished marking events as stale events
+[ 1493.940297] 10:14:39.932 mhi mhi0: Marking all events for chan: 20 as stale
+[ 1493.940298] 10:14:39.932 mhi mhi0: Finished marking events as stale events
+[ 1493.940327] 10:14:39.932 qcom_mhi_qrtr mhi0_IPCR: Current EE: DISABLE Required EE Mask: 0x4
+[ 1493.940329] 10:14:39.932 mhi mhi0: Marking all events for chan: 21 as stale
+[ 1493.940329] 10:14:39.932 mhi mhi0: Finished marking events as stale events
+[ 1493.940330] 10:14:39.932 qcom_mhi_qrtr mhi0_IPCR: 21: successfully reset
+[ 1493.940331] 10:14:39.932 qcom_mhi_qrtr mhi0_IPCR: Current EE: DISABLE Required EE Mask: 0x4
+[ 1493.940332] 10:14:39.932 mhi mhi0: Marking all events for chan: 20 as stale
+[ 1493.940333] 10:14:39.932 mhi mhi0: Finished marking events as stale events
+[ 1493.940334] 10:14:39.932 qcom_mhi_qrtr mhi0_IPCR: 20: successfully reset
+[ 1493.940368] 10:14:39.932 mhi mhi0: Resetting EV CTXT and CMD CTXT
+[ 1493.940370] 10:14:39.932 mhi mhi0: Exiting with PM state: DISABLE, MHI state: RESET
+[ 1493.940425] 10:14:39.932 ath12k_wifi7_pci 0004:01:00.0: failed to start mhi: -110
+[ 1493.944606] 10:14:39.932 ------------[ cut here ]------------
+[ 1493.944607] 10:14:39.932 Hardware became unavailable upon resume. This could be a software issue prior to suspend or a hardware issue.
+[ 1493.944631] 10:14:39.932 WARNING: net/mac80211/util.c:2003 at ieee80211_reconfig+0x190/0x1e68 [mac80211], CPU#6: kworker/u49:12/17999
+[ 1493.944652] 10:14:39.932 Modules linked in: unix_diag ntfs3 nls_iso8859_1 aes_ce_ccm snd_seq_dummy snd_hrtimer rfcomm snd_seq_midi snd_seq_midi_event snd_rawmidi snd_seq snd_seq_device bnep binfmt_misc qrtr_mhi reset_gpio snd_soc_wsa884x regmap_sdw gpio_shared_proxy q6apm_dai q6apm_lpass_dais q6prm_clocks snd_q6dsp_common snd_ctl_led ath12k_wifi7 uvcvideo uvc videobuf2_vmalloc videobuf2_memops pm8941_pwrkey videobuf2_v4l2 ath12k videobuf2_common hci_uart btqca btrtl qcom_spmi_adc5_gen3 qcom_spmi_temp_alarm btbcm qcom_vadc_common videodev industrialio snd_soc_x1e80100 btintel mc mac80211 bluetooth snd_soc_qcom_sdw snd_soc_qcom_common hp_omnibook_5_ec qcom_spel sparse_keymap q6prm soundwire_qcom cfg80211 snd_soc_lpass_wsa_macro snd_soc_lpass_va_macro snd_soc_lpass_tx_macro snd_soc_lpass_rx_macro slimbus snd_soc_hdmi_codec soundwire_bus qcom_tsens snd_soc_sdca snd_q6apm snd_soc_lpass_macro_common snd_soc_core fastrpc mhi snd_compress ac97_bus snd_pcm_dmaengine libarc4 qcomtee qcom_rng input_leds joydev sg sch_fq_codel efi_pstore
+[ 1493.944687] 10:14:39.932  hid_multitouch hid_generic uas qcom_pon usb_storage apr reboot_mode panel_samsung_atna33xc20 i2c_hid_of rtc_pm8xxx nvmem_qcom_spmi_sdam phy_qcom_eusb2_repeater pinctrl_spmi_gpio qcom_bcl_hwmon pmic_glink_altmode i2c_hid_acpi_prp0001 ucsi_glink rpmsg_ctrl xhci_plat_hcd i2c_hid qcom_pd_mapper qrtr_smd rpmsg_char hid socinfo qcom_spmi_pmic regmap_spmi aux_hpd_bridge qcom_battmgr typec_ucsi msm dwc3_qcom aes_ce_blk qcom_eud ubwc_config ghash_ce gf128mul ocmem dwc3 sm4_ce_gcm drm_gpuvm qcom_q6v5_pas sm4_ce_ccm drm_exec sm4_ce qcom_pil_info ulpi phy_qcom_qmp_combo gpu_sched sm4_ce_cipher qmi_tmd sm4 drm_display_helper udc_core aux_bridge qcom_common i2c_qcom_geni qcom_glink_smem cec typec spmi_pmic_arb qcom_stats dispcc_glymur phy_qcom_edp spmi_devres spmi qcom_glink phy_qcom_m31_eusb2 llcc_qcom qcom_q6v5 rc_core qcom_sysmon drm_dp_aux_bus mdt_loader thunderbolt pinctrl_sm8650_lpass_lpi qcom_aoss qrtr camcc_glymur evacc_glymur qcom_hwspinlock videocc_glymur pinctrl_lpass_lpi lpasscc_glymur gpi nvmem_qfprom
+[ 1493.944728] 10:14:39.933  qcom_smd qcom_rpmh_regulator pmic_glink pdr_interface qcom_pdr_msg qmi_helpers bam_dma qce_core icc_bwmon qcom_cpucp_mbox gpio_keys smp2p rpmsg_core fixed qcom_smem dmi_sysfs autofs4
+[ 1493.944738] 10:14:39.933 CPU: 6 UID: 0 PID: 17999 Comm: kworker/u49:12 Tainted: G        W           7.4.0-glymur-37 #1 PREEMPT(lazy) 
+[ 1493.944740] 10:14:39.933 Tainted: [W]=WARN
+[ 1493.944741] 10:14:39.933 Hardware name: HP HP OmniBook 5 Laptop 16-bf1xxx/8F47, BIOS F.06 07/14/2026
+[ 1493.944741] 10:14:39.933 Workqueue: async async_run_entry_fn
+[ 1493.944748] 10:14:39.933 pstate: 61400009 (nZCv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+[ 1493.944749] 10:14:39.933 pc : ieee80211_reconfig+0x190/0x1e68 [mac80211]
+[ 1493.944761] 10:14:39.933 lr : ieee80211_reconfig+0x190/0x1e68 [mac80211]
+[ 1493.944772] 10:14:39.933 sp : ffff8000a1553b00
+[ 1493.944772] 10:14:39.933 x29: ffff8000a1553bc0 x28: 0000000000000000 x27: 0000000000000000
+[ 1493.944774] 10:14:39.933 x26: ffff00080030c428 x25: ffff000844c40a20 x24: 00000000ffffff94
+[ 1493.944775] 10:14:39.933 x23: ffffd6d37aa60eb8 x22: 0000000000000001 x21: 0000000000000000
+[ 1493.944776] 10:14:39.933 x20: 0000000000000001 x19: 0000000000000000 x18: ffff8000987e5050
+[ 1493.944778] 10:14:39.933 x17: 0000000000000000 x16: 0000000000000000 x15: 0000000000000000
+[ 1493.944779] 10:14:39.933 x14: 0000000000000000 x13: 0000000000000000 x12: 0000000000000000
+[ 1493.944780] 10:14:39.933 x11: 0000000000000000 x10: 0000000000000000 x9 : ffffd6d3a7f07ba8
+[ 1493.944781] 10:14:39.933 x8 : 0000000000000000 x7 : 0000000000000000 x6 : 0000000000000000
+[ 1493.944782] 10:14:39.933 x5 : 0000000000000000 x4 : 0000000000000000 x3 : 0000000000000000
+[ 1493.944783] 10:14:39.933 x2 : 0000000000000000 x1 : 0000000000000000 x0 : 0000000000000000
+[ 1493.944785] 10:14:39.933 Call trace:
+[ 1493.944786] 10:14:39.933  ieee80211_reconfig+0x190/0x1e68 [mac80211] (P)
+[ 1493.944797] 10:14:39.933  ieee80211_resume+0x5c/0x90 [mac80211]
+[ 1493.944808] 10:14:39.933  wiphy_resume+0x90/0x2c0 [cfg80211]
+[ 1493.944825] 10:14:39.933  dpm_run_callback+0x6c/0x300
+[ 1493.944829] 10:14:39.933  device_resume+0x124/0x370
+[ 1493.944830] 10:14:39.933  async_resume+0x2c/0x60
+[ 1493.944832] 10:14:39.933  async_run_entry_fn+0x40/0x1e8
+[ 1493.944834] 10:14:39.933  process_one_work+0x1d0/0x508
+[ 1493.944836] 10:14:39.933  worker_thread+0x19c/0x338
+[ 1493.944837] 10:14:39.933  kthread+0x12c/0x148
+[ 1493.944839] 10:14:39.933  ret_from_fork+0x10/0x20
+[ 1493.944841] 10:14:39.933 ---[ end trace 0000000000000000 ]---
+[ 1493.945048] 10:14:39.933 ------------[ cut here ]------------
+[ 1493.945048] 10:14:39.933 WARNING: net/mac80211/driver-ops.c:41 at drv_stop+0x23c/0x2b0 [mac80211], CPU#6: kworker/u49:12/17999
+[ 1493.945063] 10:14:39.933 Modules linked in: unix_diag ntfs3 nls_iso8859_1 aes_ce_ccm snd_seq_dummy snd_hrtimer rfcomm snd_seq_midi snd_seq_midi_event snd_rawmidi snd_seq snd_seq_device bnep binfmt_misc qrtr_mhi reset_gpio snd_soc_wsa884x regmap_sdw gpio_shared_proxy q6apm_dai q6apm_lpass_dais q6prm_clocks snd_q6dsp_common snd_ctl_led ath12k_wifi7 uvcvideo uvc videobuf2_vmalloc videobuf2_memops pm8941_pwrkey videobuf2_v4l2 ath12k videobuf2_common hci_uart btqca btrtl qcom_spmi_adc5_gen3 qcom_spmi_temp_alarm btbcm qcom_vadc_common videodev industrialio snd_soc_x1e80100 btintel mc mac80211 bluetooth snd_soc_qcom_sdw snd_soc_qcom_common hp_omnibook_5_ec qcom_spel sparse_keymap q6prm soundwire_qcom cfg80211 snd_soc_lpass_wsa_macro snd_soc_lpass_va_macro snd_soc_lpass_tx_macro snd_soc_lpass_rx_macro slimbus snd_soc_hdmi_codec soundwire_bus qcom_tsens snd_soc_sdca snd_q6apm snd_soc_lpass_macro_common snd_soc_core fastrpc mhi snd_compress ac97_bus snd_pcm_dmaengine libarc4 qcomtee qcom_rng input_leds joydev sg sch_fq_codel efi_pstore
+[ 1493.945083] 10:14:39.933  hid_multitouch hid_generic uas qcom_pon usb_storage apr reboot_mode panel_samsung_atna33xc20 i2c_hid_of rtc_pm8xxx nvmem_qcom_spmi_sdam phy_qcom_eusb2_repeater pinctrl_spmi_gpio qcom_bcl_hwmon pmic_glink_altmode i2c_hid_acpi_prp0001 ucsi_glink rpmsg_ctrl xhci_plat_hcd i2c_hid qcom_pd_mapper qrtr_smd rpmsg_char hid socinfo qcom_spmi_pmic regmap_spmi aux_hpd_bridge qcom_battmgr typec_ucsi msm dwc3_qcom aes_ce_blk qcom_eud ubwc_config ghash_ce gf128mul ocmem dwc3 sm4_ce_gcm drm_gpuvm qcom_q6v5_pas sm4_ce_ccm drm_exec sm4_ce qcom_pil_info ulpi phy_qcom_qmp_combo gpu_sched sm4_ce_cipher qmi_tmd sm4 drm_display_helper udc_core aux_bridge qcom_common i2c_qcom_geni qcom_glink_smem cec typec spmi_pmic_arb qcom_stats dispcc_glymur phy_qcom_edp spmi_devres spmi qcom_glink phy_qcom_m31_eusb2 llcc_qcom qcom_q6v5 rc_core qcom_sysmon drm_dp_aux_bus mdt_loader thunderbolt pinctrl_sm8650_lpass_lpi qcom_aoss qrtr camcc_glymur evacc_glymur qcom_hwspinlock videocc_glymur pinctrl_lpass_lpi lpasscc_glymur gpi nvmem_qfprom
+[ 1493.945104] 10:14:39.933  qcom_smd qcom_rpmh_regulator pmic_glink pdr_interface qcom_pdr_msg qmi_helpers bam_dma qce_core icc_bwmon qcom_cpucp_mbox gpio_keys smp2p rpmsg_core fixed qcom_smem dmi_sysfs autofs4
+[ 1493.945109] 10:14:39.933 CPU: 6 UID: 0 PID: 17999 Comm: kworker/u49:12 Tainted: G        W           7.4.0-glymur-37 #1 PREEMPT(lazy) 
+[ 1493.945110] 10:14:39.933 Tainted: [W]=WARN
+[ 1493.945110] 10:14:39.933 Hardware name: HP HP OmniBook 5 Laptop 16-bf1xxx/8F47, BIOS F.06 07/14/2026
+[ 1493.945111] 10:14:39.933 Workqueue: async async_run_entry_fn
+[ 1493.945113] 10:14:39.933 pstate: 81400009 (Nzcv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+[ 1493.945114] 10:14:39.933 pc : drv_stop+0x23c/0x2b0 [mac80211]
+[ 1493.945125] 10:14:39.933 lr : ieee80211_stop_device+0x90/0xc0 [mac80211]
+[ 1493.945135] 10:14:39.933 sp : ffff8000a1553960
+[ 1493.945136] 10:14:39.933 x29: ffff8000a1553960 x28: 0000000000000000 x27: 0000000000000000
+[ 1493.945137] 10:14:39.933 x26: 0000000000000000 x25: 0000000000000001 x24: 0000000000000001
+[ 1493.945138] 10:14:39.933 x23: 0000000000000000 x22: ffff000844c41380 x21: 0000000000000000
+[ 1493.945139] 10:14:39.933 x20: 0000000000000000 x19: ffff000844c40a20 x18: ffff8000987e5088
+[ 1493.945140] 10:14:39.933 x17: 0000000000000000 x16: 0000000000000000 x15: 0000000000000000
+[ 1493.945142] 10:14:39.933 x14: 0000000000000000 x13: 0000000000000000 x12: 0000000000000000
+[ 1493.945143] 10:14:39.933 x11: 00000000000000c0 x10: 0000000000001cb0 x9 : ffffd6d37adea238
+[ 1493.945144] 10:14:39.933 x8 : ffff00082b3cf3c0 x7 : 0000000000000000 x6 : 0000000000000000
+[ 1493.945145] 10:14:39.933 x5 : 0000000000000000 x4 : 0000000000000000 x3 : 0000000000000000
+[ 1493.945146] 10:14:39.933 x2 : 0000000000000000 x1 : 0000000000000000 x0 : ffff000844c40a20
+[ 1493.945148] 10:14:39.933 Call trace:
+[ 1493.945148] 10:14:39.933  drv_stop+0x23c/0x2b0 [mac80211] (P)
+[ 1493.945159] 10:14:39.933  ieee80211_stop_device+0x90/0xc0 [mac80211]
+[ 1493.945169] 10:14:39.933  ieee80211_do_stop+0x678/0xb60 [mac80211]
+[ 1493.945180] 10:14:39.933  ieee80211_stop+0x6c/0x100 [mac80211]
+[ 1493.945190] 10:14:39.933  __dev_close_many+0xe4/0x320
+[ 1493.945196] 10:14:39.933  netif_close_many+0xc8/0x2a8
+[ 1493.945197] 10:14:39.933  netif_close+0x9c/0xe0
+[ 1493.945198] 10:14:39.933  dev_close+0x40/0x118
+[ 1493.945199] 10:14:39.933  cfg80211_shutdown_all_interfaces+0x50/0x180 [cfg80211]
+[ 1493.945214] 10:14:39.933  wiphy_resume+0xc4/0x2c0 [cfg80211]
+[ 1493.945225] 10:14:39.933  dpm_run_callback+0x6c/0x300
+[ 1493.945227] 10:14:39.933  device_resume+0x124/0x370
+[ 1493.945229] 10:14:39.933  async_resume+0x2c/0x60
+[ 1493.945230] 10:14:39.933  async_run_entry_fn+0x40/0x1e8
+[ 1493.945232] 10:14:39.933  process_one_work+0x1d0/0x508
+[ 1493.945233] 10:14:39.933  worker_thread+0x19c/0x338
+[ 1493.945234] 10:14:39.933  kthread+0x12c/0x148
+[ 1493.945236] 10:14:39.933  ret_from_fork+0x10/0x20
+[ 1493.945238] 10:14:39.933 ---[ end trace 0000000000000000 ]---
+[ 1493.945332] 10:14:39.933 ieee80211 phy0: PM: dpm_run_callback(): wiphy_resume [cfg80211] returns -108
+[ 1493.945348] 10:14:39.933 ieee80211 phy0: PM: failed to resume async: error -108
+[ 1493.948837] 10:14:39.933 usb usb1: root hub lost power or was reset
+[ 1493.948839] 10:14:39.934 usb usb3: root hub lost power or was reset
+[ 1493.951500] 10:14:39.934 usb usb2: root hub lost power or was reset
+[ 1493.953435] 10:14:39.934 nvme nvme0: D3 entry latency set to 10 seconds
+[ 1494.011285] 10:14:39.934 mhi mhi0: BHIe programming for RDDM
+[ 1494.011289] 10:14:39.934 mhi mhi0: Address: 00000000c0eefeec and len: 0xf0 sequence: 180531185
+[ 1494.011291] 10:14:39.934 mhi mhi0: Requested to power ON
+[ 1494.011295] 10:14:39.934 mhi mhi0: Attempting power on with EE: PRIMARY BOOTLOADER, state: RESET
+[ 1494.011305] 10:14:39.934 mhi mhi0: Power on setup success
+[ 1494.011393] 10:14:39.934 mhi mhi0: Starting image download via BHI. Session ID: 475989554
+[ 1494.109066] 10:14:39.934 mhi mhi0: Device in READY State
+[ 1494.109068] 10:14:39.934 mhi mhi0: Initializing MHI registers
+[ 1494.109093] 10:14:39.934 mhi mhi0: Bandwidth scaling setup complete with event ring: 2
+[ 1494.109100] 10:14:39.935 mhi mhi0: Wait for device to enter SBL or Mission mode
+[ 1494.109251] 10:14:39.935 mhi mhi0: State change event to state: M0
+[ 1494.109263] 10:14:39.935 mhi mhi0: Received EE event: SECONDARY BOOTLOADER
+[ 1494.109269] 10:14:39.935 mhi mhi0: Starting image download via BHIe. Sequence ID: 321497148
+[ 1494.122439] 10:14:39.935 nvme nvme0: 12/0/0 default/read/poll queues
+[ 1494.196255] 10:14:39.935 usb 3-1: reset SuperSpeed USB device number 2 using xhci-hcd
+[ 1494.199110] 10:14:39.935 usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1494.562562] 10:14:39.935 mhi mhi0: System error detected
+[ 1494.773761] 10:14:39.935 mhi mhi0: System error detected
+[ 1494.792035] 10:14:39.935 OOM killer enabled.
+[ 1494.792037] 10:14:39.935 Restarting tasks: Starting
+[ 1494.793488] 10:14:39.935 Restarting tasks: Done
+[ 1494.793499] 10:14:39.935 efivarfs: resyncing variable state
+[ 1494.796256] 10:14:39.935 IPv6: ipv6_create_tempaddr: regeneration time exceeded - disabled temporary address support
+[ 1494.966554] 10:14:40.095 efivarfs: finished resyncing variable state
+[ 1494.978394] 10:14:40.107 PM: suspend exit
+[ 1495.072287] 10:14:40.203 usb 3-1: reset SuperSpeed USB device number 2 using xhci-hcd
+[ 1495.201805] 10:14:40.330 usb 3-1: reset SuperSpeed USB device number 2 using xhci-hcd
+[ 1495.787216] 10:14:40.918 usb 3-1: reset SuperSpeed USB device number 2 using xhci-hcd
+[ 1496.099185] 10:14:41.229 usb 3-1: reset SuperSpeed USB device number 2 using xhci-hcd
+[ 1496.791181] 10:14:41.920 usb 3-1: reset SuperSpeed USB device number 2 using xhci-hcd
+[ 1497.087429] 10:14:42.216 PM: suspend entry (s2idle)
+[ 1497.088537] 10:14:42.217 Filesystems sync: 0.001 seconds

@@ -1,0 +1,1600 @@
+
+==== kernel log of key1
+[ 1137.176934] glymur kernel: qcom_q6v5_pas 32300000.remoteproc: PM: calling platform_pm_resume @ 23310, parent: soc@0
+[ 1137.177000] glymur kernel: qcom_q6v5_pas 32300000.remoteproc: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.177066] glymur kernel: qcom-qmp-combo-phy fde000.phy: PM: calling pm_runtime_force_resume @ 23310, parent: soc@0
+[ 1137.177128] glymur kernel: qcom-qmp-combo-phy fde000.phy: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[ 1137.177189] glymur kernel: qcom-qmp-combo-phy 88e1000.phy: PM: calling pm_runtime_force_resume @ 23310, parent: soc@0
+[ 1137.177250] glymur kernel: qcom-qmp-combo-phy 88e1000.phy: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[ 1137.177311] glymur kernel: dwc3-qcom a000000.usb: PM: calling dwc3_qcom_pm_resume [dwc3_qcom] @ 23310, parent: soc@0
+[ 1137.177394] glymur kernel: ath12k_wifi7_pci 0004:01:00.0: chip_id 0x21 chip_family 0x4 board_id 0xff soc_id 0x40292100
+[ 1137.177472] glymur kernel: pcieport 0005:00:00.0: PM: pci_pm_resume returned 0 after 20 usecs
+[ 1137.177550] glymur kernel: ath12k_wifi7_pci 0004:01:00.0: fw_version 0x100581de fw_build_timestamp 2024-09-11 23:52 fw_build_id QC_IMAGE_VERSION_STRING=WLAN.COL.1.0.c2-00277-QCACOLSWPL_V1_TO_SILICONZ-1
+[ 1137.177624] glymur kernel: nvme 0005:01:00.0: PM: calling pci_pm_resume @ 17996, parent: 0005:00:00.0
+[ 1137.177700] glymur kernel: nvme 0005:01:00.0: PM: pci_pm_resume returned 0 after 2 usecs
+[ 1137.177773] glymur kernel: dwc3-qcom a000000.usb: PM: dwc3_qcom_pm_resume [dwc3_qcom] returned 0 after 4352 usecs
+[ 1137.177837] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@2:temp-alarm@a00: PM: calling platform_pm_resume @ 23310, parent: 0-02
+[ 1137.177955] glymur kernel: xhci-hcd xhci-hcd.2.auto: PM: calling platform_pm_resume @ 17996, parent: a000000.usb
+[ 1137.178021] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@2:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.178092] glymur kernel: usb usb1: root hub lost power or was reset
+[ 1137.178203] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@2:gpio@8800: PM: calling platform_pm_resume @ 23310, parent: 0-02
+[ 1137.178280] glymur kernel: usb usb3: root hub lost power or was reset
+[ 1137.178384] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@2:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.178474] glymur kernel: nvme nvme0: D3 entry latency set to 10 seconds
+[ 1137.178570] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@1:temp-alarm@a00: PM: calling platform_pm_resume @ 23310, parent: 0-01
+[ 1137.178646] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@1:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.178715] glymur kernel: qcom-bcl-hwmon c426000.spmi:pmic@1:sensor@4700: PM: calling platform_pm_resume @ 23310, parent: 0-01
+[ 1137.178789] glymur kernel: qcom-bcl-hwmon c426000.spmi:pmic@1:sensor@4700: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.178866] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@1:gpio@8800: PM: calling platform_pm_resume @ 23310, parent: 0-01
+[ 1137.178939] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@1:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.179013] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@5:temp-alarm@a00: PM: calling platform_pm_resume @ 23310, parent: 0-05
+[ 1137.179089] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@5:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.179172] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@5:gpio@8800: PM: calling platform_pm_resume @ 23310, parent: 0-05
+[ 1137.179250] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@5:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.179318] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@7:temp-alarm@a00: PM: calling platform_pm_resume @ 23310, parent: 0-07
+[ 1137.179390] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@7:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.179464] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@7:gpio@8800: PM: calling platform_pm_resume @ 23310, parent: 0-07
+[ 1137.179537] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@7:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.179607] glymur kernel: qcom-pon c426000.spmi:pmic@0:pon@1300: PM: calling platform_pm_resume @ 23310, parent: 0-00
+[ 1137.179698] glymur kernel: qcom-pon c426000.spmi:pmic@0:pon@1300: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.179771] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@0:gpio@b800: PM: calling platform_pm_resume @ 23310, parent: 0-00
+[ 1137.179847] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@0:gpio@b800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.179915] glymur kernel: qcom-spmi-adc5-gen3 c426000.spmi:pmic@0:adc@9000: PM: calling platform_pm_resume @ 23310, parent: 0-00
+[ 1137.179992] glymur kernel: qcom-spmi-adc5-gen3 c426000.spmi:pmic@0:adc@9000: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.180062] glymur kernel: rtc-pm8xxx c426000.spmi:pmic@0:rtc@6100: PM: calling platform_pm_resume @ 23310, parent: 0-00
+[ 1137.180138] glymur kernel: rtc-pm8xxx c426000.spmi:pmic@0:rtc@6100: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.180207] glymur kernel: qcom,spmi-sdam c426000.spmi:pmic@0:nvram@7100: PM: calling platform_pm_resume @ 23310, parent: 0-00
+[ 1137.180304] glymur kernel: qcom,spmi-sdam c426000.spmi:pmic@0:nvram@7100: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.180375] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@2:temp-alarm@a00: PM: calling platform_pm_resume @ 23310, parent: 1-02
+[ 1137.180450] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@2:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.180520] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@2:gpio@8800: PM: calling platform_pm_resume @ 23310, parent: 1-02
+[ 1137.180598] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@2:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.180667] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@3:temp-alarm@a00: PM: calling platform_pm_resume @ 23310, parent: 1-03
+[ 1137.180744] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@3:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.180821] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@3:gpio@8800: PM: calling platform_pm_resume @ 23310, parent: 1-03
+[ 1137.180897] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@3:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.180966] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@5:temp-alarm@a00: PM: calling platform_pm_resume @ 23310, parent: 1-05
+[ 1137.181043] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@5:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.181116] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@5:gpio@8800: PM: calling platform_pm_resume @ 23310, parent: 1-05
+[ 1137.181191] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@5:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.181264] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@b:temp-alarm@a00: PM: calling platform_pm_resume @ 23310, parent: 1-0b
+[ 1137.181358] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@b:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.181430] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@b:gpio@8800: PM: calling platform_pm_resume @ 23310, parent: 1-0b
+[ 1137.181506] glymur kernel: xhci-hcd xhci-hcd.2.auto: PM: platform_pm_resume returned 0 after 2778 usecs
+[ 1137.181565] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@b:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.181640] glymur kernel: usb usb1: PM: calling usb_dev_resume @ 17996, parent: xhci-hcd.2.auto
+[ 1137.181738] glymur kernel: usb usb3: PM: calling usb_dev_resume @ 7700, parent: xhci-hcd.2.auto
+[ 1137.181842] glymur kernel: qcom-bcl-hwmon c448000.spmi:pmic@9:sensor@4700: PM: calling platform_pm_resume @ 23310, parent: 2-09
+[ 1137.181930] glymur kernel: qcom-bcl-hwmon c448000.spmi:pmic@9:sensor@4700: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.182006] glymur kernel: dwc3-qcom a200000.usb: PM: calling dwc3_qcom_pm_resume [dwc3_qcom] @ 23310, parent: soc@0
+[ 1137.182067] glymur kernel: dwc3-qcom a200000.usb: PM: dwc3_qcom_pm_resume [dwc3_qcom] returned 0 after 1940 usecs
+[ 1137.182129] glymur kernel: xhci-hcd xhci-hcd.3.auto: PM: calling platform_pm_resume @ 17993, parent: a200000.usb
+[ 1137.182192] glymur kernel: msm-mdss ae00000.display-subsystem: PM: calling platform_pm_resume @ 23310, parent: soc@0
+[ 1137.182254] glymur kernel: usb usb2: root hub lost power or was reset
+[ 1137.182358] glymur kernel: msm-mdss ae00000.display-subsystem: PM: platform_pm_resume returned 0 after 187 usecs
+[ 1137.182432] glymur kernel: msm_dpu ae01000.display-controller: PM: calling pm_runtime_force_resume @ 23310, parent: ae00000.display-subsystem
+[ 1137.182501] glymur kernel: msm_dpu ae01000.display-controller: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[ 1137.182564] glymur kernel: msm-dp-display af6c000.displayport-controller: PM: calling msm_dp_pm_resume [msm] @ 23310, parent: ae00000.display-subsystem
+[ 1137.182628] glymur kernel: msm-dp-display af6c000.displayport-controller: PM: msm_dp_pm_resume [msm] returned 0 after 0 usecs
+[ 1137.182697] glymur kernel: qcom-eusb2-repeater c448000.spmi:pmic@9:phy@fd00: PM: calling platform_pm_resume @ 23310, parent: 2-09
+[ 1137.182769] glymur kernel: qcom-eusb2-repeater c448000.spmi:pmic@9:phy@fd00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.182840] glymur kernel: qcom-eusb2-repeater c448000.spmi:pmic@a:phy@fd00: PM: calling platform_pm_resume @ 23310, parent: 2-0a
+[ 1137.182930] glymur kernel: qcom-eusb2-repeater c448000.spmi:pmic@a:phy@fd00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.183006] glymur kernel: qcom-m31eusb2-phy fd3000.phy: PM: calling platform_pm_resume @ 23310, parent: soc@0
+[ 1137.183074] glymur kernel: qcom-m31eusb2-phy fd3000.phy: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.183137] glymur kernel: qcom-m31eusb2-phy fdd000.phy: PM: calling platform_pm_resume @ 23310, parent: soc@0
+[ 1137.183201] glymur kernel: qcom-m31eusb2-phy fdd000.phy: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.183266] glymur kernel: rtc rtc0: PM: calling rtc_resume @ 23310, parent: c426000.spmi:pmic@0:rtc@6100
+[ 1137.183335] glymur kernel: rtc rtc0: PM: rtc_resume returned 0 after 0 usecs
+[ 1137.183394] glymur kernel: dwc3-qcom a600000.usb: PM: calling dwc3_qcom_pm_resume [dwc3_qcom] @ 23310, parent: soc@0
+[ 1137.183456] glymur kernel: xhci-hcd xhci-hcd.3.auto: PM: platform_pm_resume returned 0 after 1181 usecs
+[ 1137.183518] glymur kernel: usb usb2: PM: calling usb_dev_resume @ 399, parent: xhci-hcd.3.auto
+[ 1137.183628] glymur kernel: usb usb1: PM: usb_dev_resume returned 0 after 20562 usecs
+[ 1137.183724] glymur kernel: dwc3-qcom a600000.usb: PM: dwc3_qcom_pm_resume [dwc3_qcom] returned 0 after 24430 usecs
+[ 1137.183786] glymur kernel: dwc3-qcom a800000.usb: PM: calling dwc3_qcom_pm_resume [dwc3_qcom] @ 23310, parent: soc@0
+[ 1137.183848] glymur kernel: i2c_hid_of 8-0010: PM: i2c_hid_core_pm_resume [i2c_hid] returned 0 after 61342 usecs
+[ 1137.183912] glymur kernel: i2c_hid_of 0-003a: PM: i2c_hid_core_pm_resume [i2c_hid] returned 0 after 61286 usecs
+[ 1137.183977] glymur kernel: i2c_hid_of 4-0015: PM: i2c_hid_core_pm_resume [i2c_hid] returned 0 after 62440 usecs
+[ 1137.184045] glymur kernel: dwc3-qcom a800000.usb: PM: dwc3_qcom_pm_resume [dwc3_qcom] returned 0 after 24847 usecs
+[ 1137.184116] glymur kernel: samsung_atana33xc20 aux-af6c000.displayport-controller: PM: calling pm_runtime_force_resume @ 23310, parent: af6c000.displayport-controller
+[ 1137.184193] glymur kernel: samsung_atana33xc20 aux-af6c000.displayport-controller: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[ 1137.184275] glymur kernel: msm-dp-display af54000.displayport-controller: PM: calling msm_dp_pm_resume [msm] @ 23310, parent: ae00000.display-subsystem
+[ 1137.184341] glymur kernel: msm-dp-display af54000.displayport-controller: PM: msm_dp_pm_resume [msm] returned 0 after 0 usecs
+[ 1137.184407] glymur kernel: msm-dp-display af5c000.displayport-controller: PM: calling msm_dp_pm_resume [msm] @ 23310, parent: ae00000.display-subsystem
+[ 1137.184469] glymur kernel: msm-dp-display af5c000.displayport-controller: PM: msm_dp_pm_resume [msm] returned 0 after 0 usecs
+[ 1137.184535] glymur kernel: backlight dp_aux_backlight: PM: calling backlight_resume @ 23310, parent: aux-af6c000.displayport-controller
+[ 1137.184623] glymur kernel: backlight dp_aux_backlight: PM: backlight_resume returned 0 after 0 usecs
+[ 1137.184691] glymur kernel: adreno 3d00000.gpu: PM: calling platform_pm_resume @ 23310, parent: soc@0
+[ 1137.184754] glymur kernel: adreno 3d00000.gpu: PM: platform_pm_resume returned 0 after 4 usecs
+[ 1137.184814] glymur kernel: adreno_gmu 3d6c000.gmu: PM: calling platform_pm_resume @ 23310, parent: soc@0
+[ 1137.184884] glymur kernel: adreno_gmu 3d6c000.gmu: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.184943] glymur kernel: pm8941-pwrkey c426000.spmi:pmic@0:pon@1300:pwrkey: PM: calling platform_pm_resume @ 23310, parent: c426000.spmi:pmic@0:pon@1300
+[ 1137.185025] glymur kernel: pm8941-pwrkey c426000.spmi:pmic@0:pon@1300:pwrkey: PM: platform_pm_resume returned 0 after 1 usecs
+[ 1137.185101] glymur kernel: input input9: PM: calling input_dev_resume @ 23310, parent: 0018:0416:C300.0003
+[ 1137.185242] glymur kernel: input input9: PM: input_dev_resume returned 0 after 7 usecs
+[ 1137.185352] glymur kernel: hdmi-audio-codec hdmi-audio-codec.4.auto: PM: calling platform_pm_resume @ 23310, parent: af54000.displayport-controller
+[ 1137.185419] glymur kernel: hdmi-audio-codec hdmi-audio-codec.4.auto: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.185480] glymur kernel: hdmi-audio-codec hdmi-audio-codec.5.auto: PM: calling platform_pm_resume @ 23310, parent: af5c000.displayport-controller
+[ 1137.185543] glymur kernel: hdmi-audio-codec hdmi-audio-codec.5.auto: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.185605] glymur kernel: input input10: PM: calling input_dev_resume @ 23310, parent: 0018:04F3:44BF.0001
+[ 1137.185708] glymur kernel: input input10: PM: input_dev_resume returned 0 after 0 usecs
+[ 1137.185795] glymur kernel: input input11: PM: calling input_dev_resume @ 23310, parent: 0018:04F3:44BF.0001
+[ 1137.185882] glymur kernel: input input11: PM: input_dev_resume returned 0 after 0 usecs
+[ 1137.185964] glymur kernel: input input12: PM: calling input_dev_resume @ 23310, parent: 0018:04F3:44BF.0001
+[ 1137.186053] glymur kernel: input input12: PM: input_dev_resume returned 0 after 0 usecs
+[ 1137.186130] glymur kernel: input input14: PM: calling input_dev_resume @ 23310, parent: 0018:04F3:32EF.0002
+[ 1137.186221] glymur kernel: input input14: PM: input_dev_resume returned 0 after 0 usecs
+[ 1137.186305] glymur kernel: input input16: PM: calling input_dev_resume @ 23310, parent: 0018:04F3:32EF.0002
+[ 1137.186396] glymur kernel: input input16: PM: input_dev_resume returned 0 after 0 usecs
+[ 1137.186484] glymur kernel: input input17: PM: calling input_dev_resume @ 23310, parent: 0018:04F3:32EF.0002
+[ 1137.186580] glymur kernel: input input17: PM: input_dev_resume returned 0 after 0 usecs
+[ 1137.186670] glymur kernel: leds input9::numlock: PM: calling led_resume @ 23310, parent: input9
+[ 1137.186749] glymur kernel: leds input9::numlock: PM: led_resume returned 0 after 0 usecs
+[ 1137.186819] glymur kernel: leds input9::capslock: PM: calling led_resume @ 23310, parent: input9
+[ 1137.186892] glymur kernel: leds input9::capslock: PM: led_resume returned 0 after 0 usecs
+[ 1137.186960] glymur kernel: leds input9::scrolllock: PM: calling led_resume @ 23310, parent: input9
+[ 1137.187036] glymur kernel: leds input9::scrolllock: PM: led_resume returned 0 after 0 usecs
+[ 1137.187104] glymur kernel: leds input9::compose: PM: calling led_resume @ 23310, parent: input9
+[ 1137.187178] glymur kernel: leds input9::compose: PM: led_resume returned 0 after 0 usecs
+[ 1137.187247] glymur kernel: leds input9::kana: PM: calling led_resume @ 23310, parent: input9
+[ 1137.187319] glymur kernel: leds input9::kana: PM: led_resume returned 0 after 0 usecs
+[ 1137.187386] glymur kernel: q6apm-lpass-dais 6800000.remoteproc:glink-edge:gpr:service@1:bedais: PM: calling platform_pm_resume @ 23310, parent: gprsvc:service:2:1
+[ 1137.187409] glymur kernel: q6apm-lpass-dais 6800000.remoteproc:glink-edge:gpr:service@1:bedais: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.187429] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@1: PM: calling platform_pm_resume @ 23310, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1137.187451] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@1: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.187472] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@2: PM: calling platform_pm_resume @ 23310, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1137.187495] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@2: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.187515] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@3: PM: calling platform_pm_resume @ 23310, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1137.187535] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@3: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.187557] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@4: PM: calling platform_pm_resume @ 23310, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1137.187577] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@4: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.187598] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@5: PM: calling platform_pm_resume @ 23310, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1137.187618] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@5: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.187638] glymur kernel: q6apm-dai 6800000.remoteproc:glink-edge:gpr:service@1:dais: PM: calling platform_pm_resume @ 23310, parent: gprsvc:service:2:1
+[ 1137.187658] glymur kernel: q6apm-dai 6800000.remoteproc:glink-edge:gpr:service@1:dais: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.187678] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@6: PM: calling platform_pm_resume @ 23310, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1137.187699] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@6: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.187719] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@7: PM: calling platform_pm_resume @ 23310, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1137.187740] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@7: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.187760] glymur kernel: q6prm-lpass-clock 6800000.remoteproc:glink-edge:gpr:service@2:clock-controller: PM: calling platform_pm_resume @ 23310, parent: gprsvc:service:2:2
+[ 1137.187780] glymur kernel: q6prm-lpass-clock 6800000.remoteproc:glink-edge:gpr:service@2:clock-controller: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.187801] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@8: PM: calling platform_pm_resume @ 23310, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1137.187821] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@8: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.187840] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@c: PM: calling platform_pm_resume @ 23310, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1137.187860] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@c: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.187880] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@d: PM: calling platform_pm_resume @ 23310, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1137.187903] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@d: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.187925] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@e: PM: calling platform_pm_resume @ 23310, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1137.187944] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@e: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.187966] glymur kernel: nvme nvme0: 12/0/0 default/read/poll queues
+[ 1137.188024] glymur kernel: hp-omnibook-5-ec 9-0076: PM: hpec_resume [hp_omnibook_5_ec] returned 0 after 132844 usecs
+[ 1137.188090] glymur kernel: input input18: PM: calling input_dev_resume @ 23310, parent: 9-0076
+[ 1137.188175] glymur kernel: input input18: PM: input_dev_resume returned 0 after 0 usecs
+[ 1137.188254] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@3: PM: calling platform_pm_resume @ 23310, parent: 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1137.188277] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@3: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.188297] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@4: PM: calling platform_pm_resume @ 23310, parent: 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1137.188317] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@4: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.188340] glymur kernel: rfkill rfkill0: PM: calling rfkill_resume @ 23310, parent: hci0
+[ 1137.188425] glymur kernel: rfkill rfkill0: PM: rfkill_resume returned 0 after 3 usecs
+[ 1137.188500] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@5: PM: calling platform_pm_resume @ 23310, parent: 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1137.188520] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@5: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.188540] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@6: PM: calling platform_pm_resume @ 23310, parent: 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1137.188560] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@6: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.188581] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@7: PM: calling platform_pm_resume @ 23310, parent: 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1137.188601] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@7: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.188622] glymur kernel: input input19: PM: calling input_dev_resume @ 23310, parent: c426000.spmi:pmic@0:pon@1300:pwrkey
+[ 1137.188711] glymur kernel: input input19: PM: input_dev_resume returned 0 after 0 usecs
+[ 1137.188792] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@8: PM: calling platform_pm_resume @ 23310, parent: 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1137.188814] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@8: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.188835] glymur kernel: usb usb2: PM: usb_dev_resume returned 0 after 123176 usecs
+[ 1137.188935] glymur kernel: usb 2-1: PM: calling usb_dev_resume @ 1166, parent: usb2
+[ 1137.189035] glymur kernel: usb usb3: PM: usb_dev_resume returned 0 after 206669 usecs
+[ 1137.189131] glymur kernel: usb 3-1: PM: calling usb_dev_resume @ 18058, parent: usb3
+[ 1137.189227] glymur kernel: usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1137.189317] glymur kernel: usb 3-1: reset SuperSpeed USB device number 2 using xhci-hcd
+[ 1137.189409] glymur kernel: usb 3-1: PM: usb_dev_resume returned 0 after 135792 usecs
+[ 1137.189499] glymur kernel: scsi host0: PM: calling scsi_bus_resume @ 17990, parent: 3-1:1.0
+[ 1137.189569] glymur kernel: scsi host0: PM: scsi_bus_resume returned 0 after 0 usecs
+[ 1137.189632] glymur kernel: scsi target0:0:0: PM: calling scsi_bus_resume @ 17995, parent: host0
+[ 1137.189699] glymur kernel: scsi target0:0:0: PM: scsi_bus_resume returned 0 after 0 usecs
+[ 1137.189764] glymur kernel: sd 0:0:0:0: PM: calling scsi_bus_resume @ 18001, parent: target0:0:0
+[ 1137.189835] glymur kernel: sd 0:0:0:0: PM: scsi_bus_resume returned 0 after 2 usecs
+[ 1137.189903] glymur kernel: usb 2-1: PM: usb_dev_resume returned 0 after 261228 usecs
+[ 1137.189995] glymur kernel: debugfs: 'simulate_fw_crash' already exists in 'pci-0004:01:00.0'
+[ 1137.190002] glymur kernel: debugfs: 'device_dp_stats' already exists in 'pci-0004:01:00.0'
+[ 1137.190008] glymur kernel: ath12k_wifi7_pci 0004:01:00.0: PM: pci_pm_resume returned 0 after 894367 usecs
+[ 1137.190085] glymur kernel: ieee80211 phy0: PM: calling wiphy_resume [cfg80211] @ 17997, parent: 0004:01:00.0
+[ 1137.190153] glymur kernel: leds platform::mute: PM: calling led_resume @ 23310, parent: 9-0076
+[ 1137.190223] glymur kernel: ieee80211 phy0: PM: wiphy_resume [cfg80211] returned 0 after 10 usecs
+[ 1137.190283] glymur kernel: leds platform::mute: PM: led_resume returned 0 after 3 usecs
+[ 1137.190348] glymur kernel: leds platform::micmute: PM: calling led_resume @ 23310, parent: 9-0076
+[ 1137.190417] glymur kernel: leds platform::micmute: PM: led_resume returned 0 after 1 usecs
+[ 1137.190480] glymur kernel: qcom-sm8650-lpass-lpi-pinctrl 7760000.pinctrl: PM: calling platform_pm_resume @ 23310, parent: soc@0
+[ 1137.190545] glymur kernel: qcom-sm8650-lpass-lpi-pinctrl 7760000.pinctrl: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.190607] glymur kernel: leds platform::kbd_backlight: PM: calling led_resume @ 23310, parent: 9-0076
+[ 1137.190680] glymur kernel: leds platform::kbd_backlight: PM: led_resume returned 0 after 0 usecs
+[ 1137.190747] glymur kernel: va_macro 7660000.codec: PM: calling platform_pm_resume @ 23310, parent: soc@0
+[ 1137.190812] glymur kernel: va_macro 7660000.codec: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.190873] glymur kernel: wsa_macro 6cb0000.codec: PM: calling platform_pm_resume @ 23310, parent: soc@0
+[ 1137.190938] glymur kernel: wsa_macro 6cb0000.codec: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.190997] glymur kernel: wsa_macro 6c90000.codec: PM: calling platform_pm_resume @ 23310, parent: soc@0
+[ 1137.191067] glymur kernel: wsa_macro 6c90000.codec: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.191127] glymur kernel: qcom-soundwire 6c80000.soundwire: PM: calling platform_pm_resume @ 23310, parent: soc@0
+[ 1137.191191] glymur kernel: qcom-soundwire 6c80000.soundwire: PM: platform_pm_resume returned 0 after 1 usecs
+[ 1137.191252] glymur kernel: tx_macro 6a90000.codec: PM: calling platform_pm_resume @ 23310, parent: soc@0
+[ 1137.191314] glymur kernel: tx_macro 6a90000.codec: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.191374] glymur kernel: rx_macro 6a70000.codec: PM: calling platform_pm_resume @ 23310, parent: soc@0
+[ 1137.191437] glymur kernel: rx_macro 6a70000.codec: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.191496] glymur kernel: snd-x1e80100 sound: PM: calling platform_pm_resume @ 23310, parent: platform
+[ 1137.191556] glymur kernel: snd-x1e80100 sound: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1137.191612] glymur kernel: input input20: PM: calling input_dev_resume @ 23310, parent: card0
+[ 1137.191695] glymur kernel: input input20: PM: input_dev_resume returned 0 after 0 usecs
+[ 1137.191768] glymur kernel: rfkill rfkill1: PM: calling rfkill_resume @ 23310, parent: phy0
+[ 1137.191844] glymur kernel: rfkill rfkill1: PM: rfkill_resume returned 0 after 1 usecs
+[ 1137.191914] glymur kernel: PM: resume of devices complete after 914.991 msecs
+[ 1137.191919] glymur kernel: GFP mask restored
+[ 1137.191936] glymur kernel: OOM killer enabled.
+[ 1137.191942] glymur kernel: Restarting tasks: Starting
+[ 1137.191948] glymur kernel: Restarting tasks: Done
+[ 1137.191954] glymur kernel: efivarfs: resyncing variable state
+[ 1137.191959] glymur kernel: efivarfs: finished resyncing variable state
+[ 1137.194004] glymur kernel: PM: suspend exit
+[ 1137.230053] glymur systemd-journald[623]: Received client request to sync journal (with offlining).
+[ 1137.254391] glymur kernel: mhi mhi0: State change event to state: M1
+[ 1137.264020] glymur kernel: mhi mhi0: State change event to state: M0
+[ 1137.269005] glymur kernel: mhi mhi0: State change event to state: M1
+[ 1143.588007] glymur kernel: wlo1: authenticate with xx:xx:xx:xx:xx:xx (local address=xx:xx:xx:xx:xx:xx)
+[ 1143.588040] glymur kernel: wlo1: send auth to xx:xx:xx:xx:xx:xx (try 1/3)
+[ 1143.592008] glymur kernel: wlo1: authenticated
+[ 1143.594003] glymur kernel: wlo1: associate with xx:xx:xx:xx:xx:xx (try 1/3)
+[ 1143.599003] glymur kernel: wlo1: RX AssocResp from xx:xx:xx:xx:xx:xx (capab=0x1011 status=0 aid=1)
+[ 1143.612004] glymur kernel: wlo1: associated
+[ 1143.672004] glymur kernel: wlo1: Limiting TX power to 30 (30 - 0) dBm as advertised by xx:xx:xx:xx:xx:xx
+
+==== devices (after key1)
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+    |__ Port 001: Dev 002, If 0, Class=Video, Driver=uvcvideo, 480M
+    |__ Port 001: Dev 002, If 1, Class=Video, Driver=uvcvideo, 480M
+    |__ Port 001: Dev 002, If 2, Class=Video, Driver=uvcvideo, 480M
+    |__ Port 001: Dev 002, If 3, Class=Video, Driver=uvcvideo, 480M
+    |__ Port 001: Dev 002, If 4, Class=Application Specific Interface, Driver=[none], 480M
+/:  Bus 003.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 10000M
+    |__ Port 001: Dev 002, If 0, Class=Mass Storage, Driver=usb-storage, 5000M
+wlo1             UP             xx:xx:xx:xx:xx:xx <BROADCAST,MULTICAST,UP,LOWER_UP> 
+		type P2P-device
+	Interface wlo1
+		type managed
+		channel 157 (5785 MHz), width: 80 MHz, center1: 5775 MHz
+network: connected:full
+card 0: MAHUAHPOmniBook [MAHUA-HP-OmniBook-5-16-bf1xxx], device 0: MultiMedia1 Playback (*) []
+qcom-battmgr-ac:  
+qcom-battmgr-bat: Discharging 51
+qcom-battmgr-usb:  
+qcom-battmgr-wls:  
+ucsi-source-psy-pmic_glink.ucsi.01: Not charging 
+ucsi-source-psy-pmic_glink.ucsi.02: Not charging 
+card1-DP-1: disconnected disabled
+card1-DP-2: disconnected disabled
+card1-Writeback-1: unknown disabled
+card1-eDP-1: connected enabled
+EC fan 0 rpm, temp1 33000
+/dev/rtc
+/dev/rtc0
+
+==== sleep counters (after key1)
+adsp: Count: 76 Last Entered At: 24004698433 Last Exited At: 24004689999 Accumulated Duration: 19969936640 
+adsp_island: Count: 0 Last Entered At: 0 Last Exited At: 0 Accumulated Duration: 0 
+aosd: Count: 13 Last Entered At: 23788534064 Last Exited At: 23836646224 Accumulated Duration: 1052129024 
+apss: Count: 387 Last Entered At: 23999433268 Last Exited At: 23999801351 Accumulated Duration: 1273884834 
+cdsp1: 
+cdsp_nsp: Count: 41 Last Entered At: 11573659804 Last Exited At: 11573640976 Accumulated Duration: 22901878000 
+cdsp_nsp_1: 
+cdsp_nsp_2: 
+cdsp_nsp_3: 
+cxsd: Count: 13 Last Entered At: 23788525187 Last Exited At: 23836652140 Accumulated Duration: 1052292724 
+dcp: 
+ddr: Count: 13 Last Entered At: 23788499579 Last Exited At: 23836681778 Accumulated Duration: 1053338520 
+ddr_stats: DDR LPM Stat Name:0xd4	count:13	Duration (ticks):1053375241 DDR LPM Stat Name:0xd3	count:0	Duration (ticks):0 DDR LPM Stat Name:0x11	count:0	Duration (ticks):0 DDR LPM Stat Name:0xd0	count:13	Duration (ticks):22783305179 DDR Freq 200Mhz:	CP IDX:1	count:1	Duration (ticks):29672960 DDR Freq 547Mhz:	CP IDX:2	count:1	Duration (ticks):1739485696 DDR Freq 1353Mhz:	CP IDX:3	count:1	Duration (ticks):104448 DDR Freq 1555Mhz:	CP IDX:4	count:1	Duration (ticks):16329728 DDR Freq 1708Mhz:	CP IDX:5	count:1	Duration (ticks):9216 DDR Freq 2092Mhz:	CP IDX:6	count:1	Duration (ticks):16932298240 DDR Freq 2736Mhz:	CP IDX:7	count:1	Duration (ticks):306882048 DDR Freq 3187Mhz:	CP IDX:8	count:1	Duration (ticks):979868160 DDR Freq 3686Mhz:	CP IDX:9	count:1	Duration (ticks):402724864 DDR Freq 4224Mhz:	CP IDX:10	count:1	Duration (ticks):2375928832 DDR Freq 4761Mhz:	CP IDX:11	count:1	Duration (ticks):0 
+display: 
+gpdsp0: 
+gpdsp1: 
+gpu: 
+modem: 
+slpi: 
+slpi_island: 
+soccp: Count: 5301 Last Entered At: 24074010748 Last Exited At: 24073987890 Accumulated Duration: 23153424820 
+wpss: 
+fail:0
+failed_freeze:0
+failed_prepare:0
+failed_resume:2
+failed_resume_early:0
+failed_resume_noirq:0
+failed_suspend:0
+failed_suspend_late:0
+failed_suspend_noirq:0
+last_failed_dev:phy0
+last_failed_errno:0
+last_failed_step:resume
+success:66
+
+==== kernel log of key2
+[ 1155.842418] glymur kernel: pcieport 0005:00:00.0: PM: calling pci_pm_resume @ 17990, parent: pci0005:00
+[ 1155.842498] glymur kernel: pcieport 0005:00:00.0: PM: pci_pm_resume returned 0 after 23 usecs
+[ 1155.842575] glymur kernel: nvme 0005:01:00.0: PM: calling pci_pm_resume @ 7704, parent: 0005:00:00.0
+[ 1155.842651] glymur kernel: pcieport 0004:00:00.0: PM: pci_pm_resume returned 0 after 12 usecs
+[ 1155.842731] glymur kernel: ath12k_wifi7_pci 0004:01:00.0: PM: calling pci_pm_resume @ 17994, parent: 0004:00:00.0
+[ 1155.842803] glymur kernel: qcom_q6v5_pas 32300000.remoteproc: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.842869] glymur kernel: nvme 0005:01:00.0: PM: pci_pm_resume returned 0 after 2 usecs
+[ 1155.842970] glymur kernel: qcom-qmp-combo-phy fde000.phy: PM: calling pm_runtime_force_resume @ 24424, parent: soc@0
+[ 1155.843033] glymur kernel: qcom-qmp-combo-phy fde000.phy: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[ 1155.843094] glymur kernel: qcom-qmp-combo-phy 88e1000.phy: PM: calling pm_runtime_force_resume @ 24424, parent: soc@0
+[ 1155.843153] glymur kernel: qcom-qmp-combo-phy 88e1000.phy: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[ 1155.843211] glymur kernel: dwc3-qcom a000000.usb: PM: calling dwc3_qcom_pm_resume [dwc3_qcom] @ 24424, parent: soc@0
+[ 1155.843274] glymur kernel: dwc3-qcom a000000.usb: PM: dwc3_qcom_pm_resume [dwc3_qcom] returned 0 after 4205 usecs
+[ 1155.843335] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@2:temp-alarm@a00: PM: calling platform_pm_resume @ 24424, parent: 0-02
+[ 1155.843406] glymur kernel: xhci-hcd xhci-hcd.2.auto: PM: calling platform_pm_resume @ 18057, parent: a000000.usb
+[ 1155.843465] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@2:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.843567] glymur kernel: usb usb1: root hub lost power or was reset
+[ 1155.843671] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@2:gpio@8800: PM: calling platform_pm_resume @ 24424, parent: 0-02
+[ 1155.843741] glymur kernel: usb usb3: root hub lost power or was reset
+[ 1155.843842] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@2:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.843911] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@1:temp-alarm@a00: PM: calling platform_pm_resume @ 24424, parent: 0-01
+[ 1155.843982] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@1:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.844096] glymur kernel: qcom-bcl-hwmon c426000.spmi:pmic@1:sensor@4700: PM: calling platform_pm_resume @ 24424, parent: 0-01
+[ 1155.844169] glymur kernel: qcom-bcl-hwmon c426000.spmi:pmic@1:sensor@4700: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.844242] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@1:gpio@8800: PM: calling platform_pm_resume @ 24424, parent: 0-01
+[ 1155.844311] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@1:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.844386] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@5:temp-alarm@a00: PM: calling platform_pm_resume @ 24424, parent: 0-05
+[ 1155.844455] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@5:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.844526] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@5:gpio@8800: PM: calling platform_pm_resume @ 24424, parent: 0-05
+[ 1155.844622] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@5:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.844695] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@7:temp-alarm@a00: PM: calling platform_pm_resume @ 24424, parent: 0-07
+[ 1155.844766] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@7:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.844836] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@7:gpio@8800: PM: calling platform_pm_resume @ 24424, parent: 0-07
+[ 1155.844909] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@7:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.844977] glymur kernel: qcom-pon c426000.spmi:pmic@0:pon@1300: PM: calling platform_pm_resume @ 24424, parent: 0-00
+[ 1155.845047] glymur kernel: qcom-pon c426000.spmi:pmic@0:pon@1300: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.845115] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@0:gpio@b800: PM: calling platform_pm_resume @ 24424, parent: 0-00
+[ 1155.845201] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@0:gpio@b800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.845272] glymur kernel: qcom-spmi-adc5-gen3 c426000.spmi:pmic@0:adc@9000: PM: calling platform_pm_resume @ 24424, parent: 0-00
+[ 1155.845340] glymur kernel: qcom-spmi-adc5-gen3 c426000.spmi:pmic@0:adc@9000: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.845411] glymur kernel: rtc-pm8xxx c426000.spmi:pmic@0:rtc@6100: PM: calling platform_pm_resume @ 24424, parent: 0-00
+[ 1155.845481] glymur kernel: rtc-pm8xxx c426000.spmi:pmic@0:rtc@6100: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.845548] glymur kernel: nvme nvme0: D3 entry latency set to 10 seconds
+[ 1155.845613] glymur kernel: qcom,spmi-sdam c426000.spmi:pmic@0:nvram@7100: PM: calling platform_pm_resume @ 24424, parent: 0-00
+[ 1155.845703] glymur kernel: qcom,spmi-sdam c426000.spmi:pmic@0:nvram@7100: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.845775] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@2:temp-alarm@a00: PM: calling platform_pm_resume @ 24424, parent: 1-02
+[ 1155.845844] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@2:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.845913] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@2:gpio@8800: PM: calling platform_pm_resume @ 24424, parent: 1-02
+[ 1155.845987] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@2:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.846058] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@3:temp-alarm@a00: PM: calling platform_pm_resume @ 24424, parent: 1-03
+[ 1155.846129] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@3:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.846202] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@3:gpio@8800: PM: calling platform_pm_resume @ 24424, parent: 1-03
+[ 1155.846284] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@3:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.846357] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@5:temp-alarm@a00: PM: calling platform_pm_resume @ 24424, parent: 1-05
+[ 1155.846425] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@5:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.846495] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@5:gpio@8800: PM: calling platform_pm_resume @ 24424, parent: 1-05
+[ 1155.846567] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@5:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.846637] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@b:temp-alarm@a00: PM: calling platform_pm_resume @ 24424, parent: 1-0b
+[ 1155.846710] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@b:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.846790] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@b:gpio@8800: PM: calling platform_pm_resume @ 24424, parent: 1-0b
+[ 1155.846861] glymur kernel: xhci-hcd xhci-hcd.2.auto: PM: platform_pm_resume returned 0 after 2840 usecs
+[ 1155.846917] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@b:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.846987] glymur kernel: usb usb1: PM: calling usb_dev_resume @ 18057, parent: xhci-hcd.2.auto
+[ 1155.847089] glymur kernel: usb usb3: PM: calling usb_dev_resume @ 7704, parent: xhci-hcd.2.auto
+[ 1155.847186] glymur kernel: qcom-bcl-hwmon c448000.spmi:pmic@9:sensor@4700: PM: calling platform_pm_resume @ 24424, parent: 2-09
+[ 1155.847275] glymur kernel: qcom-bcl-hwmon c448000.spmi:pmic@9:sensor@4700: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.847350] glymur kernel: dwc3-qcom a200000.usb: PM: calling dwc3_qcom_pm_resume [dwc3_qcom] @ 24424, parent: soc@0
+[ 1155.847413] glymur kernel: dwc3-qcom a200000.usb: PM: dwc3_qcom_pm_resume [dwc3_qcom] returned 0 after 2662 usecs
+[ 1155.847471] glymur kernel: xhci-hcd xhci-hcd.3.auto: PM: calling platform_pm_resume @ 17997, parent: a200000.usb
+[ 1155.847530] glymur kernel: msm-mdss ae00000.display-subsystem: PM: calling platform_pm_resume @ 24424, parent: soc@0
+[ 1155.847592] glymur kernel: usb usb2: root hub lost power or was reset
+[ 1155.847687] glymur kernel: msm-mdss ae00000.display-subsystem: PM: platform_pm_resume returned 0 after 1078 usecs
+[ 1155.847755] glymur kernel: msm_dpu ae01000.display-controller: PM: calling pm_runtime_force_resume @ 24424, parent: ae00000.display-subsystem
+[ 1155.847829] glymur kernel: msm_dpu ae01000.display-controller: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[ 1155.847896] glymur kernel: xhci-hcd xhci-hcd.3.auto: PM: platform_pm_resume returned 0 after 1239 usecs
+[ 1155.847951] glymur kernel: msm-dp-display af6c000.displayport-controller: PM: calling msm_dp_pm_resume [msm] @ 24424, parent: ae00000.display-subsystem
+[ 1155.848015] glymur kernel: usb usb2: PM: calling usb_dev_resume @ 17995, parent: xhci-hcd.3.auto
+[ 1155.848115] glymur kernel: msm-dp-display af6c000.displayport-controller: PM: msm_dp_pm_resume [msm] returned 0 after 1 usecs
+[ 1155.848179] glymur kernel: qcom-eusb2-repeater c448000.spmi:pmic@9:phy@fd00: PM: calling platform_pm_resume @ 24424, parent: 2-09
+[ 1155.848252] glymur kernel: qcom-eusb2-repeater c448000.spmi:pmic@9:phy@fd00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.848348] glymur kernel: qcom-eusb2-repeater c448000.spmi:pmic@a:phy@fd00: PM: calling platform_pm_resume @ 24424, parent: 2-0a
+[ 1155.848428] glymur kernel: qcom-eusb2-repeater c448000.spmi:pmic@a:phy@fd00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.848502] glymur kernel: qcom-m31eusb2-phy fd3000.phy: PM: calling platform_pm_resume @ 24424, parent: soc@0
+[ 1155.848563] glymur kernel: qcom-m31eusb2-phy fd3000.phy: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.848625] glymur kernel: qcom-m31eusb2-phy fdd000.phy: PM: calling platform_pm_resume @ 24424, parent: soc@0
+[ 1155.848690] glymur kernel: qcom-m31eusb2-phy fdd000.phy: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.848750] glymur kernel: rtc rtc0: PM: calling rtc_resume @ 24424, parent: c426000.spmi:pmic@0:rtc@6100
+[ 1155.848811] glymur kernel: rtc rtc0: PM: rtc_resume returned 0 after 0 usecs
+[ 1155.848879] glymur kernel: dwc3-qcom a600000.usb: PM: calling dwc3_qcom_pm_resume [dwc3_qcom] @ 24424, parent: soc@0
+[ 1155.848945] glymur kernel: usb usb1: PM: usb_dev_resume returned 0 after 20311 usecs
+[ 1155.849042] glymur kernel: dwc3-qcom a600000.usb: PM: dwc3_qcom_pm_resume [dwc3_qcom] returned 0 after 24191 usecs
+[ 1155.849104] glymur kernel: dwc3-qcom a800000.usb: PM: calling dwc3_qcom_pm_resume [dwc3_qcom] @ 24424, parent: soc@0
+[ 1155.849166] glymur kernel: i2c_hid_of 8-0010: PM: i2c_hid_core_pm_resume [i2c_hid] returned 0 after 99305 usecs
+[ 1155.849231] glymur kernel: i2c_hid_of 0-003a: PM: i2c_hid_core_pm_resume [i2c_hid] returned 0 after 98170 usecs
+[ 1155.849295] glymur kernel: dwc3-qcom a800000.usb: PM: dwc3_qcom_pm_resume [dwc3_qcom] returned 0 after 56264 usecs
+[ 1155.849356] glymur kernel: samsung_atana33xc20 aux-af6c000.displayport-controller: PM: calling pm_runtime_force_resume @ 24424, parent: af6c000.displayport-controller
+[ 1155.849439] glymur kernel: samsung_atana33xc20 aux-af6c000.displayport-controller: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[ 1155.849508] glymur kernel: msm-dp-display af54000.displayport-controller: PM: calling msm_dp_pm_resume [msm] @ 24424, parent: ae00000.display-subsystem
+[ 1155.849572] glymur kernel: msm-dp-display af54000.displayport-controller: PM: msm_dp_pm_resume [msm] returned 0 after 0 usecs
+[ 1155.849636] glymur kernel: msm-dp-display af5c000.displayport-controller: PM: calling msm_dp_pm_resume [msm] @ 24424, parent: ae00000.display-subsystem
+[ 1155.849705] glymur kernel: msm-dp-display af5c000.displayport-controller: PM: msm_dp_pm_resume [msm] returned 0 after 0 usecs
+[ 1155.849771] glymur kernel: backlight dp_aux_backlight: PM: calling backlight_resume @ 24424, parent: aux-af6c000.displayport-controller
+[ 1155.849839] glymur kernel: backlight dp_aux_backlight: PM: backlight_resume returned 0 after 0 usecs
+[ 1155.849907] glymur kernel: adreno 3d00000.gpu: PM: calling platform_pm_resume @ 24424, parent: soc@0
+[ 1155.849986] glymur kernel: adreno 3d00000.gpu: PM: platform_pm_resume returned 0 after 4 usecs
+[ 1155.850052] glymur kernel: adreno_gmu 3d6c000.gmu: PM: calling platform_pm_resume @ 24424, parent: soc@0
+[ 1155.850115] glymur kernel: adreno_gmu 3d6c000.gmu: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.850174] glymur kernel: pm8941-pwrkey c426000.spmi:pmic@0:pon@1300:pwrkey: PM: calling platform_pm_resume @ 24424, parent: c426000.spmi:pmic@0:pon@1300
+[ 1155.850247] glymur kernel: pm8941-pwrkey c426000.spmi:pmic@0:pon@1300:pwrkey: PM: platform_pm_resume returned 0 after 1 usecs
+[ 1155.850325] glymur kernel: input input9: PM: calling input_dev_resume @ 24424, parent: 0018:0416:C300.0003
+[ 1155.850437] glymur kernel: input input9: PM: input_dev_resume returned 0 after 8 usecs
+[ 1155.850566] glymur kernel: hdmi-audio-codec hdmi-audio-codec.4.auto: PM: calling platform_pm_resume @ 24424, parent: af54000.displayport-controller
+[ 1155.850634] glymur kernel: hdmi-audio-codec hdmi-audio-codec.4.auto: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.850695] glymur kernel: hdmi-audio-codec hdmi-audio-codec.5.auto: PM: calling platform_pm_resume @ 24424, parent: af5c000.displayport-controller
+[ 1155.850754] glymur kernel: hdmi-audio-codec hdmi-audio-codec.5.auto: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.850815] glymur kernel: input input10: PM: calling input_dev_resume @ 24424, parent: 0018:04F3:44BF.0001
+[ 1155.850903] glymur kernel: input input10: PM: input_dev_resume returned 0 after 0 usecs
+[ 1155.850990] glymur kernel: input input11: PM: calling input_dev_resume @ 24424, parent: 0018:04F3:44BF.0001
+[ 1155.851088] glymur kernel: input input11: PM: input_dev_resume returned 0 after 0 usecs
+[ 1155.851182] glymur kernel: i2c_hid_of 4-0015: PM: i2c_hid_core_pm_resume [i2c_hid] returned 0 after 99494 usecs
+[ 1155.851249] glymur kernel: input input12: PM: calling input_dev_resume @ 24424, parent: 0018:04F3:44BF.0001
+[ 1155.851326] glymur kernel: input input12: PM: input_dev_resume returned 0 after 0 usecs
+[ 1155.851407] glymur kernel: input input14: PM: calling input_dev_resume @ 24424, parent: 0018:04F3:32EF.0002
+[ 1155.851491] glymur kernel: input input14: PM: input_dev_resume returned 0 after 0 usecs
+[ 1155.851581] glymur kernel: input input16: PM: calling input_dev_resume @ 24424, parent: 0018:04F3:32EF.0002
+[ 1155.851682] glymur kernel: input input16: PM: input_dev_resume returned 0 after 0 usecs
+[ 1155.851774] glymur kernel: input input17: PM: calling input_dev_resume @ 24424, parent: 0018:04F3:32EF.0002
+[ 1155.851867] glymur kernel: input input17: PM: input_dev_resume returned 0 after 0 usecs
+[ 1155.851960] glymur kernel: leds input9::numlock: PM: calling led_resume @ 24424, parent: input9
+[ 1155.852036] glymur kernel: leds input9::numlock: PM: led_resume returned 0 after 0 usecs
+[ 1155.852106] glymur kernel: leds input9::capslock: PM: calling led_resume @ 24424, parent: input9
+[ 1155.852191] glymur kernel: leds input9::capslock: PM: led_resume returned 0 after 0 usecs
+[ 1155.852263] glymur kernel: leds input9::scrolllock: PM: calling led_resume @ 24424, parent: input9
+[ 1155.852331] glymur kernel: leds input9::scrolllock: PM: led_resume returned 0 after 0 usecs
+[ 1155.852401] glymur kernel: leds input9::compose: PM: calling led_resume @ 24424, parent: input9
+[ 1155.852475] glymur kernel: leds input9::compose: PM: led_resume returned 0 after 0 usecs
+[ 1155.852544] glymur kernel: leds input9::kana: PM: calling led_resume @ 24424, parent: input9
+[ 1155.852634] glymur kernel: leds input9::kana: PM: led_resume returned 0 after 0 usecs
+[ 1155.852715] glymur kernel: q6apm-lpass-dais 6800000.remoteproc:glink-edge:gpr:service@1:bedais: PM: calling platform_pm_resume @ 24424, parent: gprsvc:service:2:1
+[ 1155.852740] glymur kernel: q6apm-lpass-dais 6800000.remoteproc:glink-edge:gpr:service@1:bedais: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.852764] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@1: PM: calling platform_pm_resume @ 24424, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1155.852787] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@1: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.852811] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@2: PM: calling platform_pm_resume @ 24424, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1155.852835] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@2: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.852856] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@3: PM: calling platform_pm_resume @ 24424, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1155.852878] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@3: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.852899] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@4: PM: calling platform_pm_resume @ 24424, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1155.852920] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@4: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.852941] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@5: PM: calling platform_pm_resume @ 24424, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1155.852963] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@5: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.852985] glymur kernel: q6apm-dai 6800000.remoteproc:glink-edge:gpr:service@1:dais: PM: calling platform_pm_resume @ 24424, parent: gprsvc:service:2:1
+[ 1155.853008] glymur kernel: q6apm-dai 6800000.remoteproc:glink-edge:gpr:service@1:dais: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.853028] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@6: PM: calling platform_pm_resume @ 24424, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1155.853048] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@6: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.853071] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@7: PM: calling platform_pm_resume @ 24424, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1155.853094] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@7: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.853116] glymur kernel: q6prm-lpass-clock 6800000.remoteproc:glink-edge:gpr:service@2:clock-controller: PM: calling platform_pm_resume @ 24424, parent: gprsvc:service:2:2
+[ 1155.853138] glymur kernel: q6prm-lpass-clock 6800000.remoteproc:glink-edge:gpr:service@2:clock-controller: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.853159] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@8: PM: calling platform_pm_resume @ 24424, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1155.853183] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@8: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.853204] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@c: PM: calling platform_pm_resume @ 24424, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1155.853228] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@c: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.853258] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@d: PM: calling platform_pm_resume @ 24424, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1155.853285] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@d: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.853307] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@e: PM: calling platform_pm_resume @ 24424, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1155.853327] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@e: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.853349] glymur kernel: usb usb3: PM: usb_dev_resume returned 0 after 100991 usecs
+[ 1155.853451] glymur kernel: usb 3-1: PM: calling usb_dev_resume @ 1166, parent: usb3
+[ 1155.853549] glymur kernel: nvme nvme0: 12/0/0 default/read/poll queues
+[ 1155.853605] glymur kernel: hp-omnibook-5-ec 9-0076: PM: hpec_resume [hp_omnibook_5_ec] returned 0 after 125490 usecs
+[ 1155.853670] glymur kernel: input input18: PM: calling input_dev_resume @ 24424, parent: 9-0076
+[ 1155.853759] glymur kernel: input input18: PM: input_dev_resume returned 0 after 0 usecs
+[ 1155.853866] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@3: PM: calling platform_pm_resume @ 24424, parent: 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1155.853887] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@3: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.853910] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@4: PM: calling platform_pm_resume @ 24424, parent: 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1155.853930] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@4: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.853950] glymur kernel: rfkill rfkill0: PM: calling rfkill_resume @ 24424, parent: hci0
+[ 1155.854030] glymur kernel: rfkill rfkill0: PM: rfkill_resume returned 0 after 3 usecs
+[ 1155.854108] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@5: PM: calling platform_pm_resume @ 24424, parent: 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1155.854130] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@5: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.854149] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@6: PM: calling platform_pm_resume @ 24424, parent: 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1155.854169] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@6: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.854191] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@7: PM: calling platform_pm_resume @ 24424, parent: 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1155.854211] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@7: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.854231] glymur kernel: input input19: PM: calling input_dev_resume @ 24424, parent: c426000.spmi:pmic@0:pon@1300:pwrkey
+[ 1155.854321] glymur kernel: input input19: PM: input_dev_resume returned 0 after 0 usecs
+[ 1155.854442] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@8: PM: calling platform_pm_resume @ 24424, parent: 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1155.854465] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@8: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.854486] glymur kernel: usb usb2: PM: usb_dev_resume returned 0 after 128145 usecs
+[ 1155.854583] glymur kernel: usb 2-1: PM: calling usb_dev_resume @ 17996, parent: usb2
+[ 1155.854678] glymur kernel: usb 3-1: reset SuperSpeed USB device number 2 using xhci-hcd
+[ 1155.854770] glymur kernel: usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1155.854867] glymur kernel: usb 3-1: PM: usb_dev_resume returned 0 after 156390 usecs
+[ 1155.854993] glymur kernel: scsi host0: PM: calling scsi_bus_resume @ 17999, parent: 3-1:1.0
+[ 1155.855059] glymur kernel: scsi host0: PM: scsi_bus_resume returned 0 after 0 usecs
+[ 1155.855121] glymur kernel: scsi target0:0:0: PM: calling scsi_bus_resume @ 18057, parent: host0
+[ 1155.855187] glymur kernel: scsi target0:0:0: PM: scsi_bus_resume returned 0 after 0 usecs
+[ 1155.855258] glymur kernel: sd 0:0:0:0: PM: calling scsi_bus_resume @ 17991, parent: target0:0:0
+[ 1155.855327] glymur kernel: sd 0:0:0:0: PM: scsi_bus_resume returned 0 after 3 usecs
+[ 1155.855397] glymur kernel: usb 2-1: PM: usb_dev_resume returned 0 after 260230 usecs
+[ 1155.855513] glymur kernel: debugfs: 'simulate_fw_crash' already exists in 'pci-0004:01:00.0'
+[ 1155.855521] glymur kernel: debugfs: 'device_dp_stats' already exists in 'pci-0004:01:00.0'
+[ 1155.855527] glymur kernel: ath12k_wifi7_pci 0004:01:00.0: PM: pci_pm_resume returned 0 after 895337 usecs
+[ 1155.855605] glymur kernel: ieee80211 phy0: PM: calling wiphy_resume [cfg80211] @ 17994, parent: 0004:01:00.0
+[ 1155.855663] glymur kernel: leds platform::mute: PM: calling led_resume @ 24424, parent: 9-0076
+[ 1155.855727] glymur kernel: ieee80211 phy0: PM: wiphy_resume [cfg80211] returned 0 after 12 usecs
+[ 1155.855787] glymur kernel: leds platform::mute: PM: led_resume returned 0 after 3 usecs
+[ 1155.855853] glymur kernel: leds platform::micmute: PM: calling led_resume @ 24424, parent: 9-0076
+[ 1155.855917] glymur kernel: leds platform::micmute: PM: led_resume returned 0 after 0 usecs
+[ 1155.855986] glymur kernel: qcom-sm8650-lpass-lpi-pinctrl 7760000.pinctrl: PM: calling platform_pm_resume @ 24424, parent: soc@0
+[ 1155.856071] glymur kernel: qcom-sm8650-lpass-lpi-pinctrl 7760000.pinctrl: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.856136] glymur kernel: leds platform::kbd_backlight: PM: calling led_resume @ 24424, parent: 9-0076
+[ 1155.856205] glymur kernel: leds platform::kbd_backlight: PM: led_resume returned 0 after 0 usecs
+[ 1155.856272] glymur kernel: va_macro 7660000.codec: PM: calling platform_pm_resume @ 24424, parent: soc@0
+[ 1155.856337] glymur kernel: va_macro 7660000.codec: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.856400] glymur kernel: wsa_macro 6cb0000.codec: PM: calling platform_pm_resume @ 24424, parent: soc@0
+[ 1155.856462] glymur kernel: wsa_macro 6cb0000.codec: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.856524] glymur kernel: wsa_macro 6c90000.codec: PM: calling platform_pm_resume @ 24424, parent: soc@0
+[ 1155.856610] glymur kernel: wsa_macro 6c90000.codec: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.856673] glymur kernel: qcom-soundwire 6c80000.soundwire: PM: calling platform_pm_resume @ 24424, parent: soc@0
+[ 1155.856736] glymur kernel: qcom-soundwire 6c80000.soundwire: PM: platform_pm_resume returned 0 after 1 usecs
+[ 1155.856796] glymur kernel: tx_macro 6a90000.codec: PM: calling platform_pm_resume @ 24424, parent: soc@0
+[ 1155.856858] glymur kernel: tx_macro 6a90000.codec: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.856919] glymur kernel: rx_macro 6a70000.codec: PM: calling platform_pm_resume @ 24424, parent: soc@0
+[ 1155.856977] glymur kernel: rx_macro 6a70000.codec: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.857040] glymur kernel: snd-x1e80100 sound: PM: calling platform_pm_resume @ 24424, parent: platform
+[ 1155.857096] glymur kernel: snd-x1e80100 sound: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1155.857204] glymur kernel: input input20: PM: calling input_dev_resume @ 24424, parent: card0
+[ 1155.857283] glymur kernel: input input20: PM: input_dev_resume returned 0 after 0 usecs
+[ 1155.857359] glymur kernel: rfkill rfkill1: PM: calling rfkill_resume @ 24424, parent: phy0
+[ 1155.857428] glymur kernel: rfkill rfkill1: PM: rfkill_resume returned 0 after 0 usecs
+[ 1155.857504] glymur kernel: PM: resume of devices complete after 916.685 msecs
+[ 1155.857509] glymur kernel: GFP mask restored
+[ 1155.857514] glymur kernel: OOM killer enabled.
+[ 1155.857520] glymur kernel: Restarting tasks: Starting
+[ 1155.857527] glymur kernel: Restarting tasks: Done
+[ 1155.857534] glymur kernel: efivarfs: resyncing variable state
+[ 1155.879517] glymur kernel: efivarfs: finished resyncing variable state
+[ 1155.887232] glymur kernel: PM: suspend exit
+[ 1155.938702] glymur systemd-journald[623]: Received client request to sync journal (with offlining).
+[ 1155.939056] glymur kernel: mhi mhi0: State change event to state: M1
+[ 1155.948004] glymur kernel: mhi mhi0: State change event to state: M0
+[ 1155.953005] glymur kernel: mhi mhi0: State change event to state: M1
+[ 1162.315072] glymur kernel: wlo1: authenticate with xx:xx:xx:xx:xx:xx (local address=xx:xx:xx:xx:xx:xx)
+[ 1162.315213] glymur kernel: wlo1: send auth to xx:xx:xx:xx:xx:xx (try 1/3)
+[ 1162.320116] glymur kernel: wlo1: authenticated
+[ 1162.320245] glymur kernel: wlo1: associate with xx:xx:xx:xx:xx:xx (try 1/3)
+[ 1162.326056] glymur kernel: wlo1: RX AssocResp from xx:xx:xx:xx:xx:xx (capab=0x1011 status=0 aid=1)
+[ 1162.338096] glymur kernel: wlo1: associated
+[ 1162.385005] glymur kernel: wlo1: Limiting TX power to 30 (30 - 0) dBm as advertised by xx:xx:xx:xx:xx:xx
+
+==== devices (after key2)
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+    |__ Port 001: Dev 002, If 0, Class=Video, Driver=uvcvideo, 480M
+    |__ Port 001: Dev 002, If 1, Class=Video, Driver=uvcvideo, 480M
+    |__ Port 001: Dev 002, If 2, Class=Video, Driver=uvcvideo, 480M
+    |__ Port 001: Dev 002, If 3, Class=Video, Driver=uvcvideo, 480M
+    |__ Port 001: Dev 002, If 4, Class=Application Specific Interface, Driver=[none], 480M
+/:  Bus 003.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 10000M
+    |__ Port 001: Dev 002, If 0, Class=Mass Storage, Driver=usb-storage, 5000M
+wlo1             UP             xx:xx:xx:xx:xx:xx <BROADCAST,MULTICAST,UP,LOWER_UP> 
+		type P2P-device
+	Interface wlo1
+		type managed
+		channel 157 (5785 MHz), width: 80 MHz, center1: 5775 MHz
+network: connected (site only):limited
+card 0: MAHUAHPOmniBook [MAHUA-HP-OmniBook-5-16-bf1xxx], device 0: MultiMedia1 Playback (*) []
+qcom-battmgr-ac:  
+qcom-battmgr-bat: Discharging 51
+qcom-battmgr-usb:  
+qcom-battmgr-wls:  
+ucsi-source-psy-pmic_glink.ucsi.01: Not charging 
+ucsi-source-psy-pmic_glink.ucsi.02: Not charging 
+card1-DP-1: disconnected disabled
+card1-DP-2: disconnected disabled
+card1-Writeback-1: unknown disabled
+card1-eDP-1: connected enabled
+EC fan 0 rpm, temp1 33000
+/dev/rtc
+/dev/rtc0
+
+==== sleep counters (after key2)
+adsp: Count: 77 Last Entered At: 24975430321 Last Exited At: 24975421898 Accumulated Duration: 20863397842 
+adsp_island: Count: 0 Last Entered At: 0 Last Exited At: 0 Accumulated Duration: 0 
+aosd: Count: 20 Last Entered At: 24745740528 Last Exited At: 24807558016 Accumulated Duration: 1626525616 
+apss: Count: 399 Last Entered At: 25017880511 Last Exited At: 25018146576 Accumulated Duration: 1886897948 
+cdsp1: 
+cdsp_nsp: Count: 41 Last Entered At: 11573659804 Last Exited At: 11573640976 Accumulated Duration: 23872377478 
+cdsp_nsp_1: 
+cdsp_nsp_2: 
+cdsp_nsp_3: 
+cxsd: Count: 20 Last Entered At: 24745731573 Last Exited At: 24807563952 Accumulated Duration: 1626781560 
+dcp: 
+ddr: Count: 20 Last Entered At: 24745705989 Last Exited At: 24807593481 Accumulated Duration: 1628360937 
+ddr_stats: DDR LPM Stat Name:0xd4	count:20	Duration (ticks):1628417364 DDR LPM Stat Name:0xd3	count:0	Duration (ticks):0 DDR LPM Stat Name:0x11	count:0	Duration (ticks):0 DDR LPM Stat Name:0xd0	count:20	Duration (ticks):23179174745 DDR Freq 200Mhz:	CP IDX:1	count:1	Duration (ticks):29672960 DDR Freq 547Mhz:	CP IDX:2	count:1	Duration (ticks):1776479744 DDR Freq 1353Mhz:	CP IDX:3	count:1	Duration (ticks):104448 DDR Freq 1555Mhz:	CP IDX:4	count:1	Duration (ticks):16370688 DDR Freq 1708Mhz:	CP IDX:5	count:1	Duration (ticks):9728 DDR Freq 2092Mhz:	CP IDX:6	count:1	Duration (ticks):17239246336 DDR Freq 2736Mhz:	CP IDX:7	count:1	Duration (ticks):315875840 DDR Freq 3187Mhz:	CP IDX:8	count:1	Duration (ticks):981561344 DDR Freq 3686Mhz:	CP IDX:9	count:1	Duration (ticks):408996864 DDR Freq 4224Mhz:	CP IDX:10	count:1	Duration (ticks):2410855936 DDR Freq 4761Mhz:	CP IDX:11	count:1	Duration (ticks):0 
+display: 
+gpdsp0: 
+gpdsp1: 
+gpu: 
+modem: 
+slpi: 
+slpi_island: 
+soccp: Count: 5490 Last Entered At: 25045016275 Last Exited At: 25044997058 Accumulated Duration: 24094224526 
+wpss: 
+fail:0
+failed_freeze:0
+failed_prepare:0
+failed_resume:2
+failed_resume_early:0
+failed_resume_noirq:0
+failed_suspend:0
+failed_suspend_late:0
+failed_suspend_noirq:0
+last_failed_dev:phy0
+last_failed_errno:0
+last_failed_step:resume
+success:67
+
+==== kernel log of key3
+[ 1173.510272] glymur kernel: pcieport 0004:00:00.0: PM: pci_pm_resume returned 0 after 13 usecs
+[ 1173.510350] glymur kernel: pcieport 0005:00:00.0: PM: pci_pm_resume returned 0 after 21 usecs
+[ 1173.510425] glymur kernel: ath12k_wifi7_pci 0004:01:00.0: PM: calling pci_pm_resume @ 17986, parent: 0004:00:00.0
+[ 1173.510499] glymur kernel: qcom_q6v5_pas 32300000.remoteproc: PM: calling platform_pm_resume @ 25167, parent: soc@0
+[ 1173.510564] glymur kernel: nvme 0005:01:00.0: PM: calling pci_pm_resume @ 17990, parent: 0005:00:00.0
+[ 1173.510636] glymur kernel: qcom_q6v5_pas 32300000.remoteproc: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.510700] glymur kernel: nvme 0005:01:00.0: PM: pci_pm_resume returned 0 after 2 usecs
+[ 1173.510796] glymur kernel: qcom-qmp-combo-phy fde000.phy: PM: calling pm_runtime_force_resume @ 25167, parent: soc@0
+[ 1173.510858] glymur kernel: qcom-qmp-combo-phy fde000.phy: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[ 1173.510917] glymur kernel: qcom-qmp-combo-phy 88e1000.phy: PM: calling pm_runtime_force_resume @ 25167, parent: soc@0
+[ 1173.510977] glymur kernel: qcom-qmp-combo-phy 88e1000.phy: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[ 1173.511039] glymur kernel: dwc3-qcom a000000.usb: PM: calling dwc3_qcom_pm_resume [dwc3_qcom] @ 25167, parent: soc@0
+[ 1173.511102] glymur kernel: dwc3-qcom a000000.usb: PM: dwc3_qcom_pm_resume [dwc3_qcom] returned 0 after 4230 usecs
+[ 1173.511161] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@2:temp-alarm@a00: PM: calling platform_pm_resume @ 25167, parent: 0-02
+[ 1173.511234] glymur kernel: xhci-hcd xhci-hcd.2.auto: PM: calling platform_pm_resume @ 17995, parent: a000000.usb
+[ 1173.511301] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@2:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.511378] glymur kernel: usb usb1: root hub lost power or was reset
+[ 1173.511482] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@2:gpio@8800: PM: calling platform_pm_resume @ 25167, parent: 0-02
+[ 1173.511554] glymur kernel: usb usb3: root hub lost power or was reset
+[ 1173.511653] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@2:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.511723] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@1:temp-alarm@a00: PM: calling platform_pm_resume @ 25167, parent: 0-01
+[ 1173.511800] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@1:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.511882] glymur kernel: qcom-bcl-hwmon c426000.spmi:pmic@1:sensor@4700: PM: calling platform_pm_resume @ 25167, parent: 0-01
+[ 1173.511953] glymur kernel: qcom-bcl-hwmon c426000.spmi:pmic@1:sensor@4700: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.512035] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@1:gpio@8800: PM: calling platform_pm_resume @ 25167, parent: 0-01
+[ 1173.512107] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@1:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.512179] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@5:temp-alarm@a00: PM: calling platform_pm_resume @ 25167, parent: 0-05
+[ 1173.512247] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@5:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.512319] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@5:gpio@8800: PM: calling platform_pm_resume @ 25167, parent: 0-05
+[ 1173.512398] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@5:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.512471] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@7:temp-alarm@a00: PM: calling platform_pm_resume @ 25167, parent: 0-07
+[ 1173.512539] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@7:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.512611] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@7:gpio@8800: PM: calling platform_pm_resume @ 25167, parent: 0-07
+[ 1173.512683] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@7:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.512750] glymur kernel: qcom-pon c426000.spmi:pmic@0:pon@1300: PM: calling platform_pm_resume @ 25167, parent: 0-00
+[ 1173.512820] glymur kernel: qcom-pon c426000.spmi:pmic@0:pon@1300: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.512899] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@0:gpio@b800: PM: calling platform_pm_resume @ 25167, parent: 0-00
+[ 1173.512972] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@0:gpio@b800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.513046] glymur kernel: qcom-spmi-adc5-gen3 c426000.spmi:pmic@0:adc@9000: PM: calling platform_pm_resume @ 25167, parent: 0-00
+[ 1173.513113] glymur kernel: qcom-spmi-adc5-gen3 c426000.spmi:pmic@0:adc@9000: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.513185] glymur kernel: rtc-pm8xxx c426000.spmi:pmic@0:rtc@6100: PM: calling platform_pm_resume @ 25167, parent: 0-00
+[ 1173.513257] glymur kernel: rtc-pm8xxx c426000.spmi:pmic@0:rtc@6100: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.513325] glymur kernel: qcom,spmi-sdam c426000.spmi:pmic@0:nvram@7100: PM: calling platform_pm_resume @ 25167, parent: 0-00
+[ 1173.513399] glymur kernel: qcom,spmi-sdam c426000.spmi:pmic@0:nvram@7100: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.513479] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@2:temp-alarm@a00: PM: calling platform_pm_resume @ 25167, parent: 1-02
+[ 1173.513550] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@2:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.513618] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@2:gpio@8800: PM: calling platform_pm_resume @ 25167, parent: 1-02
+[ 1173.513689] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@2:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.513762] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@3:temp-alarm@a00: PM: calling platform_pm_resume @ 25167, parent: 1-03
+[ 1173.513830] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@3:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.513904] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@3:gpio@8800: PM: calling platform_pm_resume @ 25167, parent: 1-03
+[ 1173.513992] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@3:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.514065] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@5:temp-alarm@a00: PM: calling platform_pm_resume @ 25167, parent: 1-05
+[ 1173.514133] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@5:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.514201] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@5:gpio@8800: PM: calling platform_pm_resume @ 25167, parent: 1-05
+[ 1173.514276] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@5:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.514347] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@b:temp-alarm@a00: PM: calling platform_pm_resume @ 25167, parent: 1-0b
+[ 1173.514417] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@b:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.514502] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@b:gpio@8800: PM: calling platform_pm_resume @ 25167, parent: 1-0b
+[ 1173.514585] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@b:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.514657] glymur kernel: xhci-hcd xhci-hcd.2.auto: PM: platform_pm_resume returned 0 after 2855 usecs
+[ 1173.514713] glymur kernel: qcom-bcl-hwmon c448000.spmi:pmic@9:sensor@4700: PM: calling platform_pm_resume @ 25167, parent: 2-09
+[ 1173.514784] glymur kernel: usb usb1: PM: calling usb_dev_resume @ 17995, parent: xhci-hcd.2.auto
+[ 1173.514885] glymur kernel: usb usb3: PM: calling usb_dev_resume @ 17990, parent: xhci-hcd.2.auto
+[ 1173.514988] glymur kernel: qcom-bcl-hwmon c448000.spmi:pmic@9:sensor@4700: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.515087] glymur kernel: dwc3-qcom a200000.usb: PM: calling dwc3_qcom_pm_resume [dwc3_qcom] @ 25167, parent: soc@0
+[ 1173.515150] glymur kernel: dwc3-qcom a200000.usb: PM: dwc3_qcom_pm_resume [dwc3_qcom] returned 0 after 2751 usecs
+[ 1173.515211] glymur kernel: msm-mdss ae00000.display-subsystem: PM: calling platform_pm_resume @ 25167, parent: soc@0
+[ 1173.515271] glymur kernel: xhci-hcd xhci-hcd.3.auto: PM: calling platform_pm_resume @ 18058, parent: a200000.usb
+[ 1173.515329] glymur kernel: usb usb2: root hub lost power or was reset
+[ 1173.515428] glymur kernel: msm-mdss ae00000.display-subsystem: PM: platform_pm_resume returned 0 after 188 usecs
+[ 1173.515489] glymur kernel: msm_dpu ae01000.display-controller: PM: calling pm_runtime_force_resume @ 25167, parent: ae00000.display-subsystem
+[ 1173.515557] glymur kernel: msm_dpu ae01000.display-controller: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[ 1173.515645] glymur kernel: msm-dp-display af6c000.displayport-controller: PM: calling msm_dp_pm_resume [msm] @ 25167, parent: ae00000.display-subsystem
+[ 1173.515712] glymur kernel: msm-dp-display af6c000.displayport-controller: PM: msm_dp_pm_resume [msm] returned 0 after 0 usecs
+[ 1173.515775] glymur kernel: qcom-eusb2-repeater c448000.spmi:pmic@9:phy@fd00: PM: calling platform_pm_resume @ 25167, parent: 2-09
+[ 1173.515844] glymur kernel: qcom-eusb2-repeater c448000.spmi:pmic@9:phy@fd00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.515917] glymur kernel: qcom-eusb2-repeater c448000.spmi:pmic@a:phy@fd00: PM: calling platform_pm_resume @ 25167, parent: 2-0a
+[ 1173.515985] glymur kernel: qcom-eusb2-repeater c448000.spmi:pmic@a:phy@fd00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.516060] glymur kernel: qcom-m31eusb2-phy fd3000.phy: PM: calling platform_pm_resume @ 25167, parent: soc@0
+[ 1173.516126] glymur kernel: qcom-m31eusb2-phy fd3000.phy: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.516207] glymur kernel: qcom-m31eusb2-phy fdd000.phy: PM: calling platform_pm_resume @ 25167, parent: soc@0
+[ 1173.516282] glymur kernel: qcom-m31eusb2-phy fdd000.phy: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.516344] glymur kernel: rtc rtc0: PM: calling rtc_resume @ 25167, parent: c426000.spmi:pmic@0:rtc@6100
+[ 1173.516406] glymur kernel: rtc rtc0: PM: rtc_resume returned 0 after 0 usecs
+[ 1173.516469] glymur kernel: dwc3-qcom a600000.usb: PM: calling dwc3_qcom_pm_resume [dwc3_qcom] @ 25167, parent: soc@0
+[ 1173.516529] glymur kernel: nvme nvme0: D3 entry latency set to 10 seconds
+[ 1173.516590] glymur kernel: xhci-hcd xhci-hcd.3.auto: PM: platform_pm_resume returned 0 after 1089 usecs
+[ 1173.516650] glymur kernel: usb usb2: PM: calling usb_dev_resume @ 399, parent: xhci-hcd.3.auto
+[ 1173.516770] glymur kernel: usb usb1: PM: usb_dev_resume returned 0 after 20496 usecs
+[ 1173.516866] glymur kernel: dwc3-qcom a600000.usb: PM: dwc3_qcom_pm_resume [dwc3_qcom] returned 0 after 24531 usecs
+[ 1173.516930] glymur kernel: dwc3-qcom a800000.usb: PM: calling dwc3_qcom_pm_resume [dwc3_qcom] @ 25167, parent: soc@0
+[ 1173.516993] glymur kernel: i2c_hid_of 0-003a: PM: i2c_hid_core_pm_resume [i2c_hid] returned 0 after 97995 usecs
+[ 1173.517057] glymur kernel: i2c_hid_of 8-0010: PM: i2c_hid_core_pm_resume [i2c_hid] returned 0 after 99393 usecs
+[ 1173.517122] glymur kernel: dwc3-qcom a800000.usb: PM: dwc3_qcom_pm_resume [dwc3_qcom] returned 0 after 56916 usecs
+[ 1173.517182] glymur kernel: samsung_atana33xc20 aux-af6c000.displayport-controller: PM: calling pm_runtime_force_resume @ 25167, parent: af6c000.displayport-controller
+[ 1173.517275] glymur kernel: samsung_atana33xc20 aux-af6c000.displayport-controller: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[ 1173.517348] glymur kernel: msm-dp-display af54000.displayport-controller: PM: calling msm_dp_pm_resume [msm] @ 25167, parent: ae00000.display-subsystem
+[ 1173.517416] glymur kernel: msm-dp-display af54000.displayport-controller: PM: msm_dp_pm_resume [msm] returned 0 after 0 usecs
+[ 1173.517479] glymur kernel: msm-dp-display af5c000.displayport-controller: PM: calling msm_dp_pm_resume [msm] @ 25167, parent: ae00000.display-subsystem
+[ 1173.517545] glymur kernel: msm-dp-display af5c000.displayport-controller: PM: msm_dp_pm_resume [msm] returned 0 after 0 usecs
+[ 1173.517613] glymur kernel: backlight dp_aux_backlight: PM: calling backlight_resume @ 25167, parent: aux-af6c000.displayport-controller
+[ 1173.517679] glymur kernel: backlight dp_aux_backlight: PM: backlight_resume returned 0 after 0 usecs
+[ 1173.517747] glymur kernel: adreno 3d00000.gpu: PM: calling platform_pm_resume @ 25167, parent: soc@0
+[ 1173.517824] glymur kernel: adreno 3d00000.gpu: PM: platform_pm_resume returned 0 after 4 usecs
+[ 1173.517887] glymur kernel: adreno_gmu 3d6c000.gmu: PM: calling platform_pm_resume @ 25167, parent: soc@0
+[ 1173.517948] glymur kernel: adreno_gmu 3d6c000.gmu: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.518015] glymur kernel: pm8941-pwrkey c426000.spmi:pmic@0:pon@1300:pwrkey: PM: calling platform_pm_resume @ 25167, parent: c426000.spmi:pmic@0:pon@1300
+[ 1173.518092] glymur kernel: pm8941-pwrkey c426000.spmi:pmic@0:pon@1300:pwrkey: PM: platform_pm_resume returned 0 after 1 usecs
+[ 1173.518167] glymur kernel: input input9: PM: calling input_dev_resume @ 25167, parent: 0018:0416:C300.0003
+[ 1173.518278] glymur kernel: input input9: PM: input_dev_resume returned 0 after 8 usecs
+[ 1173.518403] glymur kernel: hdmi-audio-codec hdmi-audio-codec.4.auto: PM: calling platform_pm_resume @ 25167, parent: af54000.displayport-controller
+[ 1173.518466] glymur kernel: hdmi-audio-codec hdmi-audio-codec.4.auto: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.518525] glymur kernel: hdmi-audio-codec hdmi-audio-codec.5.auto: PM: calling platform_pm_resume @ 25167, parent: af5c000.displayport-controller
+[ 1173.518588] glymur kernel: hdmi-audio-codec hdmi-audio-codec.5.auto: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.518651] glymur kernel: input input10: PM: calling input_dev_resume @ 25167, parent: 0018:04F3:44BF.0001
+[ 1173.518735] glymur kernel: input input10: PM: input_dev_resume returned 0 after 0 usecs
+[ 1173.518823] glymur kernel: input input11: PM: calling input_dev_resume @ 25167, parent: 0018:04F3:44BF.0001
+[ 1173.518920] glymur kernel: input input11: PM: input_dev_resume returned 0 after 0 usecs
+[ 1173.519005] glymur kernel: i2c_hid_of 4-0015: PM: i2c_hid_core_pm_resume [i2c_hid] returned 0 after 99344 usecs
+[ 1173.519068] glymur kernel: input input12: PM: calling input_dev_resume @ 25167, parent: 0018:04F3:44BF.0001
+[ 1173.519148] glymur kernel: input input12: PM: input_dev_resume returned 0 after 0 usecs
+[ 1173.519227] glymur kernel: input input14: PM: calling input_dev_resume @ 25167, parent: 0018:04F3:32EF.0002
+[ 1173.519314] glymur kernel: input input14: PM: input_dev_resume returned 0 after 0 usecs
+[ 1173.519406] glymur kernel: input input16: PM: calling input_dev_resume @ 25167, parent: 0018:04F3:32EF.0002
+[ 1173.519500] glymur kernel: input input16: PM: input_dev_resume returned 0 after 0 usecs
+[ 1173.519589] glymur kernel: input input17: PM: calling input_dev_resume @ 25167, parent: 0018:04F3:32EF.0002
+[ 1173.519685] glymur kernel: input input17: PM: input_dev_resume returned 0 after 0 usecs
+[ 1173.519780] glymur kernel: leds input9::numlock: PM: calling led_resume @ 25167, parent: input9
+[ 1173.519852] glymur kernel: leds input9::numlock: PM: led_resume returned 0 after 0 usecs
+[ 1173.519938] glymur kernel: leds input9::capslock: PM: calling led_resume @ 25167, parent: input9
+[ 1173.520017] glymur kernel: leds input9::capslock: PM: led_resume returned 0 after 0 usecs
+[ 1173.520088] glymur kernel: leds input9::scrolllock: PM: calling led_resume @ 25167, parent: input9
+[ 1173.520155] glymur kernel: leds input9::scrolllock: PM: led_resume returned 0 after 0 usecs
+[ 1173.520226] glymur kernel: leds input9::compose: PM: calling led_resume @ 25167, parent: input9
+[ 1173.520297] glymur kernel: leds input9::compose: PM: led_resume returned 0 after 0 usecs
+[ 1173.520364] glymur kernel: leds input9::kana: PM: calling led_resume @ 25167, parent: input9
+[ 1173.520434] glymur kernel: leds input9::kana: PM: led_resume returned 0 after 0 usecs
+[ 1173.520515] glymur kernel: q6apm-lpass-dais 6800000.remoteproc:glink-edge:gpr:service@1:bedais: PM: calling platform_pm_resume @ 25167, parent: gprsvc:service:2:1
+[ 1173.520539] glymur kernel: q6apm-lpass-dais 6800000.remoteproc:glink-edge:gpr:service@1:bedais: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.520560] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@1: PM: calling platform_pm_resume @ 25167, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1173.520584] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@1: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.520606] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@2: PM: calling platform_pm_resume @ 25167, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1173.520626] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@2: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.520646] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@3: PM: calling platform_pm_resume @ 25167, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1173.520666] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@3: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.520687] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@4: PM: calling platform_pm_resume @ 25167, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1173.520707] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@4: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.520727] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@5: PM: calling platform_pm_resume @ 25167, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1173.520752] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@5: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.520772] glymur kernel: q6apm-dai 6800000.remoteproc:glink-edge:gpr:service@1:dais: PM: calling platform_pm_resume @ 25167, parent: gprsvc:service:2:1
+[ 1173.520795] glymur kernel: q6apm-dai 6800000.remoteproc:glink-edge:gpr:service@1:dais: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.520816] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@6: PM: calling platform_pm_resume @ 25167, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1173.520836] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@6: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.520856] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@7: PM: calling platform_pm_resume @ 25167, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1173.520876] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@7: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.520895] glymur kernel: q6prm-lpass-clock 6800000.remoteproc:glink-edge:gpr:service@2:clock-controller: PM: calling platform_pm_resume @ 25167, parent: gprsvc:service:2:2
+[ 1173.520916] glymur kernel: q6prm-lpass-clock 6800000.remoteproc:glink-edge:gpr:service@2:clock-controller: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.520939] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@8: PM: calling platform_pm_resume @ 25167, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1173.520959] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@8: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.520982] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@c: PM: calling platform_pm_resume @ 25167, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1173.521006] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@c: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.521033] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@d: PM: calling platform_pm_resume @ 25167, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1173.521063] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@d: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.521086] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@e: PM: calling platform_pm_resume @ 25167, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1173.521108] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@e: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.521128] glymur kernel: hp-omnibook-5-ec 9-0076: PM: hpec_resume [hp_omnibook_5_ec] returned 0 after 125786 usecs
+[ 1173.521197] glymur kernel: input input18: PM: calling input_dev_resume @ 25167, parent: 9-0076
+[ 1173.521276] glymur kernel: input input18: PM: input_dev_resume returned 0 after 0 usecs
+[ 1173.521358] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@3: PM: calling platform_pm_resume @ 25167, parent: 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1173.521378] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@3: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.521400] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@4: PM: calling platform_pm_resume @ 25167, parent: 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1173.521421] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@4: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.521441] glymur kernel: rfkill rfkill0: PM: calling rfkill_resume @ 25167, parent: hci0
+[ 1173.521519] glymur kernel: rfkill rfkill0: PM: rfkill_resume returned 0 after 3 usecs
+[ 1173.521607] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@5: PM: calling platform_pm_resume @ 25167, parent: 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1173.521629] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@5: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.521651] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@6: PM: calling platform_pm_resume @ 25167, parent: 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1173.521674] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@6: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.521696] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@7: PM: calling platform_pm_resume @ 25167, parent: 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1173.521716] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@7: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.521737] glymur kernel: input input19: PM: calling input_dev_resume @ 25167, parent: c426000.spmi:pmic@0:pon@1300:pwrkey
+[ 1173.521821] glymur kernel: input input19: PM: input_dev_resume returned 0 after 0 usecs
+[ 1173.521904] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@8: PM: calling platform_pm_resume @ 25167, parent: 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1173.521928] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@8: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.521948] glymur kernel: usb usb2: PM: usb_dev_resume returned 0 after 126278 usecs
+[ 1173.522051] glymur kernel: usb 2-1: PM: calling usb_dev_resume @ 7700, parent: usb2
+[ 1173.522160] glymur kernel: nvme nvme0: 12/0/0 default/read/poll queues
+[ 1173.522219] glymur kernel: usb usb3: PM: usb_dev_resume returned 0 after 210621 usecs
+[ 1173.522316] glymur kernel: usb 3-1: PM: calling usb_dev_resume @ 7703, parent: usb3
+[ 1173.522413] glymur kernel: usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1173.522503] glymur kernel: usb 3-1: reset SuperSpeed USB device number 2 using xhci-hcd
+[ 1173.522594] glymur kernel: usb 3-1: PM: usb_dev_resume returned 0 after 135858 usecs
+[ 1173.522707] glymur kernel: scsi host0: PM: calling scsi_bus_resume @ 17995, parent: 3-1:1.0
+[ 1173.522774] glymur kernel: scsi host0: PM: scsi_bus_resume returned 0 after 0 usecs
+[ 1173.522837] glymur kernel: scsi target0:0:0: PM: calling scsi_bus_resume @ 17992, parent: host0
+[ 1173.522905] glymur kernel: scsi target0:0:0: PM: scsi_bus_resume returned 0 after 0 usecs
+[ 1173.522974] glymur kernel: sd 0:0:0:0: PM: calling scsi_bus_resume @ 17999, parent: target0:0:0
+[ 1173.523048] glymur kernel: sd 0:0:0:0: PM: scsi_bus_resume returned 0 after 2 usecs
+[ 1173.523121] glymur kernel: usb 2-1: PM: usb_dev_resume returned 0 after 257904 usecs
+[ 1173.523225] glymur kernel: debugfs: 'simulate_fw_crash' already exists in 'pci-0004:01:00.0'
+[ 1173.523232] glymur kernel: debugfs: 'device_dp_stats' already exists in 'pci-0004:01:00.0'
+[ 1173.523239] glymur kernel: ath12k_wifi7_pci 0004:01:00.0: PM: pci_pm_resume returned 0 after 898184 usecs
+[ 1173.523317] glymur kernel: ieee80211 phy0: PM: calling wiphy_resume [cfg80211] @ 17986, parent: 0004:01:00.0
+[ 1173.523376] glymur kernel: leds platform::mute: PM: calling led_resume @ 25167, parent: 9-0076
+[ 1173.523440] glymur kernel: ieee80211 phy0: PM: wiphy_resume [cfg80211] returned 0 after 10 usecs
+[ 1173.523501] glymur kernel: leds platform::mute: PM: led_resume returned 0 after 3 usecs
+[ 1173.523568] glymur kernel: leds platform::micmute: PM: calling led_resume @ 25167, parent: 9-0076
+[ 1173.523633] glymur kernel: leds platform::micmute: PM: led_resume returned 0 after 1 usecs
+[ 1173.523701] glymur kernel: qcom-sm8650-lpass-lpi-pinctrl 7760000.pinctrl: PM: calling platform_pm_resume @ 25167, parent: soc@0
+[ 1173.523781] glymur kernel: qcom-sm8650-lpass-lpi-pinctrl 7760000.pinctrl: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.523847] glymur kernel: leds platform::kbd_backlight: PM: calling led_resume @ 25167, parent: 9-0076
+[ 1173.523912] glymur kernel: leds platform::kbd_backlight: PM: led_resume returned 0 after 0 usecs
+[ 1173.523977] glymur kernel: va_macro 7660000.codec: PM: calling platform_pm_resume @ 25167, parent: soc@0
+[ 1173.524042] glymur kernel: va_macro 7660000.codec: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.524106] glymur kernel: wsa_macro 6cb0000.codec: PM: calling platform_pm_resume @ 25167, parent: soc@0
+[ 1173.524167] glymur kernel: wsa_macro 6cb0000.codec: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.524229] glymur kernel: wsa_macro 6c90000.codec: PM: calling platform_pm_resume @ 25167, parent: soc@0
+[ 1173.524302] glymur kernel: wsa_macro 6c90000.codec: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.524366] glymur kernel: qcom-soundwire 6c80000.soundwire: PM: calling platform_pm_resume @ 25167, parent: soc@0
+[ 1173.524429] glymur kernel: qcom-soundwire 6c80000.soundwire: PM: platform_pm_resume returned 0 after 1 usecs
+[ 1173.524490] glymur kernel: tx_macro 6a90000.codec: PM: calling platform_pm_resume @ 25167, parent: soc@0
+[ 1173.524552] glymur kernel: tx_macro 6a90000.codec: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.524630] glymur kernel: rx_macro 6a70000.codec: PM: calling platform_pm_resume @ 25167, parent: soc@0
+[ 1173.524689] glymur kernel: rx_macro 6a70000.codec: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.524748] glymur kernel: snd-x1e80100 sound: PM: calling platform_pm_resume @ 25167, parent: platform
+[ 1173.524808] glymur kernel: snd-x1e80100 sound: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1173.524872] glymur kernel: input input20: PM: calling input_dev_resume @ 25167, parent: card0
+[ 1173.524953] glymur kernel: input input20: PM: input_dev_resume returned 0 after 0 usecs
+[ 1173.525033] glymur kernel: rfkill rfkill1: PM: calling rfkill_resume @ 25167, parent: phy0
+[ 1173.525103] glymur kernel: rfkill rfkill1: PM: rfkill_resume returned 0 after 2 usecs
+[ 1173.525180] glymur kernel: PM: resume of devices complete after 919.425 msecs
+[ 1173.525187] glymur kernel: GFP mask restored
+[ 1173.525193] glymur kernel: OOM killer enabled.
+[ 1173.525199] glymur kernel: Restarting tasks: Starting
+[ 1173.525205] glymur kernel: Restarting tasks: Done
+[ 1173.525211] glymur kernel: efivarfs: resyncing variable state
+[ 1173.556877] glymur kernel: efivarfs: finished resyncing variable state
+[ 1173.570327] glymur kernel: PM: suspend exit
+[ 1173.629327] glymur systemd-journald[623]: Received client request to sync journal (with offlining).
+[ 1173.629801] glymur kernel: mhi mhi0: State change event to state: M1
+[ 1173.635006] glymur kernel: mhi mhi0: State change event to state: M0
+[ 1173.640005] glymur kernel: mhi mhi0: State change event to state: M1
+[ 1179.954183] glymur kernel: wlo1: authenticate with xx:xx:xx:xx:xx:xx (local address=xx:xx:xx:xx:xx:xx)
+[ 1179.954281] glymur kernel: wlo1: send auth to xx:xx:xx:xx:xx:xx (try 1/3)
+[ 1179.957004] glymur kernel: wlo1: authenticated
+[ 1179.957054] glymur kernel: wlo1: associate with xx:xx:xx:xx:xx:xx (try 1/3)
+[ 1179.962060] glymur kernel: wlo1: RX AssocResp from xx:xx:xx:xx:xx:xx (capab=0x1011 status=0 aid=3)
+[ 1179.975005] glymur kernel: wlo1: associated
+[ 1180.000066] glymur kernel: wlo1: Limiting TX power to 30 (30 - 0) dBm as advertised by xx:xx:xx:xx:xx:xx
+
+==== devices (after key3)
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+    |__ Port 001: Dev 002, If 0, Class=Video, Driver=uvcvideo, 480M
+    |__ Port 001: Dev 002, If 1, Class=Video, Driver=uvcvideo, 480M
+    |__ Port 001: Dev 002, If 2, Class=Video, Driver=uvcvideo, 480M
+    |__ Port 001: Dev 002, If 3, Class=Video, Driver=uvcvideo, 480M
+    |__ Port 001: Dev 002, If 4, Class=Application Specific Interface, Driver=[none], 480M
+/:  Bus 003.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 10000M
+    |__ Port 001: Dev 002, If 0, Class=Mass Storage, Driver=usb-storage, 5000M
+wlo1             UP             xx:xx:xx:xx:xx:xx <BROADCAST,MULTICAST,UP,LOWER_UP> 
+		type P2P-device
+	Interface wlo1
+		type managed
+		channel 157 (5785 MHz), width: 80 MHz, center1: 5775 MHz
+network: connected:full
+card 0: MAHUAHPOmniBook [MAHUA-HP-OmniBook-5-16-bf1xxx], device 0: MultiMedia1 Playback (*) []
+qcom-battmgr-ac:  
+qcom-battmgr-bat: Discharging 51
+qcom-battmgr-usb:  
+qcom-battmgr-wls:  
+ucsi-source-psy-pmic_glink.ucsi.01: Not charging 
+ucsi-source-psy-pmic_glink.ucsi.02: Not charging 
+card1-DP-1: disconnected disabled
+card1-DP-2: disconnected disabled
+card1-Writeback-1: unknown disabled
+card1-eDP-1: connected enabled
+EC fan 0 rpm, temp1 33000
+/dev/rtc
+/dev/rtc0
+
+==== sleep counters (after key3)
+adsp: Count: 78 Last Entered At: 26384225798 Last Exited At: 26384217463 Accumulated Duration: 22196276361 
+adsp_island: Count: 0 Last Entered At: 0 Last Exited At: 0 Accumulated Duration: 0 
+aosd: Count: 31 Last Entered At: 26105914240 Last Exited At: 26236420432 Accumulated Duration: 2633024896 
+apss: Count: 406 Last Entered At: 25691902662 Last Exited At: 26236419226 Accumulated Duration: 2956332058 
+cdsp1: 
+cdsp_nsp: Count: 41 Last Entered At: 11573659804 Last Exited At: 11573640976 Accumulated Duration: 25282266556 
+cdsp_nsp_1: 
+cdsp_nsp_2: 
+cdsp_nsp_3: 
+cxsd: Count: 31 Last Entered At: 26105904971 Last Exited At: 26236426385 Accumulated Duration: 2633412950 
+dcp: 
+ddr: Count: 31 Last Entered At: 26105879687 Last Exited At: 26236456029 Accumulated Duration: 2636068501 
+ddr_stats: DDR LPM Stat Name:0xd4	count:31	Duration (ticks):2636155107 DDR LPM Stat Name:0xd3	count:0	Duration (ticks):0 DDR LPM Stat Name:0x11	count:0	Duration (ticks):0 DDR LPM Stat Name:0xd0	count:31	Duration (ticks):23600299564 DDR Freq 200Mhz:	CP IDX:1	count:1	Duration (ticks):29672960 DDR Freq 547Mhz:	CP IDX:2	count:1	Duration (ticks):1838163456 DDR Freq 1353Mhz:	CP IDX:3	count:1	Duration (ticks):104448 DDR Freq 1555Mhz:	CP IDX:4	count:1	Duration (ticks):16449024 DDR Freq 1708Mhz:	CP IDX:5	count:1	Duration (ticks):10240 DDR Freq 2092Mhz:	CP IDX:6	count:1	Duration (ticks):17545506816 DDR Freq 2736Mhz:	CP IDX:7	count:1	Duration (ticks):324276736 DDR Freq 3187Mhz:	CP IDX:8	count:1	Duration (ticks):984692224 DDR Freq 3686Mhz:	CP IDX:9	count:1	Duration (ticks):415458304 DDR Freq 4224Mhz:	CP IDX:10	count:1	Duration (ticks):2445964800 DDR Freq 4761Mhz:	CP IDX:11	count:1	Duration (ticks):0 
+display: 
+gpdsp0: 
+gpdsp1: 
+gpu: 
+modem: 
+slpi: 
+slpi_island: 
+soccp: Count: 5764 Last Entered At: 26454286873 Last Exited At: 26454265957 Accumulated Duration: 25467759536 
+wpss: 
+fail:0
+failed_freeze:0
+failed_prepare:0
+failed_resume:2
+failed_resume_early:0
+failed_resume_noirq:0
+failed_suspend:0
+failed_suspend_late:0
+failed_suspend_noirq:0
+last_failed_dev:phy0
+last_failed_errno:0
+last_failed_step:resume
+success:68
+
+==== kernel log of lid
+[ 1203.697927] glymur kernel: qcom_q6v5_pas 6800000.remoteproc: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.697992] glymur kernel: pcieport 0005:00:00.0: PM: pci_pm_resume returned 0 after 20 usecs
+[ 1203.698103] glymur kernel: qcom_q6v5_pas 32300000.remoteproc: PM: calling platform_pm_resume @ 26027, parent: soc@0
+[ 1203.698168] glymur kernel: nvme 0005:01:00.0: PM: calling pci_pm_resume @ 17995, parent: 0005:00:00.0
+[ 1203.698243] glymur kernel: qcom_q6v5_pas 32300000.remoteproc: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.698303] glymur kernel: nvme 0005:01:00.0: PM: pci_pm_resume returned 0 after 2 usecs
+[ 1203.698381] glymur kernel: qcom-qmp-combo-phy fde000.phy: PM: calling pm_runtime_force_resume @ 26027, parent: soc@0
+[ 1203.698441] glymur kernel: qcom-qmp-combo-phy fde000.phy: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[ 1203.698501] glymur kernel: qcom-qmp-combo-phy 88e1000.phy: PM: calling pm_runtime_force_resume @ 26027, parent: soc@0
+[ 1203.698564] glymur kernel: qcom-qmp-combo-phy 88e1000.phy: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[ 1203.698659] glymur kernel: dwc3-qcom a000000.usb: PM: calling dwc3_qcom_pm_resume [dwc3_qcom] @ 26027, parent: soc@0
+[ 1203.698722] glymur kernel: dwc3-qcom a000000.usb: PM: dwc3_qcom_pm_resume [dwc3_qcom] returned 0 after 4212 usecs
+[ 1203.698783] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@2:temp-alarm@a00: PM: calling platform_pm_resume @ 26027, parent: 0-02
+[ 1203.698852] glymur kernel: xhci-hcd xhci-hcd.2.auto: PM: calling platform_pm_resume @ 17995, parent: a000000.usb
+[ 1203.698915] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@2:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.698985] glymur kernel: usb usb1: root hub lost power or was reset
+[ 1203.699089] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@2:gpio@8800: PM: calling platform_pm_resume @ 26027, parent: 0-02
+[ 1203.699175] glymur kernel: usb usb3: root hub lost power or was reset
+[ 1203.699275] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@2:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.699347] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@1:temp-alarm@a00: PM: calling platform_pm_resume @ 26027, parent: 0-01
+[ 1203.699418] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@1:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.699493] glymur kernel: qcom-bcl-hwmon c426000.spmi:pmic@1:sensor@4700: PM: calling platform_pm_resume @ 26027, parent: 0-01
+[ 1203.699562] glymur kernel: qcom-bcl-hwmon c426000.spmi:pmic@1:sensor@4700: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.699635] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@1:gpio@8800: PM: calling platform_pm_resume @ 26027, parent: 0-01
+[ 1203.699734] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@1:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.699808] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@5:temp-alarm@a00: PM: calling platform_pm_resume @ 26027, parent: 0-05
+[ 1203.699880] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@5:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.699948] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@5:gpio@8800: PM: calling platform_pm_resume @ 26027, parent: 0-05
+[ 1203.700025] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@5:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.700094] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@7:temp-alarm@a00: PM: calling platform_pm_resume @ 26027, parent: 0-07
+[ 1203.700162] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@7:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.700237] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@7:gpio@8800: PM: calling platform_pm_resume @ 26027, parent: 0-07
+[ 1203.700327] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@7:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.700399] glymur kernel: qcom-pon c426000.spmi:pmic@0:pon@1300: PM: calling platform_pm_resume @ 26027, parent: 0-00
+[ 1203.700468] glymur kernel: qcom-pon c426000.spmi:pmic@0:pon@1300: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.700538] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@0:gpio@b800: PM: calling platform_pm_resume @ 26027, parent: 0-00
+[ 1203.700609] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@0:gpio@b800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.700678] glymur kernel: qcom-spmi-adc5-gen3 c426000.spmi:pmic@0:adc@9000: PM: calling platform_pm_resume @ 26027, parent: 0-00
+[ 1203.700749] glymur kernel: qcom-spmi-adc5-gen3 c426000.spmi:pmic@0:adc@9000: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.700832] glymur kernel: rtc-pm8xxx c426000.spmi:pmic@0:rtc@6100: PM: calling platform_pm_resume @ 26027, parent: 0-00
+[ 1203.700903] glymur kernel: rtc-pm8xxx c426000.spmi:pmic@0:rtc@6100: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.700971] glymur kernel: qcom,spmi-sdam c426000.spmi:pmic@0:nvram@7100: PM: calling platform_pm_resume @ 26027, parent: 0-00
+[ 1203.701040] glymur kernel: qcom,spmi-sdam c426000.spmi:pmic@0:nvram@7100: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.701113] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@2:temp-alarm@a00: PM: calling platform_pm_resume @ 26027, parent: 1-02
+[ 1203.701181] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@2:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.701251] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@2:gpio@8800: PM: calling platform_pm_resume @ 26027, parent: 1-02
+[ 1203.701327] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@2:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.701415] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@3:temp-alarm@a00: PM: calling platform_pm_resume @ 26027, parent: 1-03
+[ 1203.701488] glymur kernel: nvme nvme0: D3 entry latency set to 10 seconds
+[ 1203.701548] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@3:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.701622] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@3:gpio@8800: PM: calling platform_pm_resume @ 26027, parent: 1-03
+[ 1203.701693] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@3:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.701761] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@5:temp-alarm@a00: PM: calling platform_pm_resume @ 26027, parent: 1-05
+[ 1203.701836] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@5:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.701916] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@5:gpio@8800: PM: calling platform_pm_resume @ 26027, parent: 1-05
+[ 1203.701989] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@5:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.702069] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@b:temp-alarm@a00: PM: calling platform_pm_resume @ 26027, parent: 1-0b
+[ 1203.702139] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@b:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.702211] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@b:gpio@8800: PM: calling platform_pm_resume @ 26027, parent: 1-0b
+[ 1203.702279] glymur kernel: xhci-hcd xhci-hcd.2.auto: PM: platform_pm_resume returned 0 after 2817 usecs
+[ 1203.702338] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@b:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.702414] glymur kernel: usb usb1: PM: calling usb_dev_resume @ 17995, parent: xhci-hcd.2.auto
+[ 1203.702522] glymur kernel: usb usb3: PM: calling usb_dev_resume @ 17994, parent: xhci-hcd.2.auto
+[ 1203.702618] glymur kernel: qcom-bcl-hwmon c448000.spmi:pmic@9:sensor@4700: PM: calling platform_pm_resume @ 26027, parent: 2-09
+[ 1203.702692] glymur kernel: qcom-bcl-hwmon c448000.spmi:pmic@9:sensor@4700: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.702763] glymur kernel: dwc3-qcom a200000.usb: PM: calling dwc3_qcom_pm_resume [dwc3_qcom] @ 26027, parent: soc@0
+[ 1203.702822] glymur kernel: dwc3-qcom a200000.usb: PM: dwc3_qcom_pm_resume [dwc3_qcom] returned 0 after 2646 usecs
+[ 1203.702884] glymur kernel: xhci-hcd xhci-hcd.3.auto: PM: calling platform_pm_resume @ 17997, parent: a200000.usb
+[ 1203.702953] glymur kernel: msm-mdss ae00000.display-subsystem: PM: calling platform_pm_resume @ 26027, parent: soc@0
+[ 1203.703021] glymur kernel: usb usb2: root hub lost power or was reset
+[ 1203.703119] glymur kernel: msm-mdss ae00000.display-subsystem: PM: platform_pm_resume returned 0 after 1124 usecs
+[ 1203.703180] glymur kernel: msm_dpu ae01000.display-controller: PM: calling pm_runtime_force_resume @ 26027, parent: ae00000.display-subsystem
+[ 1203.703247] glymur kernel: xhci-hcd xhci-hcd.3.auto: PM: platform_pm_resume returned 0 after 1267 usecs
+[ 1203.703307] glymur kernel: msm_dpu ae01000.display-controller: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[ 1203.703370] glymur kernel: usb usb2: PM: calling usb_dev_resume @ 18058, parent: xhci-hcd.3.auto
+[ 1203.703470] glymur kernel: msm-dp-display af6c000.displayport-controller: PM: calling msm_dp_pm_resume [msm] @ 26027, parent: ae00000.display-subsystem
+[ 1203.703546] glymur kernel: msm-dp-display af6c000.displayport-controller: PM: msm_dp_pm_resume [msm] returned 0 after 1 usecs
+[ 1203.703612] glymur kernel: qcom-eusb2-repeater c448000.spmi:pmic@9:phy@fd00: PM: calling platform_pm_resume @ 26027, parent: 2-09
+[ 1203.703681] glymur kernel: qcom-eusb2-repeater c448000.spmi:pmic@9:phy@fd00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.703751] glymur kernel: qcom-eusb2-repeater c448000.spmi:pmic@a:phy@fd00: PM: calling platform_pm_resume @ 26027, parent: 2-0a
+[ 1203.703822] glymur kernel: qcom-eusb2-repeater c448000.spmi:pmic@a:phy@fd00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.703889] glymur kernel: qcom-m31eusb2-phy fd3000.phy: PM: calling platform_pm_resume @ 26027, parent: soc@0
+[ 1203.703952] glymur kernel: qcom-m31eusb2-phy fd3000.phy: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.704023] glymur kernel: qcom-m31eusb2-phy fdd000.phy: PM: calling platform_pm_resume @ 26027, parent: soc@0
+[ 1203.704101] glymur kernel: qcom-m31eusb2-phy fdd000.phy: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.704164] glymur kernel: rtc rtc0: PM: calling rtc_resume @ 26027, parent: c426000.spmi:pmic@0:rtc@6100
+[ 1203.704223] glymur kernel: rtc rtc0: PM: rtc_resume returned 0 after 0 usecs
+[ 1203.704282] glymur kernel: dwc3-qcom a600000.usb: PM: calling dwc3_qcom_pm_resume [dwc3_qcom] @ 26027, parent: soc@0
+[ 1203.704348] glymur kernel: usb usb1: PM: usb_dev_resume returned 0 after 20317 usecs
+[ 1203.704443] glymur kernel: dwc3-qcom a600000.usb: PM: dwc3_qcom_pm_resume [dwc3_qcom] returned 0 after 24105 usecs
+[ 1203.704506] glymur kernel: dwc3-qcom a800000.usb: PM: calling dwc3_qcom_pm_resume [dwc3_qcom] @ 26027, parent: soc@0
+[ 1203.704587] glymur kernel: i2c_hid_of 8-0010: PM: i2c_hid_core_pm_resume [i2c_hid] returned 0 after 60786 usecs
+[ 1203.704654] glymur kernel: nvme nvme0: 12/0/0 default/read/poll queues
+[ 1203.704712] glymur kernel: i2c_hid_of 0-003a: PM: i2c_hid_core_pm_resume [i2c_hid] returned 0 after 61797 usecs
+[ 1203.704775] glymur kernel: i2c_hid_of 4-0015: PM: i2c_hid_core_pm_resume [i2c_hid] returned 0 after 61980 usecs
+[ 1203.704839] glymur kernel: dwc3-qcom a800000.usb: PM: dwc3_qcom_pm_resume [dwc3_qcom] returned 0 after 24811 usecs
+[ 1203.704901] glymur kernel: samsung_atana33xc20 aux-af6c000.displayport-controller: PM: calling pm_runtime_force_resume @ 26027, parent: af6c000.displayport-controller
+[ 1203.704968] glymur kernel: samsung_atana33xc20 aux-af6c000.displayport-controller: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[ 1203.705040] glymur kernel: msm-dp-display af54000.displayport-controller: PM: calling msm_dp_pm_resume [msm] @ 26027, parent: ae00000.display-subsystem
+[ 1203.705109] glymur kernel: msm-dp-display af54000.displayport-controller: PM: msm_dp_pm_resume [msm] returned 0 after 0 usecs
+[ 1203.705185] glymur kernel: msm-dp-display af5c000.displayport-controller: PM: calling msm_dp_pm_resume [msm] @ 26027, parent: ae00000.display-subsystem
+[ 1203.705250] glymur kernel: msm-dp-display af5c000.displayport-controller: PM: msm_dp_pm_resume [msm] returned 0 after 0 usecs
+[ 1203.705313] glymur kernel: backlight dp_aux_backlight: PM: calling backlight_resume @ 26027, parent: aux-af6c000.displayport-controller
+[ 1203.705383] glymur kernel: backlight dp_aux_backlight: PM: backlight_resume returned 0 after 0 usecs
+[ 1203.705450] glymur kernel: adreno 3d00000.gpu: PM: calling platform_pm_resume @ 26027, parent: soc@0
+[ 1203.705509] glymur kernel: adreno 3d00000.gpu: PM: platform_pm_resume returned 0 after 4 usecs
+[ 1203.705571] glymur kernel: adreno_gmu 3d6c000.gmu: PM: calling platform_pm_resume @ 26027, parent: soc@0
+[ 1203.705635] glymur kernel: adreno_gmu 3d6c000.gmu: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.705709] glymur kernel: pm8941-pwrkey c426000.spmi:pmic@0:pon@1300:pwrkey: PM: calling platform_pm_resume @ 26027, parent: c426000.spmi:pmic@0:pon@1300
+[ 1203.705786] glymur kernel: pm8941-pwrkey c426000.spmi:pmic@0:pon@1300:pwrkey: PM: platform_pm_resume returned 0 after 2 usecs
+[ 1203.705857] glymur kernel: input input9: PM: calling input_dev_resume @ 26027, parent: 0018:0416:C300.0003
+[ 1203.705972] glymur kernel: input input9: PM: input_dev_resume returned 0 after 8 usecs
+[ 1203.706084] glymur kernel: hdmi-audio-codec hdmi-audio-codec.4.auto: PM: calling platform_pm_resume @ 26027, parent: af54000.displayport-controller
+[ 1203.706147] glymur kernel: hdmi-audio-codec hdmi-audio-codec.4.auto: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.706211] glymur kernel: hdmi-audio-codec hdmi-audio-codec.5.auto: PM: calling platform_pm_resume @ 26027, parent: af5c000.displayport-controller
+[ 1203.706286] glymur kernel: hdmi-audio-codec hdmi-audio-codec.5.auto: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.706348] glymur kernel: input input10: PM: calling input_dev_resume @ 26027, parent: 0018:04F3:44BF.0001
+[ 1203.706433] glymur kernel: input input10: PM: input_dev_resume returned 0 after 0 usecs
+[ 1203.706522] glymur kernel: input input11: PM: calling input_dev_resume @ 26027, parent: 0018:04F3:44BF.0001
+[ 1203.706601] glymur kernel: input input11: PM: input_dev_resume returned 0 after 0 usecs
+[ 1203.706683] glymur kernel: input input12: PM: calling input_dev_resume @ 26027, parent: 0018:04F3:44BF.0001
+[ 1203.706778] glymur kernel: input input12: PM: input_dev_resume returned 0 after 0 usecs
+[ 1203.706857] glymur kernel: input input14: PM: calling input_dev_resume @ 26027, parent: 0018:04F3:32EF.0002
+[ 1203.706942] glymur kernel: input input14: PM: input_dev_resume returned 0 after 0 usecs
+[ 1203.707031] glymur kernel: input input16: PM: calling input_dev_resume @ 26027, parent: 0018:04F3:32EF.0002
+[ 1203.707123] glymur kernel: input input16: PM: input_dev_resume returned 0 after 0 usecs
+[ 1203.707209] glymur kernel: input input17: PM: calling input_dev_resume @ 26027, parent: 0018:04F3:32EF.0002
+[ 1203.707307] glymur kernel: input input17: PM: input_dev_resume returned 0 after 0 usecs
+[ 1203.707418] glymur kernel: leds input9::numlock: PM: calling led_resume @ 26027, parent: input9
+[ 1203.707488] glymur kernel: leds input9::numlock: PM: led_resume returned 0 after 0 usecs
+[ 1203.707557] glymur kernel: leds input9::capslock: PM: calling led_resume @ 26027, parent: input9
+[ 1203.707631] glymur kernel: leds input9::capslock: PM: led_resume returned 0 after 0 usecs
+[ 1203.707698] glymur kernel: leds input9::scrolllock: PM: calling led_resume @ 26027, parent: input9
+[ 1203.707770] glymur kernel: leds input9::scrolllock: PM: led_resume returned 0 after 0 usecs
+[ 1203.707850] glymur kernel: leds input9::compose: PM: calling led_resume @ 26027, parent: input9
+[ 1203.707970] glymur kernel: leds input9::compose: PM: led_resume returned 0 after 0 usecs
+[ 1203.708044] glymur kernel: leds input9::kana: PM: calling led_resume @ 26027, parent: input9
+[ 1203.708111] glymur kernel: leds input9::kana: PM: led_resume returned 0 after 0 usecs
+[ 1203.708181] glymur kernel: q6apm-lpass-dais 6800000.remoteproc:glink-edge:gpr:service@1:bedais: PM: calling platform_pm_resume @ 26027, parent: gprsvc:service:2:1
+[ 1203.708202] glymur kernel: q6apm-lpass-dais 6800000.remoteproc:glink-edge:gpr:service@1:bedais: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.708226] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@1: PM: calling platform_pm_resume @ 26027, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1203.708248] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@1: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.708271] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@2: PM: calling platform_pm_resume @ 26027, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1203.708294] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@2: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.708314] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@3: PM: calling platform_pm_resume @ 26027, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1203.708335] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@3: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.708357] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@4: PM: calling platform_pm_resume @ 26027, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1203.708377] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@4: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.708399] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@5: PM: calling platform_pm_resume @ 26027, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1203.708420] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@5: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.708441] glymur kernel: q6apm-dai 6800000.remoteproc:glink-edge:gpr:service@1:dais: PM: calling platform_pm_resume @ 26027, parent: gprsvc:service:2:1
+[ 1203.708464] glymur kernel: q6apm-dai 6800000.remoteproc:glink-edge:gpr:service@1:dais: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.708499] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@6: PM: calling platform_pm_resume @ 26027, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1203.708529] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@6: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.708552] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@7: PM: calling platform_pm_resume @ 26027, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1203.708572] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@7: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.708594] glymur kernel: q6prm-lpass-clock 6800000.remoteproc:glink-edge:gpr:service@2:clock-controller: PM: calling platform_pm_resume @ 26027, parent: gprsvc:service:2:2
+[ 1203.708616] glymur kernel: q6prm-lpass-clock 6800000.remoteproc:glink-edge:gpr:service@2:clock-controller: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.708635] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@8: PM: calling platform_pm_resume @ 26027, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1203.708655] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@8: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.708675] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@c: PM: calling platform_pm_resume @ 26027, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1203.708695] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@c: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.708716] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@d: PM: calling platform_pm_resume @ 26027, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1203.708737] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@d: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.708759] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@e: PM: calling platform_pm_resume @ 26027, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1203.708781] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@e: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.708804] glymur kernel: usb usb3: PM: usb_dev_resume returned 0 after 101407 usecs
+[ 1203.708900] glymur kernel: usb 3-1: PM: calling usb_dev_resume @ 18001, parent: usb3
+[ 1203.709001] glymur kernel: hp-omnibook-5-ec 9-0076: PM: hpec_resume [hp_omnibook_5_ec] returned 0 after 123161 usecs
+[ 1203.709093] glymur kernel: input input18: PM: calling input_dev_resume @ 26027, parent: 9-0076
+[ 1203.709196] glymur kernel: input input18: PM: input_dev_resume returned 0 after 0 usecs
+[ 1203.709277] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@3: PM: calling platform_pm_resume @ 26027, parent: 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1203.709300] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@3: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.709323] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@4: PM: calling platform_pm_resume @ 26027, parent: 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1203.709344] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@4: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.709364] glymur kernel: rfkill rfkill0: PM: calling rfkill_resume @ 26027, parent: hci0
+[ 1203.709445] glymur kernel: rfkill rfkill0: PM: rfkill_resume returned 0 after 3 usecs
+[ 1203.709521] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@5: PM: calling platform_pm_resume @ 26027, parent: 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1203.709542] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@5: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.709563] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@6: PM: calling platform_pm_resume @ 26027, parent: 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1203.709586] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@6: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.709610] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@7: PM: calling platform_pm_resume @ 26027, parent: 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1203.709634] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@7: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.709663] glymur kernel: input input19: PM: calling input_dev_resume @ 26027, parent: c426000.spmi:pmic@0:pon@1300:pwrkey
+[ 1203.709769] glymur kernel: input input19: PM: input_dev_resume returned 0 after 0 usecs
+[ 1203.709853] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@8: PM: calling platform_pm_resume @ 26027, parent: 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1203.709873] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@8: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.709894] glymur kernel: usb usb2: PM: usb_dev_resume returned 0 after 128979 usecs
+[ 1203.709992] glymur kernel: usb 2-1: PM: calling usb_dev_resume @ 17999, parent: usb2
+[ 1203.710085] glymur kernel: usb 3-1: reset SuperSpeed USB device number 2 using xhci-hcd
+[ 1203.710179] glymur kernel: usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1203.710299] glymur kernel: usb 3-1: PM: usb_dev_resume returned 0 after 156042 usecs
+[ 1203.710393] glymur kernel: scsi host0: PM: calling scsi_bus_resume @ 17995, parent: 3-1:1.0
+[ 1203.710457] glymur kernel: scsi host0: PM: scsi_bus_resume returned 0 after 0 usecs
+[ 1203.710522] glymur kernel: scsi target0:0:0: PM: calling scsi_bus_resume @ 1166, parent: host0
+[ 1203.710589] glymur kernel: scsi target0:0:0: PM: scsi_bus_resume returned 0 after 0 usecs
+[ 1203.710653] glymur kernel: sd 0:0:0:0: PM: calling scsi_bus_resume @ 17996, parent: target0:0:0
+[ 1203.710724] glymur kernel: sd 0:0:0:0: PM: scsi_bus_resume returned 0 after 2 usecs
+[ 1203.710824] glymur kernel: usb 2-1: PM: usb_dev_resume returned 0 after 258310 usecs
+[ 1203.710917] glymur kernel: debugfs: 'simulate_fw_crash' already exists in 'pci-0004:01:00.0'
+[ 1203.710924] glymur kernel: debugfs: 'device_dp_stats' already exists in 'pci-0004:01:00.0'
+[ 1203.710931] glymur kernel: ath12k_wifi7_pci 0004:01:00.0: PM: pci_pm_resume returned 0 after 891316 usecs
+[ 1203.711010] glymur kernel: leds platform::mute: PM: calling led_resume @ 26027, parent: 9-0076
+[ 1203.711075] glymur kernel: ieee80211 phy0: PM: calling wiphy_resume [cfg80211] @ 18057, parent: 0004:01:00.0
+[ 1203.711154] glymur kernel: leds platform::mute: PM: led_resume returned 0 after 3 usecs
+[ 1203.711219] glymur kernel: ieee80211 phy0: PM: wiphy_resume [cfg80211] returned 0 after 11 usecs
+[ 1203.711280] glymur kernel: leds platform::micmute: PM: calling led_resume @ 26027, parent: 9-0076
+[ 1203.711364] glymur kernel: leds platform::micmute: PM: led_resume returned 0 after 0 usecs
+[ 1203.711478] glymur kernel: qcom-sm8650-lpass-lpi-pinctrl 7760000.pinctrl: PM: calling platform_pm_resume @ 26027, parent: soc@0
+[ 1203.711544] glymur kernel: qcom-sm8650-lpass-lpi-pinctrl 7760000.pinctrl: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.711607] glymur kernel: leds platform::kbd_backlight: PM: calling led_resume @ 26027, parent: 9-0076
+[ 1203.711677] glymur kernel: leds platform::kbd_backlight: PM: led_resume returned 0 after 0 usecs
+[ 1203.711748] glymur kernel: va_macro 7660000.codec: PM: calling platform_pm_resume @ 26027, parent: soc@0
+[ 1203.711810] glymur kernel: va_macro 7660000.codec: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.711873] glymur kernel: wsa_macro 6cb0000.codec: PM: calling platform_pm_resume @ 26027, parent: soc@0
+[ 1203.711967] glymur kernel: wsa_macro 6cb0000.codec: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.712036] glymur kernel: wsa_macro 6c90000.codec: PM: calling platform_pm_resume @ 26027, parent: soc@0
+[ 1203.712101] glymur kernel: wsa_macro 6c90000.codec: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.712163] glymur kernel: qcom-soundwire 6c80000.soundwire: PM: calling platform_pm_resume @ 26027, parent: soc@0
+[ 1203.712226] glymur kernel: qcom-soundwire 6c80000.soundwire: PM: platform_pm_resume returned 0 after 1 usecs
+[ 1203.712291] glymur kernel: tx_macro 6a90000.codec: PM: calling platform_pm_resume @ 26027, parent: soc@0
+[ 1203.712351] glymur kernel: tx_macro 6a90000.codec: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.712411] glymur kernel: rx_macro 6a70000.codec: PM: calling platform_pm_resume @ 26027, parent: soc@0
+[ 1203.712475] glymur kernel: rx_macro 6a70000.codec: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.712591] glymur kernel: snd-x1e80100 sound: PM: calling platform_pm_resume @ 26027, parent: platform
+[ 1203.712652] glymur kernel: snd-x1e80100 sound: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1203.712709] glymur kernel: input input20: PM: calling input_dev_resume @ 26027, parent: card0
+[ 1203.712785] glymur kernel: input input20: PM: input_dev_resume returned 0 after 0 usecs
+[ 1203.712864] glymur kernel: rfkill rfkill1: PM: calling rfkill_resume @ 26027, parent: phy0
+[ 1203.712938] glymur kernel: rfkill rfkill1: PM: rfkill_resume returned 0 after 1 usecs
+[ 1203.713014] glymur kernel: PM: resume of devices complete after 912.557 msecs
+[ 1203.713020] glymur kernel: GFP mask restored
+[ 1203.713026] glymur kernel: OOM killer enabled.
+[ 1203.713031] glymur kernel: Restarting tasks: Starting
+[ 1203.713037] glymur kernel: Restarting tasks: Done
+[ 1203.713043] glymur kernel: efivarfs: resyncing variable state
+[ 1203.735124] glymur kernel: efivarfs: finished resyncing variable state
+[ 1203.743004] glymur kernel: PM: suspend exit
+[ 1203.832777] glymur systemd-journald[623]: Received client request to sync journal (with offlining).
+[ 1203.833075] glymur kernel: mhi mhi0: State change event to state: M1
+[ 1203.833261] glymur kernel: mhi mhi0: State change event to state: M0
+[ 1203.833379] glymur kernel: mhi mhi0: State change event to state: M1
+[ 1210.085067] glymur kernel: wlo1: authenticate with xx:xx:xx:xx:xx:xx (local address=xx:xx:xx:xx:xx:xx)
+[ 1210.085103] glymur kernel: wlo1: send auth to xx:xx:xx:xx:xx:xx (try 1/3)
+[ 1210.089069] glymur kernel: wlo1: authenticated
+[ 1210.089103] glymur kernel: wlo1: associate with xx:xx:xx:xx:xx:xx (try 1/3)
+[ 1210.094060] glymur kernel: wlo1: associate with xx:xx:xx:xx:xx:xx (try 2/3)
+[ 1210.100059] glymur kernel: wlo1: RX AssocResp from xx:xx:xx:xx:xx:xx (capab=0x1011 status=0 aid=3)
+[ 1210.112071] glymur kernel: wlo1: associated
+[ 1210.167009] glymur kernel: wlo1: Limiting TX power to 30 (30 - 0) dBm as advertised by xx:xx:xx:xx:xx:xx
+
+==== devices (after lid)
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+    |__ Port 001: Dev 002, If 0, Class=Video, Driver=uvcvideo, 480M
+    |__ Port 001: Dev 002, If 1, Class=Video, Driver=uvcvideo, 480M
+    |__ Port 001: Dev 002, If 2, Class=Video, Driver=uvcvideo, 480M
+    |__ Port 001: Dev 002, If 3, Class=Video, Driver=uvcvideo, 480M
+    |__ Port 001: Dev 002, If 4, Class=Application Specific Interface, Driver=[none], 480M
+/:  Bus 003.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 10000M
+    |__ Port 001: Dev 002, If 0, Class=Mass Storage, Driver=usb-storage, 5000M
+wlo1             UP             xx:xx:xx:xx:xx:xx <BROADCAST,MULTICAST,UP,LOWER_UP> 
+		type P2P-device
+	Interface wlo1
+		type managed
+		channel 157 (5785 MHz), width: 80 MHz, center1: 5775 MHz
+network: connected:full
+card 0: MAHUAHPOmniBook [MAHUA-HP-OmniBook-5-16-bf1xxx], device 0: MultiMedia1 Playback (*) []
+qcom-battmgr-ac:  
+qcom-battmgr-bat: Discharging 50
+qcom-battmgr-usb:  
+qcom-battmgr-wls:  
+ucsi-source-psy-pmic_glink.ucsi.01: Not charging 
+ucsi-source-psy-pmic_glink.ucsi.02: Not charging 
+card1-DP-1: disconnected disabled
+card1-DP-2: disconnected disabled
+card1-Writeback-1: unknown disabled
+card1-eDP-1: connected enabled
+EC fan 0 rpm, temp1 31000
+/dev/rtc
+/dev/rtc0
+
+==== sleep counters (after lid)
+adsp: Count: 79 Last Entered At: 29372917181 Last Exited At: 29372907853 Accumulated Duration: 25108497497 
+adsp_island: Count: 0 Last Entered At: 0 Last Exited At: 0 Accumulated Duration: 0 
+aosd: Count: 57 Last Entered At: 29244860224 Last Exited At: 29246492208 Accumulated Duration: 4871766144 
+apss: Count: 410 Last Entered At: 29049178295 Last Exited At: 29246491002 Accumulated Duration: 5364549090 
+cdsp1: 
+cdsp_nsp: Count: 41 Last Entered At: 11573659804 Last Exited At: 11573640976 Accumulated Duration: 28271684207 
+cdsp_nsp_1: 
+cdsp_nsp_2: 
+cdsp_nsp_3: 
+cxsd: Count: 57 Last Entered At: 29244851483 Last Exited At: 29246498087 Accumulated Duration: 4872479638 
+dcp: 
+ddr: Count: 57 Last Entered At: 29244825698 Last Exited At: 29246527656 Accumulated Duration: 4877394980 
+ddr_stats: DDR LPM Stat Name:0xd4	count:57	Duration (ticks):4877553595 DDR LPM Stat Name:0xd3	count:0	Duration (ticks):0 DDR LPM Stat Name:0x11	count:0	Duration (ticks):0 DDR LPM Stat Name:0xd0	count:57	Duration (ticks):24368972703 DDR Freq 200Mhz:	CP IDX:1	count:1	Duration (ticks):29672960 DDR Freq 547Mhz:	CP IDX:2	count:1	Duration (ticks):2005185536 DDR Freq 1353Mhz:	CP IDX:3	count:1	Duration (ticks):104960 DDR Freq 1555Mhz:	CP IDX:4	count:1	Duration (ticks):16603136 DDR Freq 1708Mhz:	CP IDX:5	count:1	Duration (ticks):10240 DDR Freq 2092Mhz:	CP IDX:6	count:1	Duration (ticks):18082285568 DDR Freq 2736Mhz:	CP IDX:7	count:1	Duration (ticks):337132032 DDR Freq 3187Mhz:	CP IDX:8	count:1	Duration (ticks):987652096 DDR Freq 3686Mhz:	CP IDX:9	count:1	Duration (ticks):423320064 DDR Freq 4224Mhz:	CP IDX:10	count:1	Duration (ticks):2487008256 DDR Freq 4761Mhz:	CP IDX:11	count:1	Duration (ticks):0 
+display: 
+gpdsp0: 
+gpdsp1: 
+gpu: 
+modem: 
+slpi: 
+slpi_island: 
+soccp: Count: 6212 Last Entered At: 29443564601 Last Exited At: 29443543617 Accumulated Duration: 28393593250 
+wpss: 
+fail:0
+failed_freeze:0
+failed_prepare:0
+failed_resume:2
+failed_resume_early:0
+failed_resume_noirq:0
+failed_suspend:0
+failed_suspend_late:0
+failed_suspend_noirq:0
+last_failed_dev:phy0
+last_failed_errno:0
+last_failed_step:resume
+success:69
+
+==== kernel log of drain
+[ 1235.906134] glymur kernel: qcom-qmp-combo-phy 88e1000.phy: PM: calling pm_runtime_force_resume @ 26891, parent: soc@0
+[ 1235.906197] glymur kernel: qcom-qmp-combo-phy 88e1000.phy: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[ 1235.906256] glymur kernel: dwc3-qcom a000000.usb: PM: calling dwc3_qcom_pm_resume [dwc3_qcom] @ 26891, parent: soc@0
+[ 1235.906319] glymur kernel: dwc3-qcom a000000.usb: PM: dwc3_qcom_pm_resume [dwc3_qcom] returned 0 after 4156 usecs
+[ 1235.906380] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@2:temp-alarm@a00: PM: calling platform_pm_resume @ 26891, parent: 0-02
+[ 1235.906449] glymur kernel: xhci-hcd xhci-hcd.2.auto: PM: calling platform_pm_resume @ 17981, parent: a000000.usb
+[ 1235.906508] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@2:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.906596] glymur kernel: usb usb1: root hub lost power or was reset
+[ 1235.906706] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@2:gpio@8800: PM: calling platform_pm_resume @ 26891, parent: 0-02
+[ 1235.906777] glymur kernel: usb usb3: root hub lost power or was reset
+[ 1235.906878] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@2:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.906948] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@1:temp-alarm@a00: PM: calling platform_pm_resume @ 26891, parent: 0-01
+[ 1235.907024] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@1:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.907095] glymur kernel: qcom-bcl-hwmon c426000.spmi:pmic@1:sensor@4700: PM: calling platform_pm_resume @ 26891, parent: 0-01
+[ 1235.907179] glymur kernel: qcom-bcl-hwmon c426000.spmi:pmic@1:sensor@4700: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.907250] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@1:gpio@8800: PM: calling platform_pm_resume @ 26891, parent: 0-01
+[ 1235.907319] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@1:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.907391] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@5:temp-alarm@a00: PM: calling platform_pm_resume @ 26891, parent: 0-05
+[ 1235.907462] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@5:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.907532] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@5:gpio@8800: PM: calling platform_pm_resume @ 26891, parent: 0-05
+[ 1235.907605] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@5:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.907688] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@7:temp-alarm@a00: PM: calling platform_pm_resume @ 26891, parent: 0-07
+[ 1235.907760] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@7:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.907831] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@7:gpio@8800: PM: calling platform_pm_resume @ 26891, parent: 0-07
+[ 1235.907903] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@7:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.907975] glymur kernel: qcom-pon c426000.spmi:pmic@0:pon@1300: PM: calling platform_pm_resume @ 26891, parent: 0-00
+[ 1235.908045] glymur kernel: qcom-pon c426000.spmi:pmic@0:pon@1300: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.908114] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@0:gpio@b800: PM: calling platform_pm_resume @ 26891, parent: 0-00
+[ 1235.908191] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@0:gpio@b800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.908272] glymur kernel: qcom-spmi-adc5-gen3 c426000.spmi:pmic@0:adc@9000: PM: calling platform_pm_resume @ 26891, parent: 0-00
+[ 1235.908343] glymur kernel: qcom-spmi-adc5-gen3 c426000.spmi:pmic@0:adc@9000: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.908411] glymur kernel: rtc-pm8xxx c426000.spmi:pmic@0:rtc@6100: PM: calling platform_pm_resume @ 26891, parent: 0-00
+[ 1235.908482] glymur kernel: rtc-pm8xxx c426000.spmi:pmic@0:rtc@6100: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.908553] glymur kernel: qcom,spmi-sdam c426000.spmi:pmic@0:nvram@7100: PM: calling platform_pm_resume @ 26891, parent: 0-00
+[ 1235.908622] glymur kernel: qcom,spmi-sdam c426000.spmi:pmic@0:nvram@7100: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.908693] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@2:temp-alarm@a00: PM: calling platform_pm_resume @ 26891, parent: 1-02
+[ 1235.908774] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@2:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.908845] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@2:gpio@8800: PM: calling platform_pm_resume @ 26891, parent: 1-02
+[ 1235.908913] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@2:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.908982] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@3:temp-alarm@a00: PM: calling platform_pm_resume @ 26891, parent: 1-03
+[ 1235.909056] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@3:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.909126] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@3:gpio@8800: PM: calling platform_pm_resume @ 26891, parent: 1-03
+[ 1235.909199] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@3:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.909294] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@5:temp-alarm@a00: PM: calling platform_pm_resume @ 26891, parent: 1-05
+[ 1235.909366] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@5:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.909436] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@5:gpio@8800: PM: calling platform_pm_resume @ 26891, parent: 1-05
+[ 1235.909505] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@5:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.909583] glymur kernel: xhci-hcd xhci-hcd.2.auto: PM: platform_pm_resume returned 0 after 2834 usecs
+[ 1235.909639] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@b:temp-alarm@a00: PM: calling platform_pm_resume @ 26891, parent: 1-0b
+[ 1235.909708] glymur kernel: usb usb1: PM: calling usb_dev_resume @ 17981, parent: xhci-hcd.2.auto
+[ 1235.909811] glymur kernel: usb usb3: PM: calling usb_dev_resume @ 1159, parent: xhci-hcd.2.auto
+[ 1235.909915] glymur kernel: spmi-temp-alarm c437000.spmi:pmic@b:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.909984] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@b:gpio@8800: PM: calling platform_pm_resume @ 26891, parent: 1-0b
+[ 1235.910055] glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@b:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.910128] glymur kernel: qcom-bcl-hwmon c448000.spmi:pmic@9:sensor@4700: PM: calling platform_pm_resume @ 26891, parent: 2-09
+[ 1235.910197] glymur kernel: qcom-bcl-hwmon c448000.spmi:pmic@9:sensor@4700: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.910268] glymur kernel: dwc3-qcom a200000.usb: PM: calling dwc3_qcom_pm_resume [dwc3_qcom] @ 26891, parent: soc@0
+[ 1235.910348] glymur kernel: nvme nvme0: D3 entry latency set to 10 seconds
+[ 1235.910415] glymur kernel: dwc3-qcom a200000.usb: PM: dwc3_qcom_pm_resume [dwc3_qcom] returned 0 after 2115 usecs
+[ 1235.910477] glymur kernel: xhci-hcd xhci-hcd.3.auto: PM: calling platform_pm_resume @ 18339, parent: a200000.usb
+[ 1235.910535] glymur kernel: msm-mdss ae00000.display-subsystem: PM: calling platform_pm_resume @ 26891, parent: soc@0
+[ 1235.910601] glymur kernel: usb usb2: root hub lost power or was reset
+[ 1235.910698] glymur kernel: msm-mdss ae00000.display-subsystem: PM: platform_pm_resume returned 0 after 186 usecs
+[ 1235.910759] glymur kernel: msm_dpu ae01000.display-controller: PM: calling pm_runtime_force_resume @ 26891, parent: ae00000.display-subsystem
+[ 1235.910826] glymur kernel: msm_dpu ae01000.display-controller: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[ 1235.910907] glymur kernel: msm-dp-display af6c000.displayport-controller: PM: calling msm_dp_pm_resume [msm] @ 26891, parent: ae00000.display-subsystem
+[ 1235.910976] glymur kernel: msm-dp-display af6c000.displayport-controller: PM: msm_dp_pm_resume [msm] returned 0 after 1 usecs
+[ 1235.911046] glymur kernel: qcom-eusb2-repeater c448000.spmi:pmic@9:phy@fd00: PM: calling platform_pm_resume @ 26891, parent: 2-09
+[ 1235.911115] glymur kernel: qcom-eusb2-repeater c448000.spmi:pmic@9:phy@fd00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.911189] glymur kernel: qcom-eusb2-repeater c448000.spmi:pmic@a:phy@fd00: PM: calling platform_pm_resume @ 26891, parent: 2-0a
+[ 1235.911258] glymur kernel: qcom-eusb2-repeater c448000.spmi:pmic@a:phy@fd00: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.911328] glymur kernel: qcom-m31eusb2-phy fd3000.phy: PM: calling platform_pm_resume @ 26891, parent: soc@0
+[ 1235.911395] glymur kernel: qcom-m31eusb2-phy fd3000.phy: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.911470] glymur kernel: qcom-m31eusb2-phy fdd000.phy: PM: calling platform_pm_resume @ 26891, parent: soc@0
+[ 1235.911536] glymur kernel: qcom-m31eusb2-phy fdd000.phy: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.911597] glymur kernel: rtc rtc0: PM: calling rtc_resume @ 26891, parent: c426000.spmi:pmic@0:rtc@6100
+[ 1235.911658] glymur kernel: rtc rtc0: PM: rtc_resume returned 0 after 0 usecs
+[ 1235.911720] glymur kernel: dwc3-qcom a600000.usb: PM: calling dwc3_qcom_pm_resume [dwc3_qcom] @ 26891, parent: soc@0
+[ 1235.911781] glymur kernel: xhci-hcd xhci-hcd.3.auto: PM: platform_pm_resume returned 0 after 1130 usecs
+[ 1235.911836] glymur kernel: usb usb2: PM: calling usb_dev_resume @ 17984, parent: xhci-hcd.3.auto
+[ 1235.911937] glymur kernel: usb usb1: PM: usb_dev_resume returned 0 after 21149 usecs
+[ 1235.912050] glymur kernel: dwc3-qcom a600000.usb: PM: dwc3_qcom_pm_resume [dwc3_qcom] returned 0 after 24574 usecs
+[ 1235.912112] glymur kernel: dwc3-qcom a800000.usb: PM: calling dwc3_qcom_pm_resume [dwc3_qcom] @ 26891, parent: soc@0
+[ 1235.912173] glymur kernel: i2c_hid_of 8-0010: PM: i2c_hid_core_pm_resume [i2c_hid] returned 0 after 61428 usecs
+[ 1235.912237] glymur kernel: i2c_hid_of 0-003a: PM: i2c_hid_core_pm_resume [i2c_hid] returned 0 after 61501 usecs
+[ 1235.912303] glymur kernel: i2c_hid_of 4-0015: PM: i2c_hid_core_pm_resume [i2c_hid] returned 0 after 62651 usecs
+[ 1235.912368] glymur kernel: dwc3-qcom a800000.usb: PM: dwc3_qcom_pm_resume [dwc3_qcom] returned 0 after 24828 usecs
+[ 1235.912427] glymur kernel: samsung_atana33xc20 aux-af6c000.displayport-controller: PM: calling pm_runtime_force_resume @ 26891, parent: af6c000.displayport-controller
+[ 1235.912495] glymur kernel: samsung_atana33xc20 aux-af6c000.displayport-controller: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[ 1235.912575] glymur kernel: msm-dp-display af54000.displayport-controller: PM: calling msm_dp_pm_resume [msm] @ 26891, parent: ae00000.display-subsystem
+[ 1235.912644] glymur kernel: msm-dp-display af54000.displayport-controller: PM: msm_dp_pm_resume [msm] returned 0 after 0 usecs
+[ 1235.912707] glymur kernel: msm-dp-display af5c000.displayport-controller: PM: calling msm_dp_pm_resume [msm] @ 26891, parent: ae00000.display-subsystem
+[ 1235.912770] glymur kernel: msm-dp-display af5c000.displayport-controller: PM: msm_dp_pm_resume [msm] returned 0 after 0 usecs
+[ 1235.912839] glymur kernel: backlight dp_aux_backlight: PM: calling backlight_resume @ 26891, parent: aux-af6c000.displayport-controller
+[ 1235.912906] glymur kernel: backlight dp_aux_backlight: PM: backlight_resume returned 0 after 0 usecs
+[ 1235.912971] glymur kernel: adreno 3d00000.gpu: PM: calling platform_pm_resume @ 26891, parent: soc@0
+[ 1235.913037] glymur kernel: adreno 3d00000.gpu: PM: platform_pm_resume returned 0 after 3 usecs
+[ 1235.913109] glymur kernel: adreno_gmu 3d6c000.gmu: PM: calling platform_pm_resume @ 26891, parent: soc@0
+[ 1235.913173] glymur kernel: adreno_gmu 3d6c000.gmu: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.913236] glymur kernel: pm8941-pwrkey c426000.spmi:pmic@0:pon@1300:pwrkey: PM: calling platform_pm_resume @ 26891, parent: c426000.spmi:pmic@0:pon@1300
+[ 1235.913310] glymur kernel: pm8941-pwrkey c426000.spmi:pmic@0:pon@1300:pwrkey: PM: platform_pm_resume returned 0 after 1 usecs
+[ 1235.913387] glymur kernel: input input9: PM: calling input_dev_resume @ 26891, parent: 0018:0416:C300.0003
+[ 1235.913497] glymur kernel: input input9: PM: input_dev_resume returned 0 after 6 usecs
+[ 1235.913620] glymur kernel: hdmi-audio-codec hdmi-audio-codec.4.auto: PM: calling platform_pm_resume @ 26891, parent: af54000.displayport-controller
+[ 1235.913693] glymur kernel: hdmi-audio-codec hdmi-audio-codec.4.auto: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.913757] glymur kernel: hdmi-audio-codec hdmi-audio-codec.5.auto: PM: calling platform_pm_resume @ 26891, parent: af5c000.displayport-controller
+[ 1235.913815] glymur kernel: hdmi-audio-codec hdmi-audio-codec.5.auto: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.913875] glymur kernel: input input10: PM: calling input_dev_resume @ 26891, parent: 0018:04F3:44BF.0001
+[ 1235.913964] glymur kernel: input input10: PM: input_dev_resume returned 0 after 0 usecs
+[ 1235.914055] glymur kernel: input input11: PM: calling input_dev_resume @ 26891, parent: 0018:04F3:44BF.0001
+[ 1235.914137] glymur kernel: input input11: PM: input_dev_resume returned 0 after 0 usecs
+[ 1235.914241] glymur kernel: input input12: PM: calling input_dev_resume @ 26891, parent: 0018:04F3:44BF.0001
+[ 1235.914321] glymur kernel: input input12: PM: input_dev_resume returned 0 after 0 usecs
+[ 1235.914397] glymur kernel: input input14: PM: calling input_dev_resume @ 26891, parent: 0018:04F3:32EF.0002
+[ 1235.914487] glymur kernel: input input14: PM: input_dev_resume returned 0 after 0 usecs
+[ 1235.914572] glymur kernel: input input16: PM: calling input_dev_resume @ 26891, parent: 0018:04F3:32EF.0002
+[ 1235.914663] glymur kernel: input input16: PM: input_dev_resume returned 0 after 0 usecs
+[ 1235.914778] glymur kernel: input input17: PM: calling input_dev_resume @ 26891, parent: 0018:04F3:32EF.0002
+[ 1235.914873] glymur kernel: input input17: PM: input_dev_resume returned 0 after 0 usecs
+[ 1235.914963] glymur kernel: leds input9::numlock: PM: calling led_resume @ 26891, parent: input9
+[ 1235.915040] glymur kernel: leds input9::numlock: PM: led_resume returned 0 after 0 usecs
+[ 1235.915111] glymur kernel: leds input9::capslock: PM: calling led_resume @ 26891, parent: input9
+[ 1235.915182] glymur kernel: leds input9::capslock: PM: led_resume returned 0 after 0 usecs
+[ 1235.915275] glymur kernel: leds input9::scrolllock: PM: calling led_resume @ 26891, parent: input9
+[ 1235.915354] glymur kernel: leds input9::scrolllock: PM: led_resume returned 0 after 0 usecs
+[ 1235.915426] glymur kernel: leds input9::compose: PM: calling led_resume @ 26891, parent: input9
+[ 1235.915493] glymur kernel: leds input9::compose: PM: led_resume returned 0 after 0 usecs
+[ 1235.915565] glymur kernel: leds input9::kana: PM: calling led_resume @ 26891, parent: input9
+[ 1235.915634] glymur kernel: leds input9::kana: PM: led_resume returned 0 after 0 usecs
+[ 1235.915703] glymur kernel: q6apm-lpass-dais 6800000.remoteproc:glink-edge:gpr:service@1:bedais: PM: calling platform_pm_resume @ 26891, parent: gprsvc:service:2:1
+[ 1235.915725] glymur kernel: q6apm-lpass-dais 6800000.remoteproc:glink-edge:gpr:service@1:bedais: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.915746] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@1: PM: calling platform_pm_resume @ 26891, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1235.915771] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@1: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.915817] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@2: PM: calling platform_pm_resume @ 26891, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1235.915849] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@2: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.915873] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@3: PM: calling platform_pm_resume @ 26891, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1235.915895] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@3: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.915918] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@4: PM: calling platform_pm_resume @ 26891, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1235.915940] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@4: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.915960] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@5: PM: calling platform_pm_resume @ 26891, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1235.915980] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@5: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.916002] glymur kernel: q6apm-dai 6800000.remoteproc:glink-edge:gpr:service@1:dais: PM: calling platform_pm_resume @ 26891, parent: gprsvc:service:2:1
+[ 1235.916022] glymur kernel: q6apm-dai 6800000.remoteproc:glink-edge:gpr:service@1:dais: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.916044] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@6: PM: calling platform_pm_resume @ 26891, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1235.916064] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@6: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.916084] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@7: PM: calling platform_pm_resume @ 26891, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1235.916107] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@7: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.916129] glymur kernel: q6prm-lpass-clock 6800000.remoteproc:glink-edge:gpr:service@2:clock-controller: PM: calling platform_pm_resume @ 26891, parent: gprsvc:service:2:2
+[ 1235.916151] glymur kernel: q6prm-lpass-clock 6800000.remoteproc:glink-edge:gpr:service@2:clock-controller: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.916173] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@8: PM: calling platform_pm_resume @ 26891, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1235.916193] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@8: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.916215] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@c: PM: calling platform_pm_resume @ 26891, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1235.916237] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@c: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.916259] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@d: PM: calling platform_pm_resume @ 26891, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1235.916280] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@d: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.916302] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@e: PM: calling platform_pm_resume @ 26891, parent: 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1235.916324] glymur kernel: platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@e: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.916344] glymur kernel: nvme nvme0: 12/0/0 default/read/poll queues
+[ 1235.916455] glymur kernel: usb usb3: PM: usb_dev_resume returned 0 after 102214 usecs
+[ 1235.916571] glymur kernel: usb 3-1: PM: calling usb_dev_resume @ 7816, parent: usb3
+[ 1235.916671] glymur kernel: hp-omnibook-5-ec 9-0076: PM: hpec_resume [hp_omnibook_5_ec] returned 0 after 124745 usecs
+[ 1235.916738] glymur kernel: input input18: PM: calling input_dev_resume @ 26891, parent: 9-0076
+[ 1235.916821] glymur kernel: input input18: PM: input_dev_resume returned 0 after 0 usecs
+[ 1235.916903] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@3: PM: calling platform_pm_resume @ 26891, parent: 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1235.916927] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@3: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.916951] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@4: PM: calling platform_pm_resume @ 26891, parent: 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1235.916980] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@4: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.917010] glymur kernel: rfkill rfkill0: PM: calling rfkill_resume @ 26891, parent: hci0
+[ 1235.917097] glymur kernel: rfkill rfkill0: PM: rfkill_resume returned 0 after 3 usecs
+[ 1235.917175] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@5: PM: calling platform_pm_resume @ 26891, parent: 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1235.917196] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@5: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.917216] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@6: PM: calling platform_pm_resume @ 26891, parent: 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1235.917235] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@6: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.917258] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@7: PM: calling platform_pm_resume @ 26891, parent: 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1235.917279] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@7: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.917301] glymur kernel: input input19: PM: calling input_dev_resume @ 26891, parent: c426000.spmi:pmic@0:pon@1300:pwrkey
+[ 1235.917389] glymur kernel: input input19: PM: input_dev_resume returned 0 after 0 usecs
+[ 1235.917472] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@8: PM: calling platform_pm_resume @ 26891, parent: 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+[ 1235.917494] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@8: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.917515] glymur kernel: usb usb2: PM: usb_dev_resume returned 0 after 123225 usecs
+[ 1235.917645] glymur kernel: usb 2-1: PM: calling usb_dev_resume @ 17985, parent: usb2
+[ 1235.917740] glymur kernel: usb 3-1: reset SuperSpeed USB device number 2 using xhci-hcd
+[ 1235.917832] glymur kernel: usb 2-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1235.917923] glymur kernel: usb 3-1: PM: usb_dev_resume returned 0 after 157211 usecs
+[ 1235.918018] glymur kernel: scsi host0: PM: calling scsi_bus_resume @ 17977, parent: 3-1:1.0
+[ 1235.918095] glymur kernel: scsi host0: PM: scsi_bus_resume returned 0 after 0 usecs
+[ 1235.918190] glymur kernel: scsi target0:0:0: PM: calling scsi_bus_resume @ 149, parent: host0
+[ 1235.918261] glymur kernel: scsi target0:0:0: PM: scsi_bus_resume returned 0 after 0 usecs
+[ 1235.918325] glymur kernel: sd 0:0:0:0: PM: calling scsi_bus_resume @ 18838, parent: target0:0:0
+[ 1235.918396] glymur kernel: sd 0:0:0:0: PM: scsi_bus_resume returned 0 after 2 usecs
+[ 1235.918469] glymur kernel: usb 2-1: PM: usb_dev_resume returned 0 after 264549 usecs
+[ 1235.918560] glymur kernel: debugfs: 'simulate_fw_crash' already exists in 'pci-0004:01:00.0'
+[ 1235.918566] glymur kernel: debugfs: 'device_dp_stats' already exists in 'pci-0004:01:00.0'
+[ 1235.918571] glymur kernel: ath12k_wifi7_pci 0004:01:00.0: PM: pci_pm_resume returned 0 after 898059 usecs
+[ 1235.918651] glymur kernel: leds platform::mute: PM: calling led_resume @ 26891, parent: 9-0076
+[ 1235.918734] glymur kernel: ieee80211 phy0: PM: calling wiphy_resume [cfg80211] @ 92, parent: 0004:01:00.0
+[ 1235.918798] glymur kernel: leds platform::mute: PM: led_resume returned 0 after 1 usecs
+[ 1235.918865] glymur kernel: ieee80211 phy0: PM: wiphy_resume [cfg80211] returned 0 after 11 usecs
+[ 1235.918924] glymur kernel: leds platform::micmute: PM: calling led_resume @ 26891, parent: 9-0076
+[ 1235.918995] glymur kernel: leds platform::micmute: PM: led_resume returned 0 after 0 usecs
+[ 1235.919062] glymur kernel: qcom-sm8650-lpass-lpi-pinctrl 7760000.pinctrl: PM: calling platform_pm_resume @ 26891, parent: soc@0
+[ 1235.919128] glymur kernel: qcom-sm8650-lpass-lpi-pinctrl 7760000.pinctrl: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.919192] glymur kernel: leds platform::kbd_backlight: PM: calling led_resume @ 26891, parent: 9-0076
+[ 1235.919285] glymur kernel: leds platform::kbd_backlight: PM: led_resume returned 0 after 0 usecs
+[ 1235.919354] glymur kernel: va_macro 7660000.codec: PM: calling platform_pm_resume @ 26891, parent: soc@0
+[ 1235.919416] glymur kernel: va_macro 7660000.codec: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.919477] glymur kernel: wsa_macro 6cb0000.codec: PM: calling platform_pm_resume @ 26891, parent: soc@0
+[ 1235.919543] glymur kernel: wsa_macro 6cb0000.codec: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.919605] glymur kernel: wsa_macro 6c90000.codec: PM: calling platform_pm_resume @ 26891, parent: soc@0
+[ 1235.919665] glymur kernel: wsa_macro 6c90000.codec: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.919729] glymur kernel: qcom-soundwire 6c80000.soundwire: PM: calling platform_pm_resume @ 26891, parent: soc@0
+[ 1235.919798] glymur kernel: qcom-soundwire 6c80000.soundwire: PM: platform_pm_resume returned 0 after 1 usecs
+[ 1235.919894] glymur kernel: tx_macro 6a90000.codec: PM: calling platform_pm_resume @ 26891, parent: soc@0
+[ 1235.919956] glymur kernel: tx_macro 6a90000.codec: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.920017] glymur kernel: rx_macro 6a70000.codec: PM: calling platform_pm_resume @ 26891, parent: soc@0
+[ 1235.920076] glymur kernel: rx_macro 6a70000.codec: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.920136] glymur kernel: snd-x1e80100 sound: PM: calling platform_pm_resume @ 26891, parent: platform
+[ 1235.920195] glymur kernel: snd-x1e80100 sound: PM: platform_pm_resume returned 0 after 0 usecs
+[ 1235.920250] glymur kernel: input input20: PM: calling input_dev_resume @ 26891, parent: card0
+[ 1235.920327] glymur kernel: input input20: PM: input_dev_resume returned 0 after 0 usecs
+[ 1235.920408] glymur kernel: rfkill rfkill1: PM: calling rfkill_resume @ 26891, parent: phy0
+[ 1235.920515] glymur kernel: rfkill rfkill1: PM: rfkill_resume returned 0 after 2 usecs
+[ 1235.920588] glymur kernel: PM: resume of devices complete after 918.184 msecs
+[ 1235.920594] glymur kernel: GFP mask restored
+[ 1235.920601] glymur kernel: OOM killer enabled.
+[ 1235.920606] glymur kernel: Restarting tasks: Starting
+[ 1235.920611] glymur kernel: Restarting tasks: Done
+[ 1235.920618] glymur kernel: efivarfs: resyncing variable state
+[ 1235.939751] glymur kernel: efivarfs: finished resyncing variable state
+[ 1235.947132] glymur kernel: PM: suspend exit
+[ 1235.969008] glymur kernel: rfkill: input handler enabled
+[ 1235.969028] glymur kernel: rfkill: input handler disabled
+[ 1235.981043] glymur systemd-journald[623]: Received client request to sync journal (with offlining).
+[ 1236.002759] glymur kernel: mhi mhi0: State change event to state: M1
+[ 1236.013006] glymur kernel: mhi mhi0: State change event to state: M0
+[ 1236.018008] glymur kernel: mhi mhi0: State change event to state: M1
+[ 1242.334010] glymur kernel: wlo1: authenticate with xx:xx:xx:xx:xx:xx (local address=xx:xx:xx:xx:xx:xx)
+[ 1242.334042] glymur kernel: wlo1: send auth to xx:xx:xx:xx:xx:xx (try 1/3)
+[ 1242.339007] glymur kernel: wlo1: authenticated
+[ 1242.339029] glymur kernel: wlo1: associate with xx:xx:xx:xx:xx:xx (try 1/3)
+[ 1242.344006] glymur kernel: wlo1: associate with xx:xx:xx:xx:xx:xx (try 2/3)
+[ 1242.349009] glymur kernel: wlo1: associate with xx:xx:xx:xx:xx:xx (try 3/3)
+[ 1242.353006] glymur kernel: wlo1: association with xx:xx:xx:xx:xx:xx timed out
+[ 1248.629049] glymur kernel: wlo1: authenticate with xx:xx:xx:xx:xx:xx (local address=xx:xx:xx:xx:xx:xx)
+[ 1248.629076] glymur kernel: wlo1: send auth to xx:xx:xx:xx:xx:xx (try 1/3)
+[ 1248.633006] glymur kernel: wlo1: authenticated
+[ 1248.635006] glymur kernel: wlo1: associate with xx:xx:xx:xx:xx:xx (try 1/3)
+[ 1248.640055] glymur kernel: wlo1: RX AssocResp from xx:xx:xx:xx:xx:xx (capab=0x1411 status=0 aid=1)
+[ 1248.653056] glymur kernel: wlo1: associated
+[ 1248.726007] glymur kernel: wlo1: Limiting TX power to 30 (30 - 0) dBm as advertised by xx:xx:xx:xx:xx:xx
+
+==== devices (after drain)
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+    |__ Port 001: Dev 002, If 0, Class=Video, Driver=uvcvideo, 480M
+    |__ Port 001: Dev 002, If 1, Class=Video, Driver=uvcvideo, 480M
+    |__ Port 001: Dev 002, If 2, Class=Video, Driver=uvcvideo, 480M
+    |__ Port 001: Dev 002, If 3, Class=Video, Driver=uvcvideo, 480M
+    |__ Port 001: Dev 002, If 4, Class=Application Specific Interface, Driver=[none], 480M
+/:  Bus 003.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 10000M
+    |__ Port 001: Dev 002, If 0, Class=Mass Storage, Driver=usb-storage, 5000M
+wlo1             UP             xx:xx:xx:xx:xx:xx <BROADCAST,MULTICAST,UP,LOWER_UP> 
+		type P2P-device
+	Interface wlo1
+		type managed
+		channel 6 (2437 MHz), width: 20 MHz, center1: 2437 MHz
+network: connected (site only):limited
+card 0: MAHUAHPOmniBook [MAHUA-HP-OmniBook-5-16-bf1xxx], device 0: MultiMedia1 Playback (*) []
+qcom-battmgr-ac:  
+qcom-battmgr-bat: Discharging 50
+qcom-battmgr-usb:  
+qcom-battmgr-wls:  
+ucsi-source-psy-pmic_glink.ucsi.01: Not charging 
+ucsi-source-psy-pmic_glink.ucsi.02: Not charging 
+card1-DP-1: disconnected disabled
+card1-DP-2: disconnected disabled
+card1-Writeback-1: unknown disabled
+card1-eDP-1: connected enabled
+EC fan 0 rpm, temp1 30000
+/dev/rtc
+/dev/rtc0
+
+==== sleep counters (after drain)
+adsp: Count: 80 Last Entered At: 39104682524 Last Exited At: 39104673750 Accumulated Duration: 34877818074 
+adsp_island: Count: 0 Last Entered At: 0 Last Exited At: 0 Accumulated Duration: 0 
+aosd: Count: 152 Last Entered At: 38866991936 Last Exited At: 38956659504 Accumulated Duration: 13383540160 
+apss: Count: 416 Last Entered At: 37671415012 Last Exited At: 38956658304 Accumulated Duration: 14477028494 
+cdsp1: 
+cdsp_nsp: Count: 41 Last Entered At: 11573659804 Last Exited At: 11573640976 Accumulated Duration: 38118153648 
+cdsp_nsp_1: 
+cdsp_nsp_2: 
+cdsp_nsp_3: 
+cxsd: Count: 152 Last Entered At: 38866982607 Last Exited At: 38956665455 Accumulated Duration: 13385474525 
+dcp: 
+ddr: Count: 152 Last Entered At: 38866957400 Last Exited At: 38956694732 Accumulated Duration: 13397859386 
+ddr_stats: DDR LPM Stat Name:0xd4	count:152	Duration (ticks):13398281887 DDR LPM Stat Name:0xd3	count:0	Duration (ticks):0 DDR LPM Stat Name:0x11	count:0	Duration (ticks):0 DDR LPM Stat Name:0xd0	count:152	Duration (ticks):25558411487 DDR Freq 200Mhz:	CP IDX:1	count:1	Duration (ticks):29672960 DDR Freq 547Mhz:	CP IDX:2	count:1	Duration (ticks):2597423616 DDR Freq 1353Mhz:	CP IDX:3	count:1	Duration (ticks):106496 DDR Freq 1555Mhz:	CP IDX:4	count:1	Duration (ticks):16778752 DDR Freq 1708Mhz:	CP IDX:5	count:1	Duration (ticks):10240 DDR Freq 2092Mhz:	CP IDX:6	count:1	Duration (ticks):18620846592 DDR Freq 2736Mhz:	CP IDX:7	count:1	Duration (ticks):347036160 DDR Freq 3187Mhz:	CP IDX:8	count:1	Duration (ticks):990813696 DDR Freq 3686Mhz:	CP IDX:9	count:1	Duration (ticks):431755264 DDR Freq 4224Mhz:	CP IDX:10	count:1	Duration (ticks):2523975680 DDR Freq 4761Mhz:	CP IDX:11	count:1	Duration (ticks):0 
+display: 
+gpdsp0: 
+gpdsp1: 
+gpu: 
+modem: 
+slpi: 
+slpi_island: 
+soccp: Count: 7478 Last Entered At: 39290864159 Last Exited At: 39290844445 Accumulated Duration: 38078562324 
+wpss: 
+fail:0
+failed_freeze:0
+failed_prepare:0
+failed_resume:2
+failed_resume_early:0
+failed_resume_noirq:0
+failed_suspend:0
+failed_suspend_late:0
+failed_suspend_noirq:0
+last_failed_dev:phy0
+last_failed_errno:0
+last_failed_step:resume
+success:70

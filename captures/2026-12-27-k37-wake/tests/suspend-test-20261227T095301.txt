@@ -1,0 +1,266 @@
+
+==== system
+7.4.0-glymur-37
+HP OmniBook 5 Laptop 16-bf1xxx
+BOOT_IMAGE=(hd1,gpt5)/boot/vmlinuz-glymur root=… rootfstype=ext4 ro rootwait clk_ignore_unused pd_ignore_unused arm64.nopauth quiet splash log_buf_len=16M console=tty0 loglevel=4
+EC event logging on
+MHI logging on
+mem_sleep: s2idle [deep]   state: freeze mem
+targets: static static
+
+==== sync_state still pending at boot
+
+==== power domains still on
+disp_cc_mdss_core_int2_gdsc     on                              0
+disp_cc_mdss_core_gdsc          on                              0
+PDP1_1                          on                              0
+PDP0_0                          on                              0
+gpu_cc_cx_gdsc                  on                              0
+gcc_usb_2_phy_gdsc              on                              0
+gcc_usb_1_phy_gdsc              on                              0
+gcc_usb_0_phy_gdsc              on                              0
+gcc_usb30_tert_gdsc             on                              256
+gcc_usb30_sec_gdsc              on                              256
+gcc_usb30_prim_gdsc             on                              256
+gcc_usb20_prim_gdsc             on                              64
+gcc_ufs_phy_gdsc                on                              0
+gcc_pcie_5_phy_gdsc             on                              0
+gcc_pcie_5_gdsc                 on                              128
+gcc_pcie_4_phy_gdsc             on                              0
+gcc_pcie_4_gdsc                 on                              64
+mx                              on                              64
+mmcx                            on                              64
+cx                              on                              256
+power-domain-system             on                              0
+power-domain-cpu-cluster1       on                              0
+power-domain-cpu-cluster0       on                              0
+power-domain-cpu11              on                              0
+power-domain-cpu10              on                              0
+power-domain-cpu9               on                              0
+power-domain-cpu8               on                              0
+power-domain-cpu7               on                              0
+power-domain-cpu6               on                              0
+power-domain-cpu5               on                              0
+power-domain-cpu4               on                              0
+power-domain-cpu3               on                              0
+power-domain-cpu2               on                              0
+power-domain-cpu1               on                              0
+power-domain-cpu0               on                              0
+
+==== wakeup sources enabled
+auxiliary/devices/pmic_glink.ucsi.0
+i2c/devices/0-003a
+i2c/devices/4-0015
+mhi/devices/mhi0
+pci/devices/0004:00:00.0
+pci/devices/0005:00:00.0
+platform/devices/32300000.remoteproc
+platform/devices/6800000.remoteproc
+platform/devices/c22c000.thermal-sensor
+platform/devices/c22d000.thermal-sensor
+platform/devices/c22e000.thermal-sensor
+platform/devices/c22f000.thermal-sensor
+platform/devices/c230000.thermal-sensor
+platform/devices/c231000.thermal-sensor
+platform/devices/c426000.spmi:pmic@0:pon@1300:pwrkey
+platform/devices/d00000.remoteproc
+platform/devices/gpio-keys
+
+==== devices (before)
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+    |__ Port 001: Dev 002, If 0, Class=Video, Driver=uvcvideo, 480M
+    |__ Port 001: Dev 002, If 1, Class=Video, Driver=uvcvideo, 480M
+    |__ Port 001: Dev 002, If 2, Class=Video, Driver=uvcvideo, 480M
+    |__ Port 001: Dev 002, If 3, Class=Video, Driver=uvcvideo, 480M
+    |__ Port 001: Dev 002, If 4, Class=Application Specific Interface, Driver=[none], 480M
+/:  Bus 003.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 10000M
+    |__ Port 001: Dev 002, If 0, Class=Mass Storage, Driver=usb-storage, 5000M
+wlo1             UP             xx:xx:xx:xx:xx:xx <BROADCAST,MULTICAST,UP,LOWER_UP> 
+		type P2P-device
+	Interface wlo1
+		type managed
+		channel 157 (5785 MHz), width: 80 MHz, center1: 5775 MHz
+network: connected:full
+card 0: MAHUAHPOmniBook [MAHUA-HP-OmniBook-5-16-bf1xxx], device 0: MultiMedia1 Playback (*) []
+qcom-battmgr-ac:  
+qcom-battmgr-bat: Discharging 51
+qcom-battmgr-usb:  
+qcom-battmgr-wls:  
+ucsi-source-psy-pmic_glink.ucsi.01: Not charging 
+ucsi-source-psy-pmic_glink.ucsi.02: Not charging 
+card1-DP-1: disconnected disabled
+card1-DP-2: disconnected disabled
+card1-Writeback-1: unknown disabled
+card1-eDP-1: connected enabled
+EC fan 0 rpm, temp1 34000
+/dev/rtc
+/dev/rtc0
+
+==== sleep counters (before)
+adsp: Count: 70 Last Entered At: 19074745363 Last Exited At: 19074736594 Accumulated Duration: 15433319334 
+adsp_island: Count: 0 Last Entered At: 0 Last Exited At: 0 Accumulated Duration: 0 
+aosd: Count: 0 Last Entered At: 0 Last Exited At: 0 Accumulated Duration: 0 
+apss: Count: 268 Last Entered At: 17553131033 Last Exited At: 17553290602 Accumulated Duration: 92587605 
+cdsp1: 
+cdsp_nsp: Count: 41 Last Entered At: 11573659804 Last Exited At: 11573640976 Accumulated Duration: 17899485905 
+cdsp_nsp_1: 
+cdsp_nsp_2: 
+cdsp_nsp_3: 
+cxsd: Count: 0 Last Entered At: 0 Last Exited At: 0 Accumulated Duration: 0 
+dcp: 
+ddr: Count: 0 Last Entered At: 0 Last Exited At: 0 Accumulated Duration: 0 
+ddr_stats: DDR LPM Stat Name:0xd4	count:0	Duration (ticks):0 DDR LPM Stat Name:0xd3	count:0	Duration (ticks):0 DDR LPM Stat Name:0x11	count:0	Duration (ticks):0 DDR LPM Stat Name:0xd0	count:0	Duration (ticks):0 DDR Freq 200Mhz:	CP IDX:1	count:1	Duration (ticks):0 DDR Freq 547Mhz:	CP IDX:2	count:1	Duration (ticks):0 DDR Freq 1353Mhz:	CP IDX:3	count:1	Duration (ticks):0 DDR Freq 1555Mhz:	CP IDX:4	count:1	Duration (ticks):0 DDR Freq 1708Mhz:	CP IDX:5	count:1	Duration (ticks):0 DDR Freq 2092Mhz:	CP IDX:6	count:1	Duration (ticks):0 DDR Freq 2736Mhz:	CP IDX:7	count:1	Duration (ticks):0 DDR Freq 3187Mhz:	CP IDX:8	count:1	Duration (ticks):0 DDR Freq 3686Mhz:	CP IDX:9	count:1	Duration (ticks):0 DDR Freq 4224Mhz:	CP IDX:10	count:1	Duration (ticks):0 DDR Freq 4761Mhz:	CP IDX:11	count:1	Duration (ticks):0 
+display: 
+gpdsp0: 
+gpdsp1: 
+gpu: 
+modem: 
+slpi: 
+slpi_island: 
+soccp: Count: 4475 Last Entered At: 19071942455 Last Exited At: 19071921543 Accumulated Duration: 18256973956 
+wpss: 
+fail:0
+failed_freeze:0
+failed_prepare:0
+failed_resume:1
+failed_resume_early:0
+failed_resume_noirq:0
+failed_suspend:0
+failed_suspend_late:0
+failed_suspend_noirq:0
+last_failed_dev:phy0
+last_failed_errno:0
+last_failed_step:resume
+success:60
+mem_sleep set to s2idle (was deep): [s2idle] deep
+
+==== kernel log in RAM
+earlier logs: 0 entries in /var/lib/systemd/pstore
+the firmware clears the RAM after a reset (request 1): the log is lost; see --keep-ram
+Created symlink '/etc/systemd/system/sysinit.target.wants/glymur-suspend-guard.service' → '/etc/systemd/system/glymur-suspend-guard.service'.
+Wi-Fi: wlo1, connected before the test: yes
+
+==== NVMe adaptive link-rate switching
+not in this kernel
+
+==== round 1 without sleep (pm_test platform)
+rc=0
+round1: pass (drivers resumed in 2088 ms, Wi-Fi back after 0 s)
+
+==== round 2 without sleep (pm_test platform)
+rc=0
+round2: Wi-Fi works again after turning it off and on
+[  965.633880] glymur kernel: ath12k_wifi7_pci 0004:01:00.0: no mission mode in resume: ee 3, device ee 3, state 255, crashed
+[  965.635341] glymur kernel: ath12k_wifi7_pci 0004:01:00.0: failed to start mhi: -104
+[  965.635412] glymur kernel: ath12k_wifi7_pci 0004:01:00.0: failed to power up hif during resume: -104, recovering later
+[  966.484252] glymur kernel: ath12k_wifi7_pci 0004:01:00.0: recovered from the failed resume
+round2:  Wi-Fi firmware start failed (above); kernel or display errors; (drivers resumed in 1658 ms, Wi-Fi back after 90 s)
+
+==== round 3 without sleep (pm_test platform)
+rc=0
+round3: pass (drivers resumed in 2091 ms, Wi-Fi back after 1 s)
+
+==== round 4 without sleep (pm_test platform)
+rc=0
+[ 1100.664026] glymur kernel: ath12k_wifi7_pci 0004:01:00.0: no mission mode in resume: ee 0, device ee 1, state 2
+[ 1100.664558] glymur kernel: ath12k_wifi7_pci 0004:01:00.0: failed to start mhi in resume: -110, resetting (try 1)
+[ 1100.665388] glymur kernel: ath12k_wifi7_pci 0004:01:00.0: no mission mode in resume: ee 0, device ee 1, state 2
+[ 1100.665926] glymur kernel: ath12k_wifi7_pci 0004:01:00.0: failed to start mhi in resume: -110, resetting (try 2)
+round4:  Wi-Fi firmware start failed (above); (drivers resumed in 4288 ms, Wi-Fi back after 0 s)
+
+==== round 5 without sleep (pm_test platform)
+rc=0
+[ 1116.649968] glymur kernel: ath12k_wifi7_pci 0004:01:00.0: no mission mode in resume: ee 0, device ee 1, state 2
+[ 1116.650512] glymur kernel: ath12k_wifi7_pci 0004:01:00.0: failed to start mhi in resume: -110, resetting (try 1)
+[ 1116.651341] glymur kernel: ath12k_wifi7_pci 0004:01:00.0: no mission mode in resume: ee 0, device ee 1, state 2
+[ 1116.651882] glymur kernel: ath12k_wifi7_pci 0004:01:00.0: failed to start mhi in resume: -110, resetting (try 2)
+round5:  Wi-Fi firmware start failed (above); (drivers resumed in 4311 ms, Wi-Fi back after 2 s)
+
+power: Discharging
+
+>>> Sleep 1 of 3 in 4 s. Wait until the power LED breathes, count to 10, press a key on the keyboard.
+    No reaction after 10 s? Use the touchpad. The log tells the two apart.
+
+==== sleep: key1
+resumed after 70 s, 58.7 s of them asleep
+residency cxsd: entries +13, 54 s of 70 s
+residency aosd: entries +13, 54 s of 70 s
+residency ddr : entries +13, 54 s of 70 s
+battery: 29830000 -> 29780000 uWh, 2571 mW average (on battery only)
+wake IRQ: 263 ( 288 0 0 0 0 0 0 0 0 0 0 0 msmgpio 67 Level hid-over-i2c)
+[ 1137.149208] glymur kernel: ath12k_wifi7_pci 0004:01:00.0: no mission mode in resume: ee 0, device ee 1, state 2
+[ 1137.149766] glymur kernel: ath12k_wifi7_pci 0004:01:00.0: failed to start mhi in resume: -110, resetting (try 1)
+[ 1137.150600] glymur kernel: ath12k_wifi7_pci 0004:01:00.0: no mission mode in resume: ee 0, device ee 1, state 2
+[ 1137.151150] glymur kernel: ath12k_wifi7_pci 0004:01:00.0: failed to start mhi in resume: -110, resetting (try 2)
+key1:  Wi-Fi firmware start failed (above); (drivers resumed in 4254 ms, Wi-Fi back after 2 s)
+
+>>> Sleep 2 of 3 in 4 s. Wait until the power LED breathes, count to 10, press a key on the keyboard.
+    No reaction after 10 s? Use the touchpad. The log tells the two apart.
+
+==== sleep: key2
+resumed after 43 s, 31.8 s of them asleep
+residency cxsd: entries +7, 29 s of 43 s
+residency aosd: entries +7, 29 s of 43 s
+residency ddr : entries +7, 29 s of 43 s
+battery: 29770000 -> 29740000 uWh, 2511 mW average (on battery only)
+wake IRQ: 263 ( 319 0 0 0 0 0 0 0 0 0 0 0 msmgpio 67 Level hid-over-i2c)
+[ 1155.816106] glymur kernel: ath12k_wifi7_pci 0004:01:00.0: no mission mode in resume: ee 0, device ee 1, state 2
+[ 1155.816632] glymur kernel: ath12k_wifi7_pci 0004:01:00.0: failed to start mhi in resume: -110, resetting (try 1)
+[ 1155.817455] glymur kernel: ath12k_wifi7_pci 0004:01:00.0: no mission mode in resume: ee 0, device ee 1, state 2
+[ 1155.817990] glymur kernel: ath12k_wifi7_pci 0004:01:00.0: failed to start mhi in resume: -110, resetting (try 2)
+key2:  Wi-Fi firmware start failed (above); (drivers resumed in 4251 ms, Wi-Fi back after 2 s)
+
+>>> Sleep 3 of 3 in 4 s. Wait until the power LED breathes, count to 10, press a key on the keyboard.
+    No reaction after 10 s? Use the touchpad. The log tells the two apart.
+
+==== sleep: key3
+resumed after 65 s, 55.7 s of them asleep
+residency cxsd: entries +11, 52 s of 65 s
+residency aosd: entries +11, 52 s of 65 s
+residency ddr : entries +11, 52 s of 65 s
+battery: 29720000 -> 29700000 uWh, 1107 mW average (on battery only)
+wake IRQ: 263 ( 355 0 0 0 0 0 0 0 0 0 0 0 msmgpio 67 Level hid-over-i2c)
+[ 1173.485471] glymur kernel: ath12k_wifi7_pci 0004:01:00.0: no mission mode in resume: ee 0, device ee 1, state 2
+[ 1173.485993] glymur kernel: ath12k_wifi7_pci 0004:01:00.0: failed to start mhi in resume: -110, resetting (try 1)
+key3:  Wi-Fi firmware start failed (above); (drivers resumed in 3203 ms, Wi-Fi back after 2 s)
+
+>>> Now close the lid, wait 2 minutes, open it.
+
+==== sleep: lid
+resumed after 148 s, 125.4 s of them asleep
+residency cxsd: entries +26, 116 s of 148 s
+residency aosd: entries +26, 116 s of 148 s
+residency ddr : entries +26, 116 s of 148 s
+battery: 29680000 -> 29620000 uWh, 1459 mW average (on battery only)
+wake IRQ: 166 ( 2 0 0 0 0 0 0 0 0 0 0 0 msmgpio 92 Edge lid)
+lid: pass (drivers resumed in 2076 ms, Wi-Fi back after 2 s)
+
+>>> Unplug the charger, close the lid, wait 10 minutes, open it, plug the charger in.
+
+==== sleep: drain
+resumed after 499 s, 474.6 s of them asleep
+residency cxsd: entries +95, 443 s of 499 s
+residency aosd: entries +95, 443 s of 499 s
+residency ddr : entries +95, 443 s of 499 s
+battery: 29600000 -> 29500000 uWh, 721 mW average (on battery only)
+wake IRQ: 166 ( 4 0 0 0 0 0 0 0 0 0 0 0 msmgpio 92 Edge lid)
+[ 1235.880466] glymur kernel: ath12k_wifi7_pci 0004:01:00.0: no mission mode in resume: ee 0, device ee 1, state 2
+[ 1235.881010] glymur kernel: ath12k_wifi7_pci 0004:01:00.0: failed to start mhi in resume: -110, resetting (try 1)
+drain:  Wi-Fi firmware start failed (above); (drivers resumed in 3210 ms, Wi-Fi back after 8 s)
+
+==== result
+round1  pass
+round2   Wi-Fi firmware start failed (above); kernel or display errors;
+round3  pass
+round4   Wi-Fi firmware start failed (above);
+round5   Wi-Fi firmware start failed (above);
+key1     Wi-Fi firmware start failed (above);
+key2     Wi-Fi firmware start failed (above);
+key3     Wi-Fi firmware start failed (above);
+lid     pass
+drain    Wi-Fi firmware start failed (above);
+Created symlink '/etc/systemd/system/sleep.target' → '/dev/null'.
+Created symlink '/etc/systemd/system/suspend.target' → '/dev/null'.
+RESULT: suspend FAIL (above); masked again
+log: /var/log/glymur/suspend-test-20261227T095301.txt and /var/log/glymur/suspend-test-20261227T095301.txt.log

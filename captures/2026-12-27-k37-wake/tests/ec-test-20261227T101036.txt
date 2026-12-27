@@ -1,0 +1,276 @@
+
+==== system
+7.4.0-glymur-37
+HP OmniBook 5 Laptop 16-bf1xxx
+EC event logging on
+
+==== kernel log: EC bus and driver
+Dec 27 10:10:21 glymur kernel: geni_i2c a80000.i2c: PM: calling geni_i2c_resume_noirq [i2c_qcom_geni] @ 26891, parent: ac0000.geniqup
+Dec 27 10:10:21 glymur kernel: geni_i2c a80000.i2c: PM: geni_i2c_resume_noirq [i2c_qcom_geni] returned 0 after 1 usecs
+Dec 27 10:10:21 glymur kernel: geni_i2c a84000.i2c: PM: calling geni_i2c_resume_noirq [i2c_qcom_geni] @ 26891, parent: ac0000.geniqup
+Dec 27 10:10:21 glymur kernel: geni_i2c a84000.i2c: PM: geni_i2c_resume_noirq [i2c_qcom_geni] returned 0 after 0 usecs
+Dec 27 10:10:21 glymur kernel: geni_i2c b80000.i2c: PM: calling geni_i2c_resume_noirq [i2c_qcom_geni] @ 26891, parent: bc0000.geniqup
+Dec 27 10:10:21 glymur kernel: geni_i2c b80000.i2c: PM: geni_i2c_resume_noirq [i2c_qcom_geni] returned 0 after 0 usecs
+Dec 27 10:10:21 glymur kernel: geni_i2c b90000.i2c: PM: calling geni_i2c_resume_noirq [i2c_qcom_geni] @ 26891, parent: bc0000.geniqup
+Dec 27 10:10:21 glymur kernel: geni_i2c b90000.i2c: PM: geni_i2c_resume_noirq [i2c_qcom_geni] returned 0 after 0 usecs
+Dec 27 10:10:21 glymur kernel: gpio-keys gpio-keys: PM: calling platform_pm_resume @ 26891, parent: platform
+Dec 27 10:10:21 glymur kernel: gpio-keys gpio-keys: PM: platform_pm_resume returned 0 after 3 usecs
+Dec 27 10:10:21 glymur kernel: gpi 800000.dma-controller: PM: calling platform_pm_resume @ 26891, parent: soc@0
+Dec 27 10:10:21 glymur kernel: gpi 800000.dma-controller: PM: platform_pm_resume returned 0 after 0 usecs
+Dec 27 10:10:21 glymur kernel: gpi a00000.dma-controller: PM: calling platform_pm_resume @ 26891, parent: soc@0
+Dec 27 10:10:21 glymur kernel: gpi a00000.dma-controller: PM: platform_pm_resume returned 0 after 0 usecs
+Dec 27 10:10:21 glymur kernel: gpi b00000.dma-controller: PM: calling platform_pm_resume @ 26891, parent: soc@0
+Dec 27 10:10:21 glymur kernel: gpi b00000.dma-controller: PM: platform_pm_resume returned 0 after 0 usecs
+Dec 27 10:10:21 glymur kernel: geni_se_qup 8c0000.geniqup: PM: calling platform_pm_resume @ 26891, parent: soc@0
+Dec 27 10:10:21 glymur kernel: geni_se_qup 8c0000.geniqup: PM: platform_pm_resume returned 0 after 0 usecs
+Dec 27 10:10:21 glymur kernel: geni_se_qup ac0000.geniqup: PM: calling platform_pm_resume @ 26891, parent: soc@0
+Dec 27 10:10:21 glymur kernel: geni_se_qup ac0000.geniqup: PM: platform_pm_resume returned 0 after 0 usecs
+Dec 27 10:10:21 glymur kernel: geni_i2c a80000.i2c: PM: calling platform_pm_resume @ 26891, parent: ac0000.geniqup
+Dec 27 10:10:21 glymur kernel: geni_i2c a80000.i2c: PM: platform_pm_resume returned 0 after 0 usecs
+Dec 27 10:10:21 glymur kernel: geni_i2c a84000.i2c: PM: calling platform_pm_resume @ 26891, parent: ac0000.geniqup
+Dec 27 10:10:21 glymur kernel: geni_i2c a84000.i2c: PM: platform_pm_resume returned 0 after 0 usecs
+Dec 27 10:10:21 glymur kernel: qcom_geni_serial a98000.serial: PM: calling platform_pm_resume @ 26891, parent: ac0000.geniqup
+Dec 27 10:10:21 glymur kernel: hp-omnibook-5-ec 9-0076: PM: calling hpec_resume [hp_omnibook_5_ec] @ 17986, parent: i2c-9
+Dec 27 10:10:21 glymur kernel: qcom_geni_serial a98000.serial: PM: platform_pm_resume returned 0 after 255 usecs
+Dec 27 10:10:21 glymur kernel: gpi a00000.dma-controller: Error in Transaction
+Dec 27 10:10:21 glymur kernel: geni_i2c a84000.i2c: DMA txn failed:3
+Dec 27 10:10:21 glymur kernel: geni_i2c a84000.i2c: GPI transfer failed: -5
+Dec 27 10:10:21 glymur kernel: geni_se_qup bc0000.geniqup: PM: calling platform_pm_resume @ 26891, parent: soc@0
+Dec 27 10:10:21 glymur kernel: geni_se_qup bc0000.geniqup: PM: platform_pm_resume returned 0 after 0 usecs
+Dec 27 10:10:21 glymur kernel: geni_i2c b80000.i2c: PM: calling platform_pm_resume @ 26891, parent: bc0000.geniqup
+Dec 27 10:10:21 glymur kernel: geni_i2c b80000.i2c: PM: platform_pm_resume returned 0 after 0 usecs
+Dec 27 10:10:21 glymur kernel: geni_i2c b90000.i2c: PM: calling platform_pm_resume @ 26891, parent: bc0000.geniqup
+Dec 27 10:10:21 glymur kernel: geni_i2c b90000.i2c: PM: platform_pm_resume returned 0 after 0 usecs
+Dec 27 10:10:21 glymur kernel: input input0: PM: calling input_dev_resume @ 26891, parent: gpio-keys
+Dec 27 10:10:21 glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@2:gpio@8800: PM: calling platform_pm_resume @ 26891, parent: 0-02
+Dec 27 10:10:21 glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@2:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+Dec 27 10:10:21 glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@1:gpio@8800: PM: calling platform_pm_resume @ 26891, parent: 0-01
+Dec 27 10:10:21 glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@1:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+Dec 27 10:10:21 glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@5:gpio@8800: PM: calling platform_pm_resume @ 26891, parent: 0-05
+Dec 27 10:10:21 glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@5:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+Dec 27 10:10:21 glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@7:gpio@8800: PM: calling platform_pm_resume @ 26891, parent: 0-07
+Dec 27 10:10:21 glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@7:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+Dec 27 10:10:21 glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@0:gpio@b800: PM: calling platform_pm_resume @ 26891, parent: 0-00
+Dec 27 10:10:21 glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@0:gpio@b800: PM: platform_pm_resume returned 0 after 0 usecs
+Dec 27 10:10:21 glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@2:gpio@8800: PM: calling platform_pm_resume @ 26891, parent: 1-02
+Dec 27 10:10:21 glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@2:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+Dec 27 10:10:21 glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@3:gpio@8800: PM: calling platform_pm_resume @ 26891, parent: 1-03
+Dec 27 10:10:21 glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@3:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+Dec 27 10:10:21 glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@5:gpio@8800: PM: calling platform_pm_resume @ 26891, parent: 1-05
+Dec 27 10:10:21 glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@5:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+Dec 27 10:10:21 glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@b:gpio@8800: PM: calling platform_pm_resume @ 26891, parent: 1-0b
+Dec 27 10:10:21 glymur kernel: qcom-spmi-gpio c437000.spmi:pmic@b:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+Dec 27 10:10:21 glymur kernel: hp-omnibook-5-ec 9-0076: PM: hpec_resume [hp_omnibook_5_ec] returned 0 after 124745 usecs
+Dec 27 10:10:21 glymur kernel: input input18: PM: calling input_dev_resume @ 26891, parent: 9-0076
+Dec 27 10:10:21 glymur kernel: leds platform::mute: PM: calling led_resume @ 26891, parent: 9-0076
+Dec 27 10:10:21 glymur kernel: leds platform::micmute: PM: calling led_resume @ 26891, parent: 9-0076
+Dec 27 10:10:21 glymur kernel: leds platform::kbd_backlight: PM: calling led_resume @ 26891, parent: 9-0076
+
+==== kernel warnings and errors, in full
+[  270.950505] glymur kernel: ------------[ cut here ]------------
+[  270.950516] glymur kernel: Hardware became unavailable upon resume. This could be a software issue prior to suspend or a hardware issue.
+[  270.950529] glymur kernel: WARNING: net/mac80211/util.c:2003 at ieee80211_reconfig+0x190/0x1e68 [mac80211], CPU#7: kworker/u49:20/7706
+[  270.950569] glymur kernel: Modules linked in: unix_diag ntfs3 nls_iso8859_1 aes_ce_ccm snd_seq_dummy snd_hrtimer rfcomm snd_seq_midi snd_seq_midi_event snd_rawmidi snd_seq snd_seq_device bnep binfmt_misc qrtr_mhi reset_gpio snd_soc_wsa884x regmap_sdw gpio_shared_proxy q6apm_dai q6apm_lpass_dais q6prm_clocks snd_q6dsp_common snd_ctl_led ath12k_wifi7 uvcvideo uvc videobuf2_vmalloc videobuf2_memops pm8941_pwrkey videobuf2_v4l2 ath12k videobuf2_common hci_uart btqca btrtl qcom_spmi_adc5_gen3 qcom_spmi_temp_alarm btbcm qcom_vadc_common videodev industrialio snd_soc_x1e80100 btintel mc mac80211 bluetooth snd_soc_qcom_sdw snd_soc_qcom_common hp_omnibook_5_ec qcom_spel sparse_keymap q6prm soundwire_qcom cfg80211 snd_soc_lpass_wsa_macro snd_soc_lpass_va_macro snd_soc_lpass_tx_macro snd_soc_lpass_rx_macro slimbus snd_soc_hdmi_codec soundwire_bus qcom_tsens snd_soc_sdca snd_q6apm snd_soc_lpass_macro_common snd_soc_core fastrpc mhi snd_compress ac97_bus snd_pcm_dmaengine libarc4 qcomtee qcom_rng input_leds joydev sg sch_fq_codel efi_pstore
+[  270.950643] glymur kernel:  hid_multitouch hid_generic uas qcom_pon usb_storage apr reboot_mode panel_samsung_atna33xc20 i2c_hid_of rtc_pm8xxx nvmem_qcom_spmi_sdam phy_qcom_eusb2_repeater pinctrl_spmi_gpio qcom_bcl_hwmon pmic_glink_altmode i2c_hid_acpi_prp0001 ucsi_glink rpmsg_ctrl xhci_plat_hcd i2c_hid qcom_pd_mapper qrtr_smd rpmsg_char hid socinfo qcom_spmi_pmic regmap_spmi aux_hpd_bridge qcom_battmgr typec_ucsi msm dwc3_qcom aes_ce_blk qcom_eud ubwc_config ghash_ce gf128mul ocmem dwc3 sm4_ce_gcm drm_gpuvm qcom_q6v5_pas sm4_ce_ccm drm_exec sm4_ce qcom_pil_info ulpi phy_qcom_qmp_combo gpu_sched sm4_ce_cipher qmi_tmd sm4 drm_display_helper udc_core aux_bridge qcom_common i2c_qcom_geni qcom_glink_smem cec typec spmi_pmic_arb qcom_stats dispcc_glymur phy_qcom_edp spmi_devres spmi qcom_glink phy_qcom_m31_eusb2 llcc_qcom qcom_q6v5 rc_core qcom_sysmon drm_dp_aux_bus mdt_loader thunderbolt pinctrl_sm8650_lpass_lpi qcom_aoss qrtr camcc_glymur evacc_glymur qcom_hwspinlock videocc_glymur pinctrl_lpass_lpi lpasscc_glymur gpi nvmem_qfprom
+[  270.950672] glymur kernel:  qcom_smd qcom_rpmh_regulator pmic_glink pdr_interface qcom_pdr_msg qmi_helpers bam_dma qce_core icc_bwmon qcom_cpucp_mbox gpio_keys smp2p rpmsg_core fixed qcom_smem dmi_sysfs autofs4
+[  270.950695] glymur kernel: CPU: 7 UID: 0 PID: 7706 Comm: kworker/u49:20 Not tainted 7.4.0-glymur-37 #1 PREEMPT(lazy) 
+[  270.950706] glymur kernel: Hardware name: HP HP OmniBook 5 Laptop 16-bf1xxx/8F47, BIOS F.06 07/14/2026
+[  270.950721] glymur kernel: Workqueue: async async_run_entry_fn
+[  270.950731] glymur kernel: pstate: 61400009 (nZCv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+[  270.950743] glymur kernel: pc : ieee80211_reconfig+0x190/0x1e68 [mac80211]
+[  270.950756] glymur kernel: lr : ieee80211_reconfig+0x190/0x1e68 [mac80211]
+[  270.950766] glymur kernel: sp : ffff8000913d3b00
+[  270.950777] glymur kernel: x29: ffff8000913d3bc0 x28: 0000000000000000 x27: 0000000000000000
+[  270.950786] glymur kernel: x26: 0000000000000000 x25: ffff000844c40a20 x24: 00000000ffffff94
+[  270.950805] glymur kernel: x23: ffffd6d37aa60eb8 x22: 0000000000000001 x21: 0000000000000000
+[  270.950818] glymur kernel: x20: 0000000000000001 x19: 0000000000000000 x18: ffff80008ef55050
+[  270.950830] glymur kernel: x17: 0000000000000000 x16: 0000000000000000 x15: 0000000000000000
+[  270.950840] glymur kernel: x14: 0000000000000000 x13: 0000000000000000 x12: 0000000000000000
+[  270.950852] glymur kernel: x11: 0000000000000000 x10: 0000000000000000 x9 : ffffd6d3a7f07ba8
+[  270.950863] glymur kernel: x8 : 0000000000000000 x7 : 0000000000000000 x6 : 0000000000000000
+[  270.950875] glymur kernel: x5 : 0000000000000000 x4 : 0000000000000000 x3 : 0000000000000000
+[  270.950884] glymur kernel: x2 : 0000000000000000 x1 : 0000000000000000 x0 : 0000000000000000
+[  270.950895] glymur kernel: Call trace:
+[  270.950906] glymur kernel:  ieee80211_reconfig+0x190/0x1e68 [mac80211] (P)
+[  270.950914] glymur kernel:  ieee80211_resume+0x5c/0x90 [mac80211]
+[  270.950925] glymur kernel:  wiphy_resume+0x90/0x2c0 [cfg80211]
+[  270.950937] glymur kernel:  dpm_run_callback+0x6c/0x300
+[  270.950950] glymur kernel:  device_resume+0x124/0x370
+[  270.950963] glymur kernel:  async_resume+0x2c/0x60
+[  270.950974] glymur kernel:  async_run_entry_fn+0x40/0x1e8
+[  270.951045] glymur kernel:  process_one_work+0x1d0/0x508
+[  270.951069] glymur kernel:  worker_thread+0x19c/0x338
+[  270.951085] glymur kernel:  kthread+0x12c/0x148
+[  270.951100] glymur kernel:  ret_from_fork+0x10/0x20
+[  270.951111] glymur kernel: ---[ end trace 0000000000000000 ]---
+[  270.951124] glymur kernel: ------------[ cut here ]------------
+[  270.951135] glymur kernel: WARNING: net/mac80211/driver-ops.c:41 at drv_stop+0x23c/0x2b0 [mac80211], CPU#7: kworker/u49:20/7706
+[  270.951144] glymur kernel: Modules linked in: unix_diag ntfs3 nls_iso8859_1 aes_ce_ccm snd_seq_dummy snd_hrtimer rfcomm snd_seq_midi snd_seq_midi_event snd_rawmidi snd_seq snd_seq_device bnep binfmt_misc qrtr_mhi reset_gpio snd_soc_wsa884x regmap_sdw gpio_shared_proxy q6apm_dai q6apm_lpass_dais q6prm_clocks snd_q6dsp_common snd_ctl_led ath12k_wifi7 uvcvideo uvc videobuf2_vmalloc videobuf2_memops pm8941_pwrkey videobuf2_v4l2 ath12k videobuf2_common hci_uart btqca btrtl qcom_spmi_adc5_gen3 qcom_spmi_temp_alarm btbcm qcom_vadc_common videodev industrialio snd_soc_x1e80100 btintel mc mac80211 bluetooth snd_soc_qcom_sdw snd_soc_qcom_common hp_omnibook_5_ec qcom_spel sparse_keymap q6prm soundwire_qcom cfg80211 snd_soc_lpass_wsa_macro snd_soc_lpass_va_macro snd_soc_lpass_tx_macro snd_soc_lpass_rx_macro slimbus snd_soc_hdmi_codec soundwire_bus qcom_tsens snd_soc_sdca snd_q6apm snd_soc_lpass_macro_common snd_soc_core fastrpc mhi snd_compress ac97_bus snd_pcm_dmaengine libarc4 qcomtee qcom_rng input_leds joydev sg sch_fq_codel efi_pstore
+[  270.951184] glymur kernel:  hid_multitouch hid_generic uas qcom_pon usb_storage apr reboot_mode panel_samsung_atna33xc20 i2c_hid_of rtc_pm8xxx nvmem_qcom_spmi_sdam phy_qcom_eusb2_repeater pinctrl_spmi_gpio qcom_bcl_hwmon pmic_glink_altmode i2c_hid_acpi_prp0001 ucsi_glink rpmsg_ctrl xhci_plat_hcd i2c_hid qcom_pd_mapper qrtr_smd rpmsg_char hid socinfo qcom_spmi_pmic regmap_spmi aux_hpd_bridge qcom_battmgr typec_ucsi msm dwc3_qcom aes_ce_blk qcom_eud ubwc_config ghash_ce gf128mul ocmem dwc3 sm4_ce_gcm drm_gpuvm qcom_q6v5_pas sm4_ce_ccm drm_exec sm4_ce qcom_pil_info ulpi phy_qcom_qmp_combo gpu_sched sm4_ce_cipher qmi_tmd sm4 drm_display_helper udc_core aux_bridge qcom_common i2c_qcom_geni qcom_glink_smem cec typec spmi_pmic_arb qcom_stats dispcc_glymur phy_qcom_edp spmi_devres spmi qcom_glink phy_qcom_m31_eusb2 llcc_qcom qcom_q6v5 rc_core qcom_sysmon drm_dp_aux_bus mdt_loader thunderbolt pinctrl_sm8650_lpass_lpi qcom_aoss qrtr camcc_glymur evacc_glymur qcom_hwspinlock videocc_glymur pinctrl_lpass_lpi lpasscc_glymur gpi nvmem_qfprom
+[  270.951205] glymur kernel:  qcom_smd qcom_rpmh_regulator pmic_glink pdr_interface qcom_pdr_msg qmi_helpers bam_dma qce_core icc_bwmon qcom_cpucp_mbox gpio_keys smp2p rpmsg_core fixed qcom_smem dmi_sysfs autofs4
+[  270.951216] glymur kernel: CPU: 7 UID: 0 PID: 7706 Comm: kworker/u49:20 Tainted: G        W           7.4.0-glymur-37 #1 PREEMPT(lazy) 
+[  270.951228] glymur kernel: Tainted: [W]=WARN
+[  270.951241] glymur kernel: Hardware name: HP HP OmniBook 5 Laptop 16-bf1xxx/8F47, BIOS F.06 07/14/2026
+[  270.951248] glymur kernel: Workqueue: async async_run_entry_fn
+[  270.951258] glymur kernel: pstate: 81400009 (Nzcv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+[  270.951268] glymur kernel: pc : drv_stop+0x23c/0x2b0 [mac80211]
+[  270.951282] glymur kernel: lr : ieee80211_stop_device+0x90/0xc0 [mac80211]
+[  270.951322] glymur kernel: sp : ffff8000913d3960
+[  270.951354] glymur kernel: x29: ffff8000913d3960 x28: 0000000000000000 x27: 0000000000000000
+[  270.951375] glymur kernel: x26: 0000000000000000 x25: 0000000000000001 x24: 0000000000000001
+[  270.951399] glymur kernel: x23: 0000000000000000 x22: ffff000844c41380 x21: 0000000000000000
+[  270.951410] glymur kernel: x20: 0000000000000000 x19: ffff000844c40a20 x18: ffff80008ef55088
+[  270.951423] glymur kernel: x17: 0000000000000000 x16: 0000000000000000 x15: 0000000000000000
+[  270.951430] glymur kernel: x14: 0000000000000000 x13: 0000000000000000 x12: 0000000000000000
+[  270.951437] glymur kernel: x11: 00000000000000c0 x10: 0000000000001cb0 x9 : ffffd6d37adea238
+[  270.951449] glymur kernel: x8 : ffff00082b3cf3c0 x7 : 0000000000000000 x6 : 0000000000000000
+[  270.951463] glymur kernel: x5 : 0000000000000000 x4 : 0000000000000000 x3 : 0000000000000000
+[  270.951470] glymur kernel: x2 : 0000000000000000 x1 : 0000000000000000 x0 : ffff000844c40a20
+[  270.951479] glymur kernel: Call trace:
+[  270.951490] glymur kernel:  drv_stop+0x23c/0x2b0 [mac80211] (P)
+[  270.951497] glymur kernel:  ieee80211_stop_device+0x90/0xc0 [mac80211]
+[  270.951509] glymur kernel:  ieee80211_do_stop+0x678/0xb60 [mac80211]
+[  270.951520] glymur kernel:  ieee80211_stop+0x6c/0x100 [mac80211]
+[  270.951530] glymur kernel:  __dev_close_many+0xe4/0x320
+[  270.951539] glymur kernel:  netif_close_many+0xc8/0x2a8
+[  270.951550] glymur kernel:  netif_close+0x9c/0xe0
+[  270.951560] glymur kernel:  dev_close+0x40/0x118
+[  270.951570] glymur kernel:  cfg80211_shutdown_all_interfaces+0x50/0x180 [cfg80211]
+[  270.951580] glymur kernel:  wiphy_resume+0xc4/0x2c0 [cfg80211]
+[  270.951592] glymur kernel:  dpm_run_callback+0x6c/0x300
+[  270.951604] glymur kernel:  device_resume+0x124/0x370
+[  270.951616] glymur kernel:  async_resume+0x2c/0x60
+[  270.951626] glymur kernel:  async_run_entry_fn+0x40/0x1e8
+[  270.951638] glymur kernel:  process_one_work+0x1d0/0x508
+[  270.951649] glymur kernel:  worker_thread+0x19c/0x338
+[  270.951664] glymur kernel:  kthread+0x12c/0x148
+[  270.951673] glymur kernel:  ret_from_fork+0x10/0x20
+[  270.951683] glymur kernel: ---[ end trace 0000000000000000 ]---
+[  270.951691] glymur kernel: ieee80211 phy0: PM: dpm_run_callback(): wiphy_resume [cfg80211] returns -108
+[  270.951858] glymur kernel: ieee80211 phy0: PM: failed to resume async: error -108
+[  270.951973] glymur kernel: usb usb1: root hub lost power or was reset
+[  965.660192] glymur kernel: ------------[ cut here ]------------
+[  965.660198] glymur kernel: Hardware became unavailable upon resume. This could be a software issue prior to suspend or a hardware issue.
+[  965.660203] glymur kernel: qcom-qmp-combo-phy fde000.phy: PM: calling pm_runtime_force_resume @ 19522, parent: soc@0
+[  965.660267] glymur kernel: WARNING: net/mac80211/util.c:2003 at ieee80211_reconfig+0x190/0x1e68 [mac80211], CPU#10: kworker/u50:20/17989
+[  965.660274] glymur kernel: Modules linked in: unix_diag ntfs3 nls_iso8859_1 aes_ce_ccm snd_seq_dummy snd_hrtimer rfcomm snd_seq_midi snd_seq_midi_event snd_rawmidi snd_seq snd_seq_device bnep binfmt_misc qrtr_mhi reset_gpio snd_soc_wsa884x regmap_sdw gpio_shared_proxy q6apm_dai q6apm_lpass_dais q6prm_clocks snd_q6dsp_common snd_ctl_led ath12k_wifi7 uvcvideo uvc videobuf2_vmalloc videobuf2_memops pm8941_pwrkey videobuf2_v4l2 ath12k videobuf2_common hci_uart btqca btrtl qcom_spmi_adc5_gen3 qcom_spmi_temp_alarm btbcm qcom_vadc_common videodev industrialio snd_soc_x1e80100 btintel mc mac80211 bluetooth snd_soc_qcom_sdw snd_soc_qcom_common hp_omnibook_5_ec qcom_spel sparse_keymap q6prm soundwire_qcom cfg80211 snd_soc_lpass_wsa_macro snd_soc_lpass_va_macro snd_soc_lpass_tx_macro snd_soc_lpass_rx_macro slimbus snd_soc_hdmi_codec soundwire_bus qcom_tsens snd_soc_sdca snd_q6apm snd_soc_lpass_macro_common snd_soc_core fastrpc mhi snd_compress ac97_bus snd_pcm_dmaengine libarc4 qcomtee qcom_rng input_leds joydev sg sch_fq_codel efi_pstore
+[  965.660297] glymur kernel: qcom-qmp-combo-phy fde000.phy: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[  965.660358] glymur kernel:  hid_multitouch
+[  965.660363] glymur kernel: qcom-qmp-combo-phy 88e1000.phy: PM: calling pm_runtime_force_resume @ 19522, parent: soc@0
+[  965.660423] glymur kernel:  hid_generic
+[  965.660432] glymur kernel: qcom-qmp-combo-phy 88e1000.phy: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[  965.660491] glymur kernel:  uas
+[  965.660497] glymur kernel: dwc3-qcom a000000.usb: PM: calling dwc3_qcom_pm_resume [dwc3_qcom] @ 19522, parent: soc@0
+[  965.660558] glymur kernel:  qcom_pon usb_storage apr reboot_mode panel_samsung_atna33xc20 i2c_hid_of rtc_pm8xxx nvmem_qcom_spmi_sdam phy_qcom_eusb2_repeater pinctrl_spmi_gpio qcom_bcl_hwmon pmic_glink_altmode i2c_hid_acpi_prp0001 ucsi_glink rpmsg_ctrl xhci_plat_hcd i2c_hid qcom_pd_mapper qrtr_smd rpmsg_char hid socinfo qcom_spmi_pmic regmap_spmi aux_hpd_bridge qcom_battmgr typec_ucsi msm dwc3_qcom aes_ce_blk qcom_eud ubwc_config ghash_ce gf128mul ocmem dwc3 sm4_ce_gcm drm_gpuvm qcom_q6v5_pas sm4_ce_ccm drm_exec sm4_ce qcom_pil_info ulpi phy_qcom_qmp_combo gpu_sched sm4_ce_cipher qmi_tmd sm4 drm_display_helper udc_core aux_bridge qcom_common i2c_qcom_geni qcom_glink_smem cec typec spmi_pmic_arb qcom_stats dispcc_glymur phy_qcom_edp spmi_devres spmi qcom_glink phy_qcom_m31_eusb2 llcc_qcom qcom_q6v5 rc_core qcom_sysmon drm_dp_aux_bus mdt_loader thunderbolt pinctrl_sm8650_lpass_lpi qcom_aoss qrtr camcc_glymur evacc_glymur qcom_hwspinlock videocc_glymur pinctrl_lpass_lpi lpasscc_glymur gpi nvmem_qfprom qcom_smd qcom_rpmh_regulator
+[  965.660599] glymur kernel:  pmic_glink pdr_interface qcom_pdr_msg qmi_helpers bam_dma qce_core icc_bwmon qcom_cpucp_mbox gpio_keys smp2p rpmsg_core fixed qcom_smem dmi_sysfs autofs4
+[  965.660608] glymur kernel: CPU: 10 UID: 0 PID: 17989 Comm: kworker/u50:20 Tainted: G        W           7.4.0-glymur-37 #1 PREEMPT(lazy) 
+[  965.660614] glymur kernel: Tainted: [W]=WARN
+[  965.660623] glymur kernel: Hardware name: HP HP OmniBook 5 Laptop 16-bf1xxx/8F47, BIOS F.06 07/14/2026
+[  965.660631] glymur kernel: Workqueue: async async_run_entry_fn
+[  965.660642] glymur kernel: pstate: 61400009 (nZCv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+[  965.660652] glymur kernel: pc : ieee80211_reconfig+0x190/0x1e68 [mac80211]
+[  965.660660] glymur kernel: lr : ieee80211_reconfig+0x190/0x1e68 [mac80211]
+[  965.660666] glymur kernel: sp : ffff80009d763b00
+[  965.660673] glymur kernel: x29: ffff80009d763bc0 x28: 0000000000000000 x27: 0000000000000000
+[  965.660680] glymur kernel: x26: 0000000000000000 x25: ffff000844c40a20 x24: 00000000ffffff94
+[  965.660685] glymur kernel: x23: ffffd6d37aa60eb8 x22: 0000000000000001 x21: 0000000000000000
+[  965.660690] glymur kernel: x20: 0000000000000001 x19: 0000000000000000 x18: ffff80009e74d050
+[  965.660695] glymur kernel: x17: 0000000000000000 x16: 0000000000000000 x15: 0000000000000000
+[  965.660700] glymur kernel: x14: 0000000000000000 x13: 0000000000000000 x12: 0000000000000000
+[  965.660706] glymur kernel: x11: 0000000000000000 x10: 0000000000000000 x9 : ffffd6d3a7f0c770
+[  965.660713] glymur kernel: x8 : 0000000000000000 x7 : 0000000000000000 x6 : 0000000000000000
+[  965.660718] glymur kernel: x5 : 0000000000000000 x4 : 0000000000000000 x3 : 0000000000000000
+[  965.660723] glymur kernel: x2 : 0000000000000000 x1 : 0000000000000000 x0 : 0000000000000000
+[  965.660727] glymur kernel: Call trace:
+[  965.660734] glymur kernel:  ieee80211_reconfig+0x190/0x1e68 [mac80211] (P)
+[  965.660738] glymur kernel:  ieee80211_resume+0x5c/0x90 [mac80211]
+[  965.660743] glymur kernel:  wiphy_resume+0x90/0x2c0 [cfg80211]
+[  965.660748] glymur kernel:  dpm_run_callback+0x6c/0x300
+[  965.660755] glymur kernel:  device_resume+0x124/0x370
+[  965.660761] glymur kernel:  async_resume+0x2c/0x60
+[  965.660766] glymur kernel:  async_run_entry_fn+0x40/0x1e8
+[  965.660772] glymur kernel:  process_one_work+0x1d0/0x508
+[  965.660776] glymur kernel:  worker_thread+0x19c/0x338
+[  965.660782] glymur kernel:  kthread+0x12c/0x148
+[  965.660787] glymur kernel:  ret_from_fork+0x10/0x20
+[  965.660792] glymur kernel: ---[ end trace 0000000000000000 ]---
+[  965.660797] glymur kernel: ------------[ cut here ]------------
+[  965.660802] glymur kernel: WARNING: net/mac80211/driver-ops.c:41 at drv_stop+0x23c/0x2b0 [mac80211], CPU#10: kworker/u50:20/17989
+[  965.660807] glymur kernel: Modules linked in: unix_diag ntfs3 nls_iso8859_1 aes_ce_ccm snd_seq_dummy snd_hrtimer rfcomm snd_seq_midi snd_seq_midi_event snd_rawmidi snd_seq snd_seq_device bnep binfmt_misc qrtr_mhi reset_gpio snd_soc_wsa884x regmap_sdw gpio_shared_proxy q6apm_dai q6apm_lpass_dais q6prm_clocks snd_q6dsp_common snd_ctl_led ath12k_wifi7 uvcvideo uvc videobuf2_vmalloc videobuf2_memops pm8941_pwrkey videobuf2_v4l2 ath12k videobuf2_common hci_uart btqca btrtl qcom_spmi_adc5_gen3 qcom_spmi_temp_alarm btbcm qcom_vadc_common videodev industrialio snd_soc_x1e80100 btintel mc mac80211 bluetooth snd_soc_qcom_sdw snd_soc_qcom_common hp_omnibook_5_ec qcom_spel sparse_keymap q6prm soundwire_qcom cfg80211 snd_soc_lpass_wsa_macro snd_soc_lpass_va_macro snd_soc_lpass_tx_macro snd_soc_lpass_rx_macro slimbus snd_soc_hdmi_codec soundwire_bus qcom_tsens snd_soc_sdca snd_q6apm snd_soc_lpass_macro_common snd_soc_core fastrpc mhi snd_compress ac97_bus snd_pcm_dmaengine libarc4 qcomtee qcom_rng input_leds joydev sg sch_fq_codel efi_pstore
+[  965.660817] glymur kernel:  hid_multitouch hid_generic uas qcom_pon usb_storage apr reboot_mode panel_samsung_atna33xc20 i2c_hid_of rtc_pm8xxx nvmem_qcom_spmi_sdam phy_qcom_eusb2_repeater pinctrl_spmi_gpio qcom_bcl_hwmon pmic_glink_altmode i2c_hid_acpi_prp0001 ucsi_glink rpmsg_ctrl xhci_plat_hcd i2c_hid qcom_pd_mapper qrtr_smd rpmsg_char hid socinfo qcom_spmi_pmic regmap_spmi aux_hpd_bridge qcom_battmgr typec_ucsi msm dwc3_qcom aes_ce_blk qcom_eud ubwc_config ghash_ce gf128mul ocmem dwc3 sm4_ce_gcm drm_gpuvm qcom_q6v5_pas sm4_ce_ccm drm_exec sm4_ce qcom_pil_info ulpi phy_qcom_qmp_combo gpu_sched sm4_ce_cipher qmi_tmd sm4 drm_display_helper udc_core aux_bridge qcom_common i2c_qcom_geni qcom_glink_smem cec typec spmi_pmic_arb qcom_stats dispcc_glymur phy_qcom_edp spmi_devres spmi qcom_glink phy_qcom_m31_eusb2 llcc_qcom qcom_q6v5 rc_core qcom_sysmon drm_dp_aux_bus mdt_loader thunderbolt pinctrl_sm8650_lpass_lpi qcom_aoss qrtr camcc_glymur evacc_glymur qcom_hwspinlock videocc_glymur pinctrl_lpass_lpi lpasscc_glymur gpi nvmem_qfprom
+[  965.660828] glymur kernel:  qcom_smd qcom_rpmh_regulator pmic_glink pdr_interface qcom_pdr_msg qmi_helpers bam_dma qce_core icc_bwmon qcom_cpucp_mbox gpio_keys smp2p rpmsg_core fixed qcom_smem dmi_sysfs autofs4
+[  965.660833] glymur kernel: CPU: 10 UID: 0 PID: 17989 Comm: kworker/u50:20 Tainted: G        W           7.4.0-glymur-37 #1 PREEMPT(lazy) 
+[  965.660838] glymur kernel: Tainted: [W]=WARN
+[  965.660842] glymur kernel: Hardware name: HP HP OmniBook 5 Laptop 16-bf1xxx/8F47, BIOS F.06 07/14/2026
+[  965.660848] glymur kernel: Workqueue: async async_run_entry_fn
+[  965.660852] glymur kernel: pstate: 81400009 (Nzcv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+[  965.660857] glymur kernel: pc : drv_stop+0x23c/0x2b0 [mac80211]
+[  965.660862] glymur kernel: lr : ieee80211_stop_device+0x90/0xc0 [mac80211]
+[  965.660869] glymur kernel: sp : ffff80009d763960
+[  965.660873] glymur kernel: x29: ffff80009d763960 x28: 0000000000000000 x27: 0000000000000000
+[  965.660880] glymur kernel: x26: 0000000000000000 x25: 0000000000000001 x24: 0000000000000001
+[  965.660885] glymur kernel: x23: 0000000000000000 x22: ffff000844c41380 x21: 0000000000000000
+[  965.660891] glymur kernel: x20: 0000000000000000 x19: ffff000844c40a20 x18: ffff80009e74d088
+[  965.660897] glymur kernel: x17: 0000000000000000 x16: 0000000000000000 x15: 0000000000000000
+[  965.660904] glymur kernel: x14: 0000000000000000 x13: 0000000000000000 x12: 0000000000000000
+[  965.660908] glymur kernel: x11: 00000000000000c0 x10: 0000000000001cb0 x9 : ffffd6d37adea238
+[  965.660913] glymur kernel: x8 : ffff00082b3cf3c0 x7 : 0000000000000000 x6 : 0000000000000000
+[  965.660918] glymur kernel: x5 : 0000000000000000 x4 : 0000000000000000 x3 : 0000000000000000
+[  965.660923] glymur kernel: x2 : 0000000000000000 x1 : 0000000000000000 x0 : ffff000844c40a20
+[  965.660928] glymur kernel: Call trace:
+[  965.660936] glymur kernel:  drv_stop+0x23c/0x2b0 [mac80211] (P)
+[  965.660942] glymur kernel: dwc3-qcom a000000.usb: PM: dwc3_qcom_pm_resume [dwc3_qcom] returned 0 after 4317 usecs
+[  965.661004] glymur kernel:  ieee80211_stop_device+0x90/0xc0 [mac80211]
+[  965.661009] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@2:temp-alarm@a00: PM: calling platform_pm_resume @ 19522, parent: 0-02
+[  965.661090] glymur kernel:  ieee80211_do_stop+0x678/0xb60 [mac80211]
+[  965.661096] glymur kernel: xhci-hcd xhci-hcd.2.auto: PM: calling platform_pm_resume @ 92, parent: a000000.usb
+[  965.661164] glymur kernel: usb usb1: root hub lost power or was reset
+[  965.661305] glymur kernel: usb usb3: root hub lost power or was reset
+[  965.661410] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@2:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[  965.661483] glymur kernel:  ieee80211_stop+0x6c/0x100 [mac80211]
+[  965.661488] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@2:gpio@8800: PM: calling platform_pm_resume @ 19522, parent: 0-02
+[  965.661567] glymur kernel:  __dev_close_many+0xe4/0x320
+[  965.661571] glymur kernel: qcom-spmi-gpio c426000.spmi:pmic@2:gpio@8800: PM: platform_pm_resume returned 0 after 0 usecs
+[  965.661643] glymur kernel:  netif_close_many+0xc8/0x2a8
+[  965.661649] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@1:temp-alarm@a00: PM: calling platform_pm_resume @ 19522, parent: 0-01
+[  965.661754] glymur kernel:  netif_close+0x9c/0xe0
+[  965.661760] glymur kernel: spmi-temp-alarm c426000.spmi:pmic@1:temp-alarm@a00: PM: platform_pm_resume returned 0 after 0 usecs
+[  965.661831] glymur kernel:  dev_close+0x40/0x118
+[  965.661838] glymur kernel: qcom-bcl-hwmon c426000.spmi:pmic@1:sensor@4700: PM: calling platform_pm_resume @ 19522, parent: 0-01
+[  965.661911] glymur kernel:  cfg80211_shutdown_all_interfaces+0x50/0x180 [cfg80211]
+[  965.661917] glymur kernel: qcom-bcl-hwmon c426000.spmi:pmic@1:sensor@4700: PM: platform_pm_resume returned 0 after 0 usecs
+[  965.661988] glymur kernel:  wiphy_resume+0xc4/0x2c0 [cfg80211]
+
+==== EC device and driver
+i2c bus for a84000: 9
+client: /sys/bus/i2c/devices/9-0076
+driver: hp-omnibook-5-ec
+reset_gpio             12288  1
+gpio_shared_proxy      20480  1
+hp_omnibook_5_ec       24576  0
+sparse_keymap          12288  1 hp_omnibook_5_ec
+pinctrl_spmi_gpio      36864  0
+i2c_qcom_geni          49152  0
+gpi                    49152  3 i2c_qcom_geni
+gpio_keys              20480  0
+
+==== hwmon (5 samples, 2 s apart)
+fan1 0 rpm | EC thermistor 1: 30000 | EC thermistor 2: 30000 | EC thermistor 3: 30000 | EC thermistor 4: 30000
+
+==== checks
+fan and temperatures               PASS
+LED mute written and read back     PASS
+LED micmute written and read back  PASS
+backlight timeout                  PASS
+a wrong timeout is refused         PASS
+backlight level readable, read-only PASS
+
+==== keys
+Press F5, F9 and F11 once each (30 s).
+F5: backlight level changes        PASS
+F9: KEY_MICMUTE from the EC        PASS
+F11: F17 from the keyboard         PASS
+EC messages in the log             PASS (none)
+
+RESULT: EC quick PASS
+saved to /var/log/glymur/ec-test-20261227T101036.txt
