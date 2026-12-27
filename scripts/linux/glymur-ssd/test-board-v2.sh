@@ -3,6 +3,7 @@
 # "Ubuntu on SSD: linux-next, upstream device tree (test)".
 #   sudo bash test-board-v2.sh install   from glymur-tools/board-v2/ on the stick, then boot that entry
 #   sudo bash ~/test-board-v2.sh check   save your work first
+#   sudo bash ~/test-board-v2.sh idle    both USB-C ports empty, save your work first
 #   sudo bash ~/test-board-v2.sh restore the old device tree back
 # docs/linux-runbook-board-v2-2026-12-27.md
 set -u
@@ -11,7 +12,7 @@ HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 N=mahua-hp-omnibook-5-bf1xxx.dtb
 T=/boot/glymur-dtb-next/$N
 OLD=/var/lib/glymur-dtb-next-before-v2.dtb
-SUM=91708da9ba0f39b5a5d32151ba2b5b6c8fc39e25a44e0c9c8e78afa3a5258c45
+SUM=303ff7046a5574424d3edcab82f43f341f0f1753f172453b5b445ced26a1d463
 fail() { echo "RESULT: FAIL: $*"; exit 1; }
 case "${1:-}" in
 install)
@@ -21,7 +22,7 @@ install)
     cp "$HERE/$N" "$T" && sync && cmp "$HERE/$N" "$T" || fail 'copying; run restore'
     home=$(getent passwd "$SUDO_USER" | cut -d: -f6)
     [ "$HERE" = "$home" ] || install -o "$SUDO_USER" -m 755 "${BASH_SOURCE[0]}" "$home/test-board-v2.sh"
-    echo 'RESULT: OK. Boot "linux-next, upstream device tree (test)", then: sudo bash ~/test-board-v2.sh check' ;;
+    echo 'RESULT: OK. Boot "linux-next, upstream device tree (test)", then: sudo bash ~/test-board-v2.sh idle' ;;
 restore)
     [ -f "$OLD" ] || fail 'nothing to restore'
     cp "$OLD" "$T" && sync && cmp "$OLD" "$T" || fail copying
@@ -56,5 +57,34 @@ check)
     chmod 644 "$L"
     echo "RESULT: ${bad:+FAIL:}${bad:-PASS}" | tee -a "$L"
     echo "Log: $L. Now the list by hand in the runbook." ;;
-*) sed -n 2,7p "${BASH_SOURCE[0]}"; exit 1 ;;
+idle)
+    # LDO3_F: HP also powers the SSD from it, Linux only the USB-C ports. Kept awake, they hide that.
+    [ -n "$(find /proc/device-tree/ -path '*ldo7/regulator-always-on' 2>/dev/null)" ] || fail 'this boot does not use the newest device tree'
+    ls -d /sys/class/typec/port*-partner >/dev/null 2>&1 && fail 'unplug both USB-C ports first'
+    mkdir -p /var/log/glymur; L=/var/log/glymur/board-v2-idle-$(date +%Y%m%dT%H%M%S).txt
+    mountpoint -q /sys/kernel/debug || mount -t debugfs none /sys/kernel/debug
+    say() { echo "$*" | tee -a "$L"; }
+    users() { awk -v r="$1" '$1 == r { print $2; exit }' /sys/kernel/debug/regulator/regulator_summary; }
+    ssd() { dd if=/dev/nvme0n1 of=/dev/null bs=4M count=256 skip=$((RANDOM % 4096)) iflag=direct status=none; }
+    ports='/sys/bus/platform/devices/a600000.usb /sys/bus/platform/devices/a800000.usb'
+    awake() { for u in $ports; do echo on > "$u/power/control"; done; }
+    trap awake EXIT
+    since=$(date '+%F %T'); bad=
+    say "$(uname -r), LDO3_F users before: $(users vreg_l3f0), LDO7_B: $(users vreg_l7b0)"; sync
+    for u in $ports; do echo auto > "$u/power/control"; done
+    for i in $(seq 60); do
+        [ "$(cat /sys/bus/platform/devices/a[68]00000.usb/power/runtime_status | sort -u)" = suspended ] && break; sleep 1
+    done
+    say "USB-C ports after $i s: $(cat /sys/bus/platform/devices/a[68]00000.usb/power/runtime_status | xargs); LDO3_F users: $(users vreg_l3f0), LDO7_B: $(users vreg_l7b0)"
+    [ "$(users vreg_l3f0)" = 0 ] || bad="$bad LDO3_F stayed on, so nothing was tested;"
+    [ "$(users vreg_l7b0)" = 1 ] || bad="$bad LDO7_B not on;"
+    sync
+    echo 'The rail is off. If the laptop freezes now, that is the answer: hold the power key, then tell me.'
+    for n in 1 2 3; do ssd && say "SSD read $n: ok" || bad="$bad SSD read $n;"; sleep 20; done
+    read -r -p 'Is the picture normal, and does it stay so while you move the pointer? [y/n] ' a; say "picture: $a"
+    [ "$a" = y ] || bad="$bad picture;"
+    awake
+    { echo '== kernel'; journalctl -k -b --no-pager -o short-precise --since "$since"; } >> "$L"
+    chmod 644 "$L"; echo "RESULT: ${bad:+FAIL:}${bad:-PASS}" | tee -a "$L"; echo "Log: $L" ;;
+*) sed -n 2,8p "${BASH_SOURCE[0]}"; exit 1 ;;
 esac

@@ -39,6 +39,21 @@ Write down what fails. The rail is the one to suspect.
 | charger in, charger out | the battery icon follows | |
 | one sleep of 2 minutes on battery, lid open; wake it with the power key | it sleeps and comes back, with Wi-Fi | all |
 
+## 3a. The rail the first boot could not test (added after it, 5 minutes)
+
+HP powers the SSD from LDO3_F, but in this tree only the two USB-C ports hold that rail. Linux keeps
+those ports awake by default, so in the first boot the rail never went off while the laptop ran
+(`regulator_summary`: three users, all USB-C). A power-saving tool that lets the ports sleep would
+turn it off. LDO7_B is always on again: the USB-A port needs it, and nothing else says so to Linux.
+
+`install` again (the device tree changed), boot the same entry on battery, unplug both USB-C ports,
+**save your work**, then:
+
+    sudo bash ~/test-board-v2.sh idle
+
+It lets both ports sleep, reads the SSD three times over a minute and asks about the picture.
+A freeze means LDO3_F must stay on too: hold the power key, start "Ubuntu on SSD", run `restore`.
+
 ## 4. Afterwards
 
     sudo bash ~/test-board-v2.sh restore
