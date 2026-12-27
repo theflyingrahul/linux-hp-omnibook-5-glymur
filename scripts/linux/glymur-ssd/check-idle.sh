@@ -31,7 +31,7 @@ done
 counts() {
     local f
     for f in /sys/kernel/debug/*pcie*/link_transition_count; do
-        [ -r "$f" ] && echo "$(basename "$(dirname "$f")") $(grep -E 'L1 |L1.2' "$f" | awk '{print $NF}' | paste -sd' ')"
+        [ -r "$f" ] && echo "$(basename "$(dirname "$f")") $(grep -E 'L1 |L1.1 |L1.2 ' "$f" | awk '{print $NF}' | paste -sd' ')"
     done
 }
 # Time each device spent runtime suspended, ms
@@ -50,8 +50,8 @@ echo "interrupts: $(( (i1 - i0) / SECS )) a second"
 echo "whole chip idle (time ms, entries) before: ${g0:-?}, after: ${g1:-?}"
 echo 'power by domain, W:'; join "$T/e0" "$T/e1" | awk -v t=$SECS '$3 > $2 {printf "  %-6s %.2f\n", $1, ($3 - $2) / t / 1e6}'
 
-sect 'times each link entered L1 and L1.2 (0 = never saved power)'
-join "$T/c0" "$T/c1" | awk '{print "  " $1 ": L1 " $4 - $2 ", L1.2 " $5 - $3}'
+sect 'times each link entered L1, L1.1 and L1.2 (all 0 = never saved power)'
+join "$T/c0" "$T/c1" | awk '{print "  " $1 ": L1 " $5 - $2 ", L1.1 " $6 - $3 ", L1.2 " $7 - $4}'
 
 sect 'NVMe: its own low-power states'
 echo "allowed wake-up time: $(cat /sys/module/nvme_core/parameters/default_ps_max_latency_us) us"

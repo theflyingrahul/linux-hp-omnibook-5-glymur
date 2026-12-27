@@ -167,10 +167,12 @@ video() {
     echo "decoder: $(echo "$a" | grep -c .) pictures, $(echo "$b" | grep -c .) expected"
     [ -n "$a" ] && [ "$a" = "$b" ] || bad="$bad decoder;"
     # Stopping during the drain used to hang the firmware in most runs.
+    # 736 lines and a raw file: ffmpeg reads past the end of a 720-line picture
+    # and crashes, and cannot start an .mkv without the encoder's headers.
     for c in h264 hevc; do
         for i in 1 2 3 4; do
-            f=/tmp/t38-$c.mkv
-            timeout -k 3 25 ffmpeg -nostdin -y -v error -re -f lavfi -i testsrc2=size=1280x720:rate=30:duration=3 -pix_fmt nv12 -c:v ${c}_v4l2m2m -b:v 4M "$f" ||
+            f=/tmp/t38-$c.$c
+            timeout -k 3 25 ffmpeg -nostdin -y -v error -re -f lavfi -i testsrc2=size=1280x736:rate=30:duration=3 -pix_fmt nv12 -c:v ${c}_v4l2m2m -b:v 4M -f $c "$f" ||
                 bad="$bad $c run $i failed;"
             i="$i: $(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 "$f" 2>/dev/null | tr -dc 0-9) of 90 pictures"
             echo "$c $i"; case "$i" in *' 90 of 90'*) ;; *) bad="$bad $c $i;" ;; esac
