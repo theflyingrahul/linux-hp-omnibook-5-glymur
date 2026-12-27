@@ -19,6 +19,14 @@ Wi-Fi board data, firmware) are not kernel code. They live in
 
 ## Boot series (built by `scripts/linux/build-qcom-next-glymur.sh`)
 
+Kernel `-39` (2026-12-27, `docs/kernel-39-2026-12-27.md`, package sha256
+`005e9d2b…`), same base as `-38`; qcom-next, mainline and linux-next had not moved.
+New: `0184` the audio DSP's leaked capture buffers, `0185` and `0186` from
+upstream (dwc3 and the USB-C repeater's power leak), `0187` the CPU speed driver,
+`0188` the Wi-Fi firmware's memory lock in sleep, `0189` the headset codec's
+interrupts. The device tree takes the CPUs off SCMI and slows them down from
+86 C on. Not booted yet.
+
 Apply to qcom-next `8f886faff6c7` (tag `qcom-next-7.4-20261224.1`, Linux 7.4,
 from kernel `-34`; it was `36a13cf6e949` (`qcom-next-7.4-20261222`) for `-33`,
 `04b1f42c4d2d` (`qcom-next-7.4-rc7-20261221`) for `-32`, `e5860b907829` for `-29` to `-31`, `0abb9e44ed4a`
@@ -1424,10 +1432,7 @@ that the board DT does not declare yet.
     - `0009`: `i2c-hid` leaves this laptop's keyboard on in suspend; it misses key presses.
     - `0010`: `ath12k` refuses a sleep while its firmware is recovering (a freeze).
     - `0011`: `ath12k` starts its firmware after the resume, not in it. Needs `0010`.
-- `drafts/0012` (2026-12-27, not built): **proposal** for the headset. The SoundWire core skips
-  the SDCA interrupts of a device whose class ID is 0, which the WCD9378 here is; without it
-  `backports/0152` does nothing. Applies after the whole `-38` series
-  (`docs/runbook-results-38-2026-12-27.md`, part 2).
+- `drafts/0012` became `backports/0189` in `-39`.
 - `drafts/0120` (2026-12-24, never built): replaced by `backports/0128`.
 - `archive/0005`: the default-off `QCOM0F10` register inspection path, which
   the out-of-tree modules have superseded.

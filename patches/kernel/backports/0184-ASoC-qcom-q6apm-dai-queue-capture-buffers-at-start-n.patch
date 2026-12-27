@@ -1,0 +1,142 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Rahul Pon <theflyingrahul@gmail.com>
+Date: Sun, 27 Dec 2026 03:39:09 -0800
+Subject: [PATCH 184/189] ASoC: qcom: q6apm-dai: queue capture buffers at
+ start, not in prepare
+
+A capture stream that is prepared and closed without a start leaves its
+buffers with the DSP for good. Every DATA_CMD_RD_SH_MEM_EP_DATA_BUFFER_V2
+that prepare queued keeps a packet of the DSP's receive pool, which has
+100 of them. Once the pool is empty no command gets through any more, and
+the driver only reports "CMD timeout" until the DSP is restarted.
+
+PipeWire prepares every stream once when it looks at a card, without
+starting it. On an HP OmniBook 5 16 (Glymur) with two capture streams
+that costs up to 20 packets each time the session manager starts, and
+the fifth start made the DSP deaf. A memory dump of the DSP shows 96 of
+the 100 packets taken by such commands, all from closed graphs.
+
+A stream that is started gives all of them back when its graph stops, so
+queue them in trigger START. The front end is triggered before the back
+end, so the DSP still has them before the data flows.
+
+The same may happen to playback data written before a start. Flush the
+graph if such a stream is closed or prepared again.
+
+Signed-off-by: Rahul Pon <theflyingrahul@gmail.com>
+---
+ sound/soc/qcom/qdsp6/q6apm-dai.c | 53 +++++++++++++++++++++++---------
+ 1 file changed, 38 insertions(+), 15 deletions(-)
+
+diff --git a/sound/soc/qcom/qdsp6/q6apm-dai.c b/sound/soc/qcom/qdsp6/q6apm-dai.c
+index ad0e1afa5e92..9d18622b9f58 100644
+--- a/sound/soc/qcom/qdsp6/q6apm-dai.c
++++ b/sound/soc/qcom/qdsp6/q6apm-dai.c
+@@ -94,6 +94,7 @@ struct q6apm_dai_rtd {
+ 	uint16_t bits_per_sample;
+ 	snd_pcm_uframes_t queue_ptr;
+ 	bool next_track;
++	bool triggered;
+ 	enum stream_state state;
+ 	struct q6apm_graph *graph;
+ 	spinlock_t lock;
+@@ -324,6 +325,17 @@ static void event_handler_compr(uint32_t opcode, uint32_t token,
+ 	}
+ }
+ 
++static void q6apm_dai_stop_graph(struct snd_pcm_substream *substream)
++{
++	struct q6apm_dai_rtd *prtd = substream->runtime->private_data;
++
++	q6apm_graph_stop(prtd->graph);
++	/* Written but never started: have the DSP drop what it holds. */
++	if (!prtd->triggered && prtd->queue_ptr)
++		q6apm_graph_flush(prtd->graph);
++	q6apm_free_fragments(prtd->graph, substream->stream);
++}
++
+ static int q6apm_dai_prepare(struct snd_soc_component *component,
+ 			     struct snd_pcm_substream *substream)
+ {
+@@ -359,16 +371,15 @@ static int q6apm_dai_prepare(struct snd_soc_component *component,
+ 	snd_pcm_stream_lock_irq(substream);
+ 	if (prtd->state == Q6APM_STREAM_RUNNING)
+ 		prtd->state = Q6APM_STREAM_STOPPED;
+-	/* ALSA sets appl_ptr to 0 after a successful prepare */
+-	prtd->queue_ptr = 0;
+ 	snd_pcm_stream_unlock_irq(substream);
+ 
+ 	if (prtd->state) {
+ 		/* clear the previous setup if any  */
+-		q6apm_graph_stop(prtd->graph);
+-		q6apm_free_fragments(prtd->graph, substream->stream);
++		q6apm_dai_stop_graph(substream);
+ 	}
+ 
++	/* ALSA sets appl_ptr to 0 after a successful prepare */
++	prtd->queue_ptr = 0;
+ 	prtd->last_pos_index = 0;
+ 	prtd->pcm_count = snd_pcm_lib_period_bytes(substream);
+ 	if (q6apm_is_graph_in_push_pull_mode(prtd->graph)) {
+@@ -423,18 +434,11 @@ static int q6apm_dai_prepare(struct snd_soc_component *component,
+ 		dev_err(dev, "Failed to Start Graph %d\n", ret);
+ 		return ret;
+ 	}
+-	if (!q6apm_is_graph_in_push_pull_mode(prtd->graph)) {
+-		if (substream->stream == SNDRV_PCM_STREAM_CAPTURE) {
+-			int i;
+-			/* Queue the buffers for Capture ONLY after graph is started */
+-			for (i = 0; i < runtime->periods; i++)
+-				q6apm_read(prtd->graph);
+-		}
+-	}
+ 
+ 	/* Now that graph as been prepared and started update the internal state accordingly */
+ 	snd_pcm_stream_lock_irq(substream);
+ 	prtd->state = Q6APM_STREAM_RUNNING;
++	prtd->triggered = false;
+ 	snd_pcm_stream_unlock_irq(substream);
+ 
+ 	return 0;
+@@ -506,10 +510,30 @@ static int q6apm_dai_trigger(struct snd_soc_component *component,
+ {
+ 	struct snd_pcm_runtime *runtime = substream->runtime;
+ 	struct q6apm_dai_rtd *prtd = runtime->private_data;
+-	int ret = 0;
++	int i, ret = 0;
+ 
+ 	switch (cmd) {
+ 	case SNDRV_PCM_TRIGGER_START:
++		if (prtd->triggered)
++			break;
++		prtd->triggered = true;
++		if (substream->stream != SNDRV_PCM_STREAM_CAPTURE ||
++		    q6apm_is_graph_in_push_pull_mode(prtd->graph))
++			break;
++		/*
++		 * Not in prepare: the DSP never gives back the buffers of a
++		 * stream that is closed without a start. Each one keeps a
++		 * packet of a small pool that all commands to it need.
++		 */
++		for (i = 0; i < runtime->periods; i++) {
++			ret = q6apm_read(prtd->graph);
++			if (ret < 0) {
++				dev_err(component->dev, "Error queuing capture buffer %d\n", ret);
++				return ret;
++			}
++		}
++		ret = 0;
++		break;
+ 	case SNDRV_PCM_TRIGGER_RESUME:
+ 	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
+ 		break;
+@@ -632,8 +656,7 @@ static int q6apm_dai_close(struct snd_soc_component *component,
+ 
+ 	if (prtd->state) {
+ 		/* only stop graph that is started */
+-		q6apm_graph_stop(prtd->graph);
+-		q6apm_free_fragments(prtd->graph, substream->stream);
++		q6apm_dai_stop_graph(substream);
+ 	}
+ 
+ 	q6apm_graph_close(prtd->graph);

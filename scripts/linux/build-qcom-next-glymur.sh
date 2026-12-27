@@ -92,6 +92,7 @@ CONFIG_QCOM_SPMI_ADC5_GEN3=m
 # modules (Ubuntu) they loaded 6.5 s after the CPUCP mailbox, and without
 # polling the performance protocol then timed out (-27's test tree).
 CONFIG_ARM_SCMI_CPUFREQ=y
+CONFIG_ARM_QCOM_PDP_CPUFREQ=y
 CONFIG_ARM_SCMI_PERF_DOMAIN=y
 # ICE and its TEE back-end built in, as arm64's defconfig has them, from -28:
 # qcom-next 20261215's ICE series links qcom_ice and qcom_ice_tee both ways,

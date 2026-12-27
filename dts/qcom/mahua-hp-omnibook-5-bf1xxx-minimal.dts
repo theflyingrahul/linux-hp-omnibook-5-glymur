@@ -24,6 +24,11 @@
 	status = "disabled";
 };
 
+/* The fallback leaves the CPU speed to the firmware. */
+&pdp_cpufreq {
+	status = "disabled";
+};
+
 &mdss {
 	status = "disabled";
 };

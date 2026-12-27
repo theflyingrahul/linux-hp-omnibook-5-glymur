@@ -1,0 +1,90 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Rahul Pon <theflyingrahul@gmail.com>
+Date: Sun, 27 Dec 2026 03:41:41 -0800
+Subject: [PATCH 189/189] soundwire: handle SDCA interrupts of devices without
+ a class ID
+
+sdw_handle_slave_alerts() reads the SDCA cascade bit in DP0_INT only if
+the class ID is not 0. The WCD9378 in the HP OmniBook 5 16 has SDCA
+interrupts, but reports class ID 0 (sdw:m0217p0110v02c00). Its first jack
+event is never passed on: neither the domain interrupt nor the driver's
+interrupt_callback() runs, the bit stays set, and "Reached MAX_RETRY on
+alert read" repeats 13 times a second. The jack is never reported.
+
+Let the driver say that its device has these interrupts, as it already
+does for the clock registers, and set it for the WCD9378.
+
+Signed-off-by: Rahul Pon <theflyingrahul@gmail.com>
+---
+ drivers/soundwire/bus.c         | 9 +++++++--
+ include/linux/soundwire/sdw.h   | 3 +++
+ sound/soc/codecs/wcd9378-sdca.c | 1 +
+ 3 files changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/soundwire/bus.c b/drivers/soundwire/bus.c
+index 15c66effbf4f..5a4f86306001 100644
+--- a/drivers/soundwire/bus.c
++++ b/drivers/soundwire/bus.c
+@@ -1656,6 +1656,11 @@ static int sdw_handle_port_interrupt(struct sdw_slave *slave,
+ 	return ret;
+ }
+ 
++static bool sdw_has_sdca_cascade(struct sdw_slave *slave)
++{
++	return slave->id.class_id || slave->prop.sdca_cascade_supported;
++}
++
+ static int sdw_handle_slave_alerts(struct sdw_slave *slave)
+ {
+ 	struct sdw_slave_intr_status slave_intr;
+@@ -1693,7 +1698,7 @@ static int sdw_handle_slave_alerts(struct sdw_slave *slave)
+ 		goto io_err;
+ 	}
+ 
+-	if (slave->id.class_id) {
++	if (sdw_has_sdca_cascade(slave)) {
+ 		ret = sdw_read_no_pm(slave, SDW_DP0_INT);
+ 		if (ret < 0) {
+ 			dev_err(&slave->dev,
+@@ -1833,7 +1838,7 @@ static int sdw_handle_slave_alerts(struct sdw_slave *slave)
+ 			goto io_err;
+ 		}
+ 
+-		if (slave->id.class_id) {
++		if (sdw_has_sdca_cascade(slave)) {
+ 			ret = sdw_read_no_pm(slave, SDW_DP0_INT);
+ 			if (ret < 0) {
+ 				dev_err(&slave->dev,
+diff --git a/include/linux/soundwire/sdw.h b/include/linux/soundwire/sdw.h
+index f710e5932b4b..43d23a31f5e4 100644
+--- a/include/linux/soundwire/sdw.h
++++ b/include/linux/soundwire/sdw.h
+@@ -372,6 +372,8 @@ struct sdw_dpn_prop {
+  * @clock_reg_supported: the Peripheral implements the clock base and scale
+  * registers introduced with the SoundWire 1.2 specification. SDCA devices
+  * do not need to set this boolean property as the registers are required.
++ * @sdca_cascade_supported: the Peripheral reports SDCA interrupts in DP0_INT
++ * although its class ID is 0. Devices with a class ID do not need to set this.
+  * @use_domain_irq: call actual IRQ handler on slave, as well as callback
+  */
+ struct sdw_slave_prop {
+@@ -402,6 +404,7 @@ struct sdw_slave_prop {
+ 	u32 bra_block_alignment;
+ 	u32 bra_max_data_per_frame;
+ 	bool clock_reg_supported;
++	bool sdca_cascade_supported;
+ 	bool use_domain_irq;
+ };
+ 
+diff --git a/sound/soc/codecs/wcd9378-sdca.c b/sound/soc/codecs/wcd9378-sdca.c
+index 63824e89cb2f..bccad829ac9c 100644
+--- a/sound/soc/codecs/wcd9378-sdca.c
++++ b/sound/soc/codecs/wcd9378-sdca.c
+@@ -917,6 +917,7 @@ int wcd9378_sdca_read_prop(struct sdw_slave *slave)
+ 	prop->simple_clk_stop_capable = true;
+ 	prop->paging_support = true;
+ 	prop->clock_reg_supported = true;
++	prop->sdca_cascade_supported = true;
+ 	prop->lane_control_support = true;
+ 
+ 	/* Source ports: DP2 (headset mic), DP5 (optimisation TX). */

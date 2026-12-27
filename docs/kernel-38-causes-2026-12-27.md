@@ -37,6 +37,8 @@ same file (`clock_reg_supported`).
 
 ## The audio DSP: still open
 
+**Found since, and the first point below was wrong:** `docs/kernel-39-2026-12-27.md`.
+
 - After the stall on boot `9bd42a24` Linux sent 29 more commands, and not one was refused by the
   transport. If the DSP no longer took messages, its receive buffers should have run out. That
   speaks **against** the message layer and for the audio software behind it, but how many buffers

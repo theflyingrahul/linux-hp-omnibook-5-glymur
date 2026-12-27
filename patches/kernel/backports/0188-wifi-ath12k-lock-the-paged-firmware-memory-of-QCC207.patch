@@ -1,0 +1,73 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Rahul Pon <theflyingrahul@gmail.com>
+Date: Sun, 27 Dec 2026 03:41:40 -0800
+Subject: [PATCH 188/189] wifi: ath12k: lock the paged firmware memory of
+ QCC2072 during WoW
+
+A QCC2072 (17cb:1112) in s2idle woke the host after 35 s with
+WOW_REASON_PAGE_FAULT: the firmware needed memory that it keeps in the
+host's RAM. No packet had arrived.
+
+Qualcomm's Windows driver sets flag 0x100 in the WoW enable command for
+this chip. The public firmware interface names it
+WMI_WOW_FLAG_FORCED_DPD_LOCK, "Flag to force DPD lock". Set it too.
+
+Signed-off-by: Rahul Pon <theflyingrahul@gmail.com>
+---
+ drivers/net/wireless/ath/ath12k/hw.h       | 1 +
+ drivers/net/wireless/ath/ath12k/wifi7/hw.c | 1 +
+ drivers/net/wireless/ath/ath12k/wmi.c      | 2 ++
+ drivers/net/wireless/ath/ath12k/wmi.h      | 3 +++
+ 4 files changed, 7 insertions(+)
+
+diff --git a/drivers/net/wireless/ath/ath12k/hw.h b/drivers/net/wireless/ath/ath12k/hw.h
+index ae4536b72561..f6aacb47694c 100644
+--- a/drivers/net/wireless/ath/ath12k/hw.h
++++ b/drivers/net/wireless/ath/ath12k/hw.h
+@@ -196,6 +196,7 @@ struct ath12k_hw_params {
+ 	bool supports_pcie_gen_switch:1;
+ 	bool current_cc_support:1;
+ 	bool supports_cong_ctrl_max_msdus:1;
++	bool wow_forced_dpd_lock:1;
+ 
+ 	u32 num_tcl_banks;
+ 	u32 max_tx_ring;
+diff --git a/drivers/net/wireless/ath/ath12k/wifi7/hw.c b/drivers/net/wireless/ath/ath12k/wifi7/hw.c
+index a130ebbfe6ab..fee83537958e 100644
+--- a/drivers/net/wireless/ath/ath12k/wifi7/hw.c
++++ b/drivers/net/wireless/ath/ath12k/wifi7/hw.c
+@@ -775,6 +775,7 @@ static const struct ath12k_hw_params ath12k_wifi7_hw_params[] = {
+ 				   BIT(NL80211_IFTYPE_P2P_GO),
+ 		.supports_monitor = true,
+ 		.supports_cong_ctrl_max_msdus = false,
++		.wow_forced_dpd_lock = true,
+ 
+ 		.idle_ps = true,
+ 		.download_calib = false,
+diff --git a/drivers/net/wireless/ath/ath12k/wmi.c b/drivers/net/wireless/ath/ath12k/wmi.c
+index 87c8591ce024..5b1adece6789 100644
+--- a/drivers/net/wireless/ath/ath12k/wmi.c
++++ b/drivers/net/wireless/ath/ath12k/wmi.c
+@@ -11053,6 +11053,8 @@ int ath12k_wmi_wow_enable(struct ath12k *ar)
+ 
+ 	cmd->enable = cpu_to_le32(1);
+ 	cmd->pause_iface_config = cpu_to_le32(WOW_IFACE_PAUSE_ENABLED);
++	if (ar->ab->hw_params->wow_forced_dpd_lock)
++		cmd->flags = cpu_to_le32(WMI_WOW_FLAG_FORCED_DPD_LOCK);
+ 	ath12k_dbg(ar->ab, ATH12K_DBG_WMI, "wmi tlv wow enable\n");
+ 
+ 	ret = ath12k_wmi_cmd_send(ar->wmi, skb, WMI_WOW_ENABLE_CMDID);
+diff --git a/drivers/net/wireless/ath/ath12k/wmi.h b/drivers/net/wireless/ath/ath12k/wmi.h
+index 19bc3111d1a9..d2c9190d9b3c 100644
+--- a/drivers/net/wireless/ath/ath12k/wmi.h
++++ b/drivers/net/wireless/ath/ath12k/wmi.h
+@@ -5759,6 +5759,9 @@ struct wmi_wow_add_del_event_cmd {
+ 	__le32 event_bitmap;
+ } __packed;
+ 
++/* Keep the paged firmware memory in place while asleep */
++#define WMI_WOW_FLAG_FORCED_DPD_LOCK	BIT(8)
++
+ struct wmi_wow_enable_cmd {
+ 	__le32 tlv_header;
+ 	__le32 enable;
