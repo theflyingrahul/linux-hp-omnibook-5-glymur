@@ -210,6 +210,13 @@ done_ dp || { title 'sound over HDMI / DisplayPort'; run dp dp; }
 done_ headset || { title 'the headset'; run headset headset; }
 done_ video || { title 'video (2 minutes)'; run video video; }
 done_ sleep || { title 'real sleeps (about 20 minutes)'; ready 'Save your work; no monitor, no phone on USB-C.'; run sleep sleep_; }
+# After a failed sleep test sleep is off, and with a dead audio DSP it may freeze
+# the laptop: the rest would only fail or measure the wrong thing.
+if [ "$(systemctl is-enabled suspend.target 2>/dev/null)" = masked ]; then
+    rm -f -- "$S/sleep.done"
+    echo; echo 'The sleep test failed and sleep is off now. Nothing more is run: restart before the next try.'
+    exit 1
+fi
 done_ idle2 || { title 'power saving after the sleeps (1 minute, hands off)'; run idle2 bash "$HERE/check-idle.sh"; }
 done_ key || { title 'one key press'; run key key; }
 done_ power || { title 'power on battery (4 minutes, hands off)'; ready 'Unplug the charger and everything on USB; close all programs.'; run power bash "$HERE/check-power.sh"; [ -z "$(grep 'full load' "$LOG/test-38-power.txt")" ] && rm -f -- "$S/power.done" || echo 'measured' > "$S/power.done"; }
