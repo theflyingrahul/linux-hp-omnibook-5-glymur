@@ -43,6 +43,6 @@ WP=/etc/wireplumber/wireplumber.conf.d/51-hp-omnibook-5-16-audio.conf
 install -D -m 644 "$K/wireplumber/${WP##*/}" "$WP"
 echo "WirePlumber: $WP"
 
-echo "Installed. Boot 'Ubuntu on SSD: test device tree', then run check-audio.sh."
+echo "Installed. Restart, then run check-audio.sh."
 echo "Undo: sudo rm -r $FW/$NAME-tplg.bin $FW/$BOARD/$NAME-tplg.bin $U/HP/OmniBook-5-16-bf1xxx \\"
 echo "  $U/conf.d/glymur/HP-HPOmniBook5Laptop16_bf1xxx-ConfigID-8F47.conf $WP"
