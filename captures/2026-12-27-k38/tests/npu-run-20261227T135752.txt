@@ -1,0 +1,64 @@
+
+==== what is there
+7.4.0-glymur-38
+HP OmniBook 5 Laptop 16-bf1xxx
+cdsp: running  adsp: running  hottest NPU sensor: 40 °C
+llama.cpp b3c478156041f545dc4f36a036e1a283ccac62b2 2026-12-24
+ghcr.io/snapdragon-toolchain/arm64-linux:v0.8@sha256:1cd251b4a1b1b62bafd52857b948daf3d41064934adbd01ab9fa6f0760d69456
+shell: /usr/share/qcom/glymur/HP/omnibook-5-16-bf1xxx/dsp/cdsp/fastrpc_shell_unsigned_3
+libfastrpc1 1.0.6-2
+64-bit DMA: 0, FWHT: 2
+FastRPC library: /home/user/glymur-npu/rpc/libcdsprpc.so.1.0.0
+
+==== 1. a session with our own unsigned module
+ggml-hex: Loading driver libcdsprpc.so
+ggml-hex: Hexagon backend (experimental) : allocating new registry : ndev 1
+ggml-hex: Hexagon Arch version v81, DMA64 disabled
+ggml-hex: device 0: HTP0 (phys=0, virt=0, domain=cdsp:3)
+Available devices:
+  HTP0: Hexagon (0 MiB, 0 MiB free)
+exit 0
+
+==== 2. the same maths on the NPU and the CPU, compared
+ADD        ok 121   fail 0    not supported 65    121/121 tests passed (exit 0)
+MUL_MAT    ok 83    fail 0    not supported 42    83/83 tests passed (exit 0)
+SOFT_MAX   ok 237   fail 0    not supported 4     237/237 tests passed (exit 0)
+
+==== 3. a language model: Qwen3-0.6B-Q4_0.gguf
+--- device none
+| model                          |       size |     params | backend    | ngl | dev          |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------------ | --------------: | -------------------: |
+| qwen3 0.6B Q4_0                | 358.78 MiB |   596.05 M | HTP        |  99 | none         |           pp256 |      1435.79 ± 39.20 |
+| qwen3 0.6B Q4_0                | 358.78 MiB |   596.05 M | HTP        |  99 | none         |            tg32 |        207.78 ± 2.36 |
+
+build: b3c4781 (1)
+The capital of France is Paris. The capital of France is also the capital of the country. The capital of France is also the capital of the country. The capital of France is also the capital of the country. The capital
+
+
+--- device HTP0
+| model                          |       size |     params | backend    | ngl | dev          |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------------ | --------------: | -------------------: |
+| qwen3 0.6B Q4_0                | 358.78 MiB |   596.05 M | HTP        |  99 | HTP0         |           pp256 |       9799.44 ± 8.71 |
+| qwen3 0.6B Q4_0                | 358.78 MiB |   596.05 M | HTP        |  99 | HTP0         |            tg32 |        210.12 ± 0.01 |
+
+build: b3c4781 (1)
+The capital of France is Paris, and the capital of the United States is Washington, D.C. The capital of the United Kingdom is London. The capital of the Netherlands is Amsterdam. The capital of the Republic of Ireland is
+
+
+
+==== afterwards
+cdsp: running  adsp: running  hottest NPU sensor: 42 °C
+
+==== 4. a tiny module of our own
+ask for an unsigned process: 0
+load our module: 0, 23 ms
+1000 echoes: 0, 0 wrong, 313 us each
+state: 0: 2048 vector units, 8192 KiB VTCM, resources 0, matrix unit lock 0x4, 1247 MHz, module for v81
+65536 floats, IEEE: 0, 0 wrong, 3.34 ms
+65536 floats, qf32: 0, 0 wrong, 2.15 ms
+IEEE and qf32 differ in the last bits: 0 of 65536
+unload: 0
+probe: FAILED
+cdsp: running  adsp: running
+RESULT: PASS (probe: failed (exit 1))
+log: /var/log/glymur/npu-run-20261227T135752.txt

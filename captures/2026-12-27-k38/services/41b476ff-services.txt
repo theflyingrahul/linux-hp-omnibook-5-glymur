@@ -1,0 +1,130 @@
+[    5.648970] glymur bluetoothd[1506]: Bluetooth daemon 5.87
+[    5.655022] glymur bluetoothd[1506]: Starting SDP server
+[    5.669240] glymur bluetoothd[1506]: Bluetooth management interface 1.23 initialized
+[    5.669374] glymur bluetoothd[1506]: Battery Provider Manager created
+[    5.673241] glymur systemd-logind[1543]: New seat seat0.
+[    5.675369] glymur systemd-logind[1543]: Watching system buttons on /dev/input/event0 (gpio-keys)
+[    5.675567] glymur systemd-logind[1543]: Watching system buttons on /dev/input/event7 (hid-over-i2c 0416:C300 Keyboard)
+[    5.675591] glymur systemd-logind[1543]: Watching system buttons on /dev/input/event6 (hid-over-i2c 04F3:32EF Consumer Control)
+[    5.675604] glymur systemd-logind[1543]: Watching system buttons on /dev/input/event9 (pmic_pwrkey)
+[    5.880510] glymur systemd-logind[1543]: New session 'c1' of user 'gdm-greeter' with class 'greeter' and type 'wayland'.
+[    5.905882] glymur systemd-logind[1543]: New session '1' of user 'gdm-greeter' with class 'manager-early' and type 'unspecified'.
+[    6.631808] glymur wireplumber[1912]: default: Failed to get percentage from UPower: org.freedesktop.DBus.Error.NameHasNoOwner
+[    6.639565] glymur bluetoothd[1506]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSource/ldac
+[    6.639613] glymur bluetoothd[1506]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSink/aptx_hd
+[    6.639649] glymur bluetoothd[1506]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSource/aptx_hd
+[    6.639685] glymur bluetoothd[1506]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSink/aptx
+[    6.639718] glymur bluetoothd[1506]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSource/aptx
+[    6.639752] glymur bluetoothd[1506]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSink/opus_g
+[    6.639787] glymur bluetoothd[1506]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSource/opus_g
+[    6.639820] glymur bluetoothd[1506]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSink/sbc
+[    6.639853] glymur bluetoothd[1506]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSource/sbc
+[    6.639887] glymur bluetoothd[1506]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSource/aptx_ll_1
+[    6.639922] glymur bluetoothd[1506]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSource/aptx_ll_0
+[    6.639957] glymur bluetoothd[1506]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_1
+[    6.639990] glymur bluetoothd[1506]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_0
+[    6.640030] glymur bluetoothd[1506]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSource/faststream
+[    6.640078] glymur bluetoothd[1506]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSource/faststream_duplex
+[    6.640115] glymur bluetoothd[1506]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSink/opus_05
+[    6.640151] glymur bluetoothd[1506]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSource/opus_05
+[    6.640187] glymur bluetoothd[1506]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSink/opus_05_duplex
+[    6.640223] glymur bluetoothd[1506]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSource/opus_05_duplex
+[    6.699764] glymur wireplumber[1912]: [0:00:06.699687573] [1912]  INFO Camera camera_manager.cpp:340 libcamera v0.7.0
+[    6.804820] glymur wireplumber[1912]: [0:00:06.804771545] [2078]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc@0/usb@a200000-1:1.0-30c9:00d9' for pipeline handler uvcvideo
+[    6.805787] glymur wireplumber[1912]: [0:00:06.805747116] [2078]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc@0/usb@a200000-1:1.2-30c9:00d9' for pipeline handler uvcvideo
+[    7.861172] glymur gsd-media-keys[2158]: Failed to grab accelerator for keybinding settings:playback-repeat
+[    7.861184] glymur gsd-media-keys[2158]: Failed to grab accelerator for keybinding settings:hibernate
+[   12.802017] glymur systemd-logind[1543]: New session '2' of user 'user' with class 'user' and type 'wayland'.
+[   12.819850] glymur systemd-logind[1543]: New session '3' of user 'user' with class 'manager' and type 'unspecified'.
+[   13.059950] glymur wireplumber[3620]: [0:00:13.059932676] [3620]  INFO Camera camera_manager.cpp:340 libcamera v0.7.0
+[   13.062828] glymur wireplumber[3620]: [0:00:13.062810745] [3704] ERROR DmaBufAllocator dma_buf_allocator.cpp:119 Could not open any dma-buf provider
+[   13.159855] glymur wireplumber[3620]: [0:00:13.159797384] [3704]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc@0/usb@a200000-1:1.0-30c9:00d9' for pipeline handler uvcvideo
+[   13.160444] glymur wireplumber[3620]: [0:00:13.160438216] [3704]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc@0/usb@a200000-1:1.2-30c9:00d9' for pipeline handler uvcvideo
+[   13.278444] glymur bluetoothd[1506]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSource/ldac
+[   13.279599] glymur bluetoothd[1506]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSink/aptx_hd
+[   13.279727] glymur bluetoothd[1506]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSource/aptx_hd
+[   13.279964] glymur bluetoothd[1506]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSink/aptx
+[   13.280189] glymur bluetoothd[1506]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSource/aptx
+[   13.280747] glymur bluetoothd[1506]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSink/opus_g
+[   13.280862] glymur bluetoothd[1506]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSource/opus_g
+[   13.280919] glymur bluetoothd[1506]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSink/sbc
+[   13.280957] glymur bluetoothd[1506]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSource/sbc
+[   13.281004] glymur bluetoothd[1506]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSource/aptx_ll_1
+[   13.281039] glymur bluetoothd[1506]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSource/aptx_ll_0
+[   13.281070] glymur bluetoothd[1506]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_1
+[   13.281109] glymur bluetoothd[1506]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_0
+[   13.281141] glymur bluetoothd[1506]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSource/faststream
+[   13.281173] glymur bluetoothd[1506]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSource/faststream_duplex
+[   13.281225] glymur bluetoothd[1506]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSink/opus_05
+[   13.281272] glymur bluetoothd[1506]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSource/opus_05
+[   13.281324] glymur bluetoothd[1506]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSink/opus_05_duplex
+[   13.281445] glymur bluetoothd[1506]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSource/opus_05_duplex
+[   13.291392] glymur gsd-media-keys[2158]: Unable to get default sink
+[   13.291446] glymur gsd-media-keys[2158]: Unable to get default source
+[   13.641678] glymur bluetoothd[1506]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSource/ldac
+[   13.641720] glymur bluetoothd[1506]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSink/aptx_hd
+[   13.641785] glymur bluetoothd[1506]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSource/aptx_hd
+[   13.641847] glymur bluetoothd[1506]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSink/aptx
+[   13.641882] glymur bluetoothd[1506]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSource/aptx
+[   13.641918] glymur bluetoothd[1506]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSink/opus_g
+[   13.641952] glymur bluetoothd[1506]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSource/opus_g
+[   13.641985] glymur bluetoothd[1506]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSink/sbc
+[   13.642038] glymur bluetoothd[1506]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSource/sbc
+[   13.642084] glymur bluetoothd[1506]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSource/aptx_ll_1
+[   13.642123] glymur bluetoothd[1506]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSource/aptx_ll_0
+[   13.642161] glymur bluetoothd[1506]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_1
+[   13.642197] glymur bluetoothd[1506]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_0
+[   13.642233] glymur bluetoothd[1506]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSource/faststream
+[   13.642269] glymur bluetoothd[1506]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSource/faststream_duplex
+[   13.642306] glymur bluetoothd[1506]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSink/opus_05
+[   13.642346] glymur bluetoothd[1506]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSource/opus_05
+[   13.642384] glymur bluetoothd[1506]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSink/opus_05_duplex
+[   13.642421] glymur bluetoothd[1506]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSource/opus_05_duplex
+[   14.242017] glymur gsd-media-keys[4097]: Failed to grab accelerator for keybinding settings:playback-repeat
+[   14.242022] glymur gsd-media-keys[4097]: Failed to grab accelerator for keybinding settings:hibernate
+[   15.049801] glymur systemd-logind[1543]: Session c1 logged out. Waiting for processes to exit.
+[   15.050581] glymur systemd-logind[1543]: Removed session c1.
+[   84.030974] glymur gsd-media-keys[4097]: Unable to get default sink
+[   84.031027] glymur gsd-media-keys[4097]: Unable to get default source
+[   84.419137] glymur wireplumber[7088]: [0:01:24.419075837] [7088]  INFO Camera camera_manager.cpp:340 libcamera v0.7.0
+[   84.519297] glymur wireplumber[7088]: [0:01:24.519242312] [7136]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc@0/usb@a200000-1:1.0-30c9:00d9' for pipeline handler uvcvideo
+[   84.519957] glymur wireplumber[7088]: [0:01:24.519948890] [7136]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc@0/usb@a200000-1:1.2-30c9:00d9' for pipeline handler uvcvideo
+[  135.744645] glymur gsd-media-keys[4097]: Unable to get default sink
+[  135.744711] glymur gsd-media-keys[4097]: Unable to get default source
+[  136.052602] glymur wireplumber[7685]: [0:02:16.052571286] [7685]  INFO Camera camera_manager.cpp:340 libcamera v0.7.0
+[  136.151236] glymur wireplumber[7685]: [0:02:16.151158079] [7705]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc@0/usb@a200000-1:1.0-30c9:00d9' for pipeline handler uvcvideo
+[  136.151883] glymur wireplumber[7685]: [0:02:16.151829276] [7705]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc@0/usb@a200000-1:1.2-30c9:00d9' for pipeline handler uvcvideo
+[  185.752778] glymur gsd-power[4098]: failed to set dim kbd backlight to 30%: GDBus.Error:org.freedesktop.UPower.GeneralError: error writing brightness 1
+[  342.071026] glymur gsd-media-keys[4097]: Unable to get default sink
+[  342.071079] glymur gsd-media-keys[4097]: Unable to get default source
+[  342.518591] glymur wireplumber[8823]: [0:05:42.518572483] [8823]  INFO Camera camera_manager.cpp:340 libcamera v0.7.0
+[  342.619569] glymur wireplumber[8823]: [0:05:42.619556669] [8846]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc@0/usb@a200000-1:1.0-30c9:00d9' for pipeline handler uvcvideo
+[  342.620155] glymur wireplumber[8823]: [0:05:42.620151772] [8846]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc@0/usb@a200000-1:1.2-30c9:00d9' for pipeline handler uvcvideo
+[  344.013258] glymur gsd-power[4098]: failed to turn the kbd backlight off: GDBus.Error:org.freedesktop.UPower.GeneralError: error writing brightness 0
+[  507.300823] glymur gsd-power[4098]: failed to set dim kbd backlight to 30%: GDBus.Error:org.freedesktop.UPower.GeneralError: error writing brightness 1
+[  639.455553] glymur pipewire[3616]: spa.alsa: hw:MAHUAHPOmniBook,0p: snd_pcm_start: Connection timed out
+[  644.577045] glymur pipewire[3616]: spa.alsa: hw:MAHUAHPOmniBook,0p: snd_pcm_start: Connection timed out
+[  661.739606] glymur pipewire[3616]: spa.alsa: hw:MAHUAHPOmniBook,0p: snd_pcm_start: Connection timed out
+[  667.103491] glymur pipewire[3616]: spa.alsa: hw:MAHUAHPOmniBook,0p: snd_pcm_start: Connection timed out
+[  667.103546] glymur pipewire[3616]: spa.audioconvert: 0xac39eb40e2a0: (0 suppressed) out of buffers on port 0 2
+[  672.225200] glymur pipewire[3616]: spa.alsa: hw:MAHUAHPOmniBook,0p: snd_pcm_start: Connection timed out
+[  672.659312] glymur gsd-media-keys[4097]: Unable to get default sink
+[  672.659329] glymur gsd-media-keys[4097]: Unable to get default source
+[  677.343383] glymur pipewire[3616]: spa.alsa: hw:MAHUAHPOmniBook,0p: snd_pcm_start: Connection timed out
+[  682.463492] glymur pipewire[3616]: spa.alsa: hw:MAHUAHPOmniBook,0p: snd_pcm_start: Connection timed out
+[  687.583395] glymur pipewire[3616]: spa.alsa: hw:MAHUAHPOmniBook,0p: snd_pcm_start: Connection timed out
+[  692.705804] glymur pipewire[3616]: spa.alsa: hw:MAHUAHPOmniBook,0p: snd_pcm_start: Connection timed out
+[  697.823527] glymur pipewire[3616]: spa.alsa: hw:MAHUAHPOmniBook,0p: snd_pcm_start: Connection timed out
+[  702.943507] glymur pipewire[3616]: spa.alsa: hw:MAHUAHPOmniBook,0p: snd_pcm_start: Connection timed out
+[  708.065039] glymur pipewire[3616]: spa.alsa: hw:MAHUAHPOmniBook,0p: snd_pcm_start: Connection timed out
+[  713.184151] glymur pipewire[3616]: spa.alsa: hw:MAHUAHPOmniBook,0p: snd_pcm_start: Connection timed out
+[  718.303613] glymur pipewire[3616]: spa.alsa: hw:MAHUAHPOmniBook,0p: snd_pcm_start: Connection timed out
+[  723.423546] glymur pipewire[3616]: spa.alsa: hw:MAHUAHPOmniBook,0p: snd_pcm_start: Connection timed out
+[  728.543535] glymur pipewire[3616]: spa.alsa: hw:MAHUAHPOmniBook,0p: snd_pcm_start: Connection timed out
+[  733.663344] glymur pipewire[3616]: spa.alsa: hw:MAHUAHPOmniBook,0p: snd_pcm_start: Connection timed out
+[  738.783605] glymur pipewire[3616]: spa.alsa: hw:MAHUAHPOmniBook,0p: snd_pcm_start: Connection timed out
+[  743.903437] glymur pipewire[3616]: spa.alsa: hw:MAHUAHPOmniBook,0p: snd_pcm_start: Connection timed out
+[  749.025078] glymur pipewire[3616]: spa.alsa: hw:MAHUAHPOmniBook,0p: snd_pcm_start: Connection timed out
+[  754.143497] glymur pipewire[3616]: spa.alsa: hw:MAHUAHPOmniBook,0p: snd_pcm_start: Connection timed out
+[  944.945549] glymur gsd-power[4098]: failed to set dim kbd backlight to 30%: GDBus.Error:org.freedesktop.UPower.GeneralError: error writing brightness 1
+[ 1046.570749] glymur gsd-power[4098]: Claiming light sensor failed: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable

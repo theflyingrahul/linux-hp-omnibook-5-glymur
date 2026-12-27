@@ -1,0 +1,23 @@
+
+==== devices
+rtc0: name=rtc-pm8xxx c426000.spmi:pmic@0:rtc@6100 driver=rtc-pm8xxx hctosys=1
+Dec 27 15:03:51 glymur kernel: rtc-pm8xxx c426000.spmi:pmic@0:rtc@6100: registered as rtc0
+Dec 27 15:03:51 glymur kernel: rtc-pm8xxx c426000.spmi:pmic@0:rtc@6100: setting system clock to 2026-12-27T09:33:51 UTC (1798364031)
+
+==== RTCInfo
+RTCInfo:  07 00 00 00 e2 64 a1 57 00 00 00 00 00 00 00 00 (attributes, then 12 bytes)
+  offset 1470194914 s GPS = 1786159714 s Unix (counter 0 = 2026-08-08 03:28:34 UTC); last 8 bytes 0000000000000000
+
+==== time
+rtc0    2026-12-27 09:37:53 UTC (since_epoch 1798364273)
+system  2026-12-27 09:37:50 UTC, 2026-12-27 15:07:50 IST
+rtc0 - system = 3 s
+                 Local time: Sun 2026-12-27 15:07:50 IST
+             Universal time: Sun 2026-12-27 09:37:50 UTC
+                   RTC time: Sun 2026-12-27 09:37:53
+                  Time zone: Asia/Kolkata (IST, +0530)
+  System clock synchronized: yes
+                NTP service: active
+            RTC in local TZ: no
+  chrony rtcsync not found
+log: /var/log/glymur/rtc-test-20261227T150750.txt

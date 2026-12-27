@@ -1,0 +1,113 @@
+
+== 1 basics: bad lines 0
+snd-x1e80100 sound: ASoC: Parent card not yet available, widget card binding deferred
+deferred: []
+connected
+1920x1200
+/sys/class/backlight/dp_aux_backlight/brightness:822
+/sys/class/backlight/dp_aux_backlight/max_brightness:2047
+N: Name="gpio-keys"	H: Handlers=event0 
+N: Name="HP OmniBook 5 EC hotkeys"	H: Handlers=kbd event1 
+N: Name="hid-over-i2c 0416:C300 Keyboard"	H: Handlers=sysrq kbd event8 leds 
+N: Name="pmic_pwrkey"	H: Handlers=kbd event2 
+N: Name="hid-over-i2c 04F3:44BF"	H: Handlers=mouse0 event3 
+N: Name="hid-over-i2c 04F3:44BF UNKNOWN"	H: Handlers=event4 
+N: Name="hid-over-i2c 04F3:44BF UNKNOWN"	H: Handlers=event9 
+N: Name="hid-over-i2c 04F3:32EF Mouse"	H: Handlers=mouse1 event5 
+N: Name="hid-over-i2c 04F3:32EF Touchpad"	H: Handlers=mouse2 event6 
+N: Name="hid-over-i2c 04F3:32EF Consumer Control"	H: Handlers=kbd event7 
+N: Name="MAHUA-HP-OmniBook-5-16-bf1xxx Headset Jack"	H: Handlers=kbd event10 
+ 194: 0 0 0 0 0 0 0 0 0 0 0 0 msmgpio 92 Edge lid
+== 3 battery
+qcom-battmgr-bat/present:1
+qcom-battmgr-bat/status:Discharging
+qcom-battmgr-bat/capacity:88
+qcom-battmgr-ac/online:0
+qcom-battmgr-usb/online:0
+qcom-battmgr-wls/online:0
+qcom-battmgr-bat/power_now:-8446000
+qcom-battmgr-bat/voltage_now:12740000
+qcom-battmgr-bat/cycle_count:110
+== 4 usb
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+    |__ Port 001: Dev 002, If 0, Class=Video, Driver=uvcvideo, 480M
+    |__ Port 001: Dev 002, If 1, Class=Video, Driver=uvcvideo, 480M
+    |__ Port 001: Dev 002, If 2, Class=Video, Driver=uvcvideo, 480M
+    |__ Port 001: Dev 002, If 3, Class=Video, Driver=uvcvideo, 480M
+    |__ Port 001: Dev 002, If 4, Class=Application Specific Interface, Driver=[none], 480M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+/:  Bus 003.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 10000M
+    |__ Port 001: Dev 002, If 0, Class=Mass Storage, Driver=usb-storage, 5000M
+NAME          SIZE TRAN MOUNTPOINT
+sda          57.3G usb  
+├─sda1        7.3G      /run/media/user/UBUNTU 26_0
+├─sda2          4G      /run/media/user/OCINSTALL
+├─sda3          1K      
+├─sda4       14.9G      /run/media/user/Mass Storage
+└─sda5       31.1G      /run/media/user/XNU
+zram0           0B      
+nvme0n1     953.9G nvme 
+├─nvme0n1p1   512M nvme 
+├─nvme0n1p2    16M nvme 
+├─nvme0n1p3 823.2G nvme 
+├─nvme0n1p4   1.2G nvme 
+├─nvme0n1p5    64G nvme /
+└─nvme0n1p6  64.9G nvme 
+== 7
+	freq: 5560.0
+	RX: 3138717 bytes (9091 packets)
+	TX: 1679781 bytes (2414 packets)
+	signal: -47 dBm
+	rx bitrate: 516.0 MBit/s 40MHz HE-MCS 10 HE-NSS 2 HE-GI 0 HE-DCM 0
+	tx bitrate: 573.5 MBit/s 40MHz HE-MCS 11 HE-NSS 2 HE-GI 0 HE-DCM 0
+	bss flags: short-slot-time
+	dtim period: 1
+	beacon int: 100
+/dev/nvme0n1p5 ext4
+0004:00:00.0 PCI bridge: Qualcomm Technologies, Inc SC8480XP PCIe Root Complex [Snapdragon
+0004:01:00.0 Network controller: Qualcomm Technologies, Inc QCC2072 Wi-Fi 7(802.11be) 320M
+0005:00:00.0 PCI bridge: Qualcomm Technologies, Inc SC8480XP PCIe Root Complex [Snapdragon
+0005:01:00.0 Non-Volatile memory controller: Samsung Electronics Co Ltd BM9C1 QLC NVME SSD
+		LnkSta:	Speed 16GT/s, Width x4
+== bt
+ls: cannot access '/sys/class/bluetooth': No such file or directory
+== thermal
+82
+4
+input10::capslock
+input10::compose
+input10::kana
+input10::numlock
+input10::scrolllock
+platform::kbd_backlight
+platform::micmute
+platform::mute
+== cpufreq
+scmi
+scmi
+3417600
+4032000
+ 0 [MAHUAHPOmniBook]: glymur - MAHUA-HP-OmniBook-5-16-bf1xxx
+                      HP-HPOmniBook5Laptop16_bf1xxx-ConfigID-8F47
+soccp attached
+adsp running
+cdsp running
+== tpm/rtc/video
+/dev/rtc /dev/rtc0 /dev/video0 /dev/video1 /dev/video2 /dev/video3  /dev/dri: by-path card1 renderD128 == 9 kbd write (must fail)
+now 2
+a.sh: line 10: echo: write error: Device or resource busy
+exit 1
+==== hwmon (5 samples, 2 s apart)
+fan1 0 rpm | EC thermistor 1: 38000 | EC thermistor 2: 40000 | EC thermistor 3: 40000 | EC thermistor 4: 34000
+
+==== checks
+fan and temperatures               PASS
+LED mute written and read back     PASS
+LED micmute written and read back  PASS
+backlight timeout                  PASS
+a wrong timeout is refused         PASS
+backlight level readable, read-only PASS
+EC messages in the log             PASS (none)
+
+RESULT: EC auto PASS
+saved to /var/log/glymur/ec-test-20261227T150535.txt

@@ -1,0 +1,17 @@
+card 0: MAHUAHPOmniBook [MAHUA-HP-OmniBook-5-16-bf1xxx], device 0: MultiMedia1 Playback (*) []
+card 0: MAHUAHPOmniBook [MAHUA-HP-OmniBook-5-16-bf1xxx], device 2: MultiMedia3 Playback (*) []
+card 0: MAHUAHPOmniBook [MAHUA-HP-OmniBook-5-16-bf1xxx], device 3: MultiMedia4 Playback (*) []
+card 0: MAHUAHPOmniBook [MAHUA-HP-OmniBook-5-16-bf1xxx], device 4: MultiMedia5 Playback (*) []
+Connect the monitor to the port LEFT, at the hinge, wait for the picture, volume up, then Enter (s and Enter to skip). port 0: DP0 Jack on
+Did the monitor play a quiet tone? y/n answer: y
+The tone plays again for 12 s: pull the cable out while it plays.
+after the unplug: DP0 Jack off
+Connect the monitor to the port LEFT, away from the hinge, wait for the picture, volume up, then Enter (s and Enter to skip). port 1: DP1 Jack on
+Did the monitor play a quiet tone? y/n answer: y
+The tone plays again for 12 s: pull the cable out while it plays.
+after the unplug: DP1 Jack off
+q6apm-lpass-dais 6800000.remoteproc:glink-edge:gpr:service@1:bedais: ASoC error (-22): at soc_dai_trigger() on DISPLAY_PORT_RX_0
+q6apm-lpass-dais 6800000.remoteproc:glink-edge:gpr:service@1:bedais: ASoC error (-22): at soc_dai_trigger() on DISPLAY_PORT_RX_1
+q6apm-lpass-dais 6800000.remoteproc:glink-edge:gpr:service@1:bedais: ASoC error (-22): at soc_dai_trigger() on DISPLAY_PORT_RX_0
+[drm:msm_dp_display_atomic_post_disable_helper [msm]] *ERROR* audio comp timeout
+RESULT: FAIL: messages above;

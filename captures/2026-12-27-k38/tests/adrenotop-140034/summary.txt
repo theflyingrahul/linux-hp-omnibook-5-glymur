@@ -1,0 +1,30 @@
+adrenotop version 0.1.0, kernel 7.4.0-glymur-38
+Source: https://github.com/theflyingrahul/adrenotop, commit 44b7acbc80c625f0b58a3cb7a4ab542c8aa97434
+PASS  one GPU, with its name, as a normal user: ['Adreno (TM) X2-85'] 
+PASS  no power without root, and not 0: absent
+PASS  its own CPU use: 0.6 % of one core
+SKIP  GPU goes idle beside it: the GPU slept 17 % of the time without it: too busy to tell
+PASS  at rest: load: adrenotop 0.0, kernel 1 %
+PASS  at rest: clock: adrenotop 310-760, kernel 310-760 MHz
+PASS  at rest: temperature: adrenotop [41.0, 41.0, 41.0, 41.0, 41.0], hottest GPU zone 41.3-41.6 C
+PASS  at rest: power: adrenotop 214, counter 214 mW
+PASS  at rest: memory: 8 processes, 0 differ; in total 267 MiB, listed 345 MiB, clients 345 MiB
+PASS  at rest: shared with systemd: 1 shared clients; none shown at systemd or logind
+PASS  under load: load: adrenotop 81.6, kernel 81 %
+PASS  under load: clock: adrenotop 1700-1700, kernel 1700-1700 MHz
+PASS  under load: temperature: adrenotop [53.0, 53.0, 54.0, 54.0, 55.0], hottest GPU zone 51.8-55.3 C
+PASS  under load: power: adrenotop 12191, counter 12203 mW
+PASS  under load: memory: 9 processes, 0 differ; in total 380 MiB, listed 480 MiB, clients 480 MiB
+PASS  under load: shared with systemd: 1 shared clients; none shown at systemd or logind
+PASS  load rises: 0.0 to 81.6 %
+PASS  power rises: 214.2 to 12190.6 mW
+PASS  the program is in the list: ['glmark2-es2-wayland']
+PASS  table (-T): 
+PASS  live view: 
+PASS  help: 
+PASS  very small and back: 
+PASS  k, then n: nothing ends: 
+PASS  k, then y: the program ends: 
+PASS  q leaves the terminal clean: exit status 0
+PASS  Ctrl+C leaves the terminal clean: exit status 0
+RESULT: PASS (27 checks, 1 skipped)

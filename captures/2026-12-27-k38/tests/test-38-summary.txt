@@ -1,0 +1,14 @@
+12-27 13:46  idle     PASS: both PCIe links may use every power-saving state (on the charger)
+12-27 13:46  cpu      read, see /var/log/glymur/test-38-cpu.txt
+12-27 13:51  video    FAIL: h264 run 1 failed; h264 1:  of 90 pictures; h264 run 2 failed; h264 2:  of 90 pictures; h264 run 3 failed; h264 3:  of 90 pictures; h264 run 4 failed; h264 4:  of 90 pictures; hevc run 1 failed; hevc 1:  of 90 pictures; hevc run 2 failed; hevc 2:  of 90 pictures; hevc run 3 failed; hevc 3:  of 90 pictures; hevc run 4 failed; hevc 4:  of 90 pictures;
+12-27 13:52  video    FAIL: h264 2: 84 of 90 pictures; h264 4: 86 of 90 pictures; hevc 2: 83 of 90 pictures;
+12-27 14:07  dp       no result
+12-27 14:08  headset  FAIL: no result;
+12-27 14:12  dp       FAIL: messages above;
+12-27 14:24  headset  FAIL: round 1 in: jack off; round 2 in: jack off;
+12-27 14:29  sleep    suspend FAIL (above); masked again: the lid no longer puts the laptop to sleep (on again: sudo systemctl unmask sleep.target suspend.target); 
+12-27 14:29  idle2    PASS: both PCIe links may use every power-saving state
+12-27 14:30  key      FAIL: suspend refused
+12-27 14:34  power    no result
+12-27 14:35  connected no result
+12-27 14:50  sleep    suspend FAIL (above); masked again: the lid no longer puts the laptop to sleep (on again: sudo systemctl unmask sleep.target suspend.target); 

@@ -1,0 +1,252 @@
+[    5.652750] glymur bluetoothd[1508]: Bluetooth daemon 5.87
+[    5.657262] glymur bluetoothd[1508]: Starting SDP server
+[    5.665441] glymur systemd-logind[1540]: New seat seat0.
+[    5.666909] glymur systemd-logind[1540]: Watching system buttons on /dev/input/event0 (gpio-keys)
+[    5.667356] glymur systemd-logind[1540]: Watching system buttons on /dev/input/event7 (hid-over-i2c 0416:C300 Keyboard)
+[    5.667391] glymur systemd-logind[1540]: Watching system buttons on /dev/input/event6 (hid-over-i2c 04F3:32EF Consumer Control)
+[    5.667421] glymur systemd-logind[1540]: Watching system buttons on /dev/input/event9 (pmic_pwrkey)
+[    5.667618] glymur bluetoothd[1508]: Bluetooth management interface 1.23 initialized
+[    5.667821] glymur bluetoothd[1508]: Battery Provider Manager created
+[    5.872352] glymur systemd-logind[1540]: New session 'c1' of user 'gdm-greeter' with class 'greeter' and type 'wayland'.
+[    5.900210] glymur systemd-logind[1540]: New session '1' of user 'gdm-greeter' with class 'manager-early' and type 'unspecified'.
+[    6.320662] glymur wireplumber[1925]: default: Failed to get percentage from UPower: org.freedesktop.DBus.Error.NameHasNoOwner
+[    6.325990] glymur bluetoothd[1508]: Endpoint registered: sender=:1.39 path=/MediaEndpoint/A2DPSource/ldac
+[    6.326062] glymur bluetoothd[1508]: Endpoint registered: sender=:1.39 path=/MediaEndpoint/A2DPSink/aptx_hd
+[    6.326105] glymur bluetoothd[1508]: Endpoint registered: sender=:1.39 path=/MediaEndpoint/A2DPSource/aptx_hd
+[    6.326140] glymur bluetoothd[1508]: Endpoint registered: sender=:1.39 path=/MediaEndpoint/A2DPSink/aptx
+[    6.326173] glymur bluetoothd[1508]: Endpoint registered: sender=:1.39 path=/MediaEndpoint/A2DPSource/aptx
+[    6.326207] glymur bluetoothd[1508]: Endpoint registered: sender=:1.39 path=/MediaEndpoint/A2DPSink/opus_g
+[    6.326242] glymur bluetoothd[1508]: Endpoint registered: sender=:1.39 path=/MediaEndpoint/A2DPSource/opus_g
+[    6.326275] glymur bluetoothd[1508]: Endpoint registered: sender=:1.39 path=/MediaEndpoint/A2DPSink/sbc
+[    6.326307] glymur bluetoothd[1508]: Endpoint registered: sender=:1.39 path=/MediaEndpoint/A2DPSource/sbc
+[    6.326341] glymur bluetoothd[1508]: Endpoint registered: sender=:1.39 path=/MediaEndpoint/A2DPSource/aptx_ll_1
+[    6.326374] glymur bluetoothd[1508]: Endpoint registered: sender=:1.39 path=/MediaEndpoint/A2DPSource/aptx_ll_0
+[    6.326408] glymur bluetoothd[1508]: Endpoint registered: sender=:1.39 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_1
+[    6.326441] glymur bluetoothd[1508]: Endpoint registered: sender=:1.39 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_0
+[    6.326474] glymur bluetoothd[1508]: Endpoint registered: sender=:1.39 path=/MediaEndpoint/A2DPSource/faststream
+[    6.326507] glymur bluetoothd[1508]: Endpoint registered: sender=:1.39 path=/MediaEndpoint/A2DPSource/faststream_duplex
+[    6.326543] glymur bluetoothd[1508]: Endpoint registered: sender=:1.39 path=/MediaEndpoint/A2DPSink/opus_05
+[    6.326578] glymur bluetoothd[1508]: Endpoint registered: sender=:1.39 path=/MediaEndpoint/A2DPSource/opus_05
+[    6.326614] glymur bluetoothd[1508]: Endpoint registered: sender=:1.39 path=/MediaEndpoint/A2DPSink/opus_05_duplex
+[    6.326654] glymur bluetoothd[1508]: Endpoint registered: sender=:1.39 path=/MediaEndpoint/A2DPSource/opus_05_duplex
+[    6.393524] glymur wireplumber[1925]: [0:00:06.393504070] [1925]  INFO Camera camera_manager.cpp:340 libcamera v0.7.0
+[    6.407147] glymur wireplumber[1925]: [0:00:06.407126683] [2065]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc@0/usb@a200000-1:1.0-30c9:00d9' for pipeline handler uvcvideo
+[    6.408320] glymur wireplumber[1925]: [0:00:06.408314956] [2065]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc@0/usb@a200000-1:1.2-30c9:00d9' for pipeline handler uvcvideo
+[    6.412039] glymur wireplumber[1925]: [0:00:06.412032274] [2065]  WARN DeviceEnumerator device_enumerator_udev.cpp:361 Ignoring notfication received without a device: Resource temporarily unavailable
+[    8.253503] glymur gsd-media-keys[2173]: Failed to grab accelerator for keybinding settings:playback-repeat
+[    8.253512] glymur gsd-media-keys[2173]: Failed to grab accelerator for keybinding settings:hibernate
+[   14.464892] glymur systemd-logind[1540]: New session '2' of user 'user' with class 'user' and type 'wayland'.
+[   14.483389] glymur systemd-logind[1540]: New session '3' of user 'user' with class 'manager' and type 'unspecified'.
+[   14.762712] glymur wireplumber[3677]: [0:00:14.762693861] [3677]  INFO Camera camera_manager.cpp:340 libcamera v0.7.0
+[   14.765817] glymur wireplumber[3677]: [0:00:14.765803943] [3761] ERROR DmaBufAllocator dma_buf_allocator.cpp:119 Could not open any dma-buf provider
+[   14.863874] glymur wireplumber[3677]: [0:00:14.863832374] [3761]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc@0/usb@a200000-1:1.0-30c9:00d9' for pipeline handler uvcvideo
+[   14.864439] glymur wireplumber[3677]: [0:00:14.864433880] [3761]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc@0/usb@a200000-1:1.2-30c9:00d9' for pipeline handler uvcvideo
+[   14.983102] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.39 path=/MediaEndpoint/A2DPSource/ldac
+[   14.983203] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.39 path=/MediaEndpoint/A2DPSink/aptx_hd
+[   14.983263] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.39 path=/MediaEndpoint/A2DPSource/aptx_hd
+[   14.983299] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.39 path=/MediaEndpoint/A2DPSink/aptx
+[   14.983331] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.39 path=/MediaEndpoint/A2DPSource/aptx
+[   14.983363] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.39 path=/MediaEndpoint/A2DPSink/opus_g
+[   14.983393] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.39 path=/MediaEndpoint/A2DPSource/opus_g
+[   14.983426] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.39 path=/MediaEndpoint/A2DPSink/sbc
+[   14.983457] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.39 path=/MediaEndpoint/A2DPSource/sbc
+[   14.983487] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.39 path=/MediaEndpoint/A2DPSource/aptx_ll_1
+[   14.983532] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.39 path=/MediaEndpoint/A2DPSource/aptx_ll_0
+[   14.983585] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.39 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_1
+[   14.983617] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.39 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_0
+[   14.983643] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.39 path=/MediaEndpoint/A2DPSource/faststream
+[   14.983667] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.39 path=/MediaEndpoint/A2DPSource/faststream_duplex
+[   14.983689] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.39 path=/MediaEndpoint/A2DPSink/opus_05
+[   14.983709] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.39 path=/MediaEndpoint/A2DPSource/opus_05
+[   14.983732] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.39 path=/MediaEndpoint/A2DPSink/opus_05_duplex
+[   14.983791] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.39 path=/MediaEndpoint/A2DPSource/opus_05_duplex
+[   15.060475] glymur bluetoothd[1508]: Endpoint registered: sender=:1.84 path=/MediaEndpoint/A2DPSource/ldac
+[   15.060507] glymur bluetoothd[1508]: Endpoint registered: sender=:1.84 path=/MediaEndpoint/A2DPSink/aptx_hd
+[   15.060552] glymur bluetoothd[1508]: Endpoint registered: sender=:1.84 path=/MediaEndpoint/A2DPSource/aptx_hd
+[   15.060593] glymur bluetoothd[1508]: Endpoint registered: sender=:1.84 path=/MediaEndpoint/A2DPSink/aptx
+[   15.060624] glymur bluetoothd[1508]: Endpoint registered: sender=:1.84 path=/MediaEndpoint/A2DPSource/aptx
+[   15.060648] glymur bluetoothd[1508]: Endpoint registered: sender=:1.84 path=/MediaEndpoint/A2DPSink/opus_g
+[   15.060671] glymur bluetoothd[1508]: Endpoint registered: sender=:1.84 path=/MediaEndpoint/A2DPSource/opus_g
+[   15.060694] glymur bluetoothd[1508]: Endpoint registered: sender=:1.84 path=/MediaEndpoint/A2DPSink/sbc
+[   15.060716] glymur bluetoothd[1508]: Endpoint registered: sender=:1.84 path=/MediaEndpoint/A2DPSource/sbc
+[   15.060751] glymur bluetoothd[1508]: Endpoint registered: sender=:1.84 path=/MediaEndpoint/A2DPSource/aptx_ll_1
+[   15.060775] glymur bluetoothd[1508]: Endpoint registered: sender=:1.84 path=/MediaEndpoint/A2DPSource/aptx_ll_0
+[   15.060800] glymur bluetoothd[1508]: Endpoint registered: sender=:1.84 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_1
+[   15.060823] glymur bluetoothd[1508]: Endpoint registered: sender=:1.84 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_0
+[   15.060847] glymur bluetoothd[1508]: Endpoint registered: sender=:1.84 path=/MediaEndpoint/A2DPSource/faststream
+[   15.060892] glymur bluetoothd[1508]: Endpoint registered: sender=:1.84 path=/MediaEndpoint/A2DPSource/faststream_duplex
+[   15.060926] glymur bluetoothd[1508]: Endpoint registered: sender=:1.84 path=/MediaEndpoint/A2DPSink/opus_05
+[   15.060953] glymur bluetoothd[1508]: Endpoint registered: sender=:1.84 path=/MediaEndpoint/A2DPSource/opus_05
+[   15.060979] glymur bluetoothd[1508]: Endpoint registered: sender=:1.84 path=/MediaEndpoint/A2DPSink/opus_05_duplex
+[   15.061007] glymur bluetoothd[1508]: Endpoint registered: sender=:1.84 path=/MediaEndpoint/A2DPSource/opus_05_duplex
+[   16.436055] glymur gsd-media-keys[4078]: Failed to grab accelerator for keybinding settings:playback-repeat
+[   16.436069] glymur gsd-media-keys[4078]: Failed to grab accelerator for keybinding settings:hibernate
+[   17.195761] glymur systemd-logind[1540]: Session c1 logged out. Waiting for processes to exit.
+[   17.196354] glymur systemd-logind[1540]: Removed session c1.
+[   27.290132] glymur systemd-logind[1540]: Removed session 1.
+[   27.911587] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   28.410769] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   28.440238] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   28.470376] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   28.500491] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   28.530357] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   28.560125] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   28.590607] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   28.621183] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   28.650482] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   28.680578] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   28.710471] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   28.740886] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   28.771455] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   28.801051] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   28.830943] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   28.861005] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   28.891112] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   29.068243] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   29.569513] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   29.598680] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   29.628129] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   29.658570] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   29.688518] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   29.718597] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   29.748739] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   29.778548] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   29.809043] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   29.838790] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   29.868504] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   29.898837] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   29.928828] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   29.959062] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   29.989370] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   30.019143] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   30.048874] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   30.079385] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   30.109897] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   30.139375] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   30.169482] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   30.199729] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   30.229742] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   30.259700] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   30.290164] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[   38.104646] glymur gnome-control-center[6637]: AdwSwitchRow 0xc27e1211c2d0 placed into AdwPreferencesRow 0xc27e12572000, can only be placed into GtkListBox
+[  102.879264] glymur wireplumber[3677]: [0:01:42.879233763] [3709]  INFO Camera camera.cpp:1215 configuring streams: (0) 1920x1080-MJPEG/Rec709
+[  103.093887] glymur wireplumber[3677]: [0:01:43.092269798] [3761]  INFO V4L2 v4l2_videodevice.cpp:1817 /dev/video2[71:cap]: Zero sequence expected for first frame (got 1)
+[  269.597434] glymur gsd-power[4083]: failed to set dim kbd backlight to 30%: GDBus.Error:org.freedesktop.UPower.GeneralError: error writing brightness 1
+[  785.578750] glymur gsd-power[4083]: failed to set dim kbd backlight to 30%: GDBus.Error:org.freedesktop.UPower.GeneralError: error writing brightness 1
+[ 1078.208105] glymur gnome-control-center[6637]: AdwSwitchRow 0xe55f041093d0 placed into AdwPreferencesRow 0xc27e1255d630, can only be placed into GtkListBox
+[ 1212.650619] glymur gsd-media-keys[4078]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+[ 1388.213069] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.84 path=/MediaEndpoint/A2DPSource/ldac
+[ 1388.213176] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.84 path=/MediaEndpoint/A2DPSink/aptx_hd
+[ 1388.213228] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.84 path=/MediaEndpoint/A2DPSource/aptx_hd
+[ 1388.213268] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.84 path=/MediaEndpoint/A2DPSink/aptx
+[ 1388.213303] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.84 path=/MediaEndpoint/A2DPSource/aptx
+[ 1388.213335] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.84 path=/MediaEndpoint/A2DPSink/opus_g
+[ 1388.213367] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.84 path=/MediaEndpoint/A2DPSource/opus_g
+[ 1388.213397] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.84 path=/MediaEndpoint/A2DPSink/sbc
+[ 1388.213428] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.84 path=/MediaEndpoint/A2DPSource/sbc
+[ 1388.213456] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.84 path=/MediaEndpoint/A2DPSource/aptx_ll_1
+[ 1388.213487] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.84 path=/MediaEndpoint/A2DPSource/aptx_ll_0
+[ 1388.213515] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.84 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_1
+[ 1388.213544] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.84 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_0
+[ 1388.213573] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.84 path=/MediaEndpoint/A2DPSource/faststream
+[ 1388.213600] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.84 path=/MediaEndpoint/A2DPSource/faststream_duplex
+[ 1388.213629] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.84 path=/MediaEndpoint/A2DPSink/opus_05
+[ 1388.213657] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.84 path=/MediaEndpoint/A2DPSource/opus_05
+[ 1388.213688] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.84 path=/MediaEndpoint/A2DPSink/opus_05_duplex
+[ 1388.213720] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.84 path=/MediaEndpoint/A2DPSource/opus_05_duplex
+[ 1388.748125] glymur bluetoothd[1508]: Endpoint registered: sender=:1.167 path=/MediaEndpoint/A2DPSource/ldac
+[ 1388.748159] glymur bluetoothd[1508]: Endpoint registered: sender=:1.167 path=/MediaEndpoint/A2DPSink/aptx_hd
+[ 1388.748185] glymur bluetoothd[1508]: Endpoint registered: sender=:1.167 path=/MediaEndpoint/A2DPSource/aptx_hd
+[ 1388.748218] glymur bluetoothd[1508]: Endpoint registered: sender=:1.167 path=/MediaEndpoint/A2DPSink/aptx
+[ 1388.748247] glymur bluetoothd[1508]: Endpoint registered: sender=:1.167 path=/MediaEndpoint/A2DPSource/aptx
+[ 1388.748269] glymur bluetoothd[1508]: Endpoint registered: sender=:1.167 path=/MediaEndpoint/A2DPSink/opus_g
+[ 1388.748292] glymur bluetoothd[1508]: Endpoint registered: sender=:1.167 path=/MediaEndpoint/A2DPSource/opus_g
+[ 1388.748315] glymur bluetoothd[1508]: Endpoint registered: sender=:1.167 path=/MediaEndpoint/A2DPSink/sbc
+[ 1388.748337] glymur bluetoothd[1508]: Endpoint registered: sender=:1.167 path=/MediaEndpoint/A2DPSource/sbc
+[ 1388.748359] glymur bluetoothd[1508]: Endpoint registered: sender=:1.167 path=/MediaEndpoint/A2DPSource/aptx_ll_1
+[ 1388.748384] glymur bluetoothd[1508]: Endpoint registered: sender=:1.167 path=/MediaEndpoint/A2DPSource/aptx_ll_0
+[ 1388.748411] glymur bluetoothd[1508]: Endpoint registered: sender=:1.167 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_1
+[ 1388.748434] glymur bluetoothd[1508]: Endpoint registered: sender=:1.167 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_0
+[ 1388.748456] glymur bluetoothd[1508]: Endpoint registered: sender=:1.167 path=/MediaEndpoint/A2DPSource/faststream
+[ 1388.748479] glymur bluetoothd[1508]: Endpoint registered: sender=:1.167 path=/MediaEndpoint/A2DPSource/faststream_duplex
+[ 1388.748501] glymur bluetoothd[1508]: Endpoint registered: sender=:1.167 path=/MediaEndpoint/A2DPSink/opus_05
+[ 1388.748525] glymur bluetoothd[1508]: Endpoint registered: sender=:1.167 path=/MediaEndpoint/A2DPSource/opus_05
+[ 1388.748549] glymur bluetoothd[1508]: Endpoint registered: sender=:1.167 path=/MediaEndpoint/A2DPSink/opus_05_duplex
+[ 1388.748574] glymur bluetoothd[1508]: Endpoint registered: sender=:1.167 path=/MediaEndpoint/A2DPSource/opus_05_duplex
+[ 1388.768415] glymur wireplumber[36912]: [0:23:08.768390795] [36912]  INFO Camera camera_manager.cpp:340 libcamera v0.7.0
+[ 1388.869240] glymur wireplumber[36912]: [0:23:08.869159652] [36935]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc@0/usb@a200000-1:1.0-30c9:00d9' for pipeline handler uvcvideo
+[ 1388.869901] glymur wireplumber[36912]: [0:23:08.869846944] [36935]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc@0/usb@a200000-1:1.2-30c9:00d9' for pipeline handler uvcvideo
+[ 1388.948971] glymur gsd-media-keys[4078]: Unable to get default sink
+[ 1388.951599] glymur wireplumber[36912]: wp-event-dispatcher: <WpAsyncEventHook:0xaf677b516260> failed: <WpSiStandardLink:0xaf677b3f28e0> link failed: item deactivated before format was set
+[ 1511.613645] glymur test-38[37573]: dp starts
+[ 1519.281931] glymur pipewire[3673]: spa.alsa: hw:MAHUAHPOmniBook,2p: snd_pcm_start: Invalid argument
+[ 1521.062047] glymur test-38[37683]: headset starts
+[ 1524.303351] glymur test-38[37709]: headset starts
+[ 1539.263394] glymur test-38[37853]: headset starts
+[ 1559.636463] glymur test-38[37876]: headset in, 1
+[ 1568.652941] glymur test-38[37892]: headset out, 1
+[ 1575.514767] glymur test-38[37908]: headset in, 2
+[ 1582.887237] glymur test-38[37924]: headset out, 2
+[ 1590.098105] glymur check-dsp-stall[38009]: round 1: suspending
+[ 1592.994965] glymur bluetoothd[1508]: Controller resume with wake event 0x0
+[ 1592.996592] glymur check-dsp-stall[38040]: round 1: back
+[ 1593.565074] glymur check-dsp-stall[38082]: round 2: suspending
+[ 1596.403716] glymur bluetoothd[1508]: Controller resume with wake event 0x0
+[ 1596.404817] glymur check-dsp-stall[38089]: round 2: back
+[ 1596.968926] glymur check-dsp-stall[38131]: round 3: suspending
+[ 1599.871657] glymur bluetoothd[1508]: Controller resume with wake event 0x0
+[ 1599.873059] glymur check-dsp-stall[38136]: round 3: back
+[ 1683.582394] glymur test-38[38237]: dp starts
+[ 1688.506904] glymur systemd-logind[1540]: Watching system buttons on /dev/input/event16 (Dell Dell Universal Receiver System Control)
+[ 1688.510553] glymur systemd-logind[1540]: Watching system buttons on /dev/input/event13 (Dell Dell Universal Receiver)
+[ 1688.510871] glymur systemd-logind[1540]: Watching system buttons on /dev/input/event15 (Dell Dell Universal Receiver Consumer Control)
+[ 1718.954366] glymur systemd-logind[1540]: Watching system buttons on /dev/input/event13 (Dell Dell Universal Receiver)
+[ 1718.957681] glymur systemd-logind[1540]: Watching system buttons on /dev/input/event16 (Dell Dell Universal Receiver System Control)
+[ 1718.958118] glymur systemd-logind[1540]: Watching system buttons on /dev/input/event15 (Dell Dell Universal Receiver Consumer Control)
+[ 1734.918926] glymur test-38[38802]: dp starts
+[ 1741.651782] glymur systemd-logind[1540]: Watching system buttons on /dev/input/event13 (Dell Dell Universal Receiver)
+[ 1741.652195] glymur systemd-logind[1540]: Watching system buttons on /dev/input/event16 (Dell Dell Universal Receiver System Control)
+[ 1741.657290] glymur systemd-logind[1540]: Watching system buttons on /dev/input/event15 (Dell Dell Universal Receiver Consumer Control)
+[ 1777.801114] glymur systemd-logind[1540]: Watching system buttons on /dev/input/event15 (Dell Dell Universal Receiver Consumer Control)
+[ 1777.806033] glymur systemd-logind[1540]: Watching system buttons on /dev/input/event16 (Dell Dell Universal Receiver System Control)
+[ 1777.806404] glymur systemd-logind[1540]: Watching system buttons on /dev/input/event13 (Dell Dell Universal Receiver)
+[ 1857.950017] glymur systemd-logind[1540]: Watching system buttons on /dev/input/event13 (Dell Dell Universal Receiver)
+[ 1857.950439] glymur systemd-logind[1540]: Watching system buttons on /dev/input/event16 (Dell Dell Universal Receiver System Control)
+[ 1857.952030] glymur systemd-logind[1540]: Watching system buttons on /dev/input/event15 (Dell Dell Universal Receiver Consumer Control)
+[ 1870.002628] glymur gnome-control-center[39541]: AdwSwitchRow 0xac607831d9c0 placed into AdwPreferencesRow 0xac60786519f0, can only be placed into GtkListBox
+[ 1872.003739] glymur gnome-control-center[39541]: Duplicate call to gdk_frame_timings_presented() with different values: presentation time is 16.705ms off from expected
+[ 1966.916399] glymur bluetoothd[1508]: Player registered: sender=:1.75 path=/_1_198
+[ 2006.504880] glymur gnome-control-center[42177]: AdwSwitchRow 0xc3d3d57821b0 placed into AdwPreferencesRow 0xc3d3d57777f0, can only be placed into GtkListBox
+[ 2022.378784] glymur gnome-control-center[42177]: Duplicate call to gdk_frame_timings_presented() with different values: presentation time is 33.333ms off from expected
+[ 2405.858997] glymur systemd-logind[1540]: reboot requested from client PID 3971 ('gnome-session-s') (unit <email>)...
+[ 2405.861290] glymur systemd-logind[1540]: The system will reboot now!
+[ 2405.870957] glymur gsd-media-keys[4078]: g_hash_table_size: assertion 'hash_table != NULL' failed
+[ 2405.878755] glymur systemd-logind[1540]: System is rebooting.
+[ 2405.918471] glymur bluetoothd[1508]: Terminating
+[ 2406.124223] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.167 path=/MediaEndpoint/A2DPSource/ldac
+[ 2406.124236] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.167 path=/MediaEndpoint/A2DPSink/aptx_hd
+[ 2406.124244] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.167 path=/MediaEndpoint/A2DPSource/aptx_hd
+[ 2406.124252] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.167 path=/MediaEndpoint/A2DPSink/aptx
+[ 2406.124258] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.167 path=/MediaEndpoint/A2DPSource/aptx
+[ 2406.124264] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.167 path=/MediaEndpoint/A2DPSink/opus_g
+[ 2406.124272] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.167 path=/MediaEndpoint/A2DPSource/opus_g
+[ 2406.124279] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.167 path=/MediaEndpoint/A2DPSink/sbc
+[ 2406.124287] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.167 path=/MediaEndpoint/A2DPSource/sbc
+[ 2406.124293] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.167 path=/MediaEndpoint/A2DPSource/aptx_ll_1
+[ 2406.124300] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.167 path=/MediaEndpoint/A2DPSource/aptx_ll_0
+[ 2406.124306] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.167 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_1
+[ 2406.124314] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.167 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_0
+[ 2406.124320] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.167 path=/MediaEndpoint/A2DPSource/faststream
+[ 2406.124330] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.167 path=/MediaEndpoint/A2DPSource/faststream_duplex
+[ 2406.124337] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.167 path=/MediaEndpoint/A2DPSink/opus_05
+[ 2406.124345] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.167 path=/MediaEndpoint/A2DPSource/opus_05
+[ 2406.124360] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.167 path=/MediaEndpoint/A2DPSink/opus_05_duplex
+[ 2406.124370] glymur bluetoothd[1508]: Endpoint unregistered: sender=:1.167 path=/MediaEndpoint/A2DPSource/opus_05_duplex
+[ 2406.125607] glymur bluetoothd[1508]: Battery Provider Manager destroyed
+[ 2406.125640] glymur bluetoothd[1508]: Stopping SDP server
+[ 2406.125654] glymur bluetoothd[1508]: Exit
+[ 2411.016334] glymur pipewire[3673]: pw.client: 0xbd0f6b62df90: invalid global 64
+[ 2411.016337] glymur pipewire[3673]: pw.client: 0xbd0f6b62df90: invalid global 66
+[ 2411.087387] glymur systemd-logind[1540]: Session 2 logged out. Waiting for processes to exit.
+[ 2411.088003] glymur systemd-logind[1540]: Removed session 2.
+[ 2411.242406] glymur systemd-logind[1540]: Removed session 3.

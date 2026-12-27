@@ -1,0 +1,47 @@
+No headset plugged in? Then Enter (s and Enter to skip). -- before
+  'Headphone Jack'	 = off
+  'Mic Jack'	 = off
+  'GE 35 Detected Mode'
+  'GE 35 Selected Mode'
+  'IIR0 Band1'
+  codec interrupts:  337: 0 0 0 0 0 0 0 0 0 0 0 0 sdw-master-3-0 0 Edge sdca_irq; 340: 0 0 0 0 0 0 0 0 0 0 0 0 sdca_irq 4 Edge GE 35 Detected Mode;
+  bus registers: test-38-codec-before.txt, 463 lines
+Round 1 of 2: plug the headset in, then Enter. -- in-1
+  'Headphone Jack'	 = off
+  'Mic Jack'	 = off
+  'GE 35 Detected Mode'
+  'GE 35 Selected Mode'
+  'IIR0 Band1'
+  codec interrupts:  337: 0 0 0 0 0 0 0 0 0 0 0 0 sdw-master-3-0 0 Edge sdca_irq; 340: 0 0 0 0 0 0 0 0 0 0 0 0 sdca_irq 4 Edge GE 35 Detected Mode;
+  bus registers: test-38-codec-in-1.txt, 463 lines
+in: headphone jack off
+Round 1 of 2: plug the headset out, then Enter. -- out-1
+  'Headphone Jack'	 = off
+  'Mic Jack'	 = off
+  'GE 35 Detected Mode'
+  'GE 35 Selected Mode'
+  'IIR0 Band1'
+  codec interrupts:  337: 0 0 0 0 0 0 0 0 0 0 0 0 sdw-master-3-0 0 Edge sdca_irq; 340: 0 0 0 0 0 0 0 0 0 0 0 0 sdca_irq 4 Edge GE 35 Detected Mode;
+  bus registers: test-38-codec-out-1.txt, 463 lines
+out: headphone jack off
+Round 2 of 2: plug the headset in, then Enter. -- in-2
+  'Headphone Jack'	 = off
+  'Mic Jack'	 = off
+  'GE 35 Detected Mode'
+  'GE 35 Selected Mode'
+  'IIR0 Band1'
+  codec interrupts:  337: 0 0 0 0 0 0 0 0 0 0 0 0 sdw-master-3-0 0 Edge sdca_irq; 340: 0 0 0 0 0 0 0 0 0 0 0 0 sdca_irq 4 Edge GE 35 Detected Mode;
+  bus registers: test-38-codec-in-2.txt, 463 lines
+in: headphone jack off
+Round 2 of 2: plug the headset out, then Enter. -- out-2
+  'Headphone Jack'	 = off
+  'Mic Jack'	 = off
+  'GE 35 Detected Mode'
+  'GE 35 Selected Mode'
+  'IIR0 Band1'
+  codec interrupts:  337: 0 0 0 0 0 0 0 0 0 0 0 0 sdw-master-3-0 0 Edge sdca_irq; 340: 0 0 0 0 0 0 0 0 0 0 0 0 sdca_irq 4 Edge GE 35 Detected Mode;
+  bus registers: test-38-codec-out-2.txt, 463 lines
+out: headphone jack off
+register accesses recorded: 0
+alert retries 1127
+RESULT: FAIL: round 1 in: jack off; round 2 in: jack off;

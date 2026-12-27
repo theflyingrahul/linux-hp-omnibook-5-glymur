@@ -1,0 +1,57 @@
+7.4.0-glymur-38, up 99 s, sleeps so far: 4, battery Discharging 94 %
+
+== PCIe links: speed, and which power-saving states are on
+0004:00:00.0 0.0 PCI bridge           now Speed 8GT/s, Width x1, ASPM L1 Enabled, PCI-PM_L1.2+ PCI-PM_L1.1+ ASPM_L1.2+ ASPM_L1.1+
+0004:01:00.0 0.0 Network controller   now Speed 8GT/s, Width x1, ASPM L1 Enabled, PCI-PM_L1.2+ PCI-PM_L1.1+ ASPM_L1.2+ ASPM_L1.1+
+0005:00:00.0 0.0 PCI bridge           now Speed 16GT/s, Width x4, ASPM L1 Enabled, PCI-PM_L1.2+ PCI-PM_L1.1+ ASPM_L1.2+ ASPM_L1.1+
+0005:01:00.0 0.0 Non-Volatile memory  now Speed 16GT/s, Width x4, ASPM L1 Enabled, PCI-PM_L1.2+ PCI-PM_L1.1+ ASPM_L1.2+ ASPM_L1.1+
+
+== measuring 50 s: do not touch anything
+battery: 4.11 W on average
+interrupts: 732 a second
+whole chip idle (time ms, entries) before: 13660 1042, after: 54691 3575
+power by domain, W:
+  cl0    0.06
+  cl1    0.06
+  dram   0.11
+  igpu   0.00
+  infra  0.25
+  mmcx   0.01
+  soc    0.37
+  sys    3.64
+  wlan   1.90
+
+== times each link entered L1, L1.1 and L1.2 (all 0 = never saved power)
+  pcie@1b40000: L1 139, L1.1 138, L1.2 0
+  pcie@1bf0000: L1 13529, L1.1 7941, L1.2 4165
+
+== NVMe: its own low-power states
+allowed wake-up time: 100000 us
+nvme-cli is missing (sudo apt install nvme-cli)
+
+== devices that never slept in that time ("off" = Linux is not allowed to)
+  0004:00:00.0                       allowed  pcieport
+  0004:01:00.0                       off      ath12k_wifi7_pci
+  0005:00:00.0                       allowed  pcieport
+  0005:01:00.0                       off      nvme
+  100000.clock-controller            allowed  gcc-glymur
+  1b40000.pcie                       allowed  qcom-pcie
+  1bf0000.pcie                       allowed  qcom-pcie
+  3d90000.clock-controller           allowed  gpucc-glymur
+  88e1000.phy                        off      qcom-qmp-combo-phy
+  a000000.usb                        off      dwc3-qcom
+  a200000.usb                        off      dwc3-qcom
+  a600000.usb                        off      dwc3-qcom
+  a800000.usb                        off      dwc3-qcom
+  a98000.serial                      allowed  qcom_geni_serial
+  ae00000.display-subsystem          allowed  msm-mdss
+  ae01000.display-controller         allowed  msm_dpu
+  af00000.clock-controller           allowed  dispcc-glymur
+  af6c000.displayport-controller     allowed  msm-dp-display
+  fd5000.phy                         off      qcom-qmp-combo-phy
+  fde000.phy                         off      qcom-qmp-combo-phy
+  xhci-hcd.2.auto                    off      xhci-hcd
+  xhci-hcd.3.auto                    off      xhci-hcd
+
+RESULT: PASS: both PCIe links may use every power-saving state
+log: /var/log/glymur/idle-20261227T142903.txt

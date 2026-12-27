@@ -1,0 +1,209 @@
+[    5.941826] glymur bluetoothd[1507]: Bluetooth daemon 5.87
+[    5.949231] glymur bluetoothd[1507]: Starting SDP server
+[    5.964437] glymur bluetoothd[1507]: Bluetooth management interface 1.23 initialized
+[    5.964581] glymur bluetoothd[1507]: Battery Provider Manager created
+[    5.972125] glymur systemd-logind[1544]: New seat seat0.
+[    5.973889] glymur systemd-logind[1544]: Watching system buttons on /dev/input/event0 (gpio-keys)
+[    5.974171] glymur systemd-logind[1544]: Watching system buttons on /dev/input/event7 (hid-over-i2c 0416:C300 Keyboard)
+[    5.974191] glymur systemd-logind[1544]: Watching system buttons on /dev/input/event6 (hid-over-i2c 04F3:32EF Consumer Control)
+[    5.974205] glymur systemd-logind[1544]: Watching system buttons on /dev/input/event8 (pmic_pwrkey)
+[    6.174188] glymur systemd-logind[1544]: New session 'c1' of user 'gdm-greeter' with class 'greeter' and type 'wayland'.
+[    6.199060] glymur systemd-logind[1544]: New session '1' of user 'gdm-greeter' with class 'manager-early' and type 'unspecified'.
+[    6.876488] glymur wireplumber[1924]: default: Failed to get percentage from UPower: org.freedesktop.DBus.Error.NameHasNoOwner
+[    6.884235] glymur bluetoothd[1507]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSource/ldac
+[    6.884285] glymur bluetoothd[1507]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSink/aptx_hd
+[    6.884346] glymur bluetoothd[1507]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSource/aptx_hd
+[    6.884392] glymur bluetoothd[1507]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSink/aptx
+[    6.884441] glymur bluetoothd[1507]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSource/aptx
+[    6.884481] glymur bluetoothd[1507]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSink/opus_g
+[    6.884516] glymur bluetoothd[1507]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSource/opus_g
+[    6.884552] glymur bluetoothd[1507]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSink/sbc
+[    6.884587] glymur bluetoothd[1507]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSource/sbc
+[    6.884621] glymur bluetoothd[1507]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSource/aptx_ll_1
+[    6.884656] glymur bluetoothd[1507]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSource/aptx_ll_0
+[    6.884692] glymur bluetoothd[1507]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_1
+[    6.884725] glymur bluetoothd[1507]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_0
+[    6.884759] glymur bluetoothd[1507]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSource/faststream
+[    6.884794] glymur bluetoothd[1507]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSource/faststream_duplex
+[    6.884831] glymur bluetoothd[1507]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSink/opus_05
+[    6.884868] glymur bluetoothd[1507]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSource/opus_05
+[    6.884904] glymur bluetoothd[1507]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSink/opus_05_duplex
+[    6.884940] glymur bluetoothd[1507]: Endpoint registered: sender=:1.40 path=/MediaEndpoint/A2DPSource/opus_05_duplex
+[    6.944428] glymur wireplumber[1924]: [0:00:06.944364989] [1924]  INFO Camera camera_manager.cpp:340 libcamera v0.7.0
+[    7.051442] glymur wireplumber[1924]: [0:00:07.051426719] [2086]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc@0/usb@a200000-1:1.0-30c9:00d9' for pipeline handler uvcvideo
+[    7.052369] glymur wireplumber[1924]: [0:00:07.052364322] [2086]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc@0/usb@a200000-1:1.2-30c9:00d9' for pipeline handler uvcvideo
+[    8.161054] glymur gsd-media-keys[2162]: Failed to grab accelerator for keybinding settings:playback-repeat
+[    8.161062] glymur gsd-media-keys[2162]: Failed to grab accelerator for keybinding settings:hibernate
+[   14.113642] glymur systemd-logind[1544]: New session '2' of user 'user' with class 'user' and type 'wayland'.
+[   14.131382] glymur systemd-logind[1544]: New session '3' of user 'user' with class 'manager' and type 'unspecified'.
+[   14.369553] glymur wireplumber[3679]: [0:00:14.369535728] [3679]  INFO Camera camera_manager.cpp:340 libcamera v0.7.0
+[   14.372590] glymur wireplumber[3679]: [0:00:14.372572390] [3763] ERROR DmaBufAllocator dma_buf_allocator.cpp:119 Could not open any dma-buf provider
+[   14.469713] glymur wireplumber[3679]: [0:00:14.469677571] [3763]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc@0/usb@a200000-1:1.0-30c9:00d9' for pipeline handler uvcvideo
+[   14.470279] glymur wireplumber[3679]: [0:00:14.470275018] [3763]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc@0/usb@a200000-1:1.2-30c9:00d9' for pipeline handler uvcvideo
+[   14.470336] glymur wireplumber[3679]: [0:00:14.470331580] [3763]  WARN DeviceEnumerator device_enumerator_udev.cpp:361 Ignoring notfication received without a device: Resource temporarily unavailable
+[   14.590481] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSource/ldac
+[   14.590625] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSink/aptx_hd
+[   14.590652] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSource/aptx_hd
+[   14.590676] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSink/aptx
+[   14.590698] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSource/aptx
+[   14.590718] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSink/opus_g
+[   14.590755] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSource/opus_g
+[   14.590801] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSink/sbc
+[   14.590832] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSource/sbc
+[   14.590854] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSource/aptx_ll_1
+[   14.590875] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSource/aptx_ll_0
+[   14.590896] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_1
+[   14.590916] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_0
+[   14.590947] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSource/faststream
+[   14.590979] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSource/faststream_duplex
+[   14.591026] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSink/opus_05
+[   14.591095] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSource/opus_05
+[   14.591127] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSink/opus_05_duplex
+[   14.591269] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.40 path=/MediaEndpoint/A2DPSource/opus_05_duplex
+[   14.603882] glymur gsd-media-keys[2162]: Unable to get default sink
+[   14.603943] glymur gsd-media-keys[2162]: Unable to get default source
+[   15.088081] glymur bluetoothd[1507]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSource/ldac
+[   15.088118] glymur bluetoothd[1507]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSink/aptx_hd
+[   15.088148] glymur bluetoothd[1507]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSource/aptx_hd
+[   15.088221] glymur bluetoothd[1507]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSink/aptx
+[   15.088259] glymur bluetoothd[1507]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSource/aptx
+[   15.088288] glymur bluetoothd[1507]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSink/opus_g
+[   15.088320] glymur bluetoothd[1507]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSource/opus_g
+[   15.088347] glymur bluetoothd[1507]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSink/sbc
+[   15.088376] glymur bluetoothd[1507]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSource/sbc
+[   15.088405] glymur bluetoothd[1507]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSource/aptx_ll_1
+[   15.088434] glymur bluetoothd[1507]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSource/aptx_ll_0
+[   15.088464] glymur bluetoothd[1507]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_1
+[   15.088493] glymur bluetoothd[1507]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_0
+[   15.088524] glymur bluetoothd[1507]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSource/faststream
+[   15.088553] glymur bluetoothd[1507]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSource/faststream_duplex
+[   15.088582] glymur bluetoothd[1507]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSink/opus_05
+[   15.088613] glymur bluetoothd[1507]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSource/opus_05
+[   15.088645] glymur bluetoothd[1507]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSink/opus_05_duplex
+[   15.088676] glymur bluetoothd[1507]: Endpoint registered: sender=:1.87 path=/MediaEndpoint/A2DPSource/opus_05_duplex
+[   15.519814] glymur gsd-media-keys[4113]: Failed to grab accelerator for keybinding settings:playback-repeat
+[   15.519823] glymur gsd-media-keys[4113]: Failed to grab accelerator for keybinding settings:hibernate
+[   16.325364] glymur systemd-logind[1544]: Session c1 logged out. Waiting for processes to exit.
+[   16.325912] glymur systemd-logind[1544]: Removed session c1.
+[   26.603240] glymur systemd-logind[1544]: Removed session 1.
+[   46.483660] glymur test-38[5800]: headset starts
+[   96.102887] glymur test-38[6988]: sleep starts
+[   97.655515] glymur check-suspend[7901]: pm_test platform 1: suspending
+[   97.854125] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.87 path=/MediaEndpoint/A2DPSource/ldac
+[   97.854340] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.87 path=/MediaEndpoint/A2DPSink/aptx_hd
+[   97.854374] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.87 path=/MediaEndpoint/A2DPSource/aptx_hd
+[   97.854404] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.87 path=/MediaEndpoint/A2DPSink/aptx
+[   97.854692] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.87 path=/MediaEndpoint/A2DPSource/aptx
+[   97.854718] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.87 path=/MediaEndpoint/A2DPSink/opus_g
+[   97.854740] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.87 path=/MediaEndpoint/A2DPSource/opus_g
+[   97.854764] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.87 path=/MediaEndpoint/A2DPSink/sbc
+[   97.854786] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.87 path=/MediaEndpoint/A2DPSource/sbc
+[   97.854806] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.87 path=/MediaEndpoint/A2DPSource/aptx_ll_1
+[   97.854827] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.87 path=/MediaEndpoint/A2DPSource/aptx_ll_0
+[   97.854848] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.87 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_1
+[   97.854869] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.87 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_0
+[   97.854890] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.87 path=/MediaEndpoint/A2DPSource/faststream
+[   97.854911] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.87 path=/MediaEndpoint/A2DPSource/faststream_duplex
+[   97.854932] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.87 path=/MediaEndpoint/A2DPSink/opus_05
+[   97.854953] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.87 path=/MediaEndpoint/A2DPSource/opus_05
+[   97.854978] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.87 path=/MediaEndpoint/A2DPSink/opus_05_duplex
+[   97.855046] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.87 path=/MediaEndpoint/A2DPSource/opus_05_duplex
+[   97.863567] glymur gsd-media-keys[4113]: Unable to get default sink
+[   97.863632] glymur gsd-media-keys[4113]: Unable to get default source
+[  104.750377] glymur bluetoothd[1507]: Controller resume with wake event 0x0
+[  104.751695] glymur check-suspend[8051]: pm_test platform 1: back
+[  105.140972] glymur bluetoothd[1507]: Endpoint registered: sender=:1.127 path=/MediaEndpoint/A2DPSource/ldac
+[  105.141039] glymur bluetoothd[1507]: Endpoint registered: sender=:1.127 path=/MediaEndpoint/A2DPSink/aptx_hd
+[  105.141065] glymur bluetoothd[1507]: Endpoint registered: sender=:1.127 path=/MediaEndpoint/A2DPSource/aptx_hd
+[  105.141091] glymur bluetoothd[1507]: Endpoint registered: sender=:1.127 path=/MediaEndpoint/A2DPSink/aptx
+[  105.141114] glymur bluetoothd[1507]: Endpoint registered: sender=:1.127 path=/MediaEndpoint/A2DPSource/aptx
+[  105.141137] glymur bluetoothd[1507]: Endpoint registered: sender=:1.127 path=/MediaEndpoint/A2DPSink/opus_g
+[  105.141223] glymur bluetoothd[1507]: Endpoint registered: sender=:1.127 path=/MediaEndpoint/A2DPSource/opus_g
+[  105.141261] glymur bluetoothd[1507]: Endpoint registered: sender=:1.127 path=/MediaEndpoint/A2DPSink/sbc
+[  105.141299] glymur bluetoothd[1507]: Endpoint registered: sender=:1.127 path=/MediaEndpoint/A2DPSource/sbc
+[  105.141335] glymur bluetoothd[1507]: Endpoint registered: sender=:1.127 path=/MediaEndpoint/A2DPSource/aptx_ll_1
+[  105.141379] glymur bluetoothd[1507]: Endpoint registered: sender=:1.127 path=/MediaEndpoint/A2DPSource/aptx_ll_0
+[  105.141417] glymur bluetoothd[1507]: Endpoint registered: sender=:1.127 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_1
+[  105.141453] glymur bluetoothd[1507]: Endpoint registered: sender=:1.127 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_0
+[  105.141487] glymur bluetoothd[1507]: Endpoint registered: sender=:1.127 path=/MediaEndpoint/A2DPSource/faststream
+[  105.141523] glymur bluetoothd[1507]: Endpoint registered: sender=:1.127 path=/MediaEndpoint/A2DPSource/faststream_duplex
+[  105.141560] glymur bluetoothd[1507]: Endpoint registered: sender=:1.127 path=/MediaEndpoint/A2DPSink/opus_05
+[  105.141596] glymur bluetoothd[1507]: Endpoint registered: sender=:1.127 path=/MediaEndpoint/A2DPSource/opus_05
+[  105.141632] glymur bluetoothd[1507]: Endpoint registered: sender=:1.127 path=/MediaEndpoint/A2DPSink/opus_05_duplex
+[  105.141669] glymur bluetoothd[1507]: Endpoint registered: sender=:1.127 path=/MediaEndpoint/A2DPSource/opus_05_duplex
+[  105.141888] glymur wireplumber[3679]: spa.bluez5.midi: org.bluez.GattManager1.RegisterApplication() failed: GDBus.Error:org.bluez.Error.AlreadyExists: Already Exists
+[  105.183571] glymur gsd-media-keys[4113]: Unable to get default sink
+[  109.970051] glymur check-suspend[8236]: pm_test platform 2: suspending
+[  110.199638] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.127 path=/MediaEndpoint/A2DPSource/ldac
+[  110.199801] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.127 path=/MediaEndpoint/A2DPSink/aptx_hd
+[  110.199901] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.127 path=/MediaEndpoint/A2DPSource/aptx_hd
+[  110.199989] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.127 path=/MediaEndpoint/A2DPSink/aptx
+[  110.200082] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.127 path=/MediaEndpoint/A2DPSource/aptx
+[  110.200120] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.127 path=/MediaEndpoint/A2DPSink/opus_g
+[  110.200202] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.127 path=/MediaEndpoint/A2DPSource/opus_g
+[  110.200250] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.127 path=/MediaEndpoint/A2DPSink/sbc
+[  110.200290] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.127 path=/MediaEndpoint/A2DPSource/sbc
+[  110.200325] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.127 path=/MediaEndpoint/A2DPSource/aptx_ll_1
+[  110.200359] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.127 path=/MediaEndpoint/A2DPSource/aptx_ll_0
+[  110.200393] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.127 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_1
+[  110.200427] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.127 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_0
+[  110.200461] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.127 path=/MediaEndpoint/A2DPSource/faststream
+[  110.200495] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.127 path=/MediaEndpoint/A2DPSource/faststream_duplex
+[  110.200544] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.127 path=/MediaEndpoint/A2DPSink/opus_05
+[  110.200587] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.127 path=/MediaEndpoint/A2DPSource/opus_05
+[  110.200628] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.127 path=/MediaEndpoint/A2DPSink/opus_05_duplex
+[  110.200666] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.127 path=/MediaEndpoint/A2DPSource/opus_05_duplex
+[  130.236590] glymur gsd-media-keys[4113]: Unable to get default sink
+[  130.236645] glymur gsd-media-keys[4113]: Unable to get default source
+[  130.364500] glymur bluetoothd[1507]: Controller resume with wake event 0x0
+[  130.365528] glymur check-suspend[8301]: pm_test platform 2: back
+[  130.839420] glymur wireplumber[3679]: spa.bluez5.midi: org.bluez.GattManager1.RegisterApplication() failed: GDBus.Error:org.bluez.Error.AlreadyExists: Already Exists
+[  130.839523] glymur bluetoothd[1507]: Endpoint registered: sender=:1.139 path=/MediaEndpoint/A2DPSource/ldac
+[  130.839564] glymur bluetoothd[1507]: Endpoint registered: sender=:1.139 path=/MediaEndpoint/A2DPSink/aptx_hd
+[  130.839601] glymur bluetoothd[1507]: Endpoint registered: sender=:1.139 path=/MediaEndpoint/A2DPSource/aptx_hd
+[  130.839636] glymur bluetoothd[1507]: Endpoint registered: sender=:1.139 path=/MediaEndpoint/A2DPSink/aptx
+[  130.839670] glymur bluetoothd[1507]: Endpoint registered: sender=:1.139 path=/MediaEndpoint/A2DPSource/aptx
+[  130.839705] glymur bluetoothd[1507]: Endpoint registered: sender=:1.139 path=/MediaEndpoint/A2DPSink/opus_g
+[  130.839741] glymur bluetoothd[1507]: Endpoint registered: sender=:1.139 path=/MediaEndpoint/A2DPSource/opus_g
+[  130.839778] glymur bluetoothd[1507]: Endpoint registered: sender=:1.139 path=/MediaEndpoint/A2DPSink/sbc
+[  130.839812] glymur bluetoothd[1507]: Endpoint registered: sender=:1.139 path=/MediaEndpoint/A2DPSource/sbc
+[  130.839845] glymur bluetoothd[1507]: Endpoint registered: sender=:1.139 path=/MediaEndpoint/A2DPSource/aptx_ll_1
+[  130.839879] glymur bluetoothd[1507]: Endpoint registered: sender=:1.139 path=/MediaEndpoint/A2DPSource/aptx_ll_0
+[  130.839913] glymur bluetoothd[1507]: Endpoint registered: sender=:1.139 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_1
+[  130.839948] glymur bluetoothd[1507]: Endpoint registered: sender=:1.139 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_0
+[  130.839981] glymur bluetoothd[1507]: Endpoint registered: sender=:1.139 path=/MediaEndpoint/A2DPSource/faststream
+[  130.840018] glymur bluetoothd[1507]: Endpoint registered: sender=:1.139 path=/MediaEndpoint/A2DPSource/faststream_duplex
+[  130.840055] glymur bluetoothd[1507]: Endpoint registered: sender=:1.139 path=/MediaEndpoint/A2DPSink/opus_05
+[  130.840092] glymur bluetoothd[1507]: Endpoint registered: sender=:1.139 path=/MediaEndpoint/A2DPSource/opus_05
+[  130.840128] glymur bluetoothd[1507]: Endpoint registered: sender=:1.139 path=/MediaEndpoint/A2DPSink/opus_05_duplex
+[  130.840165] glymur bluetoothd[1507]: Endpoint registered: sender=:1.139 path=/MediaEndpoint/A2DPSource/opus_05_duplex
+[  130.880735] glymur gsd-media-keys[4113]: Unable to get default sink
+[  216.508818] glymur systemd-logind[1544]: reboot requested from client PID 4016 ('gnome-session-s') (unit <email>)...
+[  216.510570] glymur systemd-logind[1544]: The system will reboot now!
+[  216.524611] glymur systemd-logind[1544]: System is rebooting.
+[  216.550888] glymur bluetoothd[1507]: Terminating
+[  216.606271] glymur systemd-logind[1544]: Session 2 logged out. Waiting for processes to exit.
+[  216.607152] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.139 path=/MediaEndpoint/A2DPSource/ldac
+[  216.607219] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.139 path=/MediaEndpoint/A2DPSink/aptx_hd
+[  216.607262] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.139 path=/MediaEndpoint/A2DPSource/aptx_hd
+[  216.607297] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.139 path=/MediaEndpoint/A2DPSink/aptx
+[  216.607330] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.139 path=/MediaEndpoint/A2DPSource/aptx
+[  216.607361] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.139 path=/MediaEndpoint/A2DPSink/opus_g
+[  216.607391] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.139 path=/MediaEndpoint/A2DPSource/opus_g
+[  216.607423] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.139 path=/MediaEndpoint/A2DPSink/sbc
+[  216.607454] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.139 path=/MediaEndpoint/A2DPSource/sbc
+[  216.607484] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.139 path=/MediaEndpoint/A2DPSource/aptx_ll_1
+[  216.607514] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.139 path=/MediaEndpoint/A2DPSource/aptx_ll_0
+[  216.607544] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.139 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_1
+[  216.607574] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.139 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_0
+[  216.607603] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.139 path=/MediaEndpoint/A2DPSource/faststream
+[  216.607634] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.139 path=/MediaEndpoint/A2DPSource/faststream_duplex
+[  216.607663] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.139 path=/MediaEndpoint/A2DPSink/opus_05
+[  216.607694] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.139 path=/MediaEndpoint/A2DPSource/opus_05
+[  216.607727] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.139 path=/MediaEndpoint/A2DPSink/opus_05_duplex
+[  216.607760] glymur bluetoothd[1507]: Endpoint unregistered: sender=:1.139 path=/MediaEndpoint/A2DPSource/opus_05_duplex
+[  216.763993] glymur bluetoothd[1507]: Battery Provider Manager destroyed
+[  216.764028] glymur bluetoothd[1507]: Stopping SDP server
+[  216.764042] glymur bluetoothd[1507]: Exit
+[  216.788090] glymur systemd-logind[1544]: Removed session 2.
+[  217.178098] glymur systemd-logind[1544]: Removed session 3.

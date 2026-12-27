@@ -1,0 +1,133 @@
+
+uptime 914.43 10821.51
+== sleep stats, twice
+adsp Count: 136 Last Entered At: 13166585916 Last Exited At: 13166589545 Accumulated Duration: 6903514025 
+adsp_island Count: 0 Last Entered At: 0 Last Exited At: 0 Accumulated Duration: 0 
+cdsp_nsp Count: 42 Last Entered At: 17249096866 Last Exited At: 17249068077 Accumulated Duration: 17528422410 
+soccp Count: 7544 Last Entered At: 18408476132 Last Exited At: 18408451838 Accumulated Duration: 17587159491 
+adsp Count: 136 Last Entered At: 13166585916 Last Exited At: 13166589545 Accumulated Duration: 6903514025 
+adsp_island Count: 0 Last Entered At: 0 Last Exited At: 0 Accumulated Duration: 0 
+cdsp_nsp Count: 42 Last Entered At: 17249096866 Last Exited At: 17249068077 Accumulated Duration: 17586327893 
+soccp Count: 7600 Last Entered At: 18603392580 Last Exited At: 18603368371 Accumulated Duration: 17638396653 
+== remoteproc
+soccp attached recovery=enabled coredump=disabled fw=unknown
+adsp running recovery=enabled coredump=disabled fw=qcom/glymur/hp/omnibook-5-16-bf1xxx/qcadsp8480.mbn
+cdsp running recovery=enabled coredump=disabled fw=qcom/glymur/hp/omnibook-5-16-bf1xxx/qccdsp8480.mbn
+carveout_memories
+coredump
+crash
+name
+recovery
+resource_table
+== interrupts from/to adsp
+163: 7 ipcc 196610 Edge smp2p-adsp 
+164: 6 ipcc 393218 Edge smp2p-cdsp 
+165: 1 ipcc 3014658 Edge smp2p-soccp 
+172: 172 ipcc 0 Edge aoss-qmp 
+199: 0 GICv3 199 Edge q6v5 wdog 
+200: 0 smp2p-soccp 0 Edge q6v5 fatal 
+201: 0 smp2p-soccp 1 Edge q6v5 ready 
+202: 0 smp2p-soccp 2 Edge q6v5 handover 
+203: 0 smp2p-soccp 3 Edge q6v5 stop 
+204: 5314 ipcc 3014656 Edge glink-smem 
+205: 0 PDC 6 Edge q6v5 wdog 
+206: 0 smp2p-adsp 0 Edge q6v5 fatal 
+207: 1 smp2p-adsp 1 Edge q6v5 ready 
+208: 1 smp2p-adsp 2 Edge q6v5 handover 
+209: 0 smp2p-adsp 3 Edge q6v5 stop 
+210: 0 smp2p-adsp 7 Edge q6v5 shutdown-ack 
+211: 0 GICv3 610 Edge q6v5 wdog 
+212: 0 smp2p-cdsp 0 Edge q6v5 fatal 
+213: 1 smp2p-cdsp 1 Edge q6v5 ready 
+214: 1 smp2p-cdsp 2 Edge q6v5 handover 
+215: 0 smp2p-cdsp 3 Edge q6v5 stop 
+216: 0 smp2p-cdsp 7 Edge q6v5 shutdown-ack 
+229: 137 ipcc 393216 Edge glink-smem 
+284: 40025 ipcc 196608 Edge glink-smem 
+== rpmsg
+32300000.remoteproc:glink-edge.IPCRTR.-1.-1
+32300000.remoteproc:glink-edge.LOOPBACK_CTL_CDSP.-1.-1
+32300000.remoteproc:glink-edge.cdsprmglink-apps-dsp.-1.-1
+32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+32300000.remoteproc:glink-edge.rpmsg_ctrl.0.0
+6800000.remoteproc:glink-edge.IPCRTR.-1.-1
+6800000.remoteproc:glink-edge.adsp_apps.-1.-1
+6800000.remoteproc:glink-edge.adsp_apps2.-1.-1
+6800000.remoteproc:glink-edge.bt_cp_ctrl.-1.-1
+6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+6800000.remoteproc:glink-edge.glink_ssr.-1.-1
+6800000.remoteproc:glink-edge.rpmsg_ctrl.0.0
+6800000.remoteproc:glink-edge.sleepmonglink-apps-adsp.-1.-1
+d00000.remoteproc:glink-edge.IPCRTR.-1.-1
+d00000.remoteproc:glink-edge.PMIC_LOGS_SOCCP_APPS.-1.-1
+d00000.remoteproc:glink-edge.PMIC_RTR_SOCCP_APPS.-1.-1
+d00000.remoteproc:glink-edge.glink_ssr.-1.-1
+d00000.remoteproc:glink-edge.rpmsg_ctrl.0.0
+== kernel params
+== genpd/rpmh for lpass
+mmcx                            on                              64
+lmx                             off-0                           0
+lcx                             off-0                           0
+ebi                             off-0                           0
+cx                              on                              256
+== clocks audio
+ LPASS_HW_LPR_VOTE                   0       0        0        0           0          0     50000      Y   deviceless   
+ LPASS_HW_DCODEC                     0       0        0        0           0          0     50000      Y   6a90000.codec
+                                                                                                           6a70000.codec
+ LPASS_HW_MACRO                      0       0        0        0           0          0     50000      Y   6a90000.codec
+                                                                                                           6a70000.codec
+                                                                                                           6cb0000.codec
+                                                                                                           6c90000.codec
+                                                                                                           7660000.codec
+    lpass-rx-mclk                    0       0        0        0           0          0     50000      N      6a80000.so
+ LPASS_CLK_ID_VA_QAIF_IF0_EBIT       0       0        0        19200000    0          0     50000      Y   deviceless   
+ LPASS_CLK_ID_VA_QAIF_IF0_IBIT       0       0        0        19200000    0          0     50000      Y   deviceless   
+ LPASS_CLK_ID_QAIF_IF12_EBIT         0       0        0        19200000    0          0     50000      Y   deviceless   
+ LPASS_CLK_ID_QAIF_IF12_IBIT         0       0        0        19200000    0          0     50000      Y   deviceless   
+ LPASS_CLK_ID_QAIF_IF11_EBIT         0       0        0        19200000    0          0     50000      Y   deviceless   
+ LPASS_CLK_ID_QAIF_IF11_IBIT         0       0        0        19200000    0          0     50000      Y   deviceless   
+ LPASS_CLK_ID_QAIF_IF10_EBIT         0       0        0        19200000    0          0     50000      Y   deviceless   
+ LPASS_CLK_ID_QAIF_IF10_IBIT         0       0        0        19200000    0          0     50000      Y   deviceless   
+ LPASS_CLK_ID_QAIF_IF9_EBIT          0       0        0        19200000    0          0     50000      Y   deviceless   
+ LPASS_CLK_ID_QAIF_IF9_IBIT          0       0        0        19200000    0          0     50000      Y   deviceless   
+ LPASS_CLK_ID_QAIF_IF8_EBIT          0       0        0        19200000    0          0     50000      Y   deviceless   
+ LPASS_CLK_ID_QAIF_IF8_IBIT          0       0        0        19200000    0          0     50000      Y   deviceless   
+ LPASS_CLK_ID_QAIF_IF7_EBIT          0       0        0        19200000    0          0     50000      Y   deviceless   
+ LPASS_CLK_ID_QAIF_IF7_IBIT          0       0        0        19200000    0          0     50000      Y   deviceless   
+ LPASS_CLK_ID_QAIF_IF6_EBIT          0       0        0        19200000    0          0     50000      Y   deviceless   
+ LPASS_CLK_ID_QAIF_IF6_IBIT          0       0        0        19200000    0          0     50000      Y   deviceless   
+ LPASS_CLK_ID_QAIF_IF5_EBIT          0       0        0        19200000    0          0     50000      Y   deviceless   
+ LPASS_CLK_ID_QAIF_IF5_IBIT          0       0        0        19200000    0          0     50000      Y   deviceless   
+ LPASS_CLK_ID_QAIF_IF4_EBIT          0       0        0        19200000    0          0     50000      Y   deviceless   
+ LPASS_CLK_ID_QAIF_IF4_IBIT          0       0        0        19200000    0          0     50000      Y   deviceless   
+ LPASS_CLK_ID_QAIF_IF3_EBIT          0       0        0        19200000    0          0     50000      Y   deviceless   
+ LPASS_CLK_ID_QAIF_IF3_IBIT          0       0        0        19200000    0          0     50000      Y   deviceless   
+ LPASS_CLK_ID_QAIF_IF2_EBIT          0       0        0        19200000    0          0     50000      Y   deviceless   
+ LPASS_CLK_ID_QAIF_IF2_IBIT          0       0        0        19200000    0          0     50000      Y   deviceless   
+ LPASS_CLK_ID_QAIF_IF1_EBIT          0       0        0        19200000    0          0     50000      Y   deviceless   
+ LPASS_CLK_ID_QAIF_IF1_IBIT          0       0        0        19200000    0          0     50000      Y   deviceless   
+ LPASS_CLK_ID_QAIF_IF0_EBIT          0       0        0        19200000    0          0     50000      Y   deviceless   
+ LPASS_CLK_ID_QAIF_IF0_IBIT          0       0        0        19200000    0          0     50000      Y   deviceless   
+ LPASS_CLK_ID_RX_CORE_MCLK2_2X_MCLK  0       0        0        19200000    0          0     50000      Y   deviceless   
+ LPASS_CLK_ID_WSA2_CORE_TX_2X_MCLK   0       0        0        19200000    0          0     50000      Y   deviceless   
+ LPASS_CLK_ID_WSA2_CORE_TX_MCLK      0       0        0        19200000    0          0     50000      Y   6cb0000.codec
+== icc lpass
+<email>                0            0
+<email>                        0            0
+<email>                 0            0
+<email>                 0            0
+<email>             0            0
+<email>                  0            0
+<email>                   0            0
+<email>            0            0
+== smem/logs
+qcom_aoss
+qcom_smem
+qcom_socinfo
+qcom_stats
+/dev/fastrpc-adsp-secure
+/dev/fastrpc-cdsp
+/dev/fastrpc-cdsp-secure
+/dev/remoteproc0
+/dev/remoteproc1
+/dev/remoteproc2

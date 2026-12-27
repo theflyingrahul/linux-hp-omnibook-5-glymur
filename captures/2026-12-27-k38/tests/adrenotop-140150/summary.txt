@@ -1,0 +1,15 @@
+adrenotop version 0.1.0, kernel 7.4.0-glymur-38
+Source: https://github.com/theflyingrahul/adrenotop, commit 44b7acbc80c625f0b58a3cb7a4ab542c8aa97434
+PASS  video: at rest: 'Video off', kernel suspended
+PASS  video: the live view leaves the unit off: 0 ms on in 15 s
+PASS  video: a decode: 'Video on decode vid-a', kernel active
+PASS  video: a decode, seen by the same user: 'Video on decode vid-a', kernel active
+PASS  video: its CPU use during a decode, as root: 1.5 % of one core
+PASS  video: its CPU use during a decode, as the user: 1.0 % of one core
+FAIL  video: two decodes: {'decode': 'vid-a'}, kernel active
+PASS  video: a decode and an encode: 'Video on decode vid-a encode vid-b', kernel active
+PASS  video: an encode: 'Video on encode vid-b', kernel active
+PASS  video: after the programs: 'Video off', kernel suspended
+PASS  video: goes off as fast beside it: 1.9 s without, 1.9 s with it
+PASS  video: a decode of root, seen by the user: 'Video on no program seen'
+RESULT: FAIL: video: two decodes (12 checks, 0 skipped)

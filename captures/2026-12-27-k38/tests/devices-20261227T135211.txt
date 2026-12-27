@@ -1,0 +1,271 @@
+7.4.0-glymur-38
+HP OmniBook 5 Laptop 16-bf1xxx 
+
+==== devices without a driver
+platform   10001000.ctcu                              qcom,glymur-ctcu qcom,sa8775p-ctcu 
+platform   17600000.watchdog                          qcom,apss-wdt-glymur qcom,kpss-wdt 
+platform   32300000.remoteproc:glink-edge:fastrpc:compute-cb@1 qcom,fastrpc-compute-cb 
+platform   32300000.remoteproc:glink-edge:fastrpc:compute-cb@2 qcom,fastrpc-compute-cb 
+platform   32300000.remoteproc:glink-edge:fastrpc:compute-cb@3 qcom,fastrpc-compute-cb 
+platform   32300000.remoteproc:glink-edge:fastrpc:compute-cb@4 qcom,fastrpc-compute-cb 
+platform   32300000.remoteproc:glink-edge:fastrpc:compute-cb@5 qcom,fastrpc-compute-cb 
+platform   32300000.remoteproc:glink-edge:fastrpc:compute-cb@6 qcom,fastrpc-compute-cb 
+platform   32300000.remoteproc:glink-edge:fastrpc:compute-cb@7 qcom,fastrpc-compute-cb 
+platform   32300000.remoteproc:glink-edge:fastrpc:compute-cb@8 qcom,fastrpc-compute-cb 
+platform   32300000.remoteproc:glink-edge:fastrpc:compute-cb@c qcom,fastrpc-compute-cb 
+platform   32300000.remoteproc:glink-edge:fastrpc:compute-cb@d qcom,fastrpc-compute-cb 
+platform   32300000.remoteproc:glink-edge:fastrpc:compute-cb@e qcom,fastrpc-compute-cb 
+platform   6800000.remoteproc:glink-edge:fastrpc:compute-cb@3 qcom,fastrpc-compute-cb 
+platform   6800000.remoteproc:glink-edge:fastrpc:compute-cb@4 qcom,fastrpc-compute-cb 
+platform   6800000.remoteproc:glink-edge:fastrpc:compute-cb@5 qcom,fastrpc-compute-cb 
+platform   6800000.remoteproc:glink-edge:fastrpc:compute-cb@6 qcom,fastrpc-compute-cb 
+platform   6800000.remoteproc:glink-edge:fastrpc:compute-cb@7 qcom,fastrpc-compute-cb 
+platform   6800000.remoteproc:glink-edge:fastrpc:compute-cb@8 qcom,fastrpc-compute-cb 
+platform   timer                                      arm,armv8-timer 
+soundwire  sdw-master-1-0                             qcom,soundwire-v3.1.0 
+soundwire  sdw-master-3-0                             qcom,soundwire-v3.1.0 
+serial     serial0                                    qcom,geni-uart 
+usb        2-1:1.4                                    
+auxiliary  arm-psci.psci-reboot-mode.0                
+auxiliary  aux_bridge.aux_bridge.2                    qcom,glymur-qmp-usb3-dp-phy 
+auxiliary  pmic_glink.rtc-glink.0                     qcom,glymur-pmic-glink qcom,pmic-glink 
+auxiliary  qce.crypto.0                               qcom,glymur-qce qcom,sm8150-qce qcom,qce 
+auxiliary  qcom_spmi_adc5_gen3.adc5_tm_gen3.0         qcom,spmi-adc5-gen4 
+rpmsg      32300000.remoteproc:glink-edge.LOOPBACK_CTL_CDSP.-1.-1 
+rpmsg      32300000.remoteproc:glink-edge.cdsprmglink-apps-dsp.-1.-1 
+rpmsg      6800000.remoteproc:glink-edge.adsp_apps2.-1.-1 
+rpmsg      6800000.remoteproc:glink-edge.bt_cp_ctrl.-1.-1 
+rpmsg      6800000.remoteproc:glink-edge.sleepmonglink-apps-adsp.-1.-1 
+rpmsg      d00000.remoteproc:glink-edge.PMIC_LOGS_SOCCP_APPS.-1.-1 
+mhi        mhi0                                       
+36 without a driver
+deferred: 
+
+==== battery current limiting, power limits, throttling
+qcom_battmgr_bat             in0=13281 power1=4807000
+qcom_battmgr_ac             
+qcom_battmgr_usb             in0=0 curr1=0
+qcom_battmgr_wls            
+nvme                        
+c426000.spmi:pmic@1:sensor@4700
+c448000.spmi:pmic@9:sensor@4700 in0=13140 curr1=0
+hp_omnibook_ec               fan1=0
+ucsi_source_psy_pmic_glink.ucsi.01 in0=0 curr1=3250
+ucsi_source_psy_pmic_glink.ucsi.02 in0=0 curr1=0
+wsa884x                     
+wsa884x                     
+ath12k_hwmon                
+sys                          energy=6578906787  constraint_0=0 constraint_1=0 constraint_2=0 constraint_3=0
+soc                          energy=860492723  constraint_0=0 constraint_1=0 constraint_2=0 constraint_3=0
+cl0                          energy=195406149  constraint_0=unreadable
+cl1                          energy=312056480  constraint_0=unreadable
+cl2                          energy=0  constraint_0=unreadable
+igpu                         energy=107621038  constraint_0=unreadable
+dgpu                         energy=0  constraint_0=unreadable
+nsp                          energy=335937  constraint_0=unreadable
+mmcx                         energy=9275385  constraint_0=unreadable
+infra                        energy=235794801  constraint_0=unreadable
+dram                         energy=107075140  constraint_0=unreadable
+mdm                          energy=0  constraint_0=unreadable
+wlan                         energy=3479537280  constraint_0=unreadable
+usb1                         energy=9809041852  constraint_0=unreadable
+usb2                         energy=0  constraint_0=unreadable
+usb3                         energy=0  constraint_0=unreadable
+3d00000.gpu/governor:simple_ondemand
+ddr-qos/governor:remote
+ddr/governor:remote
+llcc/governor:remote
+3d00000.gpu/cur_freq:310000000
+ddr-qos/cur_freq:100
+ddr/cur_freq:3686000000
+llcc/cur_freq:959000000
+3d00000.gpu/max_freq:1700000000
+ddr-qos/max_freq:100
+ddr/max_freq:4761000000
+llcc/max_freq:1211000000
+/sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq:4032000
+/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq:3417600
+
+==== power supplies
+qcom-battmgr-ac: online=0  status= type=
+qcom-battmgr-bat: online= status=Charging  type=
+qcom-battmgr-usb: online=0  status= type=[Unknown] SDP DCP CDP ACA C PD PD_DRP PD_PPS BrickID 
+qcom-battmgr-wls: online=0  status= type=
+ucsi-source-psy-pmic_glink.ucsi.01: online=1  status=Not charging  type=C [PD] PD_PPS 
+ucsi-source-psy-pmic_glink.ucsi.02: online=0  status=Not charging  type=[C] PD PD_PPS 
+
+==== security and trusted firmware
+ls: cannot access '/dev/tpm*': No such file or directory
+/dev/hwrng
+/dev/tee0
+TEE services: 
+random: qcom_hwrng   watchdog:  state=
+RuntimeWatchdogUSec=0
+RebootWatchdogUSec=10min
+
+==== video, camera, accelerators
+video0: qcom-iris-decoder 
+video1: qcom-iris-encoder 
+video2: HP True Vision FHD Camera: HP T 
+video3: HP True Vision FHD Camera: HP T 
+video4: HP True Vision FHD Camera: HP I 
+video5: HP True Vision FHD Camera: HP I 
+ls: cannot access '/dev/accel/*': No such file or directory
+/dev/dri/renderD128
+/dev/fastrpc-adsp-secure
+/dev/fastrpc-cdsp
+/dev/fastrpc-cdsp-secure
+soccp : attached 
+adsp : running 
+cdsp : running 
+
+==== what userspace sees
+--- UPower
+Device: /org/freedesktop/UPower/devices/line_power_qcom_battmgr_ac
+    online:              no
+    icon-name:          'ac-adapter-symbolic'
+Device: /org/freedesktop/UPower/devices/battery_qcom_battmgr_bat
+    state:               charging
+    charge-cycles:       110
+    percentage:          98%
+    charge-start-threshold:        75%
+    charge-end-threshold:          80%
+    charge-threshold-supported:    yes
+    icon-name:          'battery-full-charging-symbolic'
+Device: /org/freedesktop/UPower/devices/line_power_qcom_battmgr_usb
+    online:              no
+    icon-name:          'ac-adapter-symbolic'
+Device: /org/freedesktop/UPower/devices/line_power_qcom_battmgr_wls
+    online:              no
+    icon-name:          'ac-adapter-symbolic'
+Device: /org/freedesktop/UPower/devices/line_power_ucsi_source_psy_pmic_glinkxucsix01
+    online:              yes
+    icon-name:          'ac-adapter-symbolic'
+Device: /org/freedesktop/UPower/devices/line_power_ucsi_source_psy_pmic_glinkxucsix02
+    online:              no
+    icon-name:          'ac-adapter-symbolic'
+Device: /org/freedesktop/UPower/devices/DisplayDevice
+--- power profiles
+* balanced:
+    PlatformDriver:	placeholder
+
+  power-saver:
+    PlatformDriver:	placeholder
+--- audio
+Audio
+ ├─ Devices:
+ │      54. Qualcomm(R) Aqstic(TM) ACX Static Endpoints Audio Device [alsa]
+ │  
+ ├─ Sinks:
+ │  *   35. Dummy Output                        [vol: 0.00 MUTED]
+ │  
+ ├─ Sources:
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+
+Video
+--- cameras
+Video
+ ├─ Devices:
+ │      49. HP True Vision FHD Camera: HP T     [libcamera]
+ │      50. HP True Vision FHD Camera: HP I     [libcamera]
+ │  
+ ├─ Sinks:
+ │  
+ ├─ Sources:
+ │  *   58. HP True Vision FHD Camera  HP T    
+ │      60. HP True Vision FHD Camera  HP I    
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+
+Settings
+--- keyboard backlight
+ao 1 "/org/freedesktop/UPower/KbdBacklight/platformookbd_backlight"
+--- Bluetooth
+Controller xx:xx:xx:xx:xx:xx (public)
+	Powered: yes
+	UUID: A/V Remote Control        (<uuid>)
+	UUID: Handsfree Audio Gateway   (<uuid>)
+	UUID: PnP Information           (<uuid>)
+	UUID: Audio Sink                (<uuid>)
+	UUID: Audio Source              (<uuid>)
+	UUID: A/V Remote Control Target (<uuid>)
+	UUID: Generic Access Profile    (<uuid>)
+	UUID: Generic Attribute Profile (<uuid>)
+	UUID: Device Information        (<uuid>)
+	UUID: Vendor specific           (<uuid>)
+	UUID: Handsfree                 (<uuid>)
+	Roles: central
+	Roles: peripheral
+--- firmware updates (list only)
+├─HP True Vision FHD Camera:
+│     Current version:    0.7
+├─MZVMX1T0HDLD-00BH1:
+│     Current version:    HPS0NLXV
+├─System Firmware:
+│ │   Current version:    252051456
+│ │   Update State:       Success
+│ ├─UEFI Key Exchange Key:
+│ │ └─KEK CA:
+│ │       Current version: 2023
+│ ├─UEFI Secure Boot PK:
+│ │     Current version:  2017
+│ ├─UEFI Signature Database:
+│ │ ├─UEFI Secure Boot DB:
+│ │ │     Current version: 2017
+│ │ └─Windows UEFI CA:
+│ │       Current version: 2023
+│ └─UEFI dbx:
+│       Current version:  20230501
+├─UEFI Device Firmware:
+│     Current version:    0
+│     Update State:       Success
+├─UEFI Device Firmware:
+│     Current version:    0
+│     Update State:       Success
+├─UEFI Device Firmware:
+│     Current version:    7
+│     Update State:       Success
+└─Ultra:
+      Current version:    1.00
+
+==== missing firmware files and errors in this boot
+      1 bluetooth hci0: Direct firmware load for qca/ornbcscal11.b17 failed with error -2
+      2 msm_dpu ae01000.display-controller: Direct firmware load for qcom/gen80100_sqe.fw failed with error -2
+      5 qcom-iris aa00000.video-codec: <VFW_E:HostDr:265e:cc44e008:00> VenusHostDriver_ParseC2SysPacket(999): QC_IMAGE_VERSION_STRING=video-firmware.3.6-aeb98f00ce9fd01
+      5 qcom-iris aa00000.video-codec: <VFW_E:HostDr:265e:cc44e008:00> VenusHostDriver_ParseC2SysPacket(1005): BUILD_TIME: Jan  5 2026 14:07:39
+      5 qcom-iris aa00000.video-codec: <VFW_E:HostDr:265e:cc44e008:00> VenusHostDriver_ParseC2SysPacket(1003): OEM_IMAGE_VERSION_STRING=hyd-lablnx446
+      5 qcom-iris aa00000.video-codec: <VFW_E:HostDr:265e:cc44e008:00> VenusHostDriver_ParseC2SysPacket(1001): IMAGE_VARIANT_STRING=PROD
+      4 qcom-iris aa00000.video-codec: <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(999): QC_IMAGE_VERSION_STRING=video-firmware.3.6-aeb98f00ce9fd01
+      4 qcom-iris aa00000.video-codec: <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(1005): BUILD_TIME: Jan  5 2026 14:07:39
+      4 qcom-iris aa00000.video-codec: <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(1003): OEM_IMAGE_VERSION_STRING=hyd-lablnx446
+      4 qcom-iris aa00000.video-codec: <VFW_E:HostDr:unkn:--------:--> VenusHostDriver_ParseC2SysPacket(1001): IMAGE_VARIANT_STRING=PROD
+      4 qcom-iris aa00000.video-codec: <VFW_E:HostDr:264e:c6d6c008:00> VenusHostDriver_ParseC2SysPacket(999): QC_IMAGE_VERSION_STRING=video-firmware.3.6-aeb98f00ce9fd01
+      4 qcom-iris aa00000.video-codec: <VFW_E:HostDr:264e:c6d6c008:00> VenusHostDriver_ParseC2SysPacket(1001): IMAGE_VARIANT_STRING=PROD
+      4 qcom-iris aa00000.video-codec: <VFW_E:HostDr:264e:c550a008:00> VenusHostDriver_ParseC2SysPacket(999): QC_IMAGE_VERSION_STRING=video-firmware.3.6-aeb98f00ce9fd01
+      4 qcom-iris aa00000.video-codec: <VFW_E:HostDr:264e:c550a008:00> VenusHostDriver_ParseC2SysPacket(1005): BUILD_TIME: Jan  5 2026 14:07:39
+      4 qcom-iris aa00000.video-codec: <VFW_E:HostDr:264e:c550a008:00> VenusHostDriver_ParseC2SysPacket(1003): OEM_IMAGE_VERSION_STRING=hyd-lablnx446
+      4 qcom-iris aa00000.video-codec: <VFW_E:HostDr:264e:c550a008:00> VenusHostDriver_ParseC2SysPacket(1001): IMAGE_VARIANT_STRING=PROD
+      3 qcom-iris aa00000.video-codec: <VFW_E:HostDr:265e:c550a008:00> VenusHostDriver_ParseC2SysPacket(999): QC_IMAGE_VERSION_STRING=video-firmware.3.6-aeb98f00ce9fd01
+      3 qcom-iris aa00000.video-codec: <VFW_E:HostDr:265e:c550a008:00> VenusHostDriver_ParseC2SysPacket(1005): BUILD_TIME: Jan  5 2026 14:07:39
+      3 qcom-iris aa00000.video-codec: <VFW_E:HostDr:265e:c550a008:00> VenusHostDriver_ParseC2SysPacket(1003): OEM_IMAGE_VERSION_STRING=hyd-lablnx446
+      3 qcom-iris aa00000.video-codec: <VFW_E:HostDr:265e:c550a008:00> VenusHostDriver_ParseC2SysPacket(1001): IMAGE_VARIANT_STRING=PROD
+      2 qcom-iris aa00000.video-codec: <VFW_E:HostDr:265e:cc44c008:00> VenusHostDriver_ParseC2SysPacket(999): QC_IMAGE_VERSION_STRING=video-firmware.3.6-aeb98f00ce9fd01
+      2 qcom-iris aa00000.video-codec: <VFW_E:HostDr:265e:cc44c008:00> VenusHostDriver_ParseC2SysPacket(1005): BUILD_TIME: Jan  5 2026 14:07:39
+      2 qcom-iris aa00000.video-codec: <VFW_E:HostDr:265e:cc44c008:00> VenusHostDriver_ParseC2SysPacket(1003): OEM_IMAGE_VERSION_STRING=hyd-lablnx446
+      2 qcom-iris aa00000.video-codec: <VFW_E:HostDr:265e:cc44c008:00> VenusHostDriver_ParseC2SysPacket(1001): IMAGE_VARIANT_STRING=PROD
+      2 qcom-iris aa00000.video-codec: <VFW_E:HostDr:264e:c6d6c008:00> VenusHostDriver_ParseC2SysPacket(1005): BUILD_TIME: Jan  5 2026 14:07:39
+      2 qcom-iris aa00000.video-codec: <VFW_E:HostDr:264e:c6d6c008:00> VenusHostDriver_ParseC2SysPacket(1003): OEM_IMAGE_VERSION_STRING=hyd-lablnx446
+      2 qcom-iris aa00000.video-codec: <VFW_E:HostDr:264e:c4d5a008:00> VenusHostDriver_ParseC2SysPacket(999): QC_IMAGE_VERSION_STRING=video-firmware.3.6-aeb98f00ce9fd01
+      2 qcom-iris aa00000.video-codec: <VFW_E:HostDr:264e:c4d5a008:00> VenusHostDriver_ParseC2SysPacket(1005): BUILD_TIME: Jan  5 2026 14:07:39
+      2 qcom-iris aa00000.video-codec: <VFW_E:HostDr:264e:c4d5a008:00> VenusHostDriver_ParseC2SysPacket(1003): OEM_IMAGE_VERSION_STRING=hyd-lablnx446
+      2 qcom-iris aa00000.video-codec: <VFW_E:HostDr:264e:c4d5a008:00> VenusHostDriver_ParseC2SysPacket(1001): IMAGE_VARIANT_STRING=PROD
+      2 qcom-apm gprsvc:service:2:1: Error (1) Processing 0x01001002 cmd
+      2 qcom-apm gprsvc:service:2:1: DSP returned error[1001002] 1
+
+RESULT: 36 devices without a driver, listed in the log
+log: /var/log/glymur/devices-20261227T135211.txt

@@ -1,0 +1,43 @@
+[ 1045.689014] glymur kernel: remoteproc remoteproc1: crash detected in adsp: type watchdog
+[ 1045.689241] glymur kernel: remoteproc remoteproc1: handling crash #1 in adsp
+[ 1045.689305] glymur kernel: remoteproc remoteproc1: recovering adsp
+[ 1045.726010] glymur kernel: qcom-sm8650-lpass-lpi-pinctrl 7760000.pinctrl: __pm_clk_enable: failed to enable clk 00000000f8311b49, error -5
+[ 1045.726172] glymur kernel: qcom-sm8650-lpass-lpi-pinctrl 7760000.pinctrl: __pm_clk_enable: failed to enable clk 00000000dd724e17, error -5
+[ 1045.726256] glymur kernel: wcd9378 sdw:<ipv6>: failed to resume for jack detect enable: -16
+[ 1045.726359] glymur kernel: snd_soc_sdca_class_function snd_soc_sdca.SimpleJack.0: failed to enable hardware jack detection: -16
+[ 1045.726457] glymur kernel: wcd9378 sdw:<ipv6>: failed to resume for jack detect enable: -16
+[ 1045.726571] glymur kernel: snd_soc_sdca_class_function snd_soc_sdca.SimpleJack.0: failed to enable hardware jack detection: -16
+[ 1045.726639] glymur kernel: wcd9378 sdw:<ipv6>: IRQ sync failed to resume: -16
+[ 1045.726752] glymur kernel: wcd9378 sdw:<ipv6>: IRQ sync failed to resume: -16
+[ 1045.734008] glymur kernel: mhi mhi0: State change event to state: M0
+[ 1045.746054] glymur kernel: mhi mhi0: State change event to state: M1
+[ 1045.827111] glymur kernel: remoteproc remoteproc1: stopped remote processor adsp
+[ 1046.471015] glymur kernel: remoteproc remoteproc1: remote processor adsp is now up
+[ 1046.495057] glymur kernel: qcom,fastrpc 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1: reserved memory is beyond device's set DMA address range
+[ 1046.495168] glymur kernel: qcom,fastrpc 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1: assigned reserved memory node adsp-rpc-remote-heap
+[ 1046.495226] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@3: Adding to iommu group 32
+[ 1046.496010] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@4: Adding to iommu group 34
+[ 1046.497046] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@5: Adding to iommu group 35
+[ 1046.497079] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@6: Adding to iommu group 36
+[ 1046.498007] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@7: Adding to iommu group 37
+[ 1046.499015] glymur kernel: platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@8: Adding to iommu group 38
+[ 1046.510012] glymur kernel: PDR: Indication received from msm/adsp/audio_pd, state: 0x1fffffff, trans-id: 1
+[ 1046.510061] glymur kernel: qcom,apr 6800000.remoteproc:glink-edge.adsp_apps.-1.-1: Adding APR/GPR dev: gprsvc:service:2:1
+[ 1051.616091] glymur kernel: qcom-apm gprsvc:service:2:1: CMD timeout for [1001021] opcode
+[ 1051.616400] glymur kernel: platform 6800000.remoteproc:glink-edge:gpr:service@1:dais: Adding to iommu group 39
+[ 1051.618004] glymur kernel: snd-x1e80100 sound: ASoC: Parent card not yet available, widget card binding deferred
+[ 1051.619005] glymur kernel: hdmi-audio-codec hdmi-audio-codec.5.auto: ASoC: sink widget TX overwritten
+[ 1051.619103] glymur kernel: qcom-sm8650-lpass-lpi-pinctrl 7760000.pinctrl: __pm_clk_enable: failed to enable clk 00000000f8311b49, error -6
+[ 1051.619190] glymur kernel: qcom-sm8650-lpass-lpi-pinctrl 7760000.pinctrl: __pm_clk_enable: failed to enable clk 00000000dd724e17, error -6
+[ 1051.619267] glymur kernel: wcd9378 sdw:<ipv6>: failed to resume for jack detect enable: -16
+[ 1051.619358] glymur kernel: snd_soc_sdca_class_function snd_soc_sdca.SimpleJack.0: failed to enable hardware jack detection: -16
+[ 1051.625037] glymur kernel: ALSA: Control name 'stream0.vol_ctrl0 MultiMedia1 Playback Volume' truncated to 'stream0.vol_ctrl0 MultiMedia1 Playback Volu'
+[ 1051.625175] glymur kernel: ALSA: Control name 'stream2.vol_ctrl2 MultiMedia3 Playback Volume' truncated to 'stream2.vol_ctrl2 MultiMedia3 Playback Volu'
+[ 1051.625201] glymur kernel: ALSA: Control name 'stream3.vol_ctrl3 MultiMedia4 Playback Volume' truncated to 'stream3.vol_ctrl3 MultiMedia4 Playback Volu'
+[ 1051.625221] glymur kernel: ALSA: Control name 'stream4.vol_ctrl4 MultiMedia5 Playback Volume' truncated to 'stream4.vol_ctrl4 MultiMedia5 Playback Volu'
+[ 1051.626008] glymur kernel: wcd9378 sdw:<ipv6>: IRQ sync failed to resume: -16
+[ 1051.626223] glymur kernel: input: MAHUA-HP-OmniBook-5-16-bf1xxx DP0 Jack as /devices/platform/sound/sound/card0/input23
+[ 1051.626243] glymur kernel: input: MAHUA-HP-OmniBook-5-16-bf1xxx DP1 Jack as /devices/platform/sound/sound/card0/input24
+[ 1051.626266] glymur kernel: input: MAHUA-HP-OmniBook-5-16-bf1xxx Headset Jack as /devices/platform/sound/sound/card0/input25
+[ 1051.626283] glymur kernel: qcom,apr 6800000.remoteproc:glink-edge.adsp_apps.-1.-1: Adding APR/GPR dev: gprsvc:service:2:2
+[ 1051.640006] glymur kernel: snd_soc_sdca_class_function snd_soc_sdca.SimpleJack.0: failed to resume writing GE 35 Selected Mode: -16
