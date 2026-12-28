@@ -39,7 +39,7 @@ limit's job. MHz of core 6, `check-cpu-boost.sh`:
 All 12 cores for 45 s with boost: hottest 90 C, as without. One core reached 4571 MHz again 10 s later.
 
 - **This laptop, now:** `/etc/tmpfiles.d/glymur-cpu-boost.conf` turns boost on at every start (copy in
-  `boards/hp-omnibook-5-16-bf1xxx/tmpfiles/`). Not yet tried across a restart.
+  `boards/hp-omnibook-5-16-bf1xxx/tmpfiles/`). It held across two restarts.
 - **Next kernel:** `qcom,boost-above-khz` is out of the device tree, so every level is a normal one.
   Not compiled yet. The property can go from `backports/0187` too, and the file above is then not needed.
 - **Where 4032 came from:** set by us in the device tree. But on `-36`, SCMI also had 4454 to 4723 MHz as
@@ -141,7 +141,7 @@ asleep 715 s at 1.41 W, deepest state 99.7 %. The keyboard woke it.
 1. **Headset, for the next kernel:** the wake-up interrupt (GPIO 193 first), the empty recordings (compare with
    `-38`, eight times `arecord -D hw:0,5 -f S16_LE -r 48000 -c 2 -d 1`), the left/right swap.
 2. **Sleep without the SSD's delay,** if its share matters: after a restart, `sudo bash ~/test-39.sh --again sleep`.
-3. **USB-A rail:** `docs/linux-runbook-usb-a-rail-2026-12-27.md`, last, as it needs a restart.
+3. **USB-A rail:** tried, on hold: the receiver does not work there at all (`docs/usb-a-receiver-2026-12-28.md`).
 4. **Next kernel:** the SSD's delay, the device tree without the boost cut-off, the codec's wake-up once known.
 
 The kernel reported four partitions of the boot stick as not cleanly unmounted. Check it in Windows before

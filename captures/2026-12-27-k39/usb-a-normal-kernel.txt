@@ -1,0 +1,84 @@
+[    1.219169] glymur kernel: xhci-hcd xhci-hcd.3.auto: irq 223, io mem 0x0a200000
+[    1.219721] glymur kernel: xhci-hcd xhci-hcd.2.auto: irq 220, io mem 0x0a000000
+[    1.458095] glymur kernel: usb 2-1: new high-speed USB device number 2 using xhci-hcd
+[    1.570005] glymur kernel: usb 3-1: new SuperSpeed USB device number 2 using xhci-hcd
+[    1.585862] glymur kernel: qcom-eusb2-repeater c448000.spmi:pmic@9:phy@fd00: parent PMIC subtype 0x5f v2.0
+[    1.585965] glymur kernel: qcom-eusb2-repeater c448000.spmi:pmic@a:phy@fd00: parent PMIC subtype 0x5f v2.0
+[    1.586067] glymur kernel: usb 2-1: New USB device found: idVendor=30c9, idProduct=00d9, bcdDevice=0.07
+[    1.586097] glymur kernel: usb 3-1: New USB device found: idVendor=0781, idProduct=558a, bcdDevice=1.00
+[    1.587005] glymur kernel: usb 2-1: New USB device strings: Mfr=3, Product=1, SerialNumber=2
+[    1.587085] glymur kernel: usb 2-1: Product: HP True Vision FHD Camera
+[    1.587154] glymur kernel: usb 2-1: Manufacturer: <id>
+[    1.587220] glymur kernel: usb 2-1: SerialNumber: <serial>
+[    1.588007] glymur kernel: usb 3-1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[    1.588082] glymur kernel: usb 3-1: Product: Ultra
+[    1.588150] glymur kernel: usb 3-1: Manufacturer: SanDisk
+[    1.588219] glymur kernel: usb 3-1: SerialNumber: <serial>
+[    1.716037] glymur kernel: hid-generic 0018:04F3:44BF.0001: input,hidraw0: I2C HID v1.00 Device [hid-over-i2c 04F3:44BF] on 8-0010
+[    1.717004] glymur kernel: hid-generic 0018:04F3:32EF.0002: input,hidraw1: I2C HID v1.00 Mouse [hid-over-i2c 04F3:32EF] on 4-0015
+[    1.717108] glymur kernel: hid-generic 0018:0416:C300.0003: ignoring exceeding usage max
+[    1.717230] glymur kernel: hid-generic 0018:0416:C300.0003: input,hidraw2: I2C HID v1.00 Keyboard [hid-over-i2c 0416:C300] on 0-003a
+[   27.718207] glymur kernel: usb 3-1: USB disconnect, device number 2
+[   35.960181] glymur kernel: usb 1-1: new full-speed USB device number 2 using xhci-hcd
+[   36.084178] glymur kernel: usb 1-1: device descriptor read/all, error -71
+[   36.196045] glymur kernel: usb 1-1: new full-speed USB device number 3 using xhci-hcd
+[   36.320177] glymur kernel: usb 1-1: New USB device found: idVendor=413c, idProduct=301b, bcdDevice=11.23
+[   36.322153] glymur kernel: usb 1-1: unable to read config index 0 descriptor/all
+[   36.322464] glymur kernel: usb 1-1: can't read configurations, error -75
+[   36.699240] glymur kernel: usb 1-1: new full-speed USB device number 4 using xhci-hcd
+[   36.711163] glymur kernel: usb 1-1: New USB device found: idVendor=413c, idProduct=301b, bcdDevice=11.23
+[   36.714097] glymur kernel: usb 1-1: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[   36.714498] glymur kernel: usb 1-1: Manufacturer: Dell
+[   36.772349] glymur kernel: usbhid 1-1:1.0: can't add hid device: -71
+[   36.772542] glymur kernel: usbhid 1-1:1.0: probe with driver usbhid failed with error -71
+[   36.775331] glymur kernel: usbhid 1-1:1.1: can't add hid device: -32
+[   36.775537] glymur kernel: usbhid 1-1:1.1: probe with driver usbhid failed with error -32
+[   36.777008] glymur kernel: usbhid 1-1:1.2: can't add hid device: -75
+[   36.777204] glymur kernel: usbhid 1-1:1.2: probe with driver usbhid failed with error -75
+[   36.777400] glymur kernel: usbcore: registered new interface driver usbhid
+[   36.777414] glymur kernel: usbhid: USB HID core driver
+[   41.879190] glymur kernel: usb 1-1: USB disconnect, device number 4
+[   44.776171] glymur kernel: usb 1-1: new full-speed USB device number 5 using xhci-hcd
+[   44.900175] glymur kernel: usb 1-1: New USB device found: idVendor=413c, idProduct=301b, bcdDevice=11.23
+[   44.902085] glymur kernel: usb 1-1: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[   45.136364] glymur kernel: usbhid 1-1:1.0: can't add hid device: -71
+[   45.137532] glymur kernel: usbhid 1-1:1.0: probe with driver usbhid failed with error -71
+[   45.139998] glymur kernel: usbhid 1-1:1.1: can't add hid device: -75
+[   45.140344] glymur kernel: usbhid 1-1:1.1: probe with driver usbhid failed with error -75
+[   45.142023] glymur kernel: usbhid 1-1:1.2: can't add hid device: -75
+[   45.142277] glymur kernel: usbhid 1-1:1.2: probe with driver usbhid failed with error -75
+[  123.823554] glymur kernel: usb 1-1: USB disconnect, device number 5
+[  142.109265] glymur kernel: xhci-hcd xhci-hcd.9.auto: irq 288, io mem 0x0a600000
+[  142.601171] glymur kernel: usb 4-1: new full-speed USB device number 2 using xhci-hcd
+[  142.725210] glymur kernel: usb 4-1: New USB device found: idVendor=413c, idProduct=301b, bcdDevice=11.23
+[  142.728142] glymur kernel: usb 4-1: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[  142.729287] glymur kernel: usb 4-1: Product: Dell Universal Receiver
+[  142.729949] glymur kernel: usb 4-1: Manufacturer: Dell
+[  142.829156] glymur kernel: hid-generic 0003:413C:301B.0004: input,hidraw3: USB HID v1.11 Keyboard [Dell Dell Universal Receiver] on usb-xhci-hcd.9.auto-1/input0
+[  142.885568] glymur kernel: hid-generic 0003:413C:301B.0005: input,hidraw4: USB HID v1.11 Mouse [Dell Dell Universal Receiver] on usb-xhci-hcd.9.auto-1/input1
+[  142.888008] glymur kernel: hid-generic 0003:413C:301B.0006: hiddev0,hidraw5: USB HID v1.11 Device [Dell Dell Universal Receiver] on usb-xhci-hcd.9.auto-1/input2
+[  149.517635] glymur kernel: usb 4-1: USB disconnect, device number 2
+[  149.566011] glymur kernel: xhci-hcd xhci-hcd.9.auto: USB bus 5 deregistered
+[  149.664009] glymur kernel: xhci-hcd xhci-hcd.9.auto: USB bus 4 deregistered
+[  161.633087] glymur kernel: xhci-hcd xhci-hcd.9.auto: irq 292, io mem 0x0a800000
+[  162.137685] glymur kernel: usb 4-1: new full-speed USB device number 2 using xhci-hcd
+[  162.261670] glymur kernel: usb 4-1: New USB device found: idVendor=413c, idProduct=301b, bcdDevice=11.23
+[  162.262255] glymur kernel: usb 4-1: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[  162.263155] glymur kernel: usb 4-1: Product: Dell Universal Receiver
+[  162.263768] glymur kernel: usb 4-1: Manufacturer: Dell
+[  162.368649] glymur kernel: hid-generic 0003:413C:301B.0007: input,hidraw3: USB HID v1.11 Keyboard [Dell Dell Universal Receiver] on usb-xhci-hcd.9.auto-1/input0
+[  162.424524] glymur kernel: hid-generic 0003:413C:301B.0008: input,hidraw4: USB HID v1.11 Mouse [Dell Dell Universal Receiver] on usb-xhci-hcd.9.auto-1/input1
+[  162.426022] glymur kernel: hid-generic 0003:413C:301B.0009: hiddev0,hidraw5: USB HID v1.11 Device [Dell Dell Universal Receiver] on usb-xhci-hcd.9.auto-1/input2
+[  167.119218] glymur kernel: usb 4-1: USB disconnect, device number 2
+[  172.519703] glymur kernel: usb 1-1: new full-speed USB device number 6 using xhci-hcd
+[  172.649412] glymur kernel: usb 1-1: New USB device found: idVendor=413c, idProduct=301b, bcdDevice=11.23
+[  172.649963] glymur kernel: usb 1-1: unable to read config index 0 descriptor/all
+[  172.650261] glymur kernel: usb 1-1: can't read configurations, error -71
+[  172.763211] glymur kernel: usb 1-1: new full-speed USB device number 7 using xhci-hcd
+[  172.888548] glymur kernel: usb 1-1: New USB device found: idVendor=413c, idProduct=301b, bcdDevice=11.23
+[  172.890151] glymur kernel: usb 1-1: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[  172.922047] glymur kernel: usbhid 1-1:1.0: can't add hid device: -71
+[  172.922906] glymur kernel: usbhid 1-1:1.0: probe with driver usbhid failed with error -71
+[  172.924211] glymur kernel: usbhid 1-1:1.1: can't add hid device: -71
+[  172.924402] glymur kernel: usbhid 1-1:1.1: probe with driver usbhid failed with error -71
+[  172.927049] glymur kernel: hid-generic 0003:413C:301B.000A: hiddev0,hidraw3: USB HID v1.11 Device [HID 413c:301b] on usb-xhci-hcd.2.auto-1/input2

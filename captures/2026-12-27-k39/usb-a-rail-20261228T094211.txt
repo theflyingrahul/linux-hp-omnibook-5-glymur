@@ -1,0 +1,18 @@
+1 rail on: receiver at 12M, mouse sent 0 bytes; USB-C active active, rail users 2
+== kernel
+Dec 28 09:42:18.121440 glymur kernel: usb 3-1: USB disconnect, device number 2
+Dec 28 09:42:25.269445 glymur kernel: usb 2-1: new full-speed USB device number 2 using xhci-hcd
+Dec 28 09:42:25.393693 glymur kernel: usb 2-1: New USB device found: idVendor=413c, idProduct=301b, bcdDevice=11.23
+Dec 28 09:42:25.395297 glymur kernel: usb 2-1: unable to read config index 0 descriptor/all
+Dec 28 09:42:25.395388 glymur kernel: usb 2-1: can't read configurations, error -71
+Dec 28 09:42:25.507429 glymur kernel: usb 2-1: new full-speed USB device number 3 using xhci-hcd
+Dec 28 09:42:25.632441 glymur kernel: usb 2-1: New USB device found: idVendor=413c, idProduct=301b, bcdDevice=11.23
+Dec 28 09:42:25.635388 glymur kernel: usb 2-1: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+Dec 28 09:42:25.728238 glymur kernel: input: HID 413c:301b as /devices/platform/soc@0/a000000.usb/xhci-hcd.3.auto/usb2/2-1/2-1:1.0/0003:413C:301B.0004/input/input23
+Dec 28 09:42:25.814304 glymur kernel: hid-generic 0003:413C:301B.0004: input,hidraw3: USB HID v1.11 Keyboard [HID 413c:301b] on usb-xhci-hcd.3.auto-1/input0
+Dec 28 09:42:25.814951 glymur kernel: usbhid 2-1:1.1: can't add hid device: -71
+Dec 28 09:42:25.815314 glymur kernel: usbhid 2-1:1.1: probe with driver usbhid failed with error -71
+Dec 28 09:42:25.816767 glymur kernel: usbhid 2-1:1.2: can't add hid device: -71
+Dec 28 09:42:25.817019 glymur kernel: usbhid 2-1:1.2: probe with driver usbhid failed with error -71
+Dec 28 09:42:25.817269 glymur kernel: usbcore: registered new interface driver usbhid
+Dec 28 09:42:25.817287 glymur kernel: usbhid: USB HID core driver
