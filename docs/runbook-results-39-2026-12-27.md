@@ -9,7 +9,7 @@
 | `cpu` | PASS | both clusters follow, within about 1 %; the first FAIL was the script's fault |
 | `heat` | PASS | hottest 90 C, slows down to 3033 MHz, 53 C 20 s after the end |
 | `ssd` | PASS, **needs a kernel change** | the deepest link state works once the SSD may ask for a delay |
-| `headset` | **FAIL** | plugging is noticed only while the codec is awake; tone in the speakers; empty recording |
+| `headset` | **FAIL** | plays, but left and right swap at random; every second recording is empty; plugging is noticed only when the codec wakes |
 | `sleep` | recorded | one sleep of 11 h 16 min, 0.41 W, ended by the lid |
 | `connected` | PASS | 12 min at 1.41 W, all USB devices back |
 
@@ -91,6 +91,25 @@ probably still counted the headphones as missing. The headphone stream did open,
 
 `docs/headset-2026-11-21.md` has the headset playing and recording on `-23`.
 
+### Looked at again on December 28
+
+With the codec kept awake (`power/control` = `on`), headset in. Log: `headset-2026-12-28.txt`.
+
+- **The tone in the speakers was not a second fault.** The headset plays, with the speakers' stream closed; the
+  owner heard it there.
+- **The jack:** with the headset in and the codec asleep Linux said "unplugged", until a control was read
+  that wakes the codec. That confirms point 1. A plug change while it is kept awake was not tried.
+- **Left and right swap at random when a stream starts,** as on `-23`: reversed in 7 of 11 streams. Within one
+  stream it seems to stay. The registers of the SoundWire controller, the codec and the RX and TX macros are
+  the same in a correct and a reversed stream, but for three that look like counters. So: timing at
+  the start, for example the two channels one step apart. The place is not found.
+- **The microphone works, but every second recording is empty:** 1, 3, 5 and 7 of 8 equal ones, with `hw_ptr`
+  at 0. Period, buffer, access mode and a 6 s pause change nothing. The registers do not differ here either.
+  That explains point 3.
+    - The built-in microphones recorded through the same front-end driver (one try).
+    - First suspect: `backports/0184`, which changed how capture starts. Whether `-38` did the same is not known.
+    - Likely not the cause of the swap, which does not alternate.
+
 ## Sleep, the night to December 28
 
 On battery, nothing plugged in, sound on, lid closed from 21:53 to 09:09.
@@ -119,14 +138,8 @@ asleep 715 s at 1.41 W, deepest state 99.7 %. The keyboard woke it.
 
 ## Next
 
-1. **Headset, codec kept awake.** As root, until the next restart:
-
-       for d in /sys/bus/soundwire/devices/sdw:3:0:0217:0110:00:3 \
-                /sys/bus/platform/devices/7630000.soundwire; do echo on > $d/power/control; done
-
-   Plug in; `GE 35 Detected Mode` must change by itself (`amixer -D hw:0 contents`). Then a quiet tone
-   and a 4 s recording. Write `auto` back before any sleep test. Tried once, without a plug change, and
-   put back to `auto`.
+1. **Headset, for the next kernel:** the wake-up interrupt (GPIO 193 first), the empty recordings (compare with
+   `-38`, eight times `arecord -D hw:0,5 -f S16_LE -r 48000 -c 2 -d 1`), the left/right swap.
 2. **Sleep without the SSD's delay,** if its share matters: after a restart, `sudo bash ~/test-39.sh --again sleep`.
 3. **USB-A rail:** `docs/linux-runbook-usb-a-rail-2026-12-27.md`, last, as it needs a restart.
 4. **Next kernel:** the SSD's delay, the device tree without the boost cut-off, the codec's wake-up once known.

@@ -5,7 +5,7 @@ The bring-up's dated log, newest first, moved here from the README on
 in [`status.md`](status.md); the detailed evidence is in the dated notes in
 this directory.
 
-**2026-12-28: the first whole night asleep.** `-39` slept 11 h 16 min in one piece at 0.41 W, 99.8 % of it in the deepest state, and only the lid ended it; before it was 0.63 to 0.72 W, Windows takes about 0.2 W on a good night. A sleep with everything plugged in brought all devices back. Open: headset sound. See [`runbook-results-39-2026-12-27.md`](runbook-results-39-2026-12-27.md).
+**2026-12-28: the first whole night asleep.** `-39` slept 11 h 16 min in one piece at 0.41 W, 99.8 % of it in the deepest state, and only the lid ended it; before it was 0.63 to 0.72 W, Windows takes about 0.2 W on a good night. A sleep with everything plugged in brought all devices back. The headset plays, but left and right swap at random and every second recording is empty. See [`runbook-results-39-2026-12-27.md`](runbook-results-39-2026-12-27.md).
 
 **2026-12-27, night: `-39` runs.** The audio DSP no longer runs out of buffers, both CPU clusters follow the speeds asked for, and the laptop slows down at 86 C and stays at 90 C or below. Boost is on now: 4.64 GHz with one busy core. The SSD reaches its deepest link state once a delay is set, which the next kernel should do. The headset's jack is noticed only while its codec is awake; the device tree lacks the wake-up interrupt. Open: headset sound, the long sleep, everything plugged in. See [`runbook-results-39-2026-12-27.md`](runbook-results-39-2026-12-27.md).
 

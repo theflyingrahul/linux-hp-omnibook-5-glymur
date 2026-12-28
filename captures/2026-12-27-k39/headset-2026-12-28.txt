@@ -1,0 +1,46 @@
+Copied from the terminal, December 28, 2026, 09:29 to 09:38, headset plugged in.
+
+== jack, headset already in, codec asleep (Mic Jack, Headphone Jack, GE 35 Detected Mode)
+first reading: off off 3        (reading the mode wakes the codec)
+4 s later:     on  on  3
+
+== eight equal recordings, codec kept awake: arecord -D hw:0,5 -f S16_LE -r 48000 -c 2 -d 1
+1: hw_ptr ?, file 44
+2: hw_ptr 37440, file 192044
+3: hw_ptr ?, file 44
+4: hw_ptr 37440, file 192044
+5: hw_ptr ?, file 44            (6 s pause after it)
+6: hw_ptr 37440, file 192044
+7: hw_ptr ?, file 44
+8: hw_ptr 37440, file 192044
+
+== six before them, each with other settings: every second one empty too
+[]                                          read error: Input/output error
+[-M]                                        hw_ptr 37440
+[--period-size=1920 --buffer-size=15360]    read error: Input/output error
+[-M --period-size=1920 --buffer-size=15360] hw_ptr 42240
+[--period-size=1920 --buffer-size=7680]     read error: Input/output error
+[--period-size=960 --buffer-size=7680]      hw_ptr 42240
+
+== left/right: three beeps in the left channel, one long tone in the right; ear in which the beeps were heard
+four rounds in one stream   right (the owner: "inverted" compared with the next)
+long loop                   left
+new stream, round 1         right
+new stream, round 2         right
+eight new streams           right left left right right left right (one of eight not noted)
+
+== registers of swr2, the codec and (playback only) the RX and TX macros
+correct (long loop) against reversed (round 1), all that differs:
+< 0x4050: 0x40000029
+> 0x4050: 0x4000002d
+< 0x5040: 0x903
+> 0x5040: 0xd00
+< 0x5050: 0x40000029
+> 0x5050: 0x4000002d
+recording 1 (empty) against 2 (good), all that differs:
+< 0x4050: 0x40000029
+> 0x4050: 0x4000002c
+< 0x5040: 0x900
+> 0x5040: 0xc00
+< 0x5050: 0x40000029
+> 0x5050: 0x4000002c
