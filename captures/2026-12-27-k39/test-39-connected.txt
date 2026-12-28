@@ -1,0 +1,33 @@
+7.4.0-glymur-39, battery 51 %, brightness 1337 of 2047
+USB:
+  Dell Computer Corp. Universal Bluetooth Receiver
+  Linux Foundation 2.0 root hub
+  Linux Foundation 2.0 root hub
+  Linux Foundation 2.0 root hub
+  Linux Foundation 3.0 root hub
+  Linux Foundation 3.0 root hub
+  Luxvisions Innotech Limited HP True Vision FHD Camera
+  SanDisk Corp. Ultra
+  Speed Dragon Multimedia, Ltd Hi-Res DAC Pro
+  Super Top 4-Port hub
+  Super Top microSD card reader (SY-T18)
+monitors: DP-1
+
+Awake for a minute, hands off.
+everything connected   battery  5.57 W | cl0 0.02 cl1 0.02 igpu 0.00 soc 0.30 sys 4.62 usb1 0.00 usb2 1.07 wlan 2.43 | CPU 2.1/4.0 GHz
+It goes to sleep by itself in 5 s. Leave the lid OPEN and everything plugged in.
+After 10 minutes, HOLD one key for half a second.
+woken by interrupt 264: hid-over-i2c
+asleep 715 s, deepest state 99.7 % of it, 1.41 W on average
+messages around the sleep:
+      2 qcom-soundwire 7630000.soundwire: link failed to disconnect
+      1 usb 4-1: reset high-speed USB device number 2 using xhci-hcd
+      1 usb 4-1.4: reset high-speed USB device number 5 using xhci-hcd
+      1 usb 4-1.3: reset full-speed USB device number 4 using xhci-hcd
+      1 usb 4-1.1: reset high-speed USB device number 3 using xhci-hcd
+      1 usb 3-1: reset high-speed USB device number 2 using xhci-hcd
+      1 usb 2-1: reset SuperSpeed USB device number 2 using xhci-hcd
+      1 geni_i2c a84000.i2c: GPI transfer failed: -5
+      1 geni_i2c a84000.i2c: DMA txn failed:3
+RESULT: PASS
+log: /var/log/glymur/power-20261228T091057.txt

@@ -1,0 +1,40 @@
+>>> Close the lid now, for at least an hour, best overnight. Open it, wait half a minute.
+start 2026-12-27 21:53:07, battery 34500 mWh
+
+sleep 1, until 09:09:35: 40573 s, lowest state 40477 s (99.8 %), entered 327 times
+  battery 34500 -> 29860 mWh, 5 s later 29860: 0.412 W, at most 0.412 W
+  woken by interrupt 163 lid
+  [ 1213.382656] PM: suspend entry (s2idle)
+  [ 1213.807000] Timekeeping suspended for 1.539 seconds
+  [ 1213.807136] Timekeeping suspended for 298.495 seconds
+  [ 1213.807380] Timekeeping suspended for 1.640 seconds
+  [ 1213.807637] Timekeeping suspended for 298.494 seconds
+  [ 1213.807871] Timekeeping suspended for 1.632 seconds
+  [ 1213.808111] Timekeeping suspended for 298.494 seconds
+  [ 1213.808223] Timekeeping suspended for 1.128 seconds
+  [ 1213.808346] Timekeeping suspended for 45.343 seconds
+  [ 1213.808444] Timekeeping suspended for 1.001 seconds
+  [ 1213.808547] Timekeeping suspended for 252.654 seconds
+  [ 1213.808651] Timekeeping suspended for 1.628 seconds
+  [ 1213.808769] Timekeeping suspended for 2699.815 seconds
+  [ 1213.808982] Timekeeping suspended for 2401.029 seconds
+  [ 1213.809094] Timekeeping suspended for 2401.357 seconds
+  [ 1213.809298] Timekeeping suspended for 2401.201 seconds
+  [ 1213.809409] Timekeeping suspended for 2401.021 seconds
+  [ 1213.809520] Timekeeping suspended for 2701.221 seconds
+  [ 1213.809631] Timekeeping suspended for 2700.892 seconds
+  [ 1213.809834] Timekeeping suspended for 2401.405 seconds
+  [ 1213.809947] Timekeeping suspended for 2635.213 seconds
+  [ 1213.810003] Timekeeping suspended for 2467.054 seconds
+  [ 1213.810113] Timekeeping suspended for 2401.216 seconds
+  [ 1213.810223] Timekeeping suspended for 2700.880 seconds
+  [ 1213.810419] Timekeeping suspended for 2401.348 seconds
+  [ 1213.810532] Timekeeping suspended for 2401.224 seconds
+  [ 1213.810647] Timekeeping suspended for 2700.689 seconds
+  [ 1213.810757] Timekeeping suspended for 1555.319 seconds
+  [ 1213.810805] PM: Triggering wakeup from IRQ 163
+  [ 1214.145100] ath12k_wifi7_pci 0004:01:00.0: wow wakeup host reason -1 WOW_REASON_UNSPECIFIED
+
+1 sleeps, 40573 s asleep of 40610 s; 4670 mWh in all, 0.414 W on average
+RESULT: recorded
+audio DSP after it: 0 commands without an answer

@@ -1,0 +1,263 @@
+[ 1213.367005] glymur kernel: PM: suspend entry (s2idle)
+[ 1213.438249] glymur kernel: Filesystems sync: 0.070 seconds
+[ 1214.522900] glymur kernel: Freezing user space processes
+[ 1214.522989] glymur kernel: Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1214.523019] glymur kernel: OOM killer disabled.
+[ 1214.523560] glymur kernel: Freezing remaining freezable tasks
+[ 1214.523681] glymur kernel: Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[ 1214.523690] glymur kernel: printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1214.523697] glymur kernel: GFP mask restricted
+[ 1214.527821] glymur kernel: qcom-soundwire 7630000.soundwire: link failed to disconnect
+[ 1214.527910] glymur kernel: dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[ 1214.528047] glymur kernel: dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[ 1214.528112] glymur kernel: dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[ 1214.528221] glymur kernel: dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[ 1214.528280] glymur kernel: PM: suspend of devices complete after 192.928 msecs
+[ 1214.528287] glymur kernel: PM: start suspend of devices complete after 197.849 msecs
+[ 1214.528294] glymur kernel: PM: late suspend of devices complete after 1.512 msecs
+[ 1214.528300] glymur kernel: PM: noirq suspend of devices complete after 56.350 msecs
+[ 1214.528305] glymur kernel: PM: suspend-to-idle
+[ 1214.528311] glymur kernel: Timekeeping suspended for 1.539 seconds
+[ 1214.528315] glymur kernel: Timekeeping suspended for 298.495 seconds
+[ 1214.528321] glymur kernel: Timekeeping suspended for 1.640 seconds
+[ 1214.528326] glymur kernel: Timekeeping suspended for 298.494 seconds
+[ 1214.528333] glymur kernel: Timekeeping suspended for 1.632 seconds
+[ 1214.528338] glymur kernel: Timekeeping suspended for 298.494 seconds
+[ 1214.528345] glymur kernel: Timekeeping suspended for 1.128 seconds
+[ 1214.528350] glymur kernel: Timekeeping suspended for 45.343 seconds
+[ 1214.528358] glymur kernel: Timekeeping suspended for 1.001 seconds
+[ 1214.528368] glymur kernel: Timekeeping suspended for 252.654 seconds
+[ 1214.528374] glymur kernel: Timekeeping suspended for 1.628 seconds
+[ 1214.528385] glymur kernel: Timekeeping suspended for 2699.815 seconds
+[ 1214.528390] glymur kernel: Timekeeping suspended for 2401.029 seconds
+[ 1214.528396] glymur kernel: Timekeeping suspended for 2401.357 seconds
+[ 1214.528402] glymur kernel: Timekeeping suspended for 2401.201 seconds
+[ 1214.528407] glymur kernel: Timekeeping suspended for 2401.021 seconds
+[ 1214.528412] glymur kernel: Timekeeping suspended for 2701.221 seconds
+[ 1214.528417] glymur kernel: Timekeeping suspended for 2700.892 seconds
+[ 1214.528423] glymur kernel: Timekeeping suspended for 2401.405 seconds
+[ 1214.528428] glymur kernel: Timekeeping suspended for 2635.213 seconds
+[ 1214.528433] glymur kernel: Timekeeping suspended for 2467.054 seconds
+[ 1214.528440] glymur kernel: Timekeeping suspended for 2401.216 seconds
+[ 1214.528446] glymur kernel: Timekeeping suspended for 2700.880 seconds
+[ 1214.528452] glymur kernel: Timekeeping suspended for 2401.348 seconds
+[ 1214.528457] glymur kernel: Timekeeping suspended for 2401.224 seconds
+[ 1214.528463] glymur kernel: Timekeeping suspended for 2700.689 seconds
+[ 1214.528469] glymur kernel: Timekeeping suspended for 1555.319 seconds
+[ 1214.528474] glymur kernel: PM: Triggering wakeup from IRQ 163
+[ 1214.528479] glymur kernel: PM: resume from suspend-to-idle
+[ 1214.528484] glymur kernel: qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[ 1214.528589] glymur kernel: qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[ 1214.528652] glymur kernel: PM: noirq resume of devices complete after 314.584 msecs
+[ 1214.528657] glymur kernel: PM: early resume of devices complete after 1.111 msecs
+[ 1214.528664] glymur kernel: gpi a00000.dma-controller: Error in Transaction
+[ 1214.528740] glymur kernel: geni_i2c a84000.i2c: DMA txn failed:3
+[ 1214.528800] glymur kernel: geni_i2c a84000.i2c: GPI transfer failed: -5
+[ 1214.528947] glymur kernel: usb usb1: root hub lost power or was reset
+[ 1214.529052] glymur kernel: usb usb2: root hub lost power or was reset
+[ 1214.529144] glymur kernel: nvme nvme0: D3 entry latency set to 10 seconds
+[ 1214.529207] glymur kernel: usb usb3: root hub lost power or was reset
+[ 1214.531395] glymur kernel: nvme nvme0: 12/0/0 default/read/poll queues
+[ 1214.531450] glymur kernel: usb 3-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1214.531537] glymur kernel: PM: resume of devices complete after 401.710 msecs
+[ 1214.531542] glymur kernel: GFP mask restored
+[ 1214.531548] glymur kernel: OOM killer enabled.
+[ 1214.531553] glymur kernel: Restarting tasks: Starting
+[ 1214.531558] glymur kernel: Restarting tasks: Done
+[ 1214.531563] glymur kernel: efivarfs: resyncing variable state
+[ 1214.714639] glymur kernel: efivarfs: finished resyncing variable state
+[ 1214.724081] glymur kernel: PM: suspend exit
+[ 1217.638283] glymur kernel: qcom-soundwire 7630000.soundwire: link failed to disconnect
+[ 1275.222293] glymur kernel: xhci-hcd xhci-hcd.6.auto: xHCI Host Controller
+[ 1275.222817] glymur kernel: xhci-hcd xhci-hcd.6.auto: new USB bus registered, assigned bus number 4
+[ 1275.224471] glymur kernel: xhci-hcd xhci-hcd.6.auto: hcc params 0x0118ffc5 hci version 0x120 quirks 0x000080a000000890
+[ 1275.224632] glymur kernel: xhci-hcd xhci-hcd.6.auto: irq 288, io mem 0x0a600000
+[ 1275.224718] glymur kernel: xhci-hcd xhci-hcd.6.auto: xHCI Host Controller
+[ 1275.224789] glymur kernel: xhci-hcd xhci-hcd.6.auto: new USB bus registered, assigned bus number 5
+[ 1275.224870] glymur kernel: xhci-hcd xhci-hcd.6.auto: Host supports USB 3.1 Enhanced SuperSpeed
+[ 1275.224954] glymur kernel: usb usb4: New USB device found: idVendor=1d6b, idProduct=0002, bcdDevice=7.04
+[ 1275.225087] glymur kernel: usb usb4: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[ 1275.225183] glymur kernel: usb usb4: Product: xHCI Host Controller
+[ 1275.225260] glymur kernel: usb usb4: Manufacturer: Linux 7.4.0-glymur-39 xhci-hcd
+[ 1275.225333] glymur kernel: usb usb4: SerialNumber: <serial>
+[ 1275.225410] glymur kernel: hub 4-0:1.0: USB hub found
+[ 1275.225519] glymur kernel: hub 4-0:1.0: 1 port detected
+[ 1275.225622] glymur kernel: usb usb5: New USB device found: idVendor=1d6b, idProduct=0003, bcdDevice=7.04
+[ 1275.225733] glymur kernel: usb usb5: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[ 1275.225824] glymur kernel: usb usb5: Product: xHCI Host Controller
+[ 1275.225909] glymur kernel: usb usb5: Manufacturer: Linux 7.4.0-glymur-39 xhci-hcd
+[ 1275.225998] glymur kernel: usb usb5: SerialNumber: <serial>
+[ 1275.226090] glymur kernel: hub 5-0:1.0: USB hub found
+[ 1275.226222] glymur kernel: hub 5-0:1.0: 1 port detected
+[ 1275.724153] glymur kernel: usb 4-1: new high-speed USB device number 2 using xhci-hcd
+[ 1275.850538] glymur kernel: usb 4-1: New USB device found: idVendor=14cd, idProduct=8601, bcdDevice=0.00
+[ 1275.851795] glymur kernel: usb 4-1: New USB device strings: Mfr=1, Product=3, SerialNumber=0
+[ 1275.852487] glymur kernel: usb 4-1: Product: USB 2.0 Hub            
+[ 1275.853095] glymur kernel: usb 4-1: Manufacturer: USB Device  
+[ 1275.898163] glymur kernel: hub 4-1:1.0: USB hub found
+[ 1275.899269] glymur kernel: hub 4-1:1.0: 4 ports detected
+[ 1276.178637] glymur kernel: usb 4-1.1: new high-speed USB device number 3 using xhci-hcd
+[ 1276.263582] glymur kernel: usb 4-1.1: New USB device found: idVendor=14cd, idProduct=1212, bcdDevice=1.00
+[ 1276.264958] glymur kernel: usb 4-1.1: New USB device strings: Mfr=1, Product=3, SerialNumber=2
+[ 1276.265706] glymur kernel: usb 4-1.1: Product: Mass Storage Device
+[ 1276.266306] glymur kernel: usb 4-1.1: Manufacturer: Generic
+[ 1276.266851] glymur kernel: usb 4-1.1: SerialNumber: <serial>
+[ 1276.267411] glymur kernel: usb-storage 4-1.1:1.0: USB Mass Storage device detected
+[ 1276.268149] glymur kernel: scsi host0: usb-storage 4-1.1:1.0
+[ 1276.341244] glymur kernel: usb 4-1.3: new full-speed USB device number 4 using xhci-hcd
+[ 1276.429868] glymur kernel: usb 4-1.3: New USB device found: idVendor=413c, idProduct=301b, bcdDevice=11.23
+[ 1276.431224] glymur kernel: usb 4-1.3: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[ 1276.431942] glymur kernel: usb 4-1.3: Product: Dell Universal Receiver
+[ 1276.432586] glymur kernel: usb 4-1.3: Manufacturer: Dell
+[ 1276.719009] glymur kernel: usb 4-1.4: new high-speed USB device number 5 using xhci-hcd
+[ 1276.805018] glymur kernel: usb 4-1.4: New USB device found: idVendor=0e55, idProduct=1110, bcdDevice=0.01
+[ 1276.806003] glymur kernel: usb 4-1.4: New USB device strings: Mfr=1, Product=3, SerialNumber=2
+[ 1276.806176] glymur kernel: usb 4-1.4: Product: Hi-Res DAC Pro
+[ 1276.806272] glymur kernel: usb 4-1.4: Manufacturer: SD
+[ 1276.806361] glymur kernel: usb 4-1.4: SerialNumber: <serial>
+[ 1276.910007] glymur kernel: input: Dell Dell Universal Receiver as /devices/platform/soc@0/a600000.usb/xhci-hcd.6.auto/usb4/4-1/4-1.3/4-1.3:1.0/0003:413C:301B.0004/input/input23
+[ 1276.998274] glymur kernel: hid-generic 0003:413C:301B.0004: input,hidraw3: USB HID v1.11 Keyboard [Dell Dell Universal Receiver] on usb-xhci-hcd.6.auto-1.3/input0
+[ 1276.999611] glymur kernel: input: Dell Dell Universal Receiver Mouse as /devices/platform/soc@0/a600000.usb/xhci-hcd.6.auto/usb4/4-1/4-1.3/4-1.3:1.1/0003:413C:301B.0005/input/input24
+[ 1276.999638] glymur kernel: input: Dell Dell Universal Receiver Consumer Control as /devices/platform/soc@0/a600000.usb/xhci-hcd.6.auto/usb4/4-1/4-1.3/4-1.3:1.1/0003:413C:301B.0005/input/input25
+[ 1277.052174] glymur kernel: input: Dell Dell Universal Receiver System Control as /devices/platform/soc@0/a600000.usb/xhci-hcd.6.auto/usb4/4-1/4-1.3/4-1.3:1.1/0003:413C:301B.0005/input/input26
+[ 1277.052301] glymur kernel: hid-generic 0003:413C:301B.0005: input,hidraw4: USB HID v1.11 Mouse [Dell Dell Universal Receiver] on usb-xhci-hcd.6.auto-1.3/input1
+[ 1277.053006] glymur kernel: hid-generic 0003:413C:301B.0006: hiddev0,hidraw5: USB HID v1.11 Device [Dell Dell Universal Receiver] on usb-xhci-hcd.6.auto-1.3/input2
+[ 1277.083156] glymur kernel: usbcore: registered new interface driver snd-usb-audio
+[ 1277.085387] glymur kernel: input: SD Hi-Res DAC Pro as /devices/platform/soc@0/a600000.usb/xhci-hcd.6.auto/usb4/4-1/4-1.4/4-1.4:1.2/0003:0E55:1110.0007/input/input27
+[ 1277.136178] glymur kernel: hid-generic 0003:0E55:1110.0007: input,hidraw6: USB HID v1.11 Device [SD Hi-Res DAC Pro] on usb-xhci-hcd.6.auto-1.4/input2
+[ 1277.136296] glymur kernel: usbcore: registered new interface driver usbhid
+[ 1277.136306] glymur kernel: usbhid: USB HID core driver
+[ 1277.280420] glymur kernel: scsi 0:0:0:0: Direct-Access     Mass     Storage Device   1.00 PQ: 0 ANSI: 0 CCS
+[ 1277.280941] glymur kernel: sd 0:0:0:0: Attached scsi generic sg0 type 0
+[ 1277.523584] glymur kernel: sd 0:0:0:0: [sda] 249737216 512-byte logical blocks: (128 GB/119 GiB)
+[ 1277.524904] glymur kernel: sd 0:0:0:0: [sda] Write Protect is off
+[ 1277.525671] glymur kernel: sd 0:0:0:0: [sda] Mode Sense: 03 00 00 00
+[ 1277.526418] glymur kernel: sd 0:0:0:0: [sda] No Caching mode page found
+[ 1277.527116] glymur kernel: sd 0:0:0:0: [sda] Assuming drive cache: write through
+[ 1277.541082] glymur kernel:  sda: sda1
+[ 1277.541327] glymur kernel: sd 0:0:0:0: [sda] Attached SCSI removable disk
+[ 1277.882125] glymur kernel: usb 4-1.1: reset high-speed USB device number 3 using xhci-hcd
+[ 1277.966051] glymur kernel: sd 0:0:0:0: [sda] tag#0 FAILED Result: hostbyte=DID_ERROR driverbyte=DRIVER_OK cmd_age=0s
+[ 1277.966878] glymur kernel: sd 0:0:0:0: [sda] tag#0 CDB: Read(10) 28 00 00 00 09 e0 00 00 f0 00
+[ 1277.967210] glymur kernel: I/O error, dev sda, sector 2528 op 0x0:(READ) flags 0x84700 phys_seg 3 prio class 2
+[ 1278.039667] glymur kernel: usb 4-1.1: reset high-speed USB device number 3 using xhci-hcd
+[ 1278.126424] glymur kernel: sd 0:0:0:0: [sda] Unaligned partial completion (resid=122370, sector_sz=512)
+[ 1278.127745] glymur kernel: sd 0:0:0:0: [sda] tag#0 CDB: Read(10) 28 00 00 00 0a d0 00 00 f0 00
+[ 1278.128569] glymur kernel: sd 0:0:0:0: [sda] tag#0 FAILED Result: hostbyte=DID_ERROR driverbyte=DRIVER_OK cmd_age=0s
+[ 1278.129341] glymur kernel: sd 0:0:0:0: [sda] tag#0 CDB: Read(10) 28 00 00 00 0a d0 00 00 f0 00
+[ 1278.130079] glymur kernel: I/O error, dev sda, sector 2768 op 0x0:(READ) flags 0x80700 phys_seg 3 prio class 2
+[ 1278.200666] glymur kernel: usb 4-1.1: reset high-speed USB device number 3 using xhci-hcd
+[ 1278.285671] glymur kernel: sd 0:0:0:0: [sda] Unaligned partial completion (resid=122370, sector_sz=512)
+[ 1278.286982] glymur kernel: sd 0:0:0:0: [sda] tag#0 CDB: Read(10) 28 00 00 00 0b c0 00 00 f0 00
+[ 1278.287780] glymur kernel: sd 0:0:0:0: [sda] tag#0 FAILED Result: hostbyte=DID_ERROR driverbyte=DRIVER_OK cmd_age=0s
+[ 1278.288500] glymur kernel: sd 0:0:0:0: [sda] tag#0 CDB: Read(10) 28 00 00 00 0b c0 00 00 f0 00
+[ 1278.289263] glymur kernel: I/O error, dev sda, sector 3008 op 0x0:(READ) flags 0x84700 phys_seg 3 prio class 2
+[ 1278.357911] glymur kernel: usb 4-1.1: reset high-speed USB device number 3 using xhci-hcd
+[ 1278.525816] glymur kernel: usb 4-1.1: reset high-speed USB device number 3 using xhci-hcd
+[ 1278.686829] glymur kernel: usb 4-1.1: reset high-speed USB device number 3 using xhci-hcd
+[ 1278.851329] glymur kernel: usb 4-1.1: reset high-speed USB device number 3 using xhci-hcd
+[ 1278.936210] glymur kernel: sd 0:0:0:0: [sda] Unaligned partial completion (resid=122370, sector_sz=512)
+[ 1278.937508] glymur kernel: sd 0:0:0:0: [sda] tag#0 CDB: Read(10) 28 00 00 00 0c b0 00 00 f0 00
+[ 1278.938307] glymur kernel: sd 0:0:0:0: [sda] tag#0 FAILED Result: hostbyte=DID_ERROR driverbyte=DRIVER_OK cmd_age=0s
+[ 1278.939022] glymur kernel: sd 0:0:0:0: [sda] tag#0 CDB: Read(10) 28 00 00 00 0c b0 00 00 f0 00
+[ 1278.939486] glymur kernel: I/O error, dev sda, sector 3248 op 0x0:(READ) flags 0x80700 phys_seg 3 prio class 2
+[ 1279.010058] glymur kernel: usb 4-1.1: reset high-speed USB device number 3 using xhci-hcd
+[ 1279.176174] glymur kernel: usb 4-1.1: reset high-speed USB device number 3 using xhci-hcd
+[ 1279.342185] glymur kernel: usb 4-1.1: reset high-speed USB device number 3 using xhci-hcd
+[ 1279.507267] glymur kernel: usb 4-1.1: reset high-speed USB device number 3 using xhci-hcd
+[ 1279.674703] glymur kernel: usb 4-1.1: reset high-speed USB device number 3 using xhci-hcd
+[ 1279.760230] glymur kernel: set_capacity_and_notify: 10 callbacks suppressed
+[ 1279.760428] glymur kernel: sda: detected capacity change from 249737216 to 0
+[ 1279.760469] glymur kernel: sd 0:0:0:0: [sda] tag#0 access beyond end of device
+[ 1279.760964] glymur kernel: I/O error, dev sda, sector 2528 op 0x0:(READ) flags 0x800000 phys_seg 4 prio class 2
+[ 1279.760998] glymur kernel: Buffer I/O error on dev sda1, logical block 60, async page read
+[ 1279.761043] glymur kernel: Buffer I/O error on dev sda1, logical block 61, async page read
+[ 1279.761083] glymur kernel: Buffer I/O error on dev sda1, logical block 62, async page read
+[ 1279.761113] glymur kernel: Buffer I/O error on dev sda1, logical block 63, async page read
+[ 1279.766051] glymur kernel: /dev/sda1: Can't open blockdev
+[ 1279.766244] glymur kernel: sd 0:0:0:0: [sda] tag#0 access beyond end of device
+[ 1279.766453] glymur kernel: I/O error, dev sda, sector 2560 op 0x0:(READ) flags 0x804000 phys_seg 30 prio class 2
+[ 1279.766465] glymur kernel: Buffer I/O error on dev sda1, logical block 64, async page read
+[ 1279.766475] glymur kernel: Buffer I/O error on dev sda1, logical block 65, async page read
+[ 1279.766484] glymur kernel: Buffer I/O error on dev sda1, logical block 66, async page read
+[ 1279.766491] glymur kernel: Buffer I/O error on dev sda1, logical block 67, async page read
+[ 1279.766501] glymur kernel: Buffer I/O error on dev sda1, logical block 68, async page read
+[ 1279.766508] glymur kernel: Buffer I/O error on dev sda1, logical block 69, async page read
+[ 1279.766519] glymur kernel: sd 0:0:0:0: [sda] tag#0 access beyond end of device
+[ 1279.766617] glymur kernel: I/O error, dev sda, sector 2800 op 0x0:(READ) flags 0x800000 phys_seg 2 prio class 2
+[ 1279.766627] glymur kernel: sd 0:0:0:0: [sda] tag#0 access beyond end of device
+[ 1279.766722] glymur kernel: I/O error, dev sda, sector 33555488 op 0x0:(READ) flags 0x80700 phys_seg 28 prio class 2
+[ 1279.766733] glymur kernel: sd 0:0:0:0: [sda] tag#0 access beyond end of device
+[ 1279.766826] glymur kernel: I/O error, dev sda, sector 33555488 op 0x0:(READ) flags 0x800000 phys_seg 1 prio class 2
+[ 1279.766835] glymur kernel: sd 0:0:0:0: [sda] tag#0 access beyond end of device
+[ 1279.766927] glymur kernel: I/O error, dev sda, sector 33556000 op 0x0:(READ) flags 0x880700 phys_seg 1 prio class 2
+[ 1279.766937] glymur kernel: sd 0:0:0:0: [sda] tag#0 access beyond end of device
+[ 1279.767035] glymur kernel: sd 0:0:0:0: [sda] tag#0 access beyond end of device
+[ 1279.767127] glymur kernel: sd 0:0:0:0: [sda] tag#0 access beyond end of device
+[ 1279.842113] glymur kernel: usb 4-1.1: reset high-speed USB device number 3 using xhci-hcd
+[ 1280.007175] glymur kernel: usb 4-1.1: reset high-speed USB device number 3 using xhci-hcd
+[ 1280.169197] glymur kernel: usb 4-1.1: reset high-speed USB device number 3 using xhci-hcd
+[ 1280.337705] glymur kernel: usb 4-1.1: reset high-speed USB device number 3 using xhci-hcd
+[ 1280.498918] glymur kernel: usb 4-1.1: reset high-speed USB device number 3 using xhci-hcd
+[ 1280.610439] glymur kernel: sd 0:0:0:0: [sda] 249737216 512-byte logical blocks: (128 GB/119 GiB)
+[ 1280.611832] glymur kernel: sda: detected capacity change from 0 to 249737216
+[ 1280.628665] glymur kernel:  sda: sda1
+[ 1295.212203] glymur kernel: usb 2-1: new SuperSpeed USB device number 2 using xhci-hcd
+[ 1295.223167] glymur kernel: usb 2-1: New USB device found: idVendor=0781, idProduct=558a, bcdDevice=1.00
+[ 1295.223598] glymur kernel: usb 2-1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[ 1295.223860] glymur kernel: usb 2-1: Product: Ultra
+[ 1295.224574] glymur kernel: usb 2-1: Manufacturer: SanDisk
+[ 1295.224706] glymur kernel: usb 2-1: SerialNumber: <serial>
+[ 1295.226006] glymur kernel: usb-storage 2-1:1.0: USB Mass Storage device detected
+[ 1295.226174] glymur kernel: scsi host1: usb-storage 2-1:1.0
+[ 1296.296215] glymur kernel: scsi 1:0:0:0: Direct-Access     SanDisk  Ultra            1.00 PQ: 0 ANSI: 6
+[ 1296.297020] glymur kernel: sd 1:0:0:0: Attached scsi generic sg1 type 0
+[ 1296.300008] glymur kernel: sd 1:0:0:0: [sdb] 120176640 512-byte logical blocks: (61.5 GB/57.3 GiB)
+[ 1296.300232] glymur kernel: sd 1:0:0:0: [sdb] Write Protect is off
+[ 1296.300484] glymur kernel: sd 1:0:0:0: [sdb] Mode Sense: 43 00 00 00
+[ 1296.300879] glymur kernel: sd 1:0:0:0: [sdb] Write cache: disabled, read cache: enabled, doesn't support DPO or FUA
+[ 1296.318006] glymur kernel:  sdb: sdb1 sdb2 sdb3 < sdb5 > sdb4
+[ 1296.319004] glymur kernel: sd 1:0:0:0: [sdb] Attached SCSI removable disk
+[ 1296.596070] glymur kernel: FAT-fs (sdb1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+[ 1296.599024] glymur kernel: FAT-fs (sdb4): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+[ 1296.602011] glymur kernel: FAT-fs (sdb2): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+[ 1296.604006] glymur kernel: FAT-fs (sdb5): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+[ 1370.563013] glymur kernel: PM: suspend entry (s2idle)
+[ 1370.583095] glymur kernel: Filesystems sync: 0.020 seconds
+[ 1372.534782] glymur kernel: Freezing user space processes
+[ 1372.535151] glymur kernel: Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1372.535167] glymur kernel: OOM killer disabled.
+[ 1372.535175] glymur kernel: Freezing remaining freezable tasks
+[ 1372.535188] glymur kernel: Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[ 1372.535197] glymur kernel: printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1372.535206] glymur kernel: qcom-soundwire 7630000.soundwire: link failed to disconnect
+[ 1372.538443] glymur kernel: dwc3-qcom a800000.usb: port-1 HS-PHY not in L2
+[ 1372.538515] glymur kernel: dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[ 1372.538580] glymur kernel: dwc3-qcom a200000.usb: port-1 HS-PHY not in L2
+[ 1372.538640] glymur kernel: dwc3-qcom a000000.usb: port-1 HS-PHY not in L2
+[ 1372.538823] glymur kernel: qcom-pcie 1b40000.pcie: PCIe Gen.4 x4 link up
+[ 1372.538940] glymur kernel: qcom-pcie 1bf0000.pcie: PCIe Gen.3 x1 link up
+[ 1372.539003] glymur kernel: gpi a00000.dma-controller: Error in Transaction
+[ 1372.539068] glymur kernel: geni_i2c a84000.i2c: DMA txn failed:3
+[ 1372.539147] glymur kernel: geni_i2c a84000.i2c: GPI transfer failed: -5
+[ 1372.539204] glymur kernel: usb usb1: root hub lost power or was reset
+[ 1372.539421] glymur kernel: usb usb2: root hub lost power or was reset
+[ 1372.539554] glymur kernel: usb usb3: root hub lost power or was reset
+[ 1372.539657] glymur kernel: nvme nvme0: D3 entry latency set to 10 seconds
+[ 1372.539746] glymur kernel: usb usb4: root hub lost power or was reset
+[ 1372.539859] glymur kernel: usb usb5: root hub lost power or was reset
+[ 1372.539969] glymur kernel: nvme nvme0: 12/0/0 default/read/poll queues
+[ 1372.540035] glymur kernel: usb 3-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1372.540167] glymur kernel: usb 4-1: reset high-speed USB device number 2 using xhci-hcd
+[ 1372.540260] glymur kernel: usb 2-1: reset SuperSpeed USB device number 2 using xhci-hcd
+[ 1372.540367] glymur kernel: usb 4-1.1: reset high-speed USB device number 3 using xhci-hcd
+[ 1372.540544] glymur kernel: usb 4-1.3: reset full-speed USB device number 4 using xhci-hcd
+[ 1372.540718] glymur kernel: usb 4-1.4: reset high-speed USB device number 5 using xhci-hcd
+[ 1372.540819] glymur kernel: OOM killer enabled.
+[ 1372.540825] glymur kernel: Restarting tasks: Starting
+[ 1372.540833] glymur kernel: Restarting tasks: Done
+[ 1372.540839] glymur kernel: efivarfs: resyncing variable state
+[ 1372.726959] glymur kernel: efivarfs: finished resyncing variable state
+[ 1372.736021] glymur kernel: PM: suspend exit
+[ 1374.678948] glymur kernel: qcom-soundwire 7630000.soundwire: link failed to disconnect
+[ 1438.726061] glymur kernel: qcom-soundwire 7630000.soundwire: link failed to disconnect

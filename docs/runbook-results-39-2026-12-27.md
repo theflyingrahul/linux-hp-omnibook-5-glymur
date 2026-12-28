@@ -10,9 +10,10 @@
 | `heat` | PASS | hottest 90 C, slows down to 3033 MHz, 53 C 20 s after the end |
 | `ssd` | PASS, **needs a kernel change** | the deepest link state works once the SSD may ask for a delay |
 | `headset` | **FAIL** | plugging is noticed only while the codec is awake; tone in the speakers; empty recording |
-| `sleep`, `connected` | open | |
+| `sleep` | recorded | one sleep of 11 h 16 min, 0.41 W, ended by the lid |
+| `connected` | PASS | 12 min at 1.41 W, all USB devices back |
 
-No unanswered audio DSP command and no SSD error in this boot so far.
+No unanswered audio DSP command and no SSD error in this boot, the night included.
 
 ## CPU speed
 
@@ -90,6 +91,32 @@ probably still counted the headphones as missing. The headphone stream did open,
 
 `docs/headset-2026-11-21.md` has the headset playing and recording on `-23`.
 
+## Sleep, the night to December 28
+
+On battery, nothing plugged in, sound on, lid closed from 21:53 to 09:09.
+
+| | |
+| --- | --- |
+| Asleep | 40573 s in one piece, ended by the lid |
+| Deepest state | 99.8 % of it, entered 327 times |
+| Battery | 34500 to 29860 mWh, **0.412 W** |
+
+- **Before:** 0.63 to 0.72 W on `-36` and `-37`, in sleeps of 8 to 12 minutes. **Windows:** 0.17 to 0.22 W on a good
+  night, 0.65 W on average (`docs/power-comparison-2026-12-27.md`). What uses the rest is not known.
+- **The SSD's delay was still set by hand,** so its share is in this figure. `-39` alone was not measured.
+- **Wi-Fi did not end the sleep,** as it did on `-38`, and was connected again afterwards. `backports/0188`
+  was in place; one night does not prove that it is the reason.
+
+**Everything plugged in** (hub, monitor, stick, card reader, receiver, USB sound; no phone): awake 5.57 W,
+asleep 715 s at 1.41 W, deepest state 99.7 %. The keyboard woke it.
+
+**Errors:**
+
+- **EC:** at each of the two wake-ups one I2C transfer failed (`geni_i2c a84000.i2c: GPI transfer failed: -5`).
+  Its temperatures can be read afterwards. Open, not urgent.
+- **microSD card:** read errors and resets from the moment it was plugged in, before the sleep. Probably the
+  card that `docs/fedora-card-2026-12-27.md` calls faulty.
+
 ## Next
 
 1. **Headset, codec kept awake.** As root, until the next restart:
@@ -100,8 +127,7 @@ probably still counted the headphones as missing. The headphone stream did open,
    Plug in; `GE 35 Detected Mode` must change by itself (`amixer -D hw:0 contents`). Then a quiet tone
    and a 4 s recording. Write `auto` back before any sleep test. Tried once, without a plug change, and
    put back to `auto`.
-2. **`sleep`, `connected`:** `sudo bash ~/test-39.sh` goes on there. The stick must be out for `sleep`. In this boot
-   the SSD's setting is still on; after a restart it is not. Note which when comparing the power with `-38`.
+2. **Sleep without the SSD's delay,** if its share matters: after a restart, `sudo bash ~/test-39.sh --again sleep`.
 3. **USB-A rail:** `docs/linux-runbook-usb-a-rail-2026-12-27.md`, last, as it needs a restart.
 4. **Next kernel:** the SSD's delay, the device tree without the boost cut-off, the codec's wake-up once known.
 
