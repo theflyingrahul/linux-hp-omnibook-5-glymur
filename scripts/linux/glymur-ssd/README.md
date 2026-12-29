@@ -846,7 +846,9 @@ is put back. Run it after a fresh boot and after a suspend.
     sudo bash check-cpu-boost.sh
 
 Measures the fast cluster with one to six busy cores, then 45 s of full load and
-one more burst. 90 s, on battery; stops at 100 C and leaves boost on.
+one more burst. It runs on battery for about 90 s and stops at 100 C. It logs
+the active boost setting, when available, and the policy limit without writing
+to either.
 
 ### `check-power-devices.sh`
 

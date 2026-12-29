@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/dts-v1/;
+/plugin/;
+
+/* HP ACPI I2C6. Enable the bus for the USB-A repeater probe. */
+&{/soc@0/geniqup@bc0000/i2c@b94000} {
+	clock-frequency = <100000>;
+	status = "okay";
+};
