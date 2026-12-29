@@ -17,19 +17,39 @@ Qualcomm's Snapdragon X2 Elite.
 
 ## Status
 
-Working: the internal display with GPU acceleration (Adreno X2-85, Mesa
-main), keyboard, touchpad, lid, Wi-Fi, Bluetooth, battery and USB-C
-charging, USB-A, USB-C at high speed and SuperSpeed, CPU frequency scaling,
-thermal sensors, and the embedded controller (fan, temperatures, mute LEDs).
+As of December 28, 2026, `7.4.0-glymur-39` is the latest tested kernel on
+Ubuntu 26.10. Follow the [kernel `-39` runbook](docs/linux-runbook-39-2026-12-27.md)
+for installation and tests. The previous-kernel boot entry uses `-38`.
 
-Not yet: audio, the NPU, suspend, full- and low-speed USB-C devices (mice,
-receivers), the embedded controller's hotkeys, the TPM. External displays
-over USB-C worked on the A/V test tree on kernel `-28` and are in the
-daily tree from `-29`. On `-28` the battery reads as not present, so GNOME
-shows no battery; `-29` removes the suspected cause.
+The internal display and Adreno GPU acceleration, keyboard, touchpad,
+touchscreen, lid, Wi-Fi, Bluetooth, battery, USB-C charging, and embedded
+controller (fan, temperatures, hotkeys, and mute LEDs) work. External
+displays over USB-C have worked with the daily device tree. See the
+[per-subsystem status](docs/status.md) for details.
 
-Per-subsystem detail: [`docs/status.md`](docs/status.md). Newest results:
-[`docs/progress-log.md`](docs/progress-log.md).
+- **CPU and suspend.** Both CPU clusters follow frequency requests, with
+    single-core boost reaching 4.64 GHz and a peak of 90 °C under full load.
+    One overnight suspend lasted 11 h 16 min at 0.41 W and woke on lid open.
+    That run used a manually set NVMe latency allowance. The SSD reached
+    PCIe L1.2 with that setting, which still needs a kernel change. All USB
+    devices returned after a separate suspend with peripherals connected.
+    [Kernel `-39` results](docs/runbook-results-39-2026-12-27.md)
+- **Audio.** Speakers and built-in microphones work. The audio DSP passed
+    40 test rounds each for microphones and headphones. Headset jack events
+    wait for the codec to wake, playback can swap left and right, and every
+    second headset recording was empty in testing.
+    [Headset results](docs/runbook-results-39-2026-12-27.md#the-headset)
+- **USB.** The USB-A boot stick ran at SuperSpeed, but a full-speed receiver
+    failed when plugged directly into USB-A and worked in both USB-C ports.
+    The failure blocked the LDO7_B rail test. A separate I²C6 probe received
+    an ACK at the firmware repeater candidate's `0x6f` address. The chip
+    and its wiring still need confirmation.
+    [USB-A rail runbook](docs/linux-runbook-usb-a-rail-2026-12-27.md) ·
+    [USB-A results](docs/usb-a-receiver-2026-12-28.md)
+
+The NPU has run `llama.cpp` on `-34` with a patched FastRPC library. TPM
+support remains open. See the [NPU results](docs/npu-first-work-2026-12-25.md)
+and the [progress log](docs/progress-log.md) for other tests.
 
 ## Booting it
 

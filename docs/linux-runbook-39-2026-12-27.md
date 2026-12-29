@@ -36,6 +36,64 @@ Then plug in the boot stick:
 
     sudo bash ~/collect-logs.sh
 
+### Run the follow-up checks from the boot stick
+
+Boot the normal **Ubuntu on SSD** entry. With the Ubuntu stick mounted, run
+the complete suite from your home directory so you can eject the stick for
+the suspend test:
+
+```bash
+cd "$HOME"
+sudo bash "/media/$USER/UBUNTU 26_0/glymur-tools/follow-up-39/test-39-follow-up.sh" --all
+```
+
+The script records Bluetooth UART and NVMe state, then measures CPU boost
+and thermals, checks headset wake, stereo order and capture, and records a
+lid-close battery suspend. It prompts for the physical steps. Its helpers
+run from RAM so the stick can be unplugged for suspend. Reinsert the stick
+when prompted and the script copies the results beside itself. The original
+logs are in `/var/log/glymur/follow-up-*`.
+
+Run without `--all` to choose which checks to run, or use `--cpu`,
+`--headset`, `--sleep`, or `--inventory` to run one check. `--headset` also
+works on `-38` for the comparison and copies the logs to the same stick.
+
+On **Ubuntu on SSD: -39 USB-A repeater probe**, run without arguments to
+check for a response at `0x6f`. See the
+[USB-A probe findings and procedure](usb-a-receiver-2026-12-28.md#try-the-probe).
+
+### Isolate headset jack notifications
+
+The `headset` step reads audio controls and dumps SoundWire registers, which
+can resume the codec and deliver a queued jack event before the check. Run
+these two trials with the same headset and no streams playing or recording.
+Leave the power settings as you found them when done.
+
+1. Identify the WCD9378 under `/sys/bus/soundwire/devices/` by `0217:0110` and
+    the controller under `/sys/bus/platform/devices/7630000.soundwire/`.
+    Record their `power/control` and `power/runtime_status` values. Find the
+    HP card number in `/proc/asound/cards` and start `alsactl monitor hw:CARD`
+    in another terminal. This subscribes to control notifications without
+    reading their values.
+2. With runtime PM set to `auto` on both devices, wait until both report
+    `suspended`. Plug in the headset and watch for `Headphone Jack` and
+    `Mic Jack` notifications and a change to `runtime_status`. Repeat for
+    unplug after both suspend again. Wait at least two seconds after each
+    transition before reading codec controls or SoundWire debugfs. If the
+    event is missing, record that first, then read `GE 35 Detected Mode`
+    with `amixer -D hw:CARD cget 'name=GE 35 Detected Mode'` and see whether
+    notifications arrive as the bus resumes.
+3. Set the codec's `power/control` to `on` with `sudo tee` and verify that
+    both devices remain `active` before trying the same plug and unplug.
+    If the controller stays suspended, set its `power/control` to `on` for
+    this trial as well. Restore the original settings when finished.
+
+If events arrive only with the bus running, the runtime wake path is the
+problem to pursue. If they still fail while both devices are active, check
+the `GE 35 Detected Mode` IRQ count in `/proc/interrupts` separately from
+ALSA notifications. Test the microphone and stereo ordering only after
+the jack state has settled. See [the headset findings](runbook-results-39-2026-12-27.md#the-headset).
+
 ## 3. Fedora
 
 The card has its own guide: `docs/fedora-card-2026-12-27.md`. Test `-39` on Ubuntu first: Fedora uses the

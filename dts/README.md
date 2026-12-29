@@ -12,7 +12,10 @@ The SoC is Mahua (HP's DSDT `SDFE` 0xA8), described by Qualcomm's
 
 It must not be created by copying another machine's DTS wholesale. Every
 board value comes from this laptop's ACPI tables, PEP power tables, HP
-driver pack or Windows device tree. The evidence is in
+driver pack or Windows device tree. The current
+[BIOS and ACPI audit](../docs/device-tree-bios-audit-2026-12-28.md) records
+what matches, which resources are missing, and which entries are specific
+to other configurations. Earlier evidence is in
 `docs/device-tree-evidence-2026-09-27.md`, corrected by
 `docs/device-tree-review-2026-09-28.md`. The reserved GPIOs come from HP's
 TrustZone configuration (`docs/reserved-pins-2026-12-27.md`).

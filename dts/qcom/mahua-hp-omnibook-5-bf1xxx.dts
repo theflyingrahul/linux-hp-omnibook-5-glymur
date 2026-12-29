@@ -1290,9 +1290,10 @@
  * L18B 1.2 V as on the CRD; no audio device votes it, but it is held on
  * for the amplifiers anyway. Not described, because nothing here evidences
  * them: the mic-bias supply (the CRD's BOB1; left as a dummy regulator,
- * BOB stays on as the parent of the LDOs), HP's GpioInt on GPIO 193 (the
- * codec signals jack events in band), and HP's GpioIo pin 2. The unique
- * ID 3 is the CRD's; HP's _ADR does not give it.
+ * BOB stays on as the parent of the LDOs) and HP's GpioIo pin 2. HP's
+ * GPIO 193 is a separate wake resource. Its use in clock stop needs
+ * driver support and testing (docs/runbook-results-39-2026-12-27.md).
+ * The unique ID 3 is the CRD's; HP's _ADR does not give it.
  */
 &swr1 {
 	/* data lanes only: no bus master and no peripherals of its own */
