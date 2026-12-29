@@ -5,6 +5,8 @@ The bring-up's dated log, newest first, moved here from the README on
 in [`status.md`](status.md); the detailed evidence is in the dated notes in
 this directory.
 
+**2026-12-29: one device tree, with the USB-A repeater in it.** The chip at `0x6f` is a Diodes PI3EUSB1100 or 1101: its address and HP's register table fit the datasheet, and its reset is GPIO 8, as on Qualcomm's board. The tree describes it, and LDO7_B no longer has to stay on. The minimal, lab and probe trees are gone; the menu's fallback is now the last kernel and tree that started well. The headset test checks a suspect for the empty recordings. Not booted yet. See [`usb-a-repeater-test-2026-12-29.md`](usb-a-repeater-test-2026-12-29.md) and the [runbook](linux-runbook-2026-12-29.md).
+
 **2026-12-28, follow-up: `0x6f` responds on HP I²C6.** The probe boot found a device at the address of the BIOS's generic USB-A repeater entry. The chip and reset wiring remain open. The normal `-39` boot boosted to about 4.74 GHz on one core, peaked at 89 °C under full load, and slept for 797 s at about 0.50 W with the NVMe LTR allowance at zero. The headset check needs a rerun after a fix to the ALSA monitor invocation. [USB-A probe](usb-a-receiver-2026-12-28.md#live-probe-result) · [Follow-up results](runbook-results-39-2026-12-27.md#follow-up-on-december-28) · [BIOS device-tree audit](device-tree-bios-audit-2026-12-28.md)
 
 **2026-12-28, later: a receiver does not work directly in the USB-A port on `-39`.** So the LDO7_B test could not be run. It fails with the normal device tree too, while both USB-C ports take the receiver without an error. The likely root cause is old: no device tree has ever described this port's repeater. See [`usb-a-receiver-2026-12-28.md`](usb-a-receiver-2026-12-28.md).

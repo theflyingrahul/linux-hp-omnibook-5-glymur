@@ -90,6 +90,9 @@ reported `RESULT: 0x6f ACK on HP I2C6`. This confirms an I²C device is present
 at the address of the BIOS's generic repeater entry. The exact part, reset
 wiring, and connection to the USB-A receptacle are still open.
 
+**December 29:** the device tree describes it now, see `docs/usb-a-repeater-test-2026-12-29.md`. The probe entry and its
+overlay below are gone.
+
 ### Try the probe
 
 Choose **Ubuntu on SSD: -39 USB-A repeater probe** in the stick's GRUB

@@ -58,9 +58,8 @@ Run without `--all` to choose which checks to run, or use `--cpu`,
 `--headset`, `--sleep`, or `--inventory` to run one check. `--headset` also
 works on `-38` for the comparison and copies the logs to the same stick.
 
-On **Ubuntu on SSD: -39 USB-A repeater probe**, run without arguments to
-check for a response at `0x6f`. See the
-[USB-A probe findings and procedure](usb-a-receiver-2026-12-28.md#try-the-probe).
+The USB-A repeater has its own test now:
+[USB-A repeater test](usb-a-repeater-test-2026-12-29.md).
 
 ### Isolate headset jack notifications
 
@@ -93,6 +92,9 @@ problem to pursue. If they still fail while both devices are active, check
 the `GE 35 Detected Mode` IRQ count in `/proc/interrupts` separately from
 ALSA notifications. Test the microphone and stereo ordering only after
 the jack state has settled. See [the headset findings](runbook-results-39-2026-12-27.md#the-headset).
+
+**What is still open after `-39`'s first tests**, the headset, the USB-A port and adrenotop, has a newer runbook:
+`docs/linux-runbook-2026-12-29.md`.
 
 ## 3. Fedora
 

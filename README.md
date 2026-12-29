@@ -19,7 +19,8 @@ Qualcomm's Snapdragon X2 Elite.
 
 As of December 28, 2026, `7.4.0-glymur-39` is the latest tested kernel on
 Ubuntu 26.10. Follow the [kernel `-39` runbook](docs/linux-runbook-39-2026-12-27.md)
-for installation and tests. The previous-kernel boot entry uses `-38`.
+for installation and tests, and the [newest runbook](docs/linux-runbook-2026-12-29.md) for what is open. The fallback entry starts the last kernel and
+device tree that worked.
 
 The internal display and Adreno GPU acceleration, keyboard, touchpad,
 touchscreen, lid, Wi-Fi, Bluetooth, battery, USB-C charging, and embedded
@@ -42,9 +43,9 @@ displays over USB-C have worked with the daily device tree. See the
 - **USB.** The USB-A boot stick ran at SuperSpeed, but a full-speed receiver
     failed when plugged directly into USB-A and worked in both USB-C ports.
     The failure blocked the LDO7_B rail test. A separate I²C6 probe received
-    an ACK at the firmware repeater candidate's `0x6f` address. The chip
-    and its wiring still need confirmation.
-    [USB-A rail runbook](docs/linux-runbook-usb-a-rail-2026-12-27.md) ·
+    an ACK at the firmware repeater candidate's `0x6f` address. The device
+    tree describes that chip now; its test is next.
+    [USB-A repeater test](docs/usb-a-repeater-test-2026-12-29.md) ·
     [USB-A results](docs/usb-a-receiver-2026-12-28.md)
 
 The NPU has run `llama.cpp` on `-34` with a patched FastRPC library. TPM
@@ -65,7 +66,7 @@ the owner reviews and signs off on anything sent upstream.
 
 | Path | Contents |
 |---|---|
-| [`dts/`](dts/README.md) | the board device tree, and a minimal fallback variant |
+| [`dts/`](dts/README.md) | the board device tree |
 | [`patches/`](patches/README.md) | kernel patches, layered by who benefits, and their status |
 | [`scripts/linux/`](scripts/linux/README.md) | kernel and Mesa builds, installers, check scripts, analysis tools |
 | [`scripts/windows/`](scripts/windows/README.md) | read-only evidence capture on Windows |
