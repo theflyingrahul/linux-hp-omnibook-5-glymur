@@ -14,16 +14,16 @@ whole range, the highest request of a core that is awake counts, and only
 the first of the register's three fields had an effect. Windows writes the
 same level to all three when it starts, so this driver does too.
 
-Levels above qcom,boost-above-khz are boost levels, off by default: with
-all six cores busy the fast cluster does not reach them. The driver is a
-cooling device. qcom_pdp_cpufreq.enable=0 leaves the firmware's speeds.
+Expose every firmware level. The driver is a cooling device so a thermal
+trip can reduce the requested frequency. qcom_pdp_cpufreq.enable=0 leaves
+the firmware's speeds.
 
 Signed-off-by: Rahul Pon <theflyingrahul@gmail.com>
 ---
  drivers/cpufreq/Kconfig.arm        |  12 ++
  drivers/cpufreq/Makefile           |   1 +
- drivers/cpufreq/qcom-pdp-cpufreq.c | 331 +++++++++++++++++++++++++++++
- 3 files changed, 344 insertions(+)
+ drivers/cpufreq/qcom-pdp-cpufreq.c | 324 +++++++++++++++++++++++++++++
+ 3 files changed, 337 insertions(+)
  create mode 100644 drivers/cpufreq/qcom-pdp-cpufreq.c
 
 diff --git a/drivers/cpufreq/Kconfig.arm b/drivers/cpufreq/Kconfig.arm
@@ -63,10 +63,10 @@ index 6c7a39b7f8d2..a665525dfc86 100644
  obj-$(CONFIG_ARM_S3C64XX_CPUFREQ)	+= s3c64xx-cpufreq.o
 diff --git a/drivers/cpufreq/qcom-pdp-cpufreq.c b/drivers/cpufreq/qcom-pdp-cpufreq.c
 new file mode 100644
-index 000000000000..5ffff77d7d15
+index 000000000000..861a32f73fbe
 --- /dev/null
 +++ b/drivers/cpufreq/qcom-pdp-cpufreq.c
-@@ -0,0 +1,331 @@
+@@ -0,0 +1,324 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
 + * CPU frequency driver for the power and performance controllers (PDP) of
@@ -230,7 +230,7 @@ index 000000000000..5ffff77d7d15
 +	policy->dvfs_possible_from_any_cpu = true;
 +	policy->fast_switch_possible = true;
 +
-+	/* Start from a known level: the highest one that is not a boost level. */
++	/* Start from a known level before the governor takes over. */
 +	pdp_write(cluster, cluster->index);
 +
 +	return 0;
@@ -246,7 +246,6 @@ index 000000000000..5ffff77d7d15
 +	.get		= pdp_cpufreq_get,
 +	.init		= pdp_cpufreq_init,
 +	.resume		= pdp_cpufreq_resume,
-+	.set_boost	= cpufreq_boost_set_sw,
 +};
 +
 +/* The address in the table must lie in the cluster's window from the device tree. */
@@ -285,7 +284,7 @@ index 000000000000..5ffff77d7d15
 +}
 +
 +static int pdp_read_cluster(struct pdp_cpufreq *pdp, struct platform_device *pdev,
-+			    unsigned int id, u32 boost_khz)
++			    unsigned int id)
 +{
 +	struct pdp_cluster *cluster = &pdp->cluster[id];
 +	u32 base = PDP_CLUSTER(id), count, freq, level, last_freq = 0, last_level = 0;
@@ -310,11 +309,8 @@ index 000000000000..5ffff77d7d15
 +
 +		cluster->table[i].frequency = freq * HZ_PER_MHZ / HZ_PER_KHZ;
 +		cluster->table[i].driver_data = level;
-+		if (boost_khz && cluster->table[i].frequency > boost_khz)
-+			cluster->table[i].flags = CPUFREQ_BOOST_FREQ;
-+		else
-+			cluster->index = i;
 +	}
++	cluster->index = count - 1;
 +	cluster->table[count].frequency = CPUFREQ_TABLE_END;
 +
 +	for (i = 0; i < PDP_CORES_PER_CLUSTER; i++) {
@@ -333,7 +329,6 @@ index 000000000000..5ffff77d7d15
 +	struct device *dev = &pdev->dev;
 +	struct pdp_cpufreq *pdp;
 +	struct resource res;
-+	u32 boost_khz;
 +	int i, ret;
 +
 +	if (!enable)
@@ -360,9 +355,7 @@ index 000000000000..5ffff77d7d15
 +		return dev_err_probe(dev, -ENODEV, "no table: %#x\n", pdp_read(pdp, 0));
 +
 +	for (i = 0; i < PDP_MAX_CLUSTERS; i++) {
-+		boost_khz = 0;
-+		of_property_read_u32_index(dev->of_node, "qcom,boost-above-khz", i, &boost_khz);
-+		ret = pdp_read_cluster(pdp, pdev, i, boost_khz);
++		ret = pdp_read_cluster(pdp, pdev, i);
 +		if (ret)
 +			return ret;
 +	}
