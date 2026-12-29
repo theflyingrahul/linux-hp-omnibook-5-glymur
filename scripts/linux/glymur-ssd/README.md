@@ -114,12 +114,20 @@ It checks every file against `SHA256SUMS`, then installs:
     sudo bash install-kernel.sh <glymur-kernel-*.tar.gz | build-output-dir>
 
 Installs a kernel from `build-qcom-next-glymur.sh`, as its tarball or its
-output directory. It rotates `/boot/vmlinuz-glymur` (booted by "Ubuntu on
-SSD" and the test, fallback and ACPI entries) and `vmlinuz-glymur.old`
-(booted by "Ubuntu on SSD: previous kernel"), so nothing on the USB or the
-EFI partition changes. The device
-trees go to `/boot/dtbs/<release>/` behind `/boot/glymur-dtb`, and the boot
-report tool is refreshed.
+output directory. `/boot/vmlinuz-glymur` and `/boot/glymur-dtb` point at the
+newest kernel and tree ("Ubuntu on SSD" and ACPI), `vmlinuz-glymur.old` and
+`glymur-dtb.old` at the last ones that started well ("Ubuntu on SSD:
+fallback"), so nothing on the USB or the EFI partition changes. The boot
+report tools are refreshed.
+
+    sudo bash install-kernel.sh --tree <dtb>
+
+Installs only a device tree, for the newest kernel, in its own directory.
+
+`glymur-good-boot.sh` decides what a good start is: display, GPU, keyboard,
+touchpad, Wi-Fi, audio DSP and battery with at most one missing, and no crash
+in the kernel log. The boot report runs it 60 s after each start;
+`sudo glymur-good-boot --show` prints the record.
 
 Build with `GLYMUR_SUFFIX=-N` so every build has its own release. Installing
 the running release is refused, because it would replace the live kernel's
@@ -130,8 +138,8 @@ modules.
 The linux-next test slot (from 2026-12-17): installs a kernel from
 `build-next-glymur.sh` beside the others and points only
 `/boot/vmlinuz-next` and `/boot/glymur-dtb-next` at it, booted by "Ubuntu
-on SSD: linux-next, upstream device tree (test)". The daily and previous
-kernels are not rotated. `install-from-usb.sh` installs the kit's newest
+on SSD: linux-next, upstream device tree (test)". The daily kernel and the
+fallback stay. `install-from-usb.sh` installs the kit's newest
 `*-next-*` package this way.
 
 ### `install-firmware.sh`
@@ -616,6 +624,10 @@ CPU use, whether the GPU still goes idle beside it, the keys, a very small
 window, and the terminal after `q` and Ctrl+C. It ends only the glmark2 it
 started itself. About a minute, no restart, any entry with the GPU on. Results
 without host name, user name and command lines: `/var/log/glymur/adrenotop-*/`.
+
+`--video` judges a line only if the programs it is about ran and had the video
+unit open before and after it. It starts one that ended again, up to three
+times, and then says `SKIP` with its last message.
 
 Power needs root: the kernel keeps `energy_uj` from normal users on purpose, so
 without `sudo` adrenotop shows none. The installer does not change that.

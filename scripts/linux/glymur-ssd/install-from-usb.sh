@@ -24,6 +24,12 @@ else
     sudo bash "$K/install-kernel.sh" "$K/glymur-kernel-$KREL.tar.gz"
 fi
 
+# A newer device tree for that kernel; the last good one stays as the fallback
+if [ -f "$K/tree/$KREL/mahua-hp-omnibook-5-bf1xxx.dtb" ]; then
+    echo "== installing the newest device tree for $KREL"
+    sudo bash "$K/install-kernel.sh" --tree "$K/tree/$KREL/mahua-hp-omnibook-5-bf1xxx.dtb"
+fi
+
 # A linux-next test kernel with the upstream device tree, in its own slot
 # (/boot/vmlinuz-next, /boot/glymur-dtb-next); the daily kernels stay.
 NX="$(ls "$K"/glymur-kernel-*-next-*-glymur-n*.tar.gz 2>/dev/null |
@@ -304,7 +310,7 @@ for f in check-gpu-test.sh check-mesa.sh charging-watch.sh check-usb.sh check-ec
          check-display.sh check-hotkeys.sh ec-event-capture.sh dump-efivars.sh          check-suspend.sh check-dsp-stall.sh check-power-devices.sh check-cpu-clock.sh check-rtc.sh check-efivars-write.sh check-npu.sh setup-npu.sh npu-caps.c \
          check-chid.sh stubble-hwids.py check-dt-audit.sh check-scmi-raw.sh check-memlat-power.sh check-speaker-cycle.sh \
          check-tpm-read.sh glymur_tpm_read.ko \
-         check-npu-run.sh check-devices.sh check-adrenotop.py test-34.sh test-35.sh test-36.sh test-37.sh test-38.sh test-39.sh check-dsp-leak.py record-sleeps.py check-pdp-table.py check-idle.sh check-power.sh collect-logs.sh; do
+         check-npu-run.sh check-devices.sh check-adrenotop.py test-34.sh test-35.sh test-36.sh test-37.sh test-38.sh test-39.sh test-39-follow-up.sh test-usb-a-repeater.sh check-cpu-boost.sh check-dsp-leak.py record-sleeps.py check-pdp-table.py check-idle.sh check-power.sh collect-logs.sh; do
     if [ -f "$K/$f" ]; then cp "$K/$f" "$HOME/$f"; fi
 done
 # The WirePlumber rule for a boot with Iris on: kept aside, never installed.
@@ -315,9 +321,10 @@ fi
 sync
 echo
 echo "Done. Reboot into \"Ubuntu on SSD\", log in, connect Wi-Fi and run"
-echo "  sudo bash ~/test-39.sh"
-echo "It does everything this kernel needs and says what to boot next."
-echo "docs/linux-runbook-39-2026-12-27.md has the details."
+echo "  sudo bash ~/test-usb-a-repeater.sh"
+echo "  sudo bash ~/test-39-follow-up.sh --headset"
+echo "docs/linux-runbook-2026-12-29.md has all steps. If it does not start,"
+echo "\"Ubuntu on SSD: fallback\" is the kernel and device tree you run now."
 [ ! -x /usr/local/bin/adrenotop ] || echo "The GPU monitor is adrenotop; its check, any time: sudo python3 ~/check-adrenotop.py"
 echo "If the desktop is still corrupted, press Ctrl+Alt+F3, log in, and run"
 echo "  bash ~/gpu-corruption-test.sh"

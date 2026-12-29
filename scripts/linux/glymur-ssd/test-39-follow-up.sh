@@ -2,19 +2,19 @@
 set -euo pipefail
 
 usage() {
-    echo 'sudo bash test-39-follow-up.sh [--all | --usb | --cpu | --headset | --sleep | --inventory]'
+    echo 'sudo bash test-39-follow-up.sh [--all | --cpu | --headset | --sleep | --inventory]'
 }
 
 case "${1:-}" in
     --help|-h) usage; exit 0 ;;
-    ''|--all|--usb|--cpu|--headset|--sleep|--inventory) ;;
+    ''|--all|--cpu|--headset|--sleep|--inventory) ;;
     *) usage >&2; exit 2 ;;
 esac
 [ "$#" -le 1 ] || { usage >&2; exit 2; }
 [ "$(id -u)" -eq 0 ] || { echo 'Run with sudo.' >&2; exit 1; }
 
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-files=(test-39-follow-up.sh check-usb.sh check-cpu-boost.sh record-sleeps.py)
+files=(test-39-follow-up.sh check-cpu-boost.sh record-sleeps.py)
 clean_scratch() {
     local path=$1 file
     cd /
@@ -38,21 +38,10 @@ if [[ "$here" = /run/glymur-follow-up.* ]]; then trap 'clean_scratch "$here"' EX
 
 release=$(uname -r)
 mode=${1:-all}
-probe_boot=0
-case " $(cat /proc/cmdline) " in *' glymur.usb_repeater_probe=1 '*) probe_boot=1 ;; esac
-if [ "$mode" = all ] && [ "$probe_boot" -eq 1 ]; then mode=--usb; fi
 case "$release:$mode" in
     7.4.0-glymur-39:*|7.4.0-glymur-38:--headset) ;;
     *) echo 'Boot -39 for these checks, or -38 for the headset comparison.' >&2; exit 1 ;;
 esac
-if [ "$mode" = --usb ] && [ "$probe_boot" -eq 0 ]; then
-    echo 'Select "Ubuntu on SSD: -39 USB-A repeater probe" in GRUB first.' >&2
-    exit 1
-fi
-if [ "$mode" != --usb ] && [ "$probe_boot" -eq 1 ]; then
-    echo 'Use the normal Ubuntu on SSD entry for these checks.' >&2
-    exit 1
-fi
 
 umask 077
 mkdir -p /var/log/glymur
@@ -92,7 +81,7 @@ cpu() {
 }
 
 headset() (
-    local codec controller card old_codec old_controller monitor_pid= phase action before bytes attempt reply
+    local codec controller card old_codec old_controller monitor_pid= phase action before bytes=0 attempt reply
     local -a matches
     shopt -s nullglob
     matches=(/sys/bus/soundwire/devices/*0217:0110*)
@@ -136,6 +125,43 @@ headset() (
         return 1
     }
 
+    # The DSP always asks for two channels, the desktop's route feeds one. Eight
+    # recordings each with one converter, with both, and with one again.
+    set_ctl() { amixer -q -D "hw:$card" cset "name=$1" "$2" || echo "could not set $1"; }
+    captures() {
+        local label=$1 full=0 sizes=
+        for ((attempt = 1; attempt <= 8; attempt++)); do
+            bytes=$(timeout 4 arecord -q -D "hw:$card,5" -f S16_LE -r 48000 -c 2 -d 1 -t raw 2>> "$logs/arecord.txt" | wc -c) || true
+            sizes="$sizes $bytes"
+            if [ "$bytes" -ge 192000 ]; then full=$((full + 1)); fi
+        done
+        printf 'Capture, %s: %d of 8 full (bytes:%s)\n' "$label" "$full" "$sizes"
+        result=$full
+    }
+    capture_routes() {
+        local one both again result=0
+        set_ctl 'MultiMedia6 Mixer TX_CODEC_DMA_TX_3' 1
+        set_ctl 'TX DEC0 MUX' SWR_MIC
+        set_ctl 'TX SMIC MUX0' SWR_MIC0
+        set_ctl 'TX_AIF1_CAP Mixer DEC0' 1
+        captures 'one converter'; one=$result
+        set_ctl 'TX DEC1 MUX' SWR_MIC
+        set_ctl 'TX SMIC MUX1' SWR_MIC0
+        set_ctl 'DEC1 MODE' ADC_DEFAULT
+        set_ctl 'TX_DEC1 Volume' 84
+        set_ctl 'TX_AIF1_CAP Mixer DEC1' 1
+        captures 'both converters'; both=$result
+        set_ctl 'TX_AIF1_CAP Mixer DEC1' 0
+        captures 'one converter again'; again=$result
+        if [ "$both" -eq 8 ] && [ "$one" -lt 8 ] && [ "$again" -lt 8 ]; then
+            echo 'RESULT capture: CAUSE FOUND: the second channel had no source.'
+        elif [ "$one" -eq 8 ] && [ "$again" -eq 8 ]; then
+            echo 'RESULT capture: no empty recording this time.'
+        else
+            echo 'RESULT capture: the second channel is not the cause.'
+        fi
+    }
+
     for phase in auto on; do
         printf '%s\n' "$phase" > "$controller/power/control" || return 1
         printf '%s\n' "$phase" > "$codec/power/control" || return 1
@@ -177,12 +203,7 @@ PY
                 fi
             done
         fi
-        if command -v arecord >/dev/null; then
-            for ((attempt = 1; attempt <= 8; attempt++)); do
-                bytes=$(timeout 4 arecord -q -D "hw:$card,5" -f S16_LE -r 48000 -c 2 -d 1 -t raw | wc -c) || true
-                printf 'Capture %d: %s bytes (full: 192000)\n' "$attempt" "$bytes"
-            done
-        fi
+        if command -v arecord >/dev/null; then capture_routes; fi
     fi
 )
 
@@ -235,7 +256,6 @@ export_results() {
 }
 
 case "$mode" in
-    --usb) bash "$here/check-usb.sh" --repeater-6f ;;
     --cpu) cpu ;;
     --headset) run_step Headset headset ;;
     --sleep) sleep_test ;;

@@ -36,7 +36,8 @@ done < <(journalctl --list-boots --no-pager 2>/dev/null | awk '{print $2}' | tai
 echo "$n boots"
 
 mkdir "$D/var-log-glymur"; cp -p /var/log/glymur/* "$D/var-log-glymur/" 2>/dev/null
-cp -rp /var/log/glymur/adrenotop-* "$D/var-log-glymur/" 2>/dev/null
+cp -rp /var/log/glymur/adrenotop-* /var/log/glymur/follow-up-* "$D/var-log-glymur/" 2>/dev/null
+cp -p /var/lib/glymur/good-boot "$D/" 2>/dev/null
 cp -rp /var/lib/glymur-test-3[6789] /var/lib/glymur-collect-39 "$D/" 2>/dev/null
 # Memory dumps of the audio DSP: they hold HP's firmware, so never publish them.
 cp -rp /var/log/glymur/adsp-restart /var/log/glymur/dsp-dump-* "$D/" 2>/dev/null

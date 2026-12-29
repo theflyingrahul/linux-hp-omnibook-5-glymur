@@ -342,36 +342,80 @@ def video(program, user):
     source = ["-f", "lavfi", "-i", "testsrc2=size=1280x736:rate=30"]
     subprocess.run([ffmpeg, "-nostdin", "-y", "-v", "error", *source, "-t", "90", "-c:v", "libx264", "-preset", "ultrafast",
                     "-pix_fmt", "yuv420p", clip], check=True)
-    started = []
-
-    def start(name, *arguments, root=False):
-        more = {} if root else as_user(user)
-        env = dict(os.environ) if root else user_environment(user)
-        started.append(subprocess.Popen([f"{folder}/{name}", "-nostdin", "-v", "error", "-re", *arguments, "-f", "null", "-"],
-                                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=env, **more))
-        time.sleep(3)
-        return started[-1]
-
-    def stop(*programs):
-        for one in programs:
-            one.send_signal(signal.SIGINT)
-        for one in programs:
-            try:
-                one.wait(timeout=8)
-            except subprocess.TimeoutExpired:
-                one.kill()
-
-    def compare_line(name, wanted, line=None):
-        line = video_line(program) if line is None else line
-        on, who = reads(line)
-        state = status()
-        judge(f"video: {name}", (on, who) == wanted if wanted[0] else line.startswith("Video off"), f"'{line}', kernel {state}")
-
     decode = ["-c:v", "h264_v4l2m2m", "-i", clip]
     encode = [*source, "-pix_fmt", "nv12", "-c:v", "h264_v4l2m2m", "-num_capture_buffers", "32", "-b:v", "4M"]
+    programs, started = {}, []
+
+    def start(name, root=False):
+        """vid-b encodes, the others decode. What it says goes into a file, for a reason if it ends early"""
+        more = {} if root else as_user(user)
+        env = dict(os.environ) if root else user_environment(user)
+        with open(f"{folder}/{name}.txt", "w") as said:
+            programs[name] = subprocess.Popen([f"{folder}/{name}", "-nostdin", "-v", "error", "-re", *(encode if name == "vid-b" else decode),
+                                               "-f", "null", "-"], stdout=subprocess.DEVNULL, stderr=said, env=env, **more)
+        started.append(programs[name])
+        time.sleep(3)
+
+    def stop(*names):
+        for name in names:
+            if programs[name].poll() is None:
+                programs[name].send_signal(signal.SIGINT)
+        for name in names:
+            try:
+                programs[name].wait(timeout=8)
+            except subprocess.TimeoutExpired:
+                programs[name].kill()
+
+    def files(name):
+        """What the program has open"""
+        try:
+            return sorted({os.readlink(path) for path in glob.glob(f"/proc/{programs[name].pid}/fd/*")})
+        except OSError:
+            return []
+
+    def works(name):
+        """Still running, with the video unit's device open. adrenotop shows only such a program"""
+        node = os.stat(f"/dev/{nodes['encode' if name == 'vid-b' else 'decode'][0]}").st_rdev
+        if name not in programs or programs[name].poll() is not None:
+            return False
+        for path in glob.glob(f"/proc/{programs[name].pid}/fd/*"):
+            try:
+                if os.stat(path).st_rdev == node:
+                    return True
+            except OSError:
+                pass
+        return False
+
+    def beside(names, look, root=False):
+        """look() while all of them work, before and after it. A program that ended is started again; three tries.
+        Returns (what look() returned, None) or (None, why not)"""
+        for _ in range(3):
+            for name in names:
+                if not works(name):
+                    if name in programs:
+                        stop(name)
+                    start(name, root)
+            if all(works(name) for name in names):
+                seen = look()
+                if all(works(name) for name in names):
+                    return seen, None
+        why = []
+        for name in names:
+            if not works(name):
+                last = (read(f"{folder}/{name}.txt") or "").splitlines()
+                why.append(f"{name} did not keep running: exit code {programs[name].poll()}, {last[-1] if last else 'no message'}")
+        return None, "; ".join(why) or "a program ended during each of three tries"
+
+    def compare_line(name, wanted, names=(), of=None):
+        seen, why = beside(names, lambda: (video_line(program, of), status()))
+        if why:
+            return say(f"video: {name}", "SKIP", why)
+        line, state = seen
+        judge(f"video: {name}", reads(line) == (True, wanted) if wanted else line.startswith("Video off"), f"'{line}', kernel {state}")
+
     try:
         until_off()
-        compare_line("at rest", (False, {}))
+        compare_line("at rest", {})
         active = number(f"{device}/power/runtime_active_time")
         live = Live(program, user)
         live.shown(15)
@@ -380,52 +424,83 @@ def video(program, user):
         grown = number(f"{device}/power/runtime_active_time") - active
         judge("video: the live view leaves the unit off", grown == 0, f"{grown} ms on in 15 s")
 
-        one = start("vid-a", *decode)
-        if one.poll() is not None or status() != "active":
-            return say("video: decoding", "SKIP", f"the decoder did not start: exit code {one.poll()}, unit {status()}")
-        compare_line("a decode", (True, {"decode": "vid-a"}))
-        compare_line("a decode, seen by the same user", (True, {"decode": "vid-a"}), video_line(program, user))
+        _, why = beside(["vid-a"], status)
+        if why:
+            return say("video: decoding", "SKIP", f"{why}; unit {status()}")
+        compare_line("a decode", {"decode": "vid-a"}, ["vid-a"])
+        compare_line("a decode, seen by the same user", {"decode": "vid-a"}, ["vid-a"], user)
         root = pwd.getpwuid(0)
         for who, label in ((root, "root"), (user, "the user")):
-            live = Live(program, who)
-            live.shown(2)
-            used, began = live.cpu(), time.monotonic()
-            live.shown(10)
-            used = 100 * (live.cpu() - used) / (time.monotonic() - began)
-            live.keys(b"q", 0.5)
-            live.end()
-            judge(f"video: its CPU use during a decode, as {label}", used < 10, f"{used:.1f} % of one core")
-        second = start("vid-c", *decode)
-        on, who = reads(video_line(program))
-        judge("video: two decodes", on and who.get("decode", "").endswith("+1"), f"{who}, kernel {status()}")
-        stop(second)
-        both = start("vid-b", *encode)
-        compare_line("a decode and an encode", (True, {"decode": "vid-a", "encode": "vid-b"}))
-        stop(one)
-        compare_line("an encode", (True, {"encode": "vid-b"}))
-        stop(both)
+            def cpu():
+                live = Live(program, who)
+                live.shown(2)
+                used, began = live.cpu(), time.monotonic()
+                live.shown(10)
+                used = 100 * (live.cpu() - used) / (time.monotonic() - began)
+                live.keys(b"q", 0.5)
+                live.end()
+                return used
+
+            used, why = beside(["vid-a"], cpu)
+            if why:
+                say(f"video: its CPU use during a decode, as {label}", "SKIP", why)
+            else:
+                judge(f"video: its CPU use during a decode, as {label}", used < 10, f"{used:.1f} % of one core")
+        both = ["vid-a", "vid-c"]
+        seen, why = beside(both, lambda: (video_line(program), status(), [(name, programs[name].pid, files(name)) for name in both]))
+        if why:
+            say("video: two decodes", "SKIP", why)
+        else:
+            line, state, opened = seen
+            on, who = reads(line)
+            good = on and who.get("decode", "").endswith("+1")
+            judge("video: two decodes", good, f"'{line}', kernel {state}" + ("" if good else f"; both had the decoder open: {opened}"))
+        stop("vid-c")
+        compare_line("a decode and an encode", {"decode": "vid-a", "encode": "vid-b"}, ["vid-a", "vid-b"])
+        stop("vid-a")
+        compare_line("an encode", {"encode": "vid-b"}, ["vid-b"])
+        if "vid-b" in programs:
+            stop("vid-b")
         until_off()
-        compare_line("after the programs", (False, {}))
+        compare_line("after the programs", {})
 
         times = []
-        for beside in (False, True):
-            one = start("vid-a", *decode)
-            live = Live(program, user) if beside else None
-            if live:
-                live.shown(1)
-            stop(one)
-            times.append(until_off())
+        for watched in (False, True):
+            live = None
+
+            def watch():
+                nonlocal live
+                if live:
+                    live.end()
+                live = Live(program, user) if watched else None
+                if live:
+                    live.shown(1)
+
+            _, why = beside(["vid-a"], watch)
+            if not why:
+                stop("vid-a")
+                times.append(until_off())
             if live:
                 live.keys(b"q", 0.5)
                 live.end()
-        judge("video: goes off as fast beside it", times[1] <= times[0] + 1, f"{times[0]:.1f} s without, {times[1]:.1f} s with it")
+            if why:
+                break
+        if why:
+            say("video: goes off as fast beside it", "SKIP", why)
+        else:
+            judge("video: goes off as fast beside it", times[1] <= times[0] + 1, f"{times[0]:.1f} s without, {times[1]:.1f} s with it")
 
-        one = start("vid-a", *decode, root=True)
-        line = video_line(program, user)
-        judge("video: a decode of root, seen by the user", line.startswith("Video on") and "no program seen" in line, f"'{line}'")
-        stop(one)
+        line, why = beside(["vid-a"], lambda: video_line(program, user), root=True)
+        if why:
+            say("video: a decode of root, seen by the user", "SKIP", why)
+        else:
+            judge("video: a decode of root, seen by the user", line.startswith("Video on") and "no program seen" in line, f"'{line}'")
+        stop("vid-a")
     finally:
-        stop(*[one for one in started if one.poll() is None])
+        for one in started:
+            if one.poll() is None:
+                one.kill()
+                one.wait()
         for path in glob.glob(f"{folder}/*"):
             os.unlink(path)
         os.rmdir(folder)
