@@ -53,8 +53,7 @@ them will not be merged.
   wires differently.
 - Keep your BitLocker recovery key somewhere off the laptop before you
   start.
-- Keep a known-good boot entry (the previous kernel, the minimal device
-  tree, ACPI) for every test.
+- Keep a known-good boot entry (the fallback, ACPI) for every test.
 
 ## Keeping private data out
 

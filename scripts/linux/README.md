@@ -106,8 +106,7 @@ natively on the SSD install.
   kernel's modules. An empty `LOCALVERSION` keeps the release exact.
 - **Device trees.** The HP DTBs from `dts/qcom/` are compiled against the
   tree's `mahua.dtsi` and shipped in `stage/dtbs/qcom/`. Each one must pass
-  `check-dt-gpio-allowlist.py`. Lab and test DTBs are built by
-  `glymur-lab/`.
+  `check-dt-gpio-allowlist.py`.
 
 ### `setup-native-kernel-build.sh`
 

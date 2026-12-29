@@ -951,16 +951,14 @@
 		 * port and nothing else (\_SB.URS0.USB0, URS1.USB1, URS2.USB2
 		 * and their device-mode functions; off only in D3): the 3 V side
 		 * of the eUSB2 repeaters, which full and low speed need (the
-		 * CRD's vdd3, there at 2.79 V). Shared by all ports, so always on.
-		 * From the test device tree of -19 to -24; full speed on both
-		 * USB-C ports from -23.
+		 * CRD's vdd3, there at 2.79 V). All three repeaters that use it
+		 * are described, so it goes off with them.
 		 */
 		vreg_l7b_e0_3p07: ldo7 {
 			regulator-name = "vreg_l7b_e0_3p07";
 			regulator-min-microvolt = <3072000>;
 			regulator-max-microvolt = <3072000>;
 			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-			regulator-always-on;
 			regulator-boot-on;
 		};
 
@@ -1467,7 +1465,47 @@
 };
 
 &usb_2_hsphy {
+	phys = <&usb_a_repeater>;
+
 	status = "okay";
+};
+
+/*
+ * The USB-A port's eUSB2 repeater, which full speed needs. HP's BIOS lists it
+ * at 0x6f on HP's I2C6 with its reset on GPIO 8, as on Qualcomm's Glymur CRD,
+ * and a device answers there. By address and register table it is a Diodes
+ * PI3EUSB1100 or 1101. Linux has no driver for those; the PTN3222's does what
+ * is needed: two supplies and an active-low reset
+ * (docs/usb-a-repeater-test-2026-12-29.md).
+ */
+&i2c5 {
+	clock-frequency = <100000>;
+
+	status = "okay";
+
+	usb_a_repeater: redriver@6f {
+		compatible = "nxp,ptn3222";
+		reg = <0x6f>;
+
+		reset-gpios = <&tlmm 8 GPIO_ACTIVE_LOW>;
+
+		vdd3v3-supply = <&vreg_l7b_e0_3p07>;
+		vdd1v8-supply = <&vreg_l15b_e0_1p8>;
+
+		pinctrl-0 = <&usb_a_repeater_reset>;
+		pinctrl-names = "default";
+
+		#phy-cells = <0>;
+	};
+};
+
+&tlmm {
+	usb_a_repeater_reset: usb-a-repeater-reset-state {
+		pins = "gpio8";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-disable;
+	};
 };
 
 /*

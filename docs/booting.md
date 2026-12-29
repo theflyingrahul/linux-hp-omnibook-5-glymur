@@ -180,15 +180,14 @@ Linux) or on your build machine:
     sudo bash scripts/linux/glymur-ssd/install-kernel.sh ~/src/build-glymur
 
 Then reboot and choose **Ubuntu on SSD**. Every later kernel installs the
-same way, and the one before it stays available as "previous kernel".
+same way, and the last one that started well stays available as "fallback".
 
 ## The boot menu
 
 | Entry | Use it for |
 |---|---|
-| Ubuntu on SSD | daily use: everything that is proven |
-| Ubuntu on SSD: previous kernel | going back after a bad kernel |
-| Ubuntu on SSD: fallback, firmware display (minimal device tree) | if the display or GPU fails |
+| Ubuntu on SSD | daily use: the newest kernel and device tree |
+| Ubuntu on SSD: fallback | the last kernel and device tree that started well |
 | Ubuntu on SSD: ACPI (no device tree) | last resort; fewer devices |
 | Glymur workstation | the live session from the stick |
 

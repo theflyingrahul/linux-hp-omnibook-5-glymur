@@ -150,16 +150,11 @@ if compgen -G "$REPO_DIR/dts/qcom/*-hp-*.dts" >/dev/null; then
     python3 -c 'import libfdt' 2>/dev/null ||
         echo 'warning: python3-libfdt missing; GPIO allow-list not checked' >&2
     for dts in "$REPO_DIR"/dts/qcom/*-hp-*.dts; do
-        # Lab and test DTBs are built by glymur-lab/.
-        case "$dts" in *-lab.dts | *-edp-2lane.dts) continue ;; esac
         dtb="$OUT/arch/arm64/boot/dts/qcom/$(basename "$dts" .dts).dtb"
         rm -f "$dtb"
         "${MAKE[@]}" "qcom/$(basename "$dtb")" >/dev/null
-        # Only the pins that HP's firmware protects and the EC reset are
-        # reserved, plus, in the fallback, the three eDP pins that the firmware drives.
-        pins=4-5,10-11,44-47,65
-        case "$dts" in *-minimal.dts) pins=$pins,18,70,119 ;; esac
-        args=(--protected "$pins")
+        # Only the pins that HP's firmware protects and the EC reset are reserved.
+        args=(--protected 4-5,10-11,44-47,65)
         if python3 -c 'import libfdt' 2>/dev/null && ! python3 "$CHECK" "${args[@]}" "$dtb" >/dev/null; then
             python3 "$CHECK" "${args[@]}" "$dtb" | grep FAIL >&2
             exit 1

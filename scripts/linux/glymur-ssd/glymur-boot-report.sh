@@ -187,4 +187,9 @@ redact() {
     journalctl -k -b --no-pager | grep -E 'Oops|BUG:|Call trace|WARNING: CPU' | head -20
 } 2>&1 | redact >"$OUT"
 
+# Is this start good enough to be the menu's fallback later?
+if [ -x /usr/local/sbin/glymur-good-boot ]; then
+    { section 'good start'; /usr/local/sbin/glymur-good-boot; } >>"$OUT" 2>&1
+fi
+
 ls -1t "$DIR"/boot-*.txt 2>/dev/null | tail -n +31 | xargs -r rm -f
