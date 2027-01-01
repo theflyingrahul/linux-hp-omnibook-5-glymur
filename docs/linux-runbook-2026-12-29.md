@@ -16,7 +16,7 @@ Restart into **Ubuntu on SSD**. The menu is shorter now: "previous kernel", "min
 USB-A probe are gone, and **"Ubuntu on SSD: fallback"** is new.
 
 **If it does not start,** or the screen stays dark for two minutes: hold the power button, choose the fallback, and
-run step 5. That is a result too.
+run step 6. That is a result too.
 
 ## 2. The USB-A port, 3 minutes
 
@@ -58,7 +58,38 @@ stays private.
 **By hand,** unless done on `-38` already: in `sudo adrenotop` the keys `s`, `S`, the arrows, `h` and `q`; once without
 `sudo`; in a text console (Ctrl+Alt+F3, back with Ctrl+Alt+F2). Do not press `k` and `y` on anything you did not start.
 
-## 5. Logs
+## 5. The upstream device tree without the clock options, 10 minutes, if there is time
+
+Added on 2027-01-01. HP's secure firmware probably needs two clocks that Linux switches off when nothing in the device
+tree uses them: on two Zenbooks with the same chip family, saving a UEFI setting failed until they were protected. Our
+menu always passed `clk_ignore_unused`, which keeps every clock on and hides this. The linux-next entry no longer does.
+
+Once, in Ubuntu, from `glymur-tools/board-v2/` on the stick:
+
+    sudo bash test-board-v2.sh install
+
+Restart into **"Ubuntu on SSD: linux-next, upstream device tree (test)"**, then:
+
+    sudo bash ~/test-board-v2.sh uefi
+
+It stores one test variable, reads it back and deletes it, in a few seconds.
+
+| Result | Means |
+| --- | --- |
+| `PASS: written, with the two clocks` | version 2 is right in this respect |
+| `FAIL: not written, with the two clocks` | HP's firmware needs something else too |
+| no start, or a dark screen for two minutes | Linux switches off something the laptop needs; hold the power button, start "Ubuntu on SSD", and say so |
+
+While you are there, two minutes of use: screen off and on, Wi-Fi, sound, a USB stick in each port, one short sleep.
+This kernel has no EC and no Bluetooth; that is right.
+
+**To know whether the clocks are needed at all,** run `sudo bash ~/test-board-v2.sh restore`, restart into the same
+entry and run `uefi` again. `FAIL: not written, without the two clocks` proves it, and is worth telling the kernel
+developers.
+
+Afterwards: `sudo bash ~/test-board-v2.sh restore`, unless you just did, and start "Ubuntu on SSD" again.
+
+## 6. Logs
 
 With the stick in:
 

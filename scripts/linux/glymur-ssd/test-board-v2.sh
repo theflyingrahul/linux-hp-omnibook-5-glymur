@@ -4,15 +4,16 @@
 #   sudo bash test-board-v2.sh install   from glymur-tools/board-v2/ on the stick, then boot that entry
 #   sudo bash ~/test-board-v2.sh check   save your work first
 #   sudo bash ~/test-board-v2.sh idle    both USB-C ports empty, save your work first
+#   sudo bash ~/test-board-v2.sh uefi    write one UEFI variable, read it back, delete it
 #   sudo bash ~/test-board-v2.sh restore the old device tree back
-# docs/linux-runbook-board-v2-2026-12-27.md
+# docs/linux-runbook-2026-12-29.md, step 5; the older modes: docs/linux-runbook-board-v2-2026-12-27.md
 set -u
 [ "$(id -u)" -eq 0 ] && [ -n "${SUDO_USER:-}" ] || { echo 'run with sudo from your desktop user' >&2; exit 1; }
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 N=mahua-hp-omnibook-5-bf1xxx.dtb
 T=/boot/glymur-dtb-next/$N
 OLD=/var/lib/glymur-dtb-next-before-v2.dtb
-SUM=303ff7046a5574424d3edcab82f43f341f0f1753f172453b5b445ced26a1d463
+SUM=538af25c6533becc6b71993b6a0e415eb552ccd9db682fdca0ce5ce2696d6da8
 fail() { echo "RESULT: FAIL: $*"; exit 1; }
 case "${1:-}" in
 install)
@@ -21,8 +22,8 @@ install)
     [ -f "$OLD" ] || cp -L "$T" "$OLD" || fail 'could not keep the old device tree'
     cp "$HERE/$N" "$T" && sync && cmp "$HERE/$N" "$T" || fail 'copying; run restore'
     home=$(getent passwd "$SUDO_USER" | cut -d: -f6)
-    [ "$HERE" = "$home" ] || install -o "$SUDO_USER" -m 755 "${BASH_SOURCE[0]}" "$home/test-board-v2.sh"
-    echo 'RESULT: OK. Boot "linux-next, upstream device tree (test)", then: sudo bash ~/test-board-v2.sh idle' ;;
+    [ "$HERE" = "$home" ] || install -o "$SUDO_USER" -m 755 "${BASH_SOURCE[0]}" "$HERE/check-efivars-write.sh" "$home/"
+    echo 'RESULT: OK. Boot "linux-next, upstream device tree (test)", then: sudo bash ~/test-board-v2.sh uefi' ;;
 restore)
     [ -f "$OLD" ] || fail 'nothing to restore'
     cp "$OLD" "$T" && sync && cmp "$OLD" "$T" || fail copying
@@ -86,5 +87,18 @@ idle)
     awake
     { echo '== kernel'; journalctl -k -b --no-pager -o short-precise --since "$since"; } >> "$L"
     chmod 644 "$L"; echo "RESULT: ${bad:+FAIL:}${bad:-PASS}" | tee -a "$L"; echo "Log: $L" ;;
-*) sed -n 2,8p "${BASH_SOURCE[0]}"; exit 1 ;;
+uefi)
+    # The secure firmware needs two clocks to store a variable. The *_ignore_unused options keep every clock on.
+    grep -q ignore_unused /proc/cmdline && fail 'this boot keeps every clock on, so it would show nothing. Update the menu on the stick'
+    case "$(uname -r)" in *next*) ;; *) fail "this is $(uname -r), not the linux-next entry" ;; esac
+    c=$(od -An -v -tx1 "$(find /proc/device-tree/ -path '*clock-controller@100000/protected-clocks' 2>/dev/null)" 2>/dev/null | tr -d ' \n')
+    [ "$c" = 000000b6000000bb ] && tree='with the two clocks' || tree='without the two clocks'
+    mkdir -p /var/log/glymur; L=/var/log/glymur/board-v2-uefi-$(date +%Y%m%dT%H%M%S).txt
+    { uname -r; cat /proc/cmdline; echo "device tree: $tree ($c)"; } > "$L"
+    t=$(date +%s%N); bash "$HERE/check-efivars-write.sh" 2>&1 | tee -a "$L"; t=$(( ($(date +%s%N) - t) / 1000000 ))
+    if grep -q '^PASS: written' "$L"; then r='PASS: written'; else r='FAIL: not written'; fi
+    bash "$HERE/check-efivars-write.sh" --delete 2>&1 | tee -a "$L" | grep 'FAIL: delete' > /dev/null && r="$r, but not deleted again"
+    { echo '== kernel errors'; journalctl -k -b --no-pager -p err -o cat | head -60; } >> "$L"
+    chmod 644 "$L"; echo "RESULT: $r, $tree, $t ms in all" | tee -a "$L"; echo "Log: $L" ;;
+*) sed -n 2,9p "${BASH_SOURCE[0]}"; exit 1 ;;
 esac
