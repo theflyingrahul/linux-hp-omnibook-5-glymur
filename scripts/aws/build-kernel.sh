@@ -11,6 +11,7 @@ TARGETS="${TARGETS:-m8g.8xlarge:b m8g.8xlarge:c c8g.8xlarge:c c8g.8xlarge:b c8g.
 MAX_PRICE="${MAX_PRICE:-0.60}"
 MAX_MINUTES="${MAX_MINUTES:-90}"
 DISK_GB="${DISK_GB:-100}"
+SSH_PORT="${SSH_PORT:-}"
 UBUNTU_CONFIG="${UBUNTU_CONFIG:-/usr/src/linux-headers-7.0.0-30-generic/.config}"
 TAG=glymur-kernel-build
 IMAGE=/aws/service/canonical/ubuntu/server/26.04/stable/current/arm64/hvm/ebs-gp3/ami-id
@@ -57,6 +58,18 @@ purge() {
     check
 }
 
+# The port for SSH: 22, or 443 where the network blocks 22.
+pick_port() {
+    [ -z "$SSH_PORT" ] || return 0
+    if timeout 8 bash -c 'exec 3<>/dev/tcp/github.com/22; head -c 4 <&3' 2>/dev/null | grep -q SSH-; then
+        SSH_PORT=22
+    elif timeout 8 bash -c 'exec 3<>/dev/tcp/ssh.github.com/443; head -c 4 <&3' 2>/dev/null | grep -q SSH-; then
+        SSH_PORT=443
+    else
+        return 1
+    fi
+}
+
 # Lets this computer's address in, again when it has changed (mobile networks).
 me=''
 allow_me() {
@@ -64,7 +77,7 @@ allow_me() {
     now="$(curl -fsS -m 10 https://checkip.amazonaws.com | tr -d '\r\n')" || return 0
     [ "$now" != "$me" ] || return 0
     me="$now"
-    ec2 authorize-security-group-ingress --group-id "$1" --protocol tcp --port 22 --cidr "$me/32" >/dev/null 2>&1 || true
+    ec2 authorize-security-group-ingress --group-id "$1" --protocol tcp --port "$SSH_PORT" --cidr "$me/32" >/dev/null 2>&1 || true
 }
 
 build() {
@@ -73,8 +86,8 @@ build() {
     [ -f "$UBUNTU_CONFIG" ] || { echo "no Ubuntu configuration at $UBUNTU_CONFIG (set UBUNTU_CONFIG)" >&2; exit 1; }
     [ -d "$REPO/patches/kernel" ] && [ -d "$REPO/dts/qcom" ] ||
         { echo 'sub-repositories missing; run: git submodule update --init' >&2; exit 1; }
-    timeout 10 bash -c '</dev/tcp/github.com/22' 2>/dev/null ||
-        { echo 'this network blocks SSH (port 22); use another one' >&2; exit 1; }
+    pick_port || { echo 'this network blocks SSH on ports 22 and 443; use another one' >&2; exit 1; }
+    say "SSH on port $SSH_PORT"
     check || { echo 'run "purge" first' >&2; exit 1; }
     mkdir -p "$out"
     work="$(mktemp -d)"
@@ -92,6 +105,14 @@ build() {
         echo "  - [systemd-run, --no-block, --unit=purge-timer, --on-active=${MAX_MINUTES}min, --timer-property=DefaultDependencies=no, systemctl, poweroff, --force]"
         echo 'runcmd:'
         echo "  - [shutdown, -P, '+$MAX_MINUTES']"
+        if [ "$SSH_PORT" != 22 ]; then
+            # ssh.socket takes its port from sshd_config when units are reloaded
+            echo '  - [systemctl, daemon-reload]'
+            echo '  - [sh, -c, "if systemctl -q is-enabled ssh.socket; then systemctl restart ssh.socket; else systemctl restart ssh; fi"]'
+            echo 'write_files:'
+            echo '  - path: /etc/ssh/sshd_config.d/10-port.conf'
+            echo "    content: \"Port $SSH_PORT\\n\""
+        fi
         echo 'ssh_deletekeys: true'
         echo 'ssh_keys:'
         echo '  ed25519_private: |'
@@ -130,8 +151,9 @@ build() {
     say "started $type in $zone, \$$price an hour; deletes itself after $MAX_MINUTES minutes"
     ec2 wait instance-running --instance-ids "$id"
     ip="$(ec2 describe-instances --instance-ids "$id" --query 'Reservations[0].Instances[0].PublicIpAddress')"
-    printf '%s %s\n' "$ip" "$(cut -d' ' -f1,2 "$work/host.pub")" >"$work/known"
-    SSH=(/usr/bin/ssh -F /dev/null -i "$work/key" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=10
+    printf '[%s]:%s %s\n' "$ip" "$SSH_PORT" "$(cut -d' ' -f1,2 "$work/host.pub")" >"$work/known"
+    [ "$SSH_PORT" != 22 ] || printf '%s %s\n' "$ip" "$(cut -d' ' -f1,2 "$work/host.pub")" >"$work/known"
+    SSH=(/usr/bin/ssh -F /dev/null -p "$SSH_PORT" -i "$work/key" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=10
          -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$work/known" -o ServerAliveInterval=15 "ubuntu@$ip")
     up=''
     for _ in $(seq 24); do "${SSH[@]}" true 2>"$work/err" && { up=1; break; }; allow_me "$group"; sleep 5; done
