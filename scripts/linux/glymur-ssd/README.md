@@ -258,6 +258,13 @@ Everything to test on `-39`, resumable: the audio DSP's buffers, CPU speed, heat
 the SSD's deepest link state, the headset, a long sleep with sound on, a sleep with everything
 plugged in (`notes/docs/linux-runbook-39-2026-12-27.md`).
 
+### `test-40.sh`
+
+    sudo bash test-40.sh [--status | --again STEP]
+
+What changed in `-40`, resumable: the SSD's latency limit and deepest link state, the charger shown as connected, the NPU, and
+one short sleep.
+
 ### `check-dsp-leak.py`
 
     sudo python3 check-dsp-leak.py [ROUNDS]
@@ -275,7 +282,7 @@ Records each sleep until the lid is open again: length, lowest state, battery, w
 
     sudo bash collect-logs.sh [RELEASE PATTERN]
 
-Packs the test logs, the DSP dumps and the journals of the last `-38`, `-39` and linux-next boots into one
+Packs the test logs, the DSP dumps and the journals of the last `-38` to `-40` and linux-next boots into one
 archive in `glymur-logs/` on the boot stick, or in the home folder. Addresses and
 network names are replaced, but the archive is private: do not publish it.
 

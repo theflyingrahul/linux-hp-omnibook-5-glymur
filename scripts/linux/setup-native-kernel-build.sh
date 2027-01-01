@@ -7,7 +7,7 @@ set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 ROOT="${1:-$HOME/src}"
 URL=https://github.com/qualcomm-linux/kernel.git
-BASE=8f886faff6c7fe4ef52885355ff7c32b779cd61d
+BASE=67aa54e02ff685aca400e379dc97090196b9d9a6
 CLONE="$ROOT/linux-qcom-next"
 TREE="$ROOT/linux-qcom-next-glymur"
 
@@ -42,7 +42,7 @@ fi
 nproc_n="$(nproc)"
 cat <<EOF
 
-Ready. Build (about 10-20 min on 12 cores) and install:
+Ready. Build and install:
   GLYMUR_SUFFIX=-2 bash $REPO/scripts/linux/build-qcom-next-glymur.sh $TREE $ROOT/build-glymur $nproc_n
   sudo bash $REPO/scripts/linux/glymur-ssd/install-kernel.sh $ROOT/build-glymur
 Use a new GLYMUR_SUFFIX for every build you install.

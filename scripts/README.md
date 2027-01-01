@@ -6,6 +6,7 @@
 | [`linux/glymur-ssd/`](linux/glymur-ssd/README.md) | installing on the laptop, and testing there |
 | [`linux/glymur-acpi-input/`](linux/glymur-acpi-input/README.md) | keyboard and touchpad for the live USB stick |
 | [`linux/fedora/`](linux/fedora/README.md) | a Fedora live system and installer |
+| [`aws/`](aws/README.md) | building the kernel on a rented machine that is deleted afterwards |
 | [`windows/`](windows/README.md) | power and heat measurements on Windows, and writing the Fedora card |
 
 `check-repo.sh` checks the repository itself: run it before you commit.

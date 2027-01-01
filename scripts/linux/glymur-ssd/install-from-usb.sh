@@ -7,7 +7,7 @@ set -euo pipefail
 
 SYSTEM_MESA=1
 if [ "${1:-}" = --keep-ubuntu-mesa ]; then SYSTEM_MESA=0; shift; fi
-KREL="${1:-7.4.0-glymur-39}"
+KREL="${1:-7.4.0-glymur-40}"
 K="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 [ "$(id -u)" -ne 0 ] || { echo 'run as your normal user, not with sudo' >&2; exit 1; }
 [ "$(findmnt -n -o LABEL /)" = glymur-root ] || { echo 'not booted from the SSD install (glymur-root); refusing' >&2; exit 1; }
@@ -310,7 +310,7 @@ for f in check-gpu-test.sh check-mesa.sh charging-watch.sh check-usb.sh check-ec
          check-display.sh check-hotkeys.sh ec-event-capture.sh dump-efivars.sh          check-suspend.sh check-dsp-stall.sh check-power-devices.sh check-cpu-clock.sh check-rtc.sh check-efivars-write.sh check-npu.sh setup-npu.sh npu-caps.c \
          check-chid.sh stubble-hwids.py check-dt-audit.sh check-scmi-raw.sh check-memlat-power.sh check-speaker-cycle.sh \
          check-tpm-read.sh glymur_tpm_read.ko \
-         check-npu-run.sh check-devices.sh check-adrenotop.py test-39.sh test-39-follow-up.sh test-usb-a-repeater.sh check-cpu-boost.sh check-dsp-leak.py record-sleeps.py check-pdp-table.py check-idle.sh check-power.sh collect-logs.sh; do
+         check-npu-run.sh check-devices.sh check-adrenotop.py test-39.sh test-40.sh test-39-follow-up.sh test-usb-a-repeater.sh check-cpu-boost.sh check-dsp-leak.py record-sleeps.py check-pdp-table.py check-idle.sh check-power.sh collect-logs.sh; do
     if [ -f "$K/$f" ]; then cp "$K/$f" "$HOME/$f"; fi
 done
 # The WirePlumber rule for a boot with Iris on: kept aside, never installed.
@@ -321,9 +321,10 @@ fi
 sync
 echo
 echo "Done. Reboot into \"Ubuntu on SSD\", log in, connect Wi-Fi and run"
+echo "  sudo bash ~/test-40.sh"
 echo "  sudo bash ~/test-usb-a-repeater.sh"
 echo "  sudo bash ~/test-39-follow-up.sh --headset"
-echo "docs/linux-runbook-2026-12-29.md has all steps. If it does not start,"
+echo "docs/linux-runbook-2027-01-01.md has all steps. If it does not start,"
 echo "\"Ubuntu on SSD: fallback\" is the kernel and device tree you run now."
 [ ! -x /usr/local/bin/adrenotop ] || echo "The GPU monitor is adrenotop; its check, any time: sudo python3 ~/check-adrenotop.py"
 echo "If the desktop is still corrupted, press Ctrl+Alt+F3, log in, and run"

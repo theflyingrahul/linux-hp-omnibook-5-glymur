@@ -7,7 +7,7 @@ set -euo pipefail
 CLONE="${1:?usage: prepare-qcom-next-glymur.sh <qcom-next-clone> <new-worktree> [repo]}"
 WORKTREE="${2:?usage: prepare-qcom-next-glymur.sh <qcom-next-clone> <new-worktree> [repo]}"
 REPO="${3:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
-BASE=8f886faff6c7fe4ef52885355ff7c32b779cd61d
+BASE=67aa54e02ff685aca400e379dc97090196b9d9a6
 
 if [ ! -d "$REPO/patches/kernel" ]; then
     printf 'No patches in %s; run: git submodule update --init\n' "$REPO" >&2

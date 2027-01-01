@@ -3,13 +3,13 @@ set -u
 
 # Packs what the next kernel build needs into one archive: the test logs, and
 # the journals of the last boots of the kernels named below. Changes nothing.
-#   sudo bash collect-logs.sh [RELEASE PATTERN]     default: -38, -39 and linux-next
+#   sudo bash collect-logs.sh [RELEASE PATTERN]     default: -38 to -40 and linux-next
 # The archive goes to glymur-logs/ on the boot stick, or to the home folder if
 # the stick is not plugged in or is full. MAC addresses, SSIDs and UUIDs are
 # replaced, but it is private all the same: do not publish it.
 
 [ "$(id -u)" -eq 0 ] && [ -n "${SUDO_USER:-}" ] || { echo 'run with sudo from your desktop user' >&2; exit 1; }
-KREL=${1:-7.4.0-@(glymur-3[89]|next-*)}
+KREL=${1:-7.4.0-@(glymur-3[89]|glymur-40|next-*)}
 H=$(getent passwd "$SUDO_USER" | cut -d: -f6)
 T=$(mktemp -d); STICK=; MNT=
 cleanup() { [ -n "$MNT" ] && umount "$MNT" && rmdir "$MNT"; rm -rf "$T"; }
@@ -30,7 +30,7 @@ while read -r b; do
     f=$D/journal/$t-${b:0:8}-${rel##*-}
     journalctl -k -b "$b" -o short-precise --no-pager 2>/dev/null | redact > "$f-kernel.txt"
     journalctl -b "$b" -o short-precise --no-pager 2>/dev/null |
-        grep -E 'pipewire|wireplumber|gsd-media|systemd-(sleep|logind|suspend|shutdown)|NetworkManager|ModemManager|gnome-shell\[|test-3[0-9]|check-|suspend-test' | redact > "$f-services.txt"
+        grep -E 'pipewire|wireplumber|gsd-media|systemd-(sleep|logind|suspend|shutdown)|NetworkManager|ModemManager|gnome-shell\[|test-[34][0-9]|check-|suspend-test' | redact > "$f-services.txt"
     n=$((n + 1)); echo "boot ${b:0:8}, $rel, ended $t: $(wc -l < "$f-kernel.txt") kernel lines"
 done < <(journalctl --list-boots --no-pager 2>/dev/null | awk '{print $2}' | tail -30)
 echo "$n boots"
@@ -38,7 +38,7 @@ echo "$n boots"
 mkdir "$D/var-log-glymur"; cp -p /var/log/glymur/* "$D/var-log-glymur/" 2>/dev/null
 cp -rp /var/log/glymur/adrenotop-* /var/log/glymur/follow-up-* "$D/var-log-glymur/" 2>/dev/null
 cp -p /var/lib/glymur/good-boot "$D/" 2>/dev/null
-cp -rp /var/lib/glymur-test-3[6789] /var/lib/glymur-collect-39 "$D/" 2>/dev/null
+cp -rp /var/lib/glymur-test-3[6789] /var/lib/glymur-test-40 /var/lib/glymur-collect-39 "$D/" 2>/dev/null
 # Memory dumps of the audio DSP: they hold HP's firmware, so never publish them.
 cp -rp /var/log/glymur/adsp-restart /var/log/glymur/dsp-dump-* "$D/" 2>/dev/null
 for d in "$H"/*/.work/k3[678]-* "$H"/*/*/.work/k3[678]-*; do [ -d "$d" ] && cp -rp "$d" "$D/$(basename "$d")" && echo "with $d"; done

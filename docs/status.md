@@ -8,7 +8,7 @@ Details and logs are in the [lab notes](../notes/INDEX.md); the newest are the
 
 ## Waiting for a boot
 
-These changes are made but have not run on the laptop. The [runbook](linux-runbook-2026-12-29.md) has the steps.
+These changes are made but have not run on the laptop. The [runbook](linux-runbook-2027-01-01.md) has the steps.
 
 - The USB-A port's repeater in the device tree, which should make mice and receivers work there.
 - The boot menu's new fallback entry.
@@ -69,11 +69,14 @@ The laptop has no motion, light or presence sensors, and no USB4.
 
 ## Next kernel, `-40`
 
-- Qualcomm's newest kernel, `67aa54e02ff6` or later.
+Built on 2027-01-01 and on the boot stick, not started on the laptop yet.
+
+- Qualcomm's newest kernel, `67aa54e02ff6`. Its NPU driver was reworked, so the NPU needs its test again.
 - The SSD's power setting, made by the kernel.
 - CPU boost without a limit of our own.
 - The charger state, and small fixes for the SSD's interrupts and for USB-C at startup.
-- The headset fix, once the test has named the cause.
+
+Left for `-41`: the headset fix, once the test has named the cause.
 
 [2]: https://github.com/linux-msm-omnibook5/linux-hp-omnibook-5-glymur/issues/2
 [3]: https://github.com/linux-msm-omnibook5/linux-hp-omnibook-5-glymur/issues/3

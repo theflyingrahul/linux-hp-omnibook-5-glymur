@@ -1,24 +1,48 @@
-# Linux runbook, December 29, 2026: the USB-A repeater, the headset, adrenotop
+# Linux runbook, January 1, 2027: kernel `-40`, the USB-A repeater, the headset
 
-Kernel `-39` stays; it gets a new device tree. About 15 minutes, 10 more for adrenotop. Needed: the boot stick, the
-mouse with its USB receiver, the headset. What changed and why: `notes/docs/usb-a-repeater-test-2026-12-29.md`.
+Kernel `-40` and the device tree with the USB-A repeater go in together, so one restart covers both. About 25 minutes, 20 more
+for the optional steps 5 and 6. Needed: the boot stick, the charger, the mouse with its USB receiver, the headset. What is in
+the kernel: `notes/docs/kernel-40-2027-01-01.md`. This replaces the runbook of December 29, which was not run.
 
 ## 1. Install
 
-In the normal Ubuntu, with the stick in:
+In Windows, eject the stick before you restart. Then in the normal Ubuntu, with the stick in:
 
     bash "/media/$USER/UBUNTU 26_0/glymur-tools/kernels/install-from-usb.sh"
 
 It should say `Fallback: vmlinuz-7.4.0-glymur-39 with dtbs/7.4.0-glymur-39/qcom`. That is what runs today. If it says
 `No good start recorded` or names something else, stop here and send me the output.
 
+Once, in your checkout of the repository, because it has sub-repositories now:
+
+    git pull
+    git submodule update --init
+
 Restart into **Ubuntu on SSD**. The menu is shorter now: "previous kernel", "minimal device tree" and the
 USB-A probe are gone, and **"Ubuntu on SSD: fallback"** is new.
 
-**If it does not start,** or the screen stays dark for two minutes: hold the power button, choose the fallback, and
-run step 6. That is a result too.
+**If it does not start,** or the screen stays dark for two minutes: hold the power button and choose the fallback. Then find out
+whether the kernel or the device tree is to blame, by starting `-40` with the old tree:
 
-## 2. The USB-A port, 3 minutes
+    sudo bash "/media/$USER/UBUNTU 26_0/glymur-tools/kernels/install-kernel.sh" --tree /boot/glymur-dtb.old/mahua-hp-omnibook-5-bf1xxx.dtb
+
+Restart into **Ubuntu on SSD** once more. Starts: the new tree is the problem. Does not start: the kernel is. Either way go
+back to the fallback and run step 7.
+
+## 2. What is new in the kernel, 7 minutes
+
+    sudo bash ~/test-40.sh
+
+| Step | Checks |
+| --- | --- |
+| `ssd` | the kernel sets the SSD's latency limit, and its link reaches the deepest state |
+| `charger` | shown as connected with the charger in, and not without it |
+| `npu` | still works after Qualcomm's rework of its driver |
+| `sleep` | one sleep of two minutes; Wi-Fi comes back, and the SSD's link still reaches the deepest state |
+
+It goes on where it stopped if you run it again. `--again ssd` repeats one step.
+
+## 3. The USB-A port, 3 minutes
 
     sudo bash ~/test-usb-a-repeater.sh
 
@@ -31,7 +55,7 @@ It asks for the receiver three times, then for the stick. Both go straight into 
 | `FAIL` | the repeater was not the reason, or not the only one |
 | `STOPPED` | the wrong boot entry or a missing part; it says which |
 
-## 3. The headset, 5 minutes
+## 4. The headset, 5 minutes
 
 Close everything that plays sound. Keep the headset off your ears for the first tone.
 
@@ -40,7 +64,7 @@ Close everything that plays sound. Keep the headset off your ears for the first 
 It asks for the headset in and out four times, plays left and right four times, then records 24 times by itself.
 For the last part, `CAUSE FOUND` means the empty recordings come from the second channel having no source.
 
-## 4. adrenotop, 10 minutes, if there is time
+## 5. adrenotop, 10 minutes, if there is time
 
     sudo python3 ~/check-adrenotop.py            # 1 minute
     sudo python3 ~/check-adrenotop.py --video    # 2.5 minutes, no other video
@@ -58,7 +82,7 @@ stays private.
 **By hand,** unless done on `-38` already: in `sudo adrenotop` the keys `s`, `S`, the arrows, `h` and `q`; once without
 `sudo`; in a text console (Ctrl+Alt+F3, back with Ctrl+Alt+F2). Do not press `k` and `y` on anything you did not start.
 
-## 5. The upstream device tree without the clock options, 10 minutes, if there is time
+## 6. The upstream device tree without the clock options, 10 minutes, if there is time
 
 Added on 2027-01-01. HP's secure firmware probably needs two clocks that Linux switches off when nothing in the device
 tree uses them: on two Zenbooks with the same chip family, saving a UEFI setting failed until they were protected. Our
@@ -89,7 +113,7 @@ developers.
 
 Afterwards: `sudo bash ~/test-board-v2.sh restore`, unless you just did, and start "Ubuntu on SSD" again.
 
-## 6. Logs
+## 7. Logs
 
 With the stick in:
 

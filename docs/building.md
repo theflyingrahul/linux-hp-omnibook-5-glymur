@@ -17,8 +17,11 @@ First get the sub-repositories; without them the scripts stop and say so:
   forbidden pin. The result is `glymur-kernel-7.4.0-glymur-N.tar.gz`.
 - **Use a new number for every kernel you install.** Replace `-N` with `-40`, then `-41`, and so on.
 
-On the laptop it takes 10 to 20 minutes. In WSL it takes hours; there, use 2 jobs instead of `"$(nproc)"`, because WSL
-has run out of memory.
+How long it takes: 9 minutes on 32 rented cores (below). In WSL, two full builds with 4 jobs took 71 and 87 minutes; with 10
+jobs about half of that is likely, but not measured. On the laptop's own Linux it has not been measured either. Memory is not
+a concern: 32 jobs used 10 GB at most.
+
+To build on a rented machine that is deleted afterwards, for about $0.10: [`scripts/aws/`](../scripts/aws/README.md).
 
 Install it on the laptop:
 
