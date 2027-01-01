@@ -3,7 +3,7 @@ set -euo pipefail
 
 # Private FastRPC library for llama.cpp on the NPU: Qualcomm's newest source
 # plus Nicola Nicodemo's Queue Monitor patch, which HP's DSP firmware needs
-# (docs/npu-first-work-2026-12-25.md). Runs on arm64 Linux, needs the network
+# (notes/docs/npu-first-work-2026-12-25.md). Runs on arm64 Linux, needs the network
 # and: git build-essential autoconf automake libtool pkg-config libyaml-dev
 # libbsd-dev. Installs nothing.
 #   build-fastrpc-npu.sh [output directory]

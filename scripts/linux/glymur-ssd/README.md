@@ -1,5 +1,7 @@
 # SSD install and test scripts
 
+Which check answers which question: [`docs/testing.md`](../../../docs/testing.md).
+
 Scripts for the Ubuntu 26.04 root on the internal SSD's Linux partition
 (`glymur-root`), booted from the installer USB's GRUB. Most are staged on the
 USB under `glymur-tools/kernels/` and run on the laptop.
@@ -217,7 +219,7 @@ USB-C port, and a mouse in each port in turn.
     sudo bash check-usb.sh --ss-stress [cycles]
 
 From `-23`: the USB-A port's SuperSpeed link, which failed on two boots
-(`docs/usb-a-superspeed-2026-11-11.md`). It never writes to the stick in
+(`notes/docs/usb-a-superspeed-2026-11-11.md`). It never writes to the stick in
 the port. After asking, it unmounts the stick and reads 1 GiB. Then it runs
 the cycles (default 20), alternating a USB device reset with a power cycle
 of the SuperSpeed port, each followed by a 64 MiB read. After the power
@@ -254,7 +256,7 @@ carries `hwids.py` as `stubble-hwids.py`, pinned to ubuntu/stubble
 
 Everything to test on `-39`, resumable: the audio DSP's buffers, CPU speed, heat under full load,
 the SSD's deepest link state, the headset, a long sleep with sound on, a sleep with everything
-plugged in (`docs/linux-runbook-39-2026-12-27.md`).
+plugged in (`notes/docs/linux-runbook-39-2026-12-27.md`).
 
 ### `check-dsp-leak.py`
 
@@ -263,21 +265,11 @@ plugged in (`docs/linux-runbook-39-2026-12-27.md`).
 Prepares and closes the microphone and headphone streams without starting them, as PipeWire does,
 and sees whether the audio DSP survives. Up to `-38` it does not. Sound programs must be stopped.
 
-### `collect-39.sh`
-
-    sudo bash collect-39.sh [--status | --again STEP | --only STEP]
-
-Everything the fixes for `-39` still need from `-38`, in steps, resumable
-(`docs/linux-runbook-39-prep-2026-12-27.md`). It also records the messages to and from the audio
-DSP until the next restart, and saves them if the DSP stops answering. On linux-next it asks five
-questions about the device tree instead.
-
 ### `record-sleeps.py`
 
     sudo python3 record-sleeps.py
 
 Records each sleep until the lid is open again: length, lowest state, battery, what ended it.
-Used by `collect-39.sh`.
 
 ### `collect-logs.sh`
 
@@ -286,50 +278,6 @@ Used by `collect-39.sh`.
 Packs the test logs, the DSP dumps and the journals of the last `-38`, `-39` and linux-next boots into one
 archive in `glymur-logs/` on the boot stick, or in the home folder. Addresses and
 network names are replaced, but the archive is private: do not publish it.
-
-### `test-37.sh`
-
-    sudo bash test-37.sh [--status | --again STEP]
-
-What `-37` changed, one command on every boot. The daily tree has `clock` (fresh
-boot only), `touchpad`, `rounds`, `sleep` and `ec`, the test tree `headset` and
-`video`, the pin-test tree `pins`; the command ends with what to boot next. Summary:
-`/var/log/glymur/test-37-summary.txt`; state: `/var/lib/glymur-test-37`. Steps:
-`docs/linux-runbook-37-2026-12-26.md`.
-
-### `test-36.sh`
-
-    sudo bash test-36.sh [--keep-ram | --status | --again STEP]
-
-What `-35` and `-36` changed, one command on every boot. The daily tree has
-`panel`, `monitor` and `ramlog`, the test tree `speakers`, `jack`, `suspend` and
-`video`, the pin-test tree `pins`; the command ends with what to boot next. Its
-`hwkey` step is gone: it hung the laptop. `speakers` plays nothing if the volume cap is missing. Summary:
-`/var/log/glymur/test-36-summary.txt`; state: `/var/lib/glymur-test-36`.
-Steps: `docs/linux-runbook-36-2026-12-25.md`.
-
-### `test-35.sh`
-
-    sudo bash test-35.sh [--keep-ram | --status | --again STEP]
-
-What kernel `-35` changed, with the same command on every boot of the daily
-device tree (`docs/linux-runbook-35-2026-12-25.md`): the panel after three
-blanks, the DisplayPort interrupts after a monitor is unplugged, suspend, and
-whether the kernel log in RAM outlives a restart or a freeze. Results:
-`/var/log/glymur/test-35-summary.txt`; state: `/var/lib/glymur-test-35`.
-
-### `test-34.sh`
-
-    sudo bash test-34.sh [--status | --again STEP]
-
-Everything kernel `-34` needs tested, with the same command on every boot
-(`docs/linux-runbook-34-2026-12-24.md`). It runs the steps left for the booted
-device tree, judges them itself, records the results in
-`/var/log/glymur/test-34-summary.txt` and says what to boot next. State is kept
-in `/var/lib/glymur-test-34`. A step that can hang the laptop is marked before
-it starts; if the laptop had to be restarted during it, it is recorded as hung
-and the kernel log of that boot is saved. Only what changed since the last
-tested kernel is in it: a new kernel gets its own list.
 
 ### `check-ec.sh`
 
@@ -343,7 +291,7 @@ keys out, `--keys` does only them.
 
 `--full` is the long report with questions, for a new driver or new EC
 firmware, from kernel `-9`; the event line needs
-"Ubuntu on SSD: test device tree" (`docs/ec-2026-09-30.md`):
+"Ubuntu on SSD: test device tree" (`notes/docs/ec-2026-09-30.md`):
 - the EC bus (`i2c9`, `0xa84000`) and the `hp-omnibook-5-ec` driver in the
   kernel log;
 - the fan speed and the four EC thermistors, five samples 2 s apart;
@@ -385,10 +333,10 @@ To set the keyboard backlight timeout by hand (`30s`, `3min` or `always`):
     sudo bash check-audio.sh
 
 The speaker and microphone userspace and test
-(`docs/audio-headset-path-2026-10-17.md`). The sound card itself is in the
+(`notes/docs/audio-headset-path-2026-10-17.md`). The sound card itself is in the
 test device tree, which comes with the kernel package from `-14` on.
 With `--speaker-eq` (from `-17`) it installs the topology variant that runs
-HP's speaker filter on the DSP (`docs/audio-speaker-eq-2026-10-23.md`)
+HP's speaker filter on the DSP (`notes/docs/audio-speaker-eq-2026-10-23.md`)
 under the same name; without the option it puts the plain topology back.
 `install-audio.sh` takes `audio/` next to it: the AudioReach topology built
 from `boards/hp-omnibook-5-16-bf1xxx/audio/` and the ALSA UCM profile from
@@ -417,7 +365,7 @@ devices the names Windows uses ("Internal Speakers" and "Microphone Array" on
     sudo bash check-headset.sh
 
 The headset jack test of `-19`'s test device tree
-(`docs/kernel-19-plan-2026-11-05.md`): the WCD9378 on `swr2` with `swr1` as
+(`notes/docs/kernel-19-plan-2026-11-05.md`): the WCD9378 on `swr2` with `swr1` as
 its data lanes, the reset line (TLMM 191), the modules and kernel log, every
 mixer control with its value (the material for the headset UCM, which does
 not exist yet) and the jack controls and input devices before and after a
@@ -457,7 +405,7 @@ checks that a recording made while muted is silent (the mute switches are
 UCM-created controls, so PipeWire must still mute the samples);
 and asks for F6 and F9 presses, recording the mute state, the LEDs and the
 EC interrupt count across F9. It no longer unbinds the amplifier driver,
-which crashed kernel `-14` (`docs/audio-mute-leds-2026-10-20.md`). The log
+which crashed kernel `-14` (`notes/docs/audio-mute-leds-2026-10-20.md`). The log
 goes to `/var/log/glymur/audio-test-*.txt`.
 
 ### `watch-audio.sh`
@@ -471,7 +419,7 @@ full dump (reset line, rail use counts, the last kernel messages about
 SoundWire, the amplifiers and the APM) at each change, and turns on the
 SoundWire and `wsa884x` driver debug messages through dynamic debug. It is
 how to find what makes the amplifiers leave the bus
-(`docs/audio-speakers-down-2026-10-21.md`). The log goes to
+(`notes/docs/audio-speakers-down-2026-10-21.md`). The log goes to
 `/var/log/glymur/audio-watch-*.txt`.
 
 ### `check-video-formats.py`
@@ -491,14 +439,14 @@ of a test's name, such as `dec-` or `enc-h264`. It stops at a fault or hang.
 Every encoder control at several values, which of them change the stream, more kinds of
 video in the decoder up to 8K, and the compressed frame format. Uses
 `check-video-formats.py` beside it and the same two `qcom_iris` options. About a minute
-each. Results of `-37`: `docs/video-encoder-more-2026-12-27.md`.
+each. Results of `-37`: `notes/docs/video-encoder-more-2026-12-27.md`.
 
 ### `check-video.sh`
 
     sudo bash check-video.sh
 
 The Iris video decoder, from kernel `-15`'s test device tree
-(`docs/video-iris-2026-10-20.md`): the firmware file, the kernel log, the
+(`notes/docs/video-iris-2026-10-20.md`): the firmware file, the kernel log, the
 V4L2 devices and their formats, then a 10 s 1080p H.264 clip generated
 with `ffmpeg` and decoded in software and with the hardware decoder
 (`h264_v4l2m2m`), with the time and CPU each took. It needs `v4l-utils`
@@ -508,7 +456,7 @@ and `ffmpeg` (`sudo apt install v4l-utils ffmpeg`). The log goes to
     sudo bash check-video.sh --diag
 
 From kernel `-17`, with the test device tree: the firmware refuses Glymur's
-core and pipe settings on this Mahua die (`docs/video-iris-fuse-2026-10-23.md`).
+core and pipe settings on this Mahua die (`notes/docs/video-iris-fuse-2026-10-23.md`).
 For each trial the script reloads `qcom_iris` with `diag_cores=1` (only
 the first video core powered) and a `diag_pipes`/`diag_core_id` setting
 (`patches/kernel/glymur-bringup/0003`), decodes a 2 s clip and lists what
@@ -518,7 +466,7 @@ any refusal. It ends by reloading the module without parameters.
     sudo bash check-video.sh --late-core
 
 Kernel `-34`, test device tree: up to three trials that show the firmware the
-other core only while a stream starts (`docs/video-iris-firmware-2026-12-24.md`),
+other core only while a stream starts (`notes/docs/video-iris-firmware-2026-12-24.md`),
 compared frame by frame with the software decode. If one works, also HEVC, VP9
 and an encode. It stops when the video core hangs; reboot afterwards.
 
@@ -526,7 +474,7 @@ and an encode. It stops when the video core hangs; reboot afterwards.
 
 One decode, then one encode, with another core number, compared frame by frame
 with the software decode. For experiments only: no number is known to work
-(`docs/video-iris-firmware-2026-12-24.md`), and it can hang the video core.
+(`notes/docs/video-iris-firmware-2026-12-24.md`), and it can hang the video core.
 Test device tree, once per boot; reboot afterwards.
 
 Do not run the next one again: its trials use the core without power, and one
@@ -535,9 +483,9 @@ of them locked up the laptop on `-26`.
     sudo bash check-video.sh --mahua
 
 From kernel `-19`, booted with the `-test-iris` device tree (`-test-av`
-from `-20`; chosen at the GRUB menu, `docs/linux-runbook-20-2026-11-09.md`
+from `-20`; chosen at the GRUB menu, `notes/docs/linux-runbook-20-2026-11-09.md`
 part B): what Windows does
-on Mahua (`docs/video-iris-windows-2026-11-06.md`). Every trial loads
+on Mahua (`notes/docs/video-iris-windows-2026-11-06.md`). Every trial loads
 `qcom_iris` with `diag_cores=1 diag_core_id=2` and a
 `diag_hw_core`/`diag_pwr_ctl`/`diag_pipes` setting
 (`patches/kernel/glymur-bringup/0004`): from `-21` first the Windows-like
@@ -554,7 +502,7 @@ no longer be unloaded (a stuck decoder) the trials stop. For that boot
     sudo bash check-display.sh
 
 External displays over USB-C, from kernel `-15`'s test device tree
-(`docs/external-display-2026-10-20.md`): the DRM connectors and their
+(`notes/docs/external-display-2026-10-20.md`): the DRM connectors and their
 modes, each USB-C port's partner and alternate modes (DisplayPort is SVID
 `ff01`), the DisplayPort and alt-mode kernel log, and the monitors GNOME
 uses. Run it with nothing plugged in, then with a monitor or a USB-C to
@@ -592,7 +540,7 @@ into the same log as the machine state. It records:
 The background readers run as separate process groups, and cleanup (or a
 watchdog, if the script dies) kills the whole groups. On 2026-09-30 a `cat
 trace_pipe | while read` pair outlived the script and set off hung-task
-warnings (`docs/usb-c-charging-2026-09-29.md`).
+warnings (`notes/docs/usb-c-charging-2026-09-29.md`).
 
 ### `gpu-corruption-test.sh`
 
@@ -610,7 +558,7 @@ Shell. After each 8-second case, you answer whether the screen was clean.
 | 4 | half of that | a safe under-estimate |
 
 On `-6`, only case 2 was corrupted. On `-7`, which has the GMEM fix, all four
-are clean (`docs/gpu-corruption-2026-09-30.md`).
+are clean (`notes/docs/gpu-corruption-2026-09-30.md`).
 
 ### `check-adrenotop.py`
 
@@ -648,7 +596,7 @@ kernel on which hardware video works (`-38` without options).
 Watts from the battery: idle at the darkest screen, with Wi-Fi off, at the brightest screen,
 and with all 12 cores busy. With `--connected`, one sleep of 10 minutes, lid open, with everything
 plugged in: errors, power, and whether every device is back. The Windows twin is
-`scripts/windows/power-profile.ps1` (`docs/power-comparison-2026-12-27.md`).
+`scripts/windows/power-profile.ps1` (`notes/docs/power-comparison-2026-12-27.md`).
 
 ### `check-idle.sh`
 
@@ -657,7 +605,7 @@ plugged in: errors, power, and whether every device is back. The Windows twin is
 Which devices save power while the laptop is awake: the state and speed of both PCIe
 links and how often they entered L1 and L1.2, the SSD's own power states, power by
 domain, and every device that never slept in 50 s. Reads only. Run it once after a
-fresh boot and once after a sleep (`docs/device-power-2026-12-27.md`).
+fresh boot and once after a sleep (`notes/docs/device-power-2026-12-27.md`).
 
 ### `check-gpu-test.sh`, `check-mesa.sh`
 
@@ -685,7 +633,7 @@ From kernel `-16`. Asks for one special key at a time (F1 to F12 on their
 own, then each with Fn held, then Fn alone and the Copilot key), ending each step with Enter, and prints
 the key codes the kernel saw from the keyboard, the touchpad's consumer
 collection, the EC input device and `gpio-keys`. It settles which key sends
-what, for the mic-mute work (`docs/runbook-results-16-2026-10-21.md`). The
+what, for the mic-mute work (`notes/docs/runbook-results-16-2026-10-21.md`). The
 log goes to `/var/log/glymur/hotkeys-*.txt`.
 
 ### `ec-event-capture.sh`
@@ -711,14 +659,14 @@ register `0x00` while F9 and F11 are pressed. The flags cannot be read back
 and survive reboots until a BIOS reset. It ends with `0x80` set (clearing it
 turns F1–F12 into plain function keys) and `0x81` cleared, and asks the
 operator to type a confirmation before writing anything. The log goes to
-`/var/log/glymur/ec-flags-*.txt` (`docs/audit-2026-10-22.md`).
+`/var/log/glymur/ec-flags-*.txt` (`notes/docs/audit-2026-10-22.md`).
 
 ### `dump-efivars.sh`
 
     sudo bash dump-efivars.sh
 
 From kernel `-17`, which lets Linux read the UEFI variables through QSEECOM
-(`docs/uefi-variables-2026-10-23.md`). Read-only: it lists every variable
+(`notes/docs/uefi-variables-2026-10-23.md`). Read-only: it lists every variable
 with its size and attributes, copies them into
 `/var/log/glymur/efivars-*/efivars.tar.gz` and names the ones that matter
 here (`RTCInfo`, `SmartAmpCalibrationData`, `BootOrder`, `SecureBoot`).
@@ -751,7 +699,7 @@ read-only it remounts it for the test and back.
 
 From kernel `-29` the RTC is the PMK8850's (`rtc-pm8xxx`, `rtc0`) plus an
 offset in Qualcomm's `RTCInfo` UEFI variable, as on HP's EliteBook X G2q
-(`docs/rtc-2026-12-16.md`). HP's firmware does not create `RTCInfo`;
+(`notes/docs/rtc-2026-12-16.md`). HP's firmware does not create `RTCInfo`;
 `install-from-usb.sh` creates it once with the offset measured on `-26`.
 The script lists the RTC devices and their drivers, the boot service
 `glymur-rtc-hctosys@rtc0`, the variable's bytes and decoded offset, and
@@ -764,7 +712,7 @@ never writes the PMIC counter here; it moves the offset in `RTCInfo`, at
 once for a change of 30 s or more, otherwise at shutdown.
 
 Before `-29` (archived): the script measured the PMK8850 counter and the
-SDAM (`-24`, `docs/rtc-2026-11-21.md`) and tested the ADSP's PMIC GLink
+SDAM (`-24`, `notes/docs/rtc-2026-11-21.md`) and tested the ADSP's PMIC GLink
 RTC service (`-19` to `-28`), which never answered the time request.
 
 ### `check-memlat-power.sh`
@@ -773,7 +721,7 @@ RTC service (`-19` to `-28`), which never answered the time request.
 
 From kernel `-31`'s kit. qcom-next's memory-latency devfreq driver reads
 back the CPUCP's DDR, LLCC and DDR-QoS votes every 2 ms, about 2,500 SCMI
-round trips a second on `apss_cpucp_mbox` (`docs/runbook-results-30-2026-12-17.md`).
+round trips a second on `apss_cpucp_mbox` (`notes/docs/runbook-results-30-2026-12-17.md`).
 On battery with the desktop idle, the script alternates the default
 interval and 1000 ms (3 minutes each, 3 cycles by default), and logs each
 window's interrupt rate and mean battery power to
@@ -789,7 +737,7 @@ default, each time after the SoundWire bus has suspended (about 12 s a
 try). For each try it logs new bus clashes, parity errors and FIFO or link
 errors, and how many amplifiers are still attached, then plays one quiet
 tone. For comparing kernels with and without `backports/0115`
-(`docs/upstream-check-2026-12-22.md`). Log:
+(`notes/docs/upstream-check-2026-12-22.md`). Log:
 `/var/log/glymur/speaker-cycle-*.txt`.
 
 ### `check-npu.sh`
@@ -812,7 +760,7 @@ llama.cpp's own DSP module.
 
     sudo bash check-npu-run.sh [model.gguf]
 
-From `-34`'s kit, and the last step of `test-34.sh` (issue #20). Real work on
+From `-34`'s kit (issue #20). Real work on
 the NPU with llama.cpp's Hexagon backend, which `install-from-usb.sh` unpacks
 into `~/glymur-npu` (`npu-llama-<commit>.tar.gz`, built from llama.cpp with
 its pinned toolchain image; only the v81 DSP module is kept). One to two
@@ -839,11 +787,11 @@ to recover: others report that it breaks audio until a reboot. Log:
 
     sudo bash check-devices.sh
 
-Read-only, a few seconds; a step of `test-34.sh`. Lists every device without a
+Read-only, a few seconds. Lists every device without a
 driver, then what the bound ones offer: battery current limiting, power limits,
 power supplies, TEE services, watchdog, video, accelerators, and what UPower,
 PipeWire, BlueZ and fwupd see. The runtime side of
-`docs/hardware-gaps-2026-12-25.md`. Log: `/var/log/glymur/devices-*.txt`.
+`notes/docs/hardware-gaps-2026-12-25.md`. Log: `/var/log/glymur/devices-*.txt`.
 
 ### `check-cpu-clock.sh`
 
@@ -933,7 +881,7 @@ script turns Wi-Fi off and on once and says so.
   hardware and can hang.
 - `--sync-state` first writes `state_synced` for every provider still waiting
   for `sync_state` (the clock controllers held by the unbound GPU management
-  unit, `docs/gmu-sync-state-2026-11-06.md`), as Tyler Baker did on the ASUS
+  unit, `notes/docs/gmu-sync-state-2026-11-06.md`), as Tyler Baker did on the ASUS
   Zenbook A16 to reach CX collapse.
 
 ### `install-boot-logo.sh`
@@ -941,7 +889,7 @@ script turns Wi-Fi off and on once and says so.
     sudo bash install-boot-logo.sh [--remove]
 
 Gives plymouth's `bgrt` theme HP's firmware logo, which a device-tree boot
-cannot take from the ACPI BGRT (`docs/boot-logo-2026-10-23.md`). It installs
+cannot take from the ACPI BGRT (`notes/docs/boot-logo-2026-10-23.md`). It installs
 `boot-logo/bgrt-fallback.png` from the USB kit (private: made from HP's
 firmware, never committed) as `/usr/share/plymouth/themes/spinner/bgrt-fallback.png`,
 diverting a packaged file of that name with `dpkg-divert`. `--remove` puts

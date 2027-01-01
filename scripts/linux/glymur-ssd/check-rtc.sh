@@ -3,7 +3,7 @@ set -u
 
 # RTC report (kernel -29 on): the PMK8850 RTC (rtc-pm8xxx) with its offset
 # in Qualcomm's RTCInfo UEFI variable, as on HP's EliteBook X G2q. See
-# README.md and docs/rtc-2026-12-16.md.
+# README.md and notes/docs/rtc-2026-12-16.md.
 #   sudo bash check-rtc.sh          read-only
 #   sudo bash check-rtc.sh --set    once NTP is synchronised: write the
 #                                   system time to rtc0, then RTCInfo again

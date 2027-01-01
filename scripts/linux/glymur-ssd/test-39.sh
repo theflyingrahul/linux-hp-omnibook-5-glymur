@@ -5,7 +5,7 @@ set -u
 #   sudo bash test-39.sh [--status | --again STEP]
 # leak (the audio DSP's buffers), cpu (speeds are followed), heat (full load, slows
 # down in time), ssd (its deepest link state), headset, sleep (long, sound on),
-# connected (a sleep with everything plugged in). docs/linux-runbook-39-2026-12-27.md
+# connected (a sleep with everything plugged in). notes/docs/linux-runbook-39-2026-12-27.md
 
 STEPS="leak cpu heat ssd headset sleep connected"
 KREL=7.4.0-glymur-39

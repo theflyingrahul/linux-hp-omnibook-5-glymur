@@ -9,6 +9,7 @@ FW="$REPO/boards/hp-omnibook-5-16-bf1xxx/firmware"
 DEST=/usr/lib/firmware/updates
 
 [ "$(id -u)" -eq 0 ] || { echo 'run with sudo' >&2; exit 1; }
+[ -f "$FW/MANIFEST.tsv" ] || { echo 'HP firmware missing; run as yourself: git submodule update --init' >&2; exit 1; }
 (cd "$FW" && awk -F'\t' '{print $1 "  " $3}' MANIFEST.tsv | sha256sum --quiet -c -) ||
     { echo 'firmware manifest mismatch; refusing' >&2; exit 1; }
 

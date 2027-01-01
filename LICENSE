@@ -9,17 +9,18 @@ takes precedence over this table. The full license texts are in LICENSES/.
 
   Path                                  License
   ------------------------------------  ---------------------------------
-  dts/                                  BSD-3-Clause, as for Qualcomm's
+  dts/ (submodule)                      BSD-3-Clause, as for Qualcomm's
                                         and the other laptop device trees
                                         in arch/arm64/boot/dts/qcom
-  patches/                              the license of the upstream file
+  patches/ (submodule)                  the license of the upstream file
                                         each patch modifies (GPL-2.0 for
                                         the Linux kernel)
   scripts/, boards/ (except firmware),  GPL-2.0-only, as the kernel these
-  and all other code                    tools build and patch
-  docs/, captures/, reference/, notes/  CC-BY-4.0
-  and all other documentation
-  boards/*/firmware/                    NOT covered: see below
+  drivers/ec/ (submodule), and all      tools build and patch
+  other code
+  docs/, notes/ (submodule), and all    CC-BY-4.0
+  other documentation
+  boards/*/firmware/ (submodule)        NOT covered: see below
 
 Firmware
 --------

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Sends single SCMI commands through the kernel's SCMI raw mode (debugfs) to
 # find out why the test device tree, without arm,no-completion-irq, times out
-# on the performance protocol (docs/runbook-results-27-2026-12-15.md, B2).
+# on the performance protocol (notes/docs/runbook-results-27-2026-12-15.md, B2).
 # Each command goes once with the mailbox interrupt and once polled, with the
 # CPUCP mailbox interrupt counts before and after. Read-only commands only
 # (PROTOCOL_VERSION, PROTOCOL_ATTRIBUTES).

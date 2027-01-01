@@ -8,9 +8,9 @@ set -u
 # --diag (kernel -17, glymur-bringup/0003): reloads qcom_iris with one video
 # core powered for each trial and decodes a short clip with each pipe and
 # core ID setting, logging what the firmware answers
-# (docs/video-iris-fuse-2026-10-23.md).
+# (notes/docs/video-iris-fuse-2026-10-23.md).
 # --mahua (kernel -19, glymur-bringup/0004): the same with what Windows does
-# on Mahua (docs/video-iris-windows-2026-11-06.md): one core on vcodec 0's
+# on Mahua (notes/docs/video-iris-windows-2026-11-06.md): one core on vcodec 0's
 # power domain, HFI core ID 2, hardware core 1's register bits, and the
 # wrapper power control released; each trial leaves one of these out.
 # From -26 the trial without the hardware core's bits is gone: on -26 the
@@ -21,7 +21,7 @@ set -u
 # with N as the core number, compared with the software decode frame by
 # frame, then one encode if that worked. For experiments only: on this chip the
 # firmware most likely refuses every odd number, and 2 hangs
-# (docs/video-iris-firmware-2026-12-24.md). It can hang the video core: use a
+# (notes/docs/video-iris-firmware-2026-12-24.md). It can hang the video core: use a
 # fresh boot with your work saved, and reboot if it fails.
 # --late-core [N] (kernel -34, glymur-bringup/0010): two trials that
 # hold core ID 2 only while a port starts and ID 4 otherwise, to get video
@@ -142,7 +142,7 @@ if [ "${1:-}" = --late-core ]; then
     # decode CODEC FILE: 0 all frames right, 1 wrong or failed, 2 hung
     # v4l2-ctl, not ffmpeg: iris sends an end-of-stream event with a format
     # change, and ffmpeg may stop on it before the first frame
-    # (docs/video-late-core-2026-12-25.md).
+    # (notes/docs/video-late-core-2026-12-25.md).
     decode() {
         local n h same rc dev fmt
         dev=$(v4l2-ctl --list-devices 2>/dev/null | awk '/^Iris Decoder/ {getline; print $1; exit}')
@@ -208,7 +208,7 @@ if [ "${1:-}" = --late-core ]; then
             # buffer: the driver's own from -37 on, an option of -36 before.
             if [ -w "$P/diag_enc_arp_size" ]; then echo 360448 > "$P/diag_enc_arp_size"; echo "ARP buffer: $(cat "$P/diag_enc_arp_size") bytes"; fi
             # v4l2-ctl, not ffmpeg: ffmpeg reads past the end of a 720-line
-            # frame here and crashes (docs/video-encoder-works-2026-12-26.md).
+            # frame here and crashes (notes/docs/video-encoder-works-2026-12-26.md).
             # It reads whole driver buffers, which iris pads to 736 lines.
             enc=$(v4l2-ctl --list-devices 2>/dev/null | awk '/^Iris Encoder/ {getline; print $1; exit}')
             rm -f "$TMP/hw.h264"; : > "$TMP/hw.h264"

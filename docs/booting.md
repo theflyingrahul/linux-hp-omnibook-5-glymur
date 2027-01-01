@@ -15,12 +15,13 @@
 - You will repartition the internal SSD. A mistake there can destroy
   Windows and your data. Back up first and keep your BitLocker recovery key
   somewhere off the laptop.
-- Things that do not work yet include audio, suspend, the NPU, full- and
-  low-speed USB-C devices, and the TPM (see [`status.md`](status.md)).
-  Closing the lid does not suspend; shut down instead.
+- Some things do not work yet, among them the headset, the TPM, and mice and
+  receivers in the USB-A port (see [`status.md`](status.md)).
 - Everything here is provided as is, without warranty of any kind (see
   [`LICENSE`](../LICENSE)). You are responsible for what you run on your
   machine.
+- The steps below were last done from start to end in September 2026. Since
+  then the tested laptop has only received newer kernels, with step 6.
 - This is a developer setup, not an installer. Expect to read the scripts
   and adapt them. If a step fails, stop and open an issue rather than
   improvising on the SSD.
@@ -31,8 +32,8 @@
 USB stick (right-hand USB-A port)        internal SSD
   Ubuntu 26.04 installer's GRUB  --->   Linux partition (ext4, "glymur-root")
   + this project's entries                /boot/vmlinuz-glymur   kernel
-                                          /boot/glymur-dtb/      device trees
-                                          /                      Ubuntu 26.04
+                                          /boot/glymur-dtb/      device tree
+                                          /                      Ubuntu
 ```
 
 - The USB stick holds the only boot loader that knows about Linux: the
@@ -84,17 +85,18 @@ There are no prebuilt downloads yet: you build the kernel yourself.
 
 ### 2. Build the kernel
 
-On the arm64 build machine, from this repository
-([`scripts/linux/README.md`](../scripts/linux/README.md) has the details):
+On the arm64 build machine ([`building.md`](building.md) has the details):
 
+    git clone --recurse-submodules https://github.com/theflyingrahul/linux-hp-omnibook-5-glymur
+    cd linux-hp-omnibook-5-glymur
     bash scripts/linux/setup-native-kernel-build.sh ~/src
     GLYMUR_SUFFIX=-1 bash scripts/linux/build-qcom-next-glymur.sh \
         ~/src/linux-qcom-next-glymur ~/src/build-glymur "$(nproc)"
 
 The first fetches Qualcomm's qcom-next kernel at the pinned commit and
-applies `patches/kernel/`. The second builds the kernel and the device trees
-and writes a `glymur-kernel-7.3.0-rc2-glymur-1.tar.gz` package. Give every
-build its own `GLYMUR_SUFFIX`.
+applies [`patches/`](../patches/README.md). The second builds the kernel and the
+device tree and writes a `glymur-kernel-7.4.0-glymur-1.tar.gz` package. Give
+every build its own `GLYMUR_SUFFIX`.
 
 The GPU also needs Mesa newer than Ubuntu 26.04's:
 `scripts/linux/build-mesa-glymur.sh`.
@@ -148,28 +150,28 @@ The GPU also needs Mesa newer than Ubuntu 26.04's:
 
 ### 5. First boot: ACPI
 
-The installer puts only the kernel on the SSD, not the device trees, so the
+The installer puts only the kernel on the SSD, not the device tree, so the
 first boot uses ACPI:
 
 1. Reboot, keep the stick in, and choose
    **Ubuntu on SSD: ACPI (no device tree)**. Keyboard, touchpad and Wi-Fi
    work; the display runs on the firmware's framebuffer.
 2. Connect to Wi-Fi, install `git` if it is missing
-   (`sudo apt install git`), and clone this repository.
+   (`sudo apt install git`), and clone this repository with
+   `--recurse-submodules`, as in step 2.
 3. Install HP's firmware for the audio/sensor DSP (which also carries the
    battery and USB-C), the compute DSP and Bluetooth:
 
        sudo bash scripts/linux/glymur-ssd/install-firmware.sh
 
 4. Install the GPU firmware from linux-firmware (`qcom/gen80100_sqe.fw` and
-   `qcom/gen80100_gmu.bin`), Mesa, and the CPU frequency service, with
-   `install-gpu-firmware.sh`, `install-mesa.sh` and
-   `install-cpufreq-service.sh` in `scripts/linux/glymur-ssd/`
+   `qcom/gen80100_gmu.bin`) and Mesa with `install-gpu-firmware.sh` and
+   `install-mesa.sh` in `scripts/linux/glymur-ssd/`
    ([README](../scripts/linux/glymur-ssd/README.md)).
 
-### 6. Install the device trees
+### 6. Install the device tree
 
-`install-kernel.sh` installs a kernel together with its device trees, and
+`install-kernel.sh` installs a kernel together with its device tree, and
 points the boot entries at them. It refuses to replace the running kernel,
 so build a second one with a new suffix, either on the laptop (now running
 Linux) or on your build machine:
@@ -188,6 +190,7 @@ same way, and the last one that started well stays available as "fallback".
 |---|---|
 | Ubuntu on SSD | daily use: the newest kernel and device tree |
 | Ubuntu on SSD: fallback | the last kernel and device tree that started well |
+| Ubuntu on SSD: linux-next, upstream device tree (test) | testing what is sent to the kernel developers; needs its own kernel (`install-kernel.sh --next`) |
 | Ubuntu on SSD: ACPI (no device tree) | last resort; fewer devices |
 | Glymur workstation | the live session from the stick |
 

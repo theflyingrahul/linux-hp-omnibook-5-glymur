@@ -34,7 +34,7 @@ sect() { printf '\n==== %s\n' "$*"; }
 
 # The test tree enables i2c5 (HP's I2C6) at 100 kHz. Check the original
 # PTN3222 range and the BIOS's second repeater candidate at 0x6f.
-# See docs/usb-a-receiver-2026-12-28.md.
+# See notes/docs/usb-a-receiver-2026-12-28.md.
 if [ -n "$REPEATER" ]; then
     sect "USB-A repeater: i2c5 (0xb94000) scan, read-only"
     uname -r
@@ -73,7 +73,7 @@ fi
 # which failed on 2 of ~15 boots. Run it on the test device tree (HP's PHYC
 # values) and on the daily one (Linux's), with the same stick, and compare.
 # Only reads the stick: unmounts its partitions, reads 1 GiB, then resets
-# the device and re-trains the link. docs/usb-a-superspeed-2026-11-11.md
+# the device and re-trains the link. notes/docs/usb-a-superspeed-2026-11-11.md
 if [ "$STRESS" = 1 ]; then
     sect "USB-A SuperSpeed stress, $CYCLES cycles"
     uname -r

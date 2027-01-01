@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The USB-A port with its repeater in the device tree. 3 minutes, in "Ubuntu on SSD".
 #   sudo bash ~/test-usb-a-repeater.sh    needs the mouse with the USB receiver
-# docs/usb-a-repeater-test-2026-12-29.md
+# notes/docs/usb-a-repeater-test-2026-12-29.md
 set -u
 [ "$(id -u)" -eq 0 ] || { echo 'run with sudo' >&2; exit 1; }
 

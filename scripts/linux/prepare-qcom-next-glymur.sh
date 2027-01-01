@@ -9,6 +9,10 @@ WORKTREE="${2:?usage: prepare-qcom-next-glymur.sh <qcom-next-clone> <new-worktre
 REPO="${3:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
 BASE=8f886faff6c7fe4ef52885355ff7c32b779cd61d
 
+if [ ! -d "$REPO/patches/kernel" ]; then
+    printf 'No patches in %s; run: git submodule update --init\n' "$REPO" >&2
+    exit 1
+fi
 if [ -e "$WORKTREE" ]; then
     printf 'Refusing to reuse existing path: %s\n' "$WORKTREE" >&2
     exit 1

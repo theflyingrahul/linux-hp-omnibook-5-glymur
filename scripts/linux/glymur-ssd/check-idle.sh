@@ -6,7 +6,7 @@ set -u
 #   sudo bash check-idle.sh
 # Run it once after a fresh boot and once after a sleep: a link that lost its
 # power saving in the resume shows only in the second run. On battery it also
-# gives the power. docs/device-power-2026-12-27.md
+# gives the power. notes/docs/device-power-2026-12-27.md
 
 [ "$(id -u)" -eq 0 ] || { echo 'run with sudo' >&2; exit 1; }
 SECS=50

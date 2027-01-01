@@ -13,7 +13,7 @@ set -u
 # wants them meanwhile it drops them ("Dummy Output"); put back at the end.
 # About 5 s a round; nobody is needed. Save everything first: a stall can
 # freeze the laptop. Ctrl+C ends it cleanly between rounds.
-# docs/runbook-results-36-2026-12-26.md
+# notes/docs/runbook-results-36-2026-12-26.md
 
 ROUNDS=60
 NOAUDIO=0

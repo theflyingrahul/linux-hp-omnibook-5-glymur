@@ -1,10 +1,14 @@
 # Scripts
 
-Build, capture, and analysis scripts for the OmniBook 5 Linux bringup project.
+| Folder | For |
+| --- | --- |
+| [`linux/`](linux/README.md) | building the kernel, Mesa and the other parts |
+| [`linux/glymur-ssd/`](linux/glymur-ssd/README.md) | installing on the laptop, and testing there |
+| [`linux/glymur-acpi-input/`](linux/glymur-acpi-input/README.md) | keyboard and touchpad for the live USB stick |
+| [`linux/fedora/`](linux/fedora/README.md) | a Fedora live system and installer |
+| [`windows/`](windows/README.md) | power and heat measurements on Windows, and writing the Fedora card |
 
-## Subdirectories
+`check-repo.sh` checks the repository itself: run it before you commit.
 
-- `linux/` — Linux-side build, fetch, analysis, and Day-0 capture processing scripts.
-- `windows/` — Windows-side Day-0 hardware capture scripts (PowerShell 5.1).
-
-See the README in each subdirectory for details.
+The tools that collected the hardware facts are in
+[omnibook5-evidence-tools](https://github.com/theflyingrahul/omnibook5-evidence-tools), here under `evidence-tools/`.

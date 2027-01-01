@@ -1,7 +1,7 @@
 #Requires -Version 5.1
 <#
 Read-only evidence for where the Qualcomm firmware TPM (qcom.tz.tpm, "xCG
-fTPM") keeps its persistent state, issue #19 (docs/tpm-2026-11-09.md).
+fTPM") keeps its persistent state, issue #19 (notes/docs/tpm-2026-11-09.md).
 Run once from an elevated Windows PowerShell:
 
     powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\windows\tpm-storage-evidence.ps1

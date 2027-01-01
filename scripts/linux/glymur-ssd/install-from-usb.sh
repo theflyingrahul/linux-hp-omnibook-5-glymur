@@ -130,7 +130,7 @@ if [ -f "$K/adrenotop.tar.gz" ]; then
 fi
 
 # EFI variables: read-only from -17, read-write from -20 (the owner allowed
-# writes on 2026-11-09; docs/kernel-20-plan-2026-11-09.md).
+# writes on 2026-11-09; notes/docs/kernel-20-plan-2026-11-09.md).
 EFI_LINE='efivarfs /sys/firmware/efi/efivars efivarfs rw,nosuid,nodev,noexec 0 0'
 if ! grep -qxF "$EFI_LINE" /etc/fstab; then
     echo "== mounting efivarfs read-write from the next boot on"
@@ -173,7 +173,7 @@ if [ ! -f "$SLEEP_CONF" ]; then
 fi
 
 # From -38 the Wi-Fi firmware stays up during a sleep, as on Windows: a wake
-# is 3 s shorter (docs/windows-answers-2026-12-27.md). 8 = magic packet, the
+# is 3 s shorter (notes/docs/windows-answers-2026-12-27.md). 8 = magic packet, the
 # condition that never comes by itself. Off: delete the file, restart.
 WOW=/etc/NetworkManager/conf.d/90-glymur-wowlan.conf
 if [ ! -f "$WOW" ]; then
@@ -183,7 +183,7 @@ fi
 
 # The memory monitor asks every 2 ms, 2600 interrupts a second, only to report
 # what the hardware has already chosen; 1000 ms saved about 0.5 W when idle
-# (docs/runbook-results-31-2026-12-17.md). A timer: the attribute appears only
+# (notes/docs/runbook-results-31-2026-12-17.md). A timer: the attribute appears only
 # after the driver has started.
 echo "== memory monitor: every 1000 ms instead of 2 ms, 30 s after each boot"
 sudo tee /etc/systemd/system/glymur-memlat.service >/dev/null <<'UNIT'
@@ -208,7 +208,7 @@ sudo systemctl daemon-reload
 sudo systemctl enable glymur-memlat.timer
 
 # Cameras: at login WirePlumber is faster than logind's access list and skips
-# them; the group does not depend on it (docs/not-wired-up-2026-12-25.md).
+# them; the group does not depend on it (notes/docs/not-wired-up-2026-12-25.md).
 if ! id -nG "$USER" | grep -qw video; then
     echo "== cameras: $USER joins the group video"
     sudo usermod -aG video "$USER"
@@ -218,7 +218,7 @@ fi
 sudo systemctl mask 'systemd-backlight@leds:platform::kbd_backlight.service' 2>/dev/null || true
 
 # libinput before 1.33 has no rule for I2C keyboards, so it does not ignore
-# the touchpad while typing (docs/camera-shutter-presence-2026-12-15.md).
+# the touchpad while typing (notes/docs/camera-shutter-presence-2026-12-15.md).
 QUIRKS=/etc/libinput/local-overrides.quirks
 if ! grep -qsxF '[I2C Keyboards]' "$QUIRKS"; then
     echo "== touchpad: ignored while typing, from the next login on"
@@ -254,7 +254,7 @@ done
 
 # From -29 the RTC is the PMK8850's (rtc-pm8xxx) plus an offset in
 # Qualcomm's RTCInfo UEFI variable, as on HP's EliteBook X G2q
-# (docs/rtc-2026-12-16.md). HP's firmware never creates RTCInfo: create
+# (notes/docs/rtc-2026-12-16.md). HP's firmware never creates RTCInfo: create
 # it once, with the offset measured on -26 (counter + 1786159739 s = UTC),
 # in GPS time as rtc-pm8xxx stores it. The last eight bytes stay zero, so
 # Windows' qcpmicapps8480.sys keeps ignoring the variable. rtc-pm8xxx keeps
@@ -310,7 +310,7 @@ for f in check-gpu-test.sh check-mesa.sh charging-watch.sh check-usb.sh check-ec
          check-display.sh check-hotkeys.sh ec-event-capture.sh dump-efivars.sh          check-suspend.sh check-dsp-stall.sh check-power-devices.sh check-cpu-clock.sh check-rtc.sh check-efivars-write.sh check-npu.sh setup-npu.sh npu-caps.c \
          check-chid.sh stubble-hwids.py check-dt-audit.sh check-scmi-raw.sh check-memlat-power.sh check-speaker-cycle.sh \
          check-tpm-read.sh glymur_tpm_read.ko \
-         check-npu-run.sh check-devices.sh check-adrenotop.py test-34.sh test-35.sh test-36.sh test-37.sh test-38.sh test-39.sh test-39-follow-up.sh test-usb-a-repeater.sh check-cpu-boost.sh check-dsp-leak.py record-sleeps.py check-pdp-table.py check-idle.sh check-power.sh collect-logs.sh; do
+         check-npu-run.sh check-devices.sh check-adrenotop.py test-39.sh test-39-follow-up.sh test-usb-a-repeater.sh check-cpu-boost.sh check-dsp-leak.py record-sleeps.py check-pdp-table.py check-idle.sh check-power.sh collect-logs.sh; do
     if [ -f "$K/$f" ]; then cp "$K/$f" "$HOME/$f"; fi
 done
 # The WirePlumber rule for a boot with Iris on: kept aside, never installed.

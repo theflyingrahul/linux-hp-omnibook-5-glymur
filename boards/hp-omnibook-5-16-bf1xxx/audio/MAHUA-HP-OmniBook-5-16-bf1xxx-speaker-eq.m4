@@ -7,7 +7,7 @@
 # This variant adds HP's speaker filter on the DSP: the WSA device subgraph
 # runs a multi-stage IIR (MSIIR) with the records of HP's calibration
 # database (hp-speaker-msiir-data.m4, made by scripts/linux/acdb-extract.py).
-# Build with -I for this directory as well. docs/audio-speaker-eq-2026-10-23.md
+# Build with -I for this directory as well. notes/docs/audio-speaker-eq-2026-10-23.md
 # Copyright, Linaro Ltd, 2023
 include(`audioreach/audioreach.m4')
 include(`audioreach/stream-subgraph.m4')

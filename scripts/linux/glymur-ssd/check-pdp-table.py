@@ -12,7 +12,7 @@
     sudo python3 check-pdp-table.py --speed           only measure
 
 Everything but the plain call and --speed writes only to the registers that the
-table names, only values from the table, and refuses if anything in it looks odd. docs/windows-answers-2026-12-27.md
+table names, only values from the table, and refuses if anything in it looks odd. notes/docs/windows-answers-2026-12-27.md
 """
 import ctypes
 import glob

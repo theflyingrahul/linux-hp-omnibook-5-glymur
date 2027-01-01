@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Checks for kernel -27's device tree audit (docs/dt-audit-2026-12-15.md):
+# Checks for kernel -27's device tree audit (notes/docs/dt-audit-2026-12-15.md):
 # the RPMh rails Linux controls, NVMe and the panel with both USB-C ports
 # idle, the GPU's clock range under load, and SCMI CPU frequency scaling.
 #   bash check-dt-audit.sh

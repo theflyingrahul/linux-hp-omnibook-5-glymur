@@ -17,8 +17,9 @@ REPO_BUNDLE="${REPO_BUNDLE:-0}"
 
 [[ "$GUID" =~ ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ ]] ||
     { echo "not a partition GUID: $GUID" >&2; exit 1; }
-KREL="$(tar -tzf "$KERNEL_TAR" | sed -n 's#^\./lib/modules/\([^/]*-glymur\)/$#\1#p' | head -n 1)"
-[ -n "$KREL" ] || { echo "no */lib/modules/*-glymur in $KERNEL_TAR" >&2; exit 1; }
+KREL="$(tar -tzf "$KERNEL_TAR" | sed -n 's#^\./lib/modules/\([^/]*-glymur[^/]*\)/$#\1#p' | head -n 1)"
+[ -n "$KREL" ] || { echo "no lib/modules/*-glymur* in $KERNEL_TAR" >&2; exit 1; }
+[ -f "$BOARD/firmware/MANIFEST.tsv" ] || { echo 'HP firmware missing; run: git submodule update --init' >&2; exit 1; }
 BIOS="$(sed -n 's/^bios_version=//p' "$DSDT_FIX_DIR/MANIFEST")"
 [ -n "$BIOS" ] && [ -f "$DSDT_FIX_DIR/acpi-override.cpio" ] ||
     { echo "no DSDT override in $DSDT_FIX_DIR" >&2; exit 1; }

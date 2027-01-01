@@ -342,7 +342,7 @@ audio() {
     timeout 30 sudo -u "$SUDO_USER" XDG_RUNTIME_DIR="/run/user/$(id -u "$SUDO_USER")" systemctl --user "$@" $AUDIO
 }
 # Everything that needs the audio DSP's clocks blocks once it stops answering,
-# input and GPU included (docs/runbook-results-17-2026-10-23.md). Stop audio
+# input and GPU included (notes/docs/runbook-results-17-2026-10-23.md). Stop audio
 # to end the retries, and the test with it.
 dspcheck() {
     local l

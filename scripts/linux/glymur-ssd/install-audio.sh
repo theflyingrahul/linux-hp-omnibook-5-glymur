@@ -4,7 +4,7 @@ set -euo pipefail
 # Install the speaker and microphone userspace: the AudioReach topology, the
 # ALSA UCM profile and the WirePlumber names, from audio/ next to this
 # script. See README.md. --speaker-eq installs the topology variant with
-# HP's speaker filter on the DSP (docs/audio-speaker-eq-2026-10-23.md);
+# HP's speaker filter on the DSP (notes/docs/audio-speaker-eq-2026-10-23.md);
 # running it again without the option puts the plain topology back.
 #   sudo bash install-audio.sh [--speaker-eq]
 

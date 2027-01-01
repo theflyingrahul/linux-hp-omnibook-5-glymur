@@ -3,8 +3,8 @@
 Out-of-tree modules and scripts that brought up the keyboard, touchpad,
 touchscreen and EC bus on the stock Ubuntu `7.0.0-30-generic` live kernel.
 The SSD install now uses in-kernel drivers instead (`patches/kernel/`). See
-`docs/acpi-input-test-2026-09-26.md` and
-`docs/acpi-input-results-run2-2026-09-26.md`.
+`notes/docs/acpi-input-test-2026-09-26.md` and
+`notes/docs/acpi-input-results-run2-2026-09-26.md`.
 
 ## `glymur-acpi-input-test.sh`
 

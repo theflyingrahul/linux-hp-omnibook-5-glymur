@@ -14,6 +14,10 @@ case "$SUFFIX" in
     *) printf 'GLYMUR_SUFFIX must start with - (got %s)\n' "$SUFFIX" >&2; exit 2 ;;
 esac
 
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+compgen -G "$REPO_DIR/dts/qcom/*-hp-*.dts" >/dev/null ||
+    { echo 'no device tree in dts/; run: git submodule update --init' >&2; exit 1; }
+
 SRC="$(realpath "$SRC")"
 mkdir -p "$OUT"
 OUT="$(realpath "$OUT")"
@@ -104,7 +108,7 @@ CONFIG_MMC_SDHCI_MSM=y
 CONFIG_QCOM_INLINE_CRYPTO_ENGINE=y
 CONFIG_QCOM_ICE_TEE=y
 # From -38: the charger firmware's standby setting (PMIC GLink GPIO/IO
-# service, docs/windows-answers-2026-12-27.md), and ath12k's wake reasons.
+# service, notes/docs/windows-answers-2026-12-27.md), and ath12k's wake reasons.
 CONFIG_QCOM_PMIC_GIO=m
 CONFIG_QCOM_PMIC_GLINK_GIO=m
 CONFIG_ATH12K_DEBUG=y
@@ -141,7 +145,6 @@ rm -rf "$STAGE"
 cp "$OUT/arch/arm64/boot/Image" "$OUT/.config" "$OUT/System.map" "$STAGE/"
 
 # HP DTBs, each checked against the GPIO allow-list.
-REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 CHECK="$REPO_DIR/scripts/linux/check-dt-gpio-allowlist.py"
 if compgen -G "$REPO_DIR/dts/qcom/*-hp-*.dts" >/dev/null; then
     rm -f "$SRC"/arch/arm64/boot/dts/qcom/glymur-hp-omnibook-5-bf1xxx*

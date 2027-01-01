@@ -5,7 +5,7 @@ set -euo pipefail
 # has no ACPI BGRT, so plymouth falls back to bgrt-fallback.png in the
 # spinner theme; this installs boot-logo/bgrt-fallback.png from next to this
 # script, made from HP's firmware logo and padded so that plymouth places
-# it where the firmware draws it (docs/boot-logo-2026-10-23.md). A packaged
+# it where the firmware draws it (notes/docs/boot-logo-2026-10-23.md). A packaged
 # file of that name is diverted, not overwritten. See README.md.
 #   sudo bash install-boot-logo.sh            install
 #   sudo bash install-boot-logo.sh --remove   restore the packaged file

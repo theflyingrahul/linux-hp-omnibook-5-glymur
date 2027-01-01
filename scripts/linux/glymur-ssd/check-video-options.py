@@ -46,7 +46,7 @@ KINDS = {
     "hevc-4-slices": ("hevc", x5("slices=4"), 1280, 720, 8, 30),
     "hevc-no-wpp": ("hevc", x5("no-wpp=1"), 1280, 720, 8, 30),
     # With both filters on, ffmpeg itself decodes the colours of 16-pixel blocks
-    # wrong (docs/video-encoder-more-2026-12-27.md): no reference for the full case.
+    # wrong (notes/docs/video-encoder-more-2026-12-27.md): no reference for the full case.
     "hevc-ctu16-no-sao": ("hevc", x5("ctu=16:no-sao=1"), 1280, 720, 8, 30),
     "hevc-ctu32-amp": ("hevc", x5("ctu=32:rect=1:amp=1"), 1280, 720, 8, 30),
     "hevc-tskip": ("hevc", x5("tskip=1"), 1280, 720, 8, 30),

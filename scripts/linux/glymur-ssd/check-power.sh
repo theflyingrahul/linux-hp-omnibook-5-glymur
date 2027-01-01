@@ -7,7 +7,7 @@ set -u
 #   sudo bash check-power.sh --connected one sleep of 10 minutes with everything
 #                                        plugged in: errors, power, all back?
 # Sets the screen's brightness and Wi-Fi for its phases and puts them back.
-# docs/power-comparison-2026-12-27.md
+# notes/docs/power-comparison-2026-12-27.md
 
 [ "$(id -u)" -eq 0 ] && [ -n "${SUDO_USER:-}" ] || { echo 'run with sudo from your desktop user' >&2; exit 1; }
 LOG=/var/log/glymur; mkdir -p "$LOG"

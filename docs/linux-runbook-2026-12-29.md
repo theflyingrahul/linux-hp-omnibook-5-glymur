@@ -1,7 +1,7 @@
 # Linux runbook, December 29, 2026: the USB-A repeater, the headset, adrenotop
 
 Kernel `-39` stays; it gets a new device tree. About 15 minutes, 10 more for adrenotop. Needed: the boot stick, the
-mouse with its USB receiver, the headset. What changed and why: `docs/usb-a-repeater-test-2026-12-29.md`.
+mouse with its USB receiver, the headset. What changed and why: `notes/docs/usb-a-repeater-test-2026-12-29.md`.
 
 ## 1. Install
 

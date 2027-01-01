@@ -5,7 +5,7 @@ set -u
 # against the CPU. Offline, one to two minutes. See README.md.
 #   sudo bash check-npu-run.sh [model.gguf]
 #   sudo NPU_RPC=1 bash check-npu-run.sh   with the patched library in
-#       glymur-npu/rpc, which llama.cpp needs (docs/npu-first-work-2026-12-25.md)
+#       glymur-npu/rpc, which llama.cpp needs (notes/docs/npu-first-work-2026-12-25.md)
 #   NPU_RPC=new: the one built from newer source, in glymur-npu/rpc-new; add
 #       GGML_HEXAGON_DMA64=1 to try models above 3.5 GB
 

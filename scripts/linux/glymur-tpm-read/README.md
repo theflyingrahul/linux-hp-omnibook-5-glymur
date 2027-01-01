@@ -17,5 +17,5 @@ address, `3` window header, `4` the commands). It stops when:
 After a failed message it keeps its buffers, because the app may still hold
 them. Restart then.
 
-Message format and background: `docs/tpm-2026-12-24.md`. Build and sign it as
+Message format and background: `notes/docs/tpm-2026-12-24.md`. Build and sign it as
 `scripts/linux/glymur-hwkey/README.md` describes.

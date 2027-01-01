@@ -90,7 +90,7 @@ redact() {
             "$(cat "$r/name" 2>/dev/null)" "$(basename "$(readlink -f "$r/device/driver")" 2>/dev/null)" \
             "$(cat "$r/hctosys" 2>/dev/null)" "$(cat "$r/since_epoch" 2>/dev/null)"
     done
-    # From -29: the RTC's offset (docs/rtc-2026-12-16.md)
+    # From -29: the RTC's offset (notes/docs/rtc-2026-12-16.md)
     od -An -tx1 /sys/firmware/efi/efivars/RTCInfo-882f8c2b-9646-435f-8de5-f208ff80c1bd 2>&1 | sed 's/^/RTCInfo:/'
     systemctl status 'glymur-rtc-hctosys@*' --no-pager 2>&1 | tail -3
     if [ -r /proc/device-tree/model ]; then
@@ -114,7 +114,7 @@ redact() {
         run lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINTS
         run lspci -nnk
         # From -23: the boot stick's SuperSpeed link, once per boot (it
-        # failed on 2 of ~15 boots; docs/usb-a-superspeed-2026-11-11.md).
+        # failed on 2 of ~15 boots; notes/docs/usb-a-superspeed-2026-11-11.md).
         section 'device tree: USB-A (a000000.usb) link'
         ov=$(find /sys/firmware/devicetree/base -path '*phy@88e1000/qcom,usb3-lane-a-overrides' 2>/dev/null | head -1)
         printf 'HP PHYC overrides in the device tree: %s\n' "$( [ -n "$ov" ] && od -An -tx4 --endian=big "$ov" | xargs || echo none)"
@@ -153,7 +153,7 @@ redact() {
         section 'device tree: power domains (genpd)'
         head -n 120 /sys/kernel/debug/pm_genpd/pm_genpd_summary 2>&1
         # From -27: the RPMh rails Linux now controls (glymur-cob.dtsi),
-        # the GPU's clock range and SCMI (docs/dt-audit-2026-12-15.md).
+        # the GPU's clock range and SCMI (notes/docs/dt-audit-2026-12-15.md).
         section 'device tree: RPMh rails'
         grep -E '^ *(regulator|vreg_)' /sys/kernel/debug/regulator/regulator_summary 2>&1 | head -40
         section 'device tree: GPU clock and SCMI'

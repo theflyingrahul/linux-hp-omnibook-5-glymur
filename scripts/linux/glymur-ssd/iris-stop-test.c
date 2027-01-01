@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Does ending an encode lock up the Iris firmware? A stop while a drain is
-// unfinished did, every time, on -37 (docs/video-encoder-more-2026-12-27.md).
+// unfinished did, every time, on -37 (notes/docs/video-encoder-more-2026-12-27.md).
 //   gcc -O2 -o iris-stop-test iris-stop-test.c
 //   ./iris-stop-test DEVICE NBUF HOLD DRAIN ORDER WAITMS     exit 0: quick stops
 //   locks up:  ./iris-stop-test /dev/video1 4 0 1 o 0        does not: DRAIN 0

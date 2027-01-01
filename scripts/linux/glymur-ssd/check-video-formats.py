@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Decode and encode test of every format the Iris video core offers.
 
-Needs the late core ID (docs/video-late-core-2026-12-25.md) for real results:
+Needs the late core ID (notes/docs/video-late-core-2026-12-25.md) for real results:
 qcom_iris.diag_core_id=4, diag_start_core_id=2, and for encoding on -36
-diag_enc_arp_size=360448 (docs/video-encoder-works-2026-12-26.md; -37 needs no
+diag_enc_arp_size=360448 (notes/docs/video-encoder-works-2026-12-26.md; -37 needs no
 option for it). The parameters are not changed here. Runs without root if the user may open the video devices and read the
 kernel log. Stops at the first fault or hang.
 

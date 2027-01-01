@@ -12,7 +12,7 @@ set -u
 # go-ahead. Flag 0x80 (APET) is the action-keys mode: clearing it turns
 # F1-F12 into plain function keys, so the script leaves it set at the end;
 # 0x81 (SCET) ends cleared. The 2026-10-22 run watched register 0x05 and
-# its result is void (docs/audit-2026-10-22.md).
+# its result is void (notes/docs/audit-2026-10-22.md).
 #   sudo bash ec-hotkey-flags.sh
 
 [ "$(id -u)" -eq 0 ] || { echo 'run with sudo' >&2; exit 1; }

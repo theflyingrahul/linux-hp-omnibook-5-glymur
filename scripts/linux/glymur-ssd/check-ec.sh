@@ -222,7 +222,7 @@ PY
 }
 # Read only, from -20's corrected v2 (2026-11-10): 1 = function keys first.
 # Writing the mode is not done: on -20 a write put the EC's reported state
-# out of step with the keys (docs/runbook-results-20-2026-11-10.md).
+# out of step with the keys (notes/docs/runbook-results-20-2026-11-10.md).
 sect "function-key lock"
 FL=
 [ -n "$BUS" ] && FL=/sys/bus/i2c/devices/${BUS}-0076/fn_lock

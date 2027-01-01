@@ -1,32 +1,66 @@
-# Target Hardware
+# Hardware
 
-| Subsystem | Known information | Evidence | Notes |
-|---|---|---|---|
-| Product family | HP OmniBook 5 16 inch Laptop Next Gen AI PC<br>16-bf1xxx | HP-DOCUMENTED | |
-| Target SKU | HP OmniBook 5 NGAI 16-bf1107nr<br>D3ZN3UA#ABA | OBSERVED-UEFI | BIOS Main page shows the product number; serial/UUID fields remain private |
-| SoC | Qualcomm Snapdragon X2 Elite X2E-84-100 | HP-DOCUMENTED | |
-| Memory | 32 GB<br>LPDDR5X-8448<br>onboard, not upgradeable | HP-DOCUMENTED | |
-| GPU | Qualcomm Adreno integrated graphics | HP-DOCUMENTED | |
-| Storage interface | PCIe NVMe<br>M.2 2280 | HP-DOCUMENTED | |
-| Display family | 16 inch<br>OLED<br>eDP<br>touchscreen target | HP-DOCUMENTED | |
-| Battery family | 3-cell<br>59 Wh | HP-DOCUMENTED | |
-| Ports | 1x USB Type-A<br>2x USB Type-C<br>audio combo jack | OBSERVED-HARDWARE + HP-DOCUMENTED | Port arrangement corroborated by private photographs; Linux routing remains unknown |
-| Camera | HP True Vision FHD Camera<br>USB2, IR LED, 1080p | HP-DOCUMENTED | Manual p.48 |
-| Touchpad | Precision Clickpad with image sensor | HP-DOCUMENTED | Manual p.47 |
-| Keyboard | Connected via keyboard daughterboard | HP-DOCUMENTED | Part P48630-601 |
+What is in the HP OmniBook 5 16-bf1xxx, as found on a 16-bf1107nr (product `D3ZN3UA`, board `8F47`, BIOS F.06). Where each
+value comes from: the [board audit](../notes/docs/device-tree-bios-audit-2026-12-28.md) and the
+[pin and rail audit](../notes/docs/dt-audit-2026-12-15.md).
 
-HP service manual documentation lists:
-- Qualcomm FastConnect C7700 Wi-Fi 7 + Bluetooth 6.0
-- Qualcomm FastConnect 6900 Wi-Fi 6E + Bluetooth 5.3
-Evidence: HP-DOCUMENTED
+## Parts
 
-Target product specification lists:
-- Qualcomm FastConnect C7700 Wi-Fi 7 + Bluetooth 6.0
-Evidence: HP-DOCUMENTED
+| Part | This laptop |
+| --- | --- |
+| Processor | Snapdragon X2 Elite X2E-84-100, the "Mahua" die: 12 cores in two clusters |
+| GPU | Adreno X2-85, chip ID `0x44060030`, 15.75 MB of its own memory |
+| Memory | 32 GB LPDDR5X, soldered |
+| Panel | Samsung ATNA60KJ02, 16-inch OLED, 1920 × 1200, 60 Hz, touch; eDP, 2 lanes at 2.7 Gb/s |
+| SSD | Samsung NVMe, M.2 2280 |
+| Wi-Fi, Bluetooth | Qualcomm QCC2072 ("FastConnect C7700"), PCI ID `17cb:1112`, subsystem `103c:8ef3` |
+| Speakers | two Qualcomm WSA8845 amplifiers |
+| Headset | Qualcomm WCD9378 codec |
+| Camera | USB, `30c9:00d9`, colour and infrared |
+| Battery | 3 cells, 59 Wh |
+| EC | NPCE68Ax, firmware 24.28 |
+| Ports | left: two USB-C with charging and DisplayPort. Right: one USB-A |
 
-Physical target observation (2026-09-14):
-- **OBSERVED-HARDWARE / OBSERVED-UEFI**: Windows and BIOS identify `HP OmniBook 5 Laptop 16-bf1xxx`, family `HP OmniBook 5`, product number `D3ZN3UA#ABA`, baseboard `8F47`, BIOS `F.06`, ARM64, and approximately 32 GB RAM.
-- **OBSERVED-HARDWARE**: Private photographs show two USB Type-C ports, one USB Type-A port, and an audio combo jack; the chassis remains unopened.
-- **OBSERVED-HARDWARE**: Qualcomm FastConnect C7700 NCM820A Wi-Fi 7 adapter and matching Bluetooth adapter are present.
-- **OBSERVED-HARDWARE**: HP True Vision FHD and IR camera functions, ELAN touchscreen/touchpad functions, and a Samsung NVMe device are present.
-- **UNKNOWN**: Complete ACPI routing, Linux PCIe controller/node mapping, and Linux functionality remain unverified. Windows parent/root-port, curated ACPI evidence, and redacted manual-photo findings are recorded in `docs/day0-first-pass-2026-09-14.md` and `docs/acpi-evidence-review-2026-09-14.md`.
+HP also sells this model with other processors, memory sizes, Wi-Fi cards and panels. Those are untested.
+
+## Names
+
+HP's firmware files and ACPI tables serve two dies, Glymur and Mahua. This laptop has Mahua. Linux describes Mahua in
+`mahua.dtsi`, which builds on `glymur.dtsi`, and uses the Glymur drivers for both, so "glymur" appears in most names.
+
+ACPI counts the I2C controllers from 1, Linux from 0.
+
+## Buses
+
+| Device | Linux | Address | Interrupt |
+| --- | --- | --- | --- |
+| Keyboard, `QTEC0001` | `i2c0` (HP I2C1) | `0x3a` | GPIO 67 |
+| Touchpad, `ELAN0189` | `i2c4` (HP I2C5) | `0x15` | GPIO 3 |
+| USB-A repeater, Diodes PI3EUSB1100 or 1101 | `i2c5` (HP I2C6) | `0x6f` | reset: GPIO 8 |
+| Touchscreen, `ELAN2513` | `i2c8` (HP I2C9) | `0x10` | GPIO 51 |
+| EC | `i2c9` (HP IC10) | `0x76` | GPIO 66 |
+| Lid | | | GPIO 92 |
+| Wi-Fi | `pcie4` | | |
+| SSD | `pcie5` | | |
+| USB-C, hinge side | `usb_0` | | |
+| USB-C, other | `usb_1` | | |
+| USB-A | `usb_2` | | |
+| Camera | `usb_hs` | | |
+| USB-C repeaters, two SMB2370 | SPMI bus 2 | 9 and 10 | |
+| Bluetooth | `uart14`, HP `UR15` | | enable: GPIO 116 |
+| Speakers | SoundWire `swr0` | | reset: audio pin 12 |
+| Headset codec | SoundWire `swr2`, `swr1` | | reset: GPIO 191 |
+
+All I2C buses run at 400 kHz.
+
+## Pins that Linux must not use
+
+| GPIO | Owner |
+| --- | --- |
+| 4, 5, 10, 11, 44 to 47 | HP's secure firmware, from its own configuration |
+| 65 | the EC's reset on other HP laptops; kept away as a precaution |
+
+## SSD partitions
+
+On the tested laptop: 1 the EFI partition, shared with Windows; 3 Windows, encrypted with BitLocker; 4 Recovery; 5 Linux,
+labelled `glymur-root`.

@@ -1,7 +1,7 @@
 # Fedora for this laptop
 
 Makes a card with Fedora Workstation's live system and installer that starts on the HP OmniBook 5
-16-bf1xxx. Guide for using it: `docs/fedora-card-2026-12-27.md`.
+16-bf1xxx. Guide for using it: `notes/docs/fedora-card-2026-12-27.md`.
 
 1. Download the aarch64 Workstation live image and its CHECKSUM file; check Fedora's signature
    (`gpgv --keyring fedora.gpg`) and the hash.

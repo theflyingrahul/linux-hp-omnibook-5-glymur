@@ -2,8 +2,8 @@
 set -u
 
 # Logs what the speaker amplifiers and their rails do over time, to find
-# what makes them leave the SoundWire bus (docs/audio-speakers-down-2026-10-21.md,
-# docs/kernel-16-plan-2026-10-21.md). One line a second while nothing
+# what makes them leave the SoundWire bus (notes/docs/audio-speakers-down-2026-10-21.md,
+# notes/docs/kernel-16-plan-2026-10-21.md). One line a second while nothing
 # changes, a full dump whenever an amplifier's status or a runtime-PM state
 # changes, and the SoundWire driver's debug messages. Leave it running in a
 # terminal while using the laptop normally; stop with Ctrl-C.

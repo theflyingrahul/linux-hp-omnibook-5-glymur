@@ -10,7 +10,7 @@ per-zone passive limits and throttle reasons, CPU utility, performance and
 frequency, the energy meter rails, the power meter and AC state. The
 protocol is 60 s idle, 60 s with every logical
 CPU busy, then 120 s idle. It is the same as the Linux run in
-docs/boot-log-battery-fan-review-2026-09-26.md (2482 -> 4028 -> 2776 RPM).
+notes/docs/boot-log-battery-fan-review-2026-09-26.md (2482 -> 4028 -> 2776 RPM).
 
 Read-only apart from the temporary CPU load. Run from an elevated Windows
 PowerShell 5.1 with nothing else busy (no WSL builds). Output:

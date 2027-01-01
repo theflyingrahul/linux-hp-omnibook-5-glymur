@@ -5,7 +5,7 @@ set -u
 # is only the request; this compares it with the cycle counter. 15 s.
 #   sudo bash check-cpu-clock.sh
 # On -36, after many suspends, both clusters stayed at one speed whatever was
-# asked (docs/runbook-results-36-2026-12-26.md). Run it first after a fresh
+# asked (notes/docs/runbook-results-36-2026-12-26.md). Run it first after a fresh
 # boot, then again after a suspend.
 
 [ "$(id -u)" -eq 0 ] || { echo 'run with sudo' >&2; exit 1; }

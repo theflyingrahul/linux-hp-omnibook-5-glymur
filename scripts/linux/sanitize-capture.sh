@@ -9,7 +9,7 @@ set -euo pipefail
 # labels lsblk prints, e-mail and IPv4 addresses, and the user name
 # (SANITIZE_USER, default the running user). Edits the files in place, then
 # lists any line that still looks like an identifier so it can be checked by
-# hand. See captures/README.md.
+# hand. See notes/captures/README.md.
 #   scripts/linux/sanitize-capture.sh <file>...
 
 [ $# -gt 0 ] || { echo "usage: $0 <file>..." >&2; exit 1; }

@@ -5,7 +5,7 @@ set -u
 # glymur_tpm_read.ko (scripts/linux/glymur-tpm-read/) next to this script.
 # It can only send GetCapability and PCR_Read. No clear, no NV write, no key,
 # no authorization, and no TPM device for other programs to use.
-# Asks one question, before anything is sent. docs/tpm-2026-12-24.md. Have the BitLocker recovery key at hand, not only on
+# Asks one question, before anything is sent. notes/docs/tpm-2026-12-24.md. Have the BitLocker recovery key at hand, not only on
 # this laptop, and start Windows afterwards.
 #   sudo bash check-tpm-read.sh
 

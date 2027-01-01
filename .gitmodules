@@ -1,0 +1,18 @@
+[submodule "omnibook5-devicetree"]
+	path = dts
+	url = https://github.com/theflyingrahul/omnibook5-devicetree.git
+[submodule "omnibook5-kernel-patches"]
+	path = patches
+	url = https://github.com/theflyingrahul/omnibook5-kernel-patches.git
+[submodule "omnibook5-ec"]
+	path = drivers/ec
+	url = https://github.com/theflyingrahul/omnibook5-ec.git
+[submodule "omnibook5-firmware"]
+	path = boards/hp-omnibook-5-16-bf1xxx/firmware
+	url = https://github.com/theflyingrahul/omnibook5-firmware.git
+[submodule "omnibook5-lab-notes"]
+	path = notes
+	url = https://github.com/theflyingrahul/omnibook5-lab-notes.git
+[submodule "omnibook5-evidence-tools"]
+	path = evidence-tools
+	url = https://github.com/theflyingrahul/omnibook5-evidence-tools.git

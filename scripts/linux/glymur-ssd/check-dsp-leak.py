@@ -7,7 +7,7 @@ closed without a start, as PipeWire does when it looks at the card?
 The DSP has 100 buffers. Up to -38 each such round on a microphone keeps one per
 period for good: about 13 rounds make the DSP deaf until a restart. Sound programs
 must be stopped (test-39.sh does it). Then the same with a little silence written to
-the headphone stream. The speakers are not used. docs/kernel-39-2026-12-27.md
+the headphone stream. The speakers are not used. notes/docs/kernel-39-2026-12-27.md
 """
 import ctypes
 import subprocess
