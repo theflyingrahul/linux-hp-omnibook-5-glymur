@@ -5,7 +5,7 @@ set -u
 #   sudo bash test-40.sh [--status | --again STEP]
 # ssd (the kernel sets its latency limit, its link reaches L1.2), charger (shown as
 # connected), npu (Qualcomm reworked its driver), sleep (one short one, and the
-# first two things again). docs/linux-runbook-2027-01-01.md
+# first two things again). notes/docs/linux-runbook-2027-01-01.md
 
 STEPS="ssd charger npu sleep"
 KREL=7.4.0-glymur-40
@@ -58,9 +58,9 @@ charger() {
     read -r -p 'Plug the charger in, wait 5 s, then Enter. ' _
     on=$(online); supplies
     [ "$on" = 1 ] || bad="$bad not shown as connected;"
-    i0=$(awk '/pmic_glink|glink-native|battmgr/ {for (i = 2; i <= NF; i++) if ($i ~ /^[0-9]+$/) n += $i} END {print n + 0}' /proc/interrupts)
+    i0=$(awk '/glink-smem/ {for (i = 2; i <= NF; i++) if ($i ~ /^[0-9]+$/) n += $i} END {print n + 0}' /proc/interrupts)
     sleep 10
-    i1=$(awk '/pmic_glink|glink-native|battmgr/ {for (i = 2; i <= NF; i++) if ($i ~ /^[0-9]+$/) n += $i} END {print n + 0}' /proc/interrupts)
+    i1=$(awk '/glink-smem/ {for (i = 2; i <= NF; i++) if ($i ~ /^[0-9]+$/) n += $i} END {print n + 0}' /proc/interrupts)
     echo "  firmware messages in 10 s: $((i1 - i0))"
     [ $((i1 - i0)) -lt 2000 ] || bad="$bad a flood of firmware messages;"
     read -r -p 'Pull the charger out, wait 5 s, then Enter. ' _
@@ -97,4 +97,4 @@ done_ charger || run charger 'the charger' charger
 done_ npu || run npu 'the NPU (2 minutes, hands off)' npu
 done_ sleep || run sleep 'one short sleep' sleep_
 echo; status
-echo 'Next step: docs/linux-runbook-2027-01-01.md'
+echo 'Next step: notes/docs/linux-runbook-2027-01-01.md'

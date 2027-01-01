@@ -265,6 +265,13 @@ plugged in (`notes/docs/linux-runbook-39-2026-12-27.md`).
 What changed in `-40`, resumable: the SSD's latency limit and deepest link state, the charger shown as connected, the NPU, and
 one short sleep.
 
+### `test-41.sh`
+
+    sudo bash test-41.sh [--status | --again STEP]
+
+What changed in `-41`, resumable: headset recordings, left and right, the jack while the codec sleeps, the USB-A port, and one
+short sleep. It changes two controller registers by hand if the headset is still wrong; the next wake of the bus undoes that.
+
 ### `check-dsp-leak.py`
 
     sudo python3 check-dsp-leak.py [ROUNDS]
@@ -282,7 +289,7 @@ Records each sleep until the lid is open again: length, lowest state, battery, w
 
     sudo bash collect-logs.sh [RELEASE PATTERN]
 
-Packs the test logs, the DSP dumps and the journals of the last `-38` to `-40` and linux-next boots into one
+Packs the test logs, the DSP dumps and the journals of the last `-38` to `-41` and linux-next boots into one
 archive in `glymur-logs/` on the boot stick, or in the home folder. Addresses and
 network names are replaced, but the archive is private: do not publish it.
 

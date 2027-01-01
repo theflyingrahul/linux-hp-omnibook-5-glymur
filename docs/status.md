@@ -8,8 +8,10 @@ Details and logs are in the [lab notes](../notes/INDEX.md); the newest are the
 
 ## Waiting for a boot
 
-These changes are made but have not run on the laptop. The [runbook](linux-runbook-2027-01-01.md) has the steps.
+These changes are made but have not run on the laptop. The [runbook](linux-runbook-41-2027-01-01.md) has the steps.
 
+- Kernel `-41`: headset recordings that are never empty, a headset bus that really stops, and a USB-A port that takes mice and
+  receivers ([what is in it](../notes/docs/kernel-41-2027-01-01.md)).
 - The boot menu's new fallback entry.
 - The upstream device tree without `clk_ignore_unused`, with two clocks protected for HP's secure firmware.
 
@@ -64,13 +66,14 @@ The laptop has no motion, light or presence sensors, and no USB4.
 - The crypto engine for hardware-wrapped keys must be left alone: reading its registers freezes the laptop.
 - Speaker pops were heard on `-37`. The amplifiers start and stop in the same order as on Windows since; whether that ends them is not proven.
 
-## For the next kernel, `-41`
+## After `-41`
 
-- The USB-A repeater's driver writes HP's values.
-- The headset: fix how the SoundWire controller starts a port, which causes the swapped sides and the empty recordings, and wake the codec when something is plugged in.
-- Idle power: find what takes 1.9 W with the screen off; two sleeping USB-C controllers saved nothing clear ([measurements](../notes/docs/power-idle-2027-01-01.md)).
+- The headset's swapped sides: no cause known. `-41`'s test tries two of HP's settings by hand.
+- The jack while the codec sleeps: switch the listening on for good, if the test passes.
+- Sleep power: a night with Wi-Fi off. Windows does not let Wi-Fi wake the laptop, Linux does.
+- Idle power: find what takes 1.9 W with the screen off ([measurements](../notes/docs/power-idle-2027-01-01.md)).
 
-The questions for the Windows side are in [their own brief](../notes/docs/windows-brief-2027-01-01.md).
+What HP's Windows driver does differently: [answers to the Linux side's questions](../notes/docs/windows-answers-2027-01-01.md).
 
 [2]: https://github.com/linux-msm-omnibook5/linux-hp-omnibook-5-glymur/issues/2
 [3]: https://github.com/linux-msm-omnibook5/linux-hp-omnibook-5-glymur/issues/3

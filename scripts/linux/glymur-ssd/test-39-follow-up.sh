@@ -39,8 +39,8 @@ if [[ "$here" = /run/glymur-follow-up.* ]]; then trap 'clean_scratch "$here"' EX
 release=$(uname -r)
 mode=${1:-all}
 case "$release:$mode" in
-    7.4.0-glymur-39:*|7.4.0-glymur-40:*|7.4.0-glymur-38:--headset) ;;
-    *) echo 'Boot -39 or -40 for these checks, or -38 for the headset comparison.' >&2; exit 1 ;;
+    7.4.0-glymur-39:*|7.4.0-glymur-4[01]:*|7.4.0-glymur-38:--headset) ;;
+    *) echo 'Boot -39, -40 or -41 for these checks, or -38 for the headset comparison.' >&2; exit 1 ;;
 esac
 
 umask 077

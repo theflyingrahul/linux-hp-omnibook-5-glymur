@@ -6,7 +6,7 @@
 #   sudo bash ~/test-board-v2.sh idle    both USB-C ports empty, save your work first
 #   sudo bash ~/test-board-v2.sh uefi    write one UEFI variable, read it back, delete it
 #   sudo bash ~/test-board-v2.sh restore the old device tree back
-# docs/linux-runbook-2027-01-01.md, step 6; the older modes: notes/docs/linux-runbook-board-v2-2026-12-27.md
+# notes/docs/linux-runbook-2027-01-01.md, step 6; the older modes: notes/docs/linux-runbook-board-v2-2026-12-27.md
 set -u
 [ "$(id -u)" -eq 0 ] && [ -n "${SUDO_USER:-}" ] || { echo 'run with sudo from your desktop user' >&2; exit 1; }
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
