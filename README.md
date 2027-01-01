@@ -12,11 +12,11 @@ Ubuntu on its internal SSD, next to an untouched Windows.
 | --- | --- | --- |
 | Display, touch, GPU, external monitors with sound | Headset | TPM |
 | Keyboard, touchpad, hotkeys, lid | Mice and receivers in the USB-A port | Starting without a USB stick |
-| Wi-Fi, Bluetooth, USB-C | Charger state | Secure Boot |
+| Wi-Fi, Bluetooth, USB-C | | Secure Boot |
 | Speakers, microphones, cameras, hardware video | Full speaker volume | |
-| Battery, charging, sleep, fan, temperatures | NPU | |
+| Battery, charging, sleep, fan, temperatures, NPU | | |
 
-Checked with kernel `7.4.0-glymur-39` at the end of December 2026. [All details](docs/status.md).
+Checked with kernel `7.4.0-glymur-40` on January 1, 2027. [All details](docs/status.md).
 
 ## Start here
 
