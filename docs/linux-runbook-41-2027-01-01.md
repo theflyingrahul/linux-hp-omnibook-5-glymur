@@ -20,7 +20,7 @@ Restart into **Ubuntu on SSD**. If it does not start, or the screen stays dark f
 
 **If only the sound is broken,** the rest can still be tested: run step 2 with the other steps and say so.
 
-## 2. What is new, 12 minutes
+## 2. What is new, 14 minutes
 
     sudo bash ~/test-41.sh
 
@@ -28,6 +28,7 @@ Restart into **Ubuntu on SSD**. If it does not start, or the screen stays dark f
 | --- | --- | --- |
 | `record` | plug the headset in, hands off | whether recordings are still empty; if so it tries two settings of HP's by hand |
 | `sides` | type which ear you hear, six letters | whether left stays left. **No fix is expected here:** it looks for the setting that matters |
+| `clean` | count the pops in 45 seconds of a quiet tone | whether playback is clean. On Windows this headset pops, so HP's settings count only if they are clean too |
 | `jack` | headset in and out, twice | whether a plug is noticed while the codec sleeps |
 | `usb` | the receiver three times, then the stick | whether the USB-A port works without any help |
 | `sleep` | the lid closed for two minutes | that everything still works after a sleep |

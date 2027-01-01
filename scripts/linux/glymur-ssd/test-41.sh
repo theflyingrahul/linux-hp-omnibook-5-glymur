@@ -3,11 +3,11 @@ set -u
 
 # What changed in kernel -41, in one command that goes on where it stopped:
 #   sudo bash test-41.sh [--status | --again STEP]
-# record (no empty headset recording), sides (left stays left), jack (a plug is
-# noticed while the codec sleeps), usb (the receiver in the USB-A port), sleep
+# record (no empty headset recording), sides (left stays left), clean (no pops in a
+# longer playback), jack (a plug is noticed while the codec sleeps), usb (the receiver in the USB-A port), sleep
 # (one short one, and the first things again). docs/linux-runbook-41-2027-01-01.md
 
-STEPS="record sides jack usb sleep"
+STEPS="record sides clean jack usb sleep"
 KREL=7.4.0-glymur-41
 case "${1:-}" in '' | --status | --again) ;; *) echo 'usage: test-41.sh [--status | --again STEP]'; exit 1 ;; esac
 [ "$(id -u)" -eq 0 ] && [ -n "${SUDO_USER:-}" ] || { echo 'run with sudo from your desktop user' >&2; exit 1; }
@@ -52,7 +52,8 @@ if len(sys.argv) > 2:
 print(hex(w[(a & 0xfff) // 4]))
 PY
 }
-# What HP's driver has different from ours, by hand. The controllers stay awake
+# What HP's driver has different from ours, by hand. HP's is no model: on Windows
+# this headset pops. So a setting counts only if it is also clean. The controllers stay awake
 # meanwhile; the next time they wake, the kernel sets its own values again.
 change() {
     local c v
@@ -131,12 +132,14 @@ p.terminate()
 p.wait()
 PY
 }
-listen() { # label: sets "heard"
-    heard=
+listen() { # label: sets "heard" and "pops"
+    heard=; pops=
     power on; sleep 1
     tones || { heard='?'; return; }
     read -r -p "$1: which side, six letters like LLRLRL (x = heard nothing): " heard
     heard=$(tr 'a-z' 'A-Z' <<< "$heard" | tr -cd 'LRX'); echo "  $1: $heard"
+    read -r -p 'Any pops or crackling? [y/N] ' pops
+    case "$pops" in [yY]*) pops=' with pops' ;; *) pops= ;; esac; echo "  $1: ${pops:- clean}"
 }
 sides() {
     local first c
@@ -144,8 +147,8 @@ sides() {
     read -r -p 'Enter to start. ' _
     listen 'as the kernel does it'; first=$heard
     case "$first" in
-        LLLLLL) back; echo 'RESULT: PASS: always left'; return ;;
-        RRRRRR) back; echo 'RESULT: always right: not random any more, but the sides are swapped'; return ;;
+        LLLLLL) back; echo "RESULT: ${pops:+FAIL:}${pops:-PASS:} always left"; return ;;
+        RRRRRR) back; echo "RESULT: always right$pops: not random any more, but the sides are swapped"; return ;;
         ??????) ;;
         *) back; echo "RESULT: not done: $first"; return ;;
     esac
@@ -153,9 +156,26 @@ sides() {
         echo "Again, with $c as in Windows."
         change $c || { back; continue; }
         listen "$c"; back
-        case "$heard" in LLLLLL | RRRRRR) echo "RESULT: FAIL: $first, but steady ($heard) with $c as in Windows"; return ;; esac
+        case "$heard" in LLLLLL | RRRRRR) echo "RESULT: FAIL: $first, but steady ($heard)$pops with $c as in Windows"; return ;; esac
     done
     echo "RESULT: FAIL: $first, and the two settings by hand change nothing"
+}
+
+clean() {
+    local n
+    echo 'Headset on. A quiet, steady tone in both ears for 45 seconds, started three times.'
+    read -r -p 'Count the pops and crackles. Enter to start. ' _
+    python3 - <<'PY' > /run/glymur-tone.raw
+import math, struct, sys
+t = b''.join(struct.pack('<hh', *(2 * [int(300 * min(1, i / 4800) * math.sin(2 * math.pi * 220 * i / 48000))])) for i in range(48000))
+s = b''.join(struct.pack('<hh', *(2 * [int(300 * math.sin(2 * math.pi * 220 * i / 48000))])) for i in range(48000))
+sys.stdout.buffer.write(t + s * 14)
+PY
+    for n in 1 2 3; do aplay -q -D "hw:$CARD,4" -f S16_LE -r 48000 -c 2 -t raw /run/glymur-tone.raw || echo '  could not play'; sleep 4; done
+    rm -f /run/glymur-tone.raw
+    read -r -p 'How many pops or crackles in all (0 = none)? ' n
+    n=$(tr -cd '0-9' <<< "$n")
+    case "$n" in '') echo 'RESULT: not done: no number given' ;; 0) echo 'RESULT: PASS: clean' ;; *) echo "RESULT: FAIL: $n pops in 45 s" ;; esac
 }
 
 line() { awk '$1 == "gpio193" {print $4; exit}' /sys/kernel/debug/gpio; }
@@ -236,6 +256,7 @@ run() {
 
 done_ record || run record 'headset recordings (1 minute)' record
 done_ sides || run sides 'left and right (1 to 2 minutes)' sides
+done_ clean || run clean 'a longer playback (1 minute)' clean
 done_ jack || run jack 'the jack while the codec sleeps (2 minutes)' jack
 done_ usb || run usb 'the USB-A port (3 minutes)' usb
 done_ sleep || run sleep 'one short sleep' sleep_

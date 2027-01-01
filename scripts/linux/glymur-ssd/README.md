@@ -269,7 +269,7 @@ one short sleep.
 
     sudo bash test-41.sh [--status | --again STEP]
 
-What changed in `-41`, resumable: headset recordings, left and right, the jack while the codec sleeps, the USB-A port, and one
+What changed in `-41`, resumable: headset recordings, left and right, pops, the jack while the codec sleeps, the USB-A port, and one
 short sleep. It changes two controller registers by hand if the headset is still wrong; the next wake of the bus undoes that.
 
 ### `check-dsp-leak.py`
