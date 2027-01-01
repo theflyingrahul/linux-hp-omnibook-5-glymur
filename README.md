@@ -34,23 +34,23 @@ Checked with kernel `7.4.0-glymur-39` at the end of December 2026. [All details]
 The project consists of this repository and six smaller ones, which are connected as Git submodules. Clone all of them
 at once:
 
-    git clone --recurse-submodules https://github.com/theflyingrahul/linux-hp-omnibook-5-glymur
+    git clone --recurse-submodules https://github.com/linux-msm-omnibook5/linux-hp-omnibook-5-glymur
 
 | Folder | Repository | Contents |
 | --- | --- | --- |
-| `dts/` | [omnibook5-devicetree](https://github.com/theflyingrahul/omnibook5-devicetree) | the device tree |
-| `patches/` | [omnibook5-kernel-patches](https://github.com/theflyingrahul/omnibook5-kernel-patches) | what we add to Qualcomm's kernel |
-| `drivers/ec/` | [omnibook5-ec](https://github.com/theflyingrahul/omnibook5-ec) | the driver for fan, temperatures, hotkeys and mute lights |
-| `boards/…/firmware/` | [omnibook5-firmware](https://github.com/theflyingrahul/omnibook5-firmware) | HP's firmware files |
-| `notes/` | [omnibook5-lab-notes](https://github.com/theflyingrahul/omnibook5-lab-notes) | dated findings and logs |
-| `evidence-tools/` | [omnibook5-evidence-tools](https://github.com/theflyingrahul/omnibook5-evidence-tools) | how the hardware facts were collected |
+| `dts/` | [omnibook5-devicetree](https://github.com/linux-msm-omnibook5/omnibook5-devicetree) | the device tree |
+| `patches/` | [omnibook5-kernel-patches](https://github.com/linux-msm-omnibook5/omnibook5-kernel-patches) | what we add to Qualcomm's kernel |
+| `drivers/ec/` | [omnibook5-ec](https://github.com/linux-msm-omnibook5/omnibook5-ec) | the driver for fan, temperatures, hotkeys and mute lights |
+| `boards/…/firmware/` | [omnibook5-firmware](https://github.com/linux-msm-omnibook5/omnibook5-firmware) | HP's firmware files |
+| `notes/` | [omnibook5-lab-notes](https://github.com/linux-msm-omnibook5/omnibook5-lab-notes) | dated findings and logs |
+| `evidence-tools/` | [omnibook5-evidence-tools](https://github.com/linux-msm-omnibook5/omnibook5-evidence-tools) | how the hardware facts were collected |
 
 Here are the scripts that build, install and test everything ([`scripts/`](scripts/README.md)), the settings for this laptop
 ([`boards/`](boards/hp-omnibook-5-16-bf1xxx/README.md)), and the documentation ([`docs/`](docs/)).
 
 ## Help
 
-Questions, reports and ideas go in the [issues](https://github.com/theflyingrahul/linux-hp-omnibook-5-glymur/issues).
+Questions, reports and ideas go in the [issues](https://github.com/linux-msm-omnibook5/linux-hp-omnibook-5-glymur/issues).
 If you have this laptop, a report of what works on yours is the most useful thing you can send.
 
 This project uses an AI coding assistant for analysis, scripts, patches and notes. Every hardware result comes from real

@@ -4,7 +4,7 @@ Checked against kernel `7.4.0-glymur-39` on Ubuntu 26.10, on one laptop (16-bf11
 
 Details and logs are in the [lab notes](../notes/INDEX.md); the newest are the
 [results of `-39`](../notes/docs/runbook-results-39-2026-12-27.md). Open work is in the
-[issues](https://github.com/theflyingrahul/linux-hp-omnibook-5-glymur/issues).
+[issues](https://github.com/linux-msm-omnibook5/linux-hp-omnibook-5-glymur/issues).
 
 ## Waiting for a boot
 
@@ -26,7 +26,7 @@ These changes are made but have not run on the laptop. The [runbook](linux-runbo
 | External displays | HDMI and DisplayPort through both USB-C ports, with sound |
 | Keyboard, touchpad, touchscreen, lid | the touchpad ignores palms while you type |
 | Hotkeys | brightness, volume, mute, microphone mute, play |
-| Fan, temperatures, mute lights | through the [EC driver](https://github.com/theflyingrahul/omnibook5-ec); the EC controls the fan itself |
+| Fan, temperatures, mute lights | through the [EC driver](https://github.com/linux-msm-omnibook5/omnibook5-ec); the EC controls the fan itself |
 | Wi-Fi, Bluetooth | Bluetooth tested with headphones, playback only |
 | Battery and USB-C charging | see the charger state below |
 | Speakers, built-in microphones | volume is capped until speaker protection is finished |
@@ -75,15 +75,15 @@ The laptop has no motion, light or presence sensors, and no USB4.
 - The charger state, and small fixes for the SSD's interrupts and for USB-C at startup.
 - The headset fix, once the test has named the cause.
 
-[2]: https://github.com/theflyingrahul/linux-hp-omnibook-5-glymur/issues/2
-[3]: https://github.com/theflyingrahul/linux-hp-omnibook-5-glymur/issues/3
-[4]: https://github.com/theflyingrahul/linux-hp-omnibook-5-glymur/issues/4
-[6]: https://github.com/theflyingrahul/linux-hp-omnibook-5-glymur/issues/6
-[12]: https://github.com/theflyingrahul/linux-hp-omnibook-5-glymur/issues/12
-[13]: https://github.com/theflyingrahul/linux-hp-omnibook-5-glymur/issues/13
-[15]: https://github.com/theflyingrahul/linux-hp-omnibook-5-glymur/issues/15
-[16]: https://github.com/theflyingrahul/linux-hp-omnibook-5-glymur/issues/16
-[19]: https://github.com/theflyingrahul/linux-hp-omnibook-5-glymur/issues/19
-[20]: https://github.com/theflyingrahul/linux-hp-omnibook-5-glymur/issues/20
-[27]: https://github.com/theflyingrahul/linux-hp-omnibook-5-glymur/issues/27
-[29]: https://github.com/theflyingrahul/linux-hp-omnibook-5-glymur/issues/29
+[2]: https://github.com/linux-msm-omnibook5/linux-hp-omnibook-5-glymur/issues/2
+[3]: https://github.com/linux-msm-omnibook5/linux-hp-omnibook-5-glymur/issues/3
+[4]: https://github.com/linux-msm-omnibook5/linux-hp-omnibook-5-glymur/issues/4
+[6]: https://github.com/linux-msm-omnibook5/linux-hp-omnibook-5-glymur/issues/6
+[12]: https://github.com/linux-msm-omnibook5/linux-hp-omnibook-5-glymur/issues/12
+[13]: https://github.com/linux-msm-omnibook5/linux-hp-omnibook-5-glymur/issues/13
+[15]: https://github.com/linux-msm-omnibook5/linux-hp-omnibook-5-glymur/issues/15
+[16]: https://github.com/linux-msm-omnibook5/linux-hp-omnibook-5-glymur/issues/16
+[19]: https://github.com/linux-msm-omnibook5/linux-hp-omnibook-5-glymur/issues/19
+[20]: https://github.com/linux-msm-omnibook5/linux-hp-omnibook-5-glymur/issues/20
+[27]: https://github.com/linux-msm-omnibook5/linux-hp-omnibook-5-glymur/issues/27
+[29]: https://github.com/linux-msm-omnibook5/linux-hp-omnibook-5-glymur/issues/29

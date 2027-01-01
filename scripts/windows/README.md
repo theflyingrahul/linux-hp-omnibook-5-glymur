@@ -9,4 +9,4 @@ All for Windows PowerShell 5.1.
 | `tpm-storage-evidence.ps1` | read-only: where the TPM keeps its state. Elevated |
 | `make-fedora-card.ps1`, `prepare-fedora-card.ps1` | write the Fedora card ([steps](../linux/fedora/README.md)). **They erase the card or partition you name** |
 
-The capture scripts of the first days are in [`evidence-tools`](https://github.com/theflyingrahul/omnibook5-evidence-tools).
+The capture scripts of the first days are in [`evidence-tools`](https://github.com/linux-msm-omnibook5/omnibook5-evidence-tools).

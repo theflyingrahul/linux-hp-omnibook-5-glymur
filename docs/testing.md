@@ -54,4 +54,5 @@ The archive is private. To publish a single log, clean it first and read what th
 
     bash scripts/check-repo.sh
 
-It checks the scripts' syntax, the links in the documentation, and that the EC driver and its kernel patch are the same.
+It checks the scripts' syntax, the links in the documentation, that the EC driver and its kernel patch are the same,
+and that no file or commit message has an AI attribution line.

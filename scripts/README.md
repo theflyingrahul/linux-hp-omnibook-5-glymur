@@ -11,4 +11,4 @@
 `check-repo.sh` checks the repository itself: run it before you commit.
 
 The tools that collected the hardware facts are in
-[omnibook5-evidence-tools](https://github.com/theflyingrahul/omnibook5-evidence-tools), here under `evidence-tools/`.
+[omnibook5-evidence-tools](https://github.com/linux-msm-omnibook5/omnibook5-evidence-tools), here under `evidence-tools/`.

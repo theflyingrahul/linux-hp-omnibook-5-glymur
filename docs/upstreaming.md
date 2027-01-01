@@ -11,8 +11,8 @@ The goal is a standard Linux that runs on this laptop without this repository. S
 | I2C power leak fix | in Linux 7.3 |
 | GPU memory size fix | in Linux 7.4 |
 | `lscpu` names the processor | in util-linux since 2026-10-02 |
-| Sound topology and profile | not submitted ([#5](https://github.com/theflyingrahul/linux-hp-omnibook-5-glymur/issues/5)) |
-| Wi-Fi board data | not submitted ([#22](https://github.com/theflyingrahul/linux-hp-omnibook-5-glymur/issues/22)) |
+| Sound topology and profile | not submitted ([#5](https://github.com/linux-msm-omnibook5/linux-hp-omnibook-5-glymur/issues/5)) |
+| Wi-Fi board data | not submitted ([#22](https://github.com/linux-msm-omnibook5/linux-hp-omnibook-5-glymur/issues/22)) |
 
 Both new versions wait for Linux 7.5-rc1, expected in early January 2027. All patches, ours and others', are in the
 [patch guide](../patches/README.md).

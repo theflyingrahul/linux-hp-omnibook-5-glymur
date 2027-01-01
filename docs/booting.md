@@ -87,7 +87,7 @@ There are no prebuilt downloads yet: you build the kernel yourself.
 
 On the arm64 build machine ([`building.md`](building.md) has the details):
 
-    git clone --recurse-submodules https://github.com/theflyingrahul/linux-hp-omnibook-5-glymur
+    git clone --recurse-submodules https://github.com/linux-msm-omnibook5/linux-hp-omnibook-5-glymur
     cd linux-hp-omnibook-5-glymur
     bash scripts/linux/setup-native-kernel-build.sh ~/src
     GLYMUR_SUFFIX=-1 bash scripts/linux/build-qcom-next-glymur.sh \

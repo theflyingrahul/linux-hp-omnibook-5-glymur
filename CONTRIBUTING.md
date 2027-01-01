@@ -3,7 +3,7 @@
 Thanks for helping. This project runs Linux on the HP OmniBook 5 16-bf1xxx (Snapdragon X2 Elite X2E-84-100, the "Mahua"
 die). What works is on the [status page](docs/status.md).
 
-Questions, test reports and ideas go in [issues](https://github.com/theflyingrahul/linux-hp-omnibook-5-glymur/issues),
+Questions, test reports and ideas go in [issues](https://github.com/linux-msm-omnibook5/linux-hp-omnibook-5-glymur/issues),
 changes in pull requests.
 
 ## What helps most
@@ -12,17 +12,17 @@ changes in pull requests.
 about it: another processor, memory size or panel.
 
 **If you have another Snapdragon X2 laptop:** compare its ACPI tables and Windows drivers with what we found. It shows what
-belongs to the chip and what to this board. The [evidence tools](https://github.com/theflyingrahul/omnibook5-evidence-tools)
+belongs to the chip and what to this board. The [evidence tools](https://github.com/linux-msm-omnibook5/omnibook5-evidence-tools)
 do most of the work.
 
 **If you know the kernel, Qualcomm chips or Linux audio,** these are open:
 
-- **Headset** ([#4](https://github.com/theflyingrahul/linux-hp-omnibook-5-glymur/issues/4)): the WCD9378 codec does not report
+- **Headset** ([#4](https://github.com/linux-msm-omnibook5/linux-hp-omnibook-5-glymur/issues/4)): the WCD9378 codec does not report
   a plug while it sleeps, left and right swap at random, and every second recording is empty.
-- **Speaker protection** ([#3](https://github.com/theflyingrahul/linux-hp-omnibook-5-glymur/issues/3)): the volume stays capped
+- **Speaker protection** ([#3](https://github.com/linux-msm-omnibook5/linux-hp-omnibook-5-glymur/issues/3)): the volume stays capped
   until it works.
-- **TPM** ([#19](https://github.com/theflyingrahul/linux-hp-omnibook-5-glymur/issues/19)).
-- **Power in sleep** ([#13](https://github.com/theflyingrahul/linux-hp-omnibook-5-glymur/issues/13)): about twice what Windows
+- **TPM** ([#19](https://github.com/linux-msm-omnibook5/linux-hp-omnibook-5-glymur/issues/19)).
+- **Power in sleep** ([#13](https://github.com/linux-msm-omnibook5/linux-hp-omnibook-5-glymur/issues/13)): about twice what Windows
   needs on a good night.
 - **CPU speed through the standard driver:** HP's firmware switches only one of the two clusters for it.
 
@@ -67,10 +67,10 @@ is broken".
 
 | Change | Repository |
 | --- | --- |
-| Device tree | [omnibook5-devicetree](https://github.com/theflyingrahul/omnibook5-devicetree) |
-| Kernel patch | [omnibook5-kernel-patches](https://github.com/theflyingrahul/omnibook5-kernel-patches) |
-| EC driver | [omnibook5-ec](https://github.com/theflyingrahul/omnibook5-ec), and then its kernel patch |
-| A finding, a log | [omnibook5-lab-notes](https://github.com/theflyingrahul/omnibook5-lab-notes) |
+| Device tree | [omnibook5-devicetree](https://github.com/linux-msm-omnibook5/omnibook5-devicetree) |
+| Kernel patch | [omnibook5-kernel-patches](https://github.com/linux-msm-omnibook5/omnibook5-kernel-patches) |
+| EC driver | [omnibook5-ec](https://github.com/linux-msm-omnibook5/omnibook5-ec), and then its kernel patch |
+| A finding, a log | [omnibook5-lab-notes](https://github.com/linux-msm-omnibook5/omnibook5-lab-notes) |
 | Build, install or check script, settings, documentation | here |
 
 Each is a submodule with its own history. Commit in the submodule and push it first, then commit here so that the main
@@ -90,7 +90,7 @@ repository points to the new version:
 - **Before a pull request** run `bash scripts/check-repo.sh`. For a kernel or device tree change, say which kernel you built and what
   you started.
 - HP's own firmware files may be added to
-  [omnibook5-firmware](https://github.com/theflyingrahul/omnibook5-firmware) if Linux needs them. No other firmware.
+  [omnibook5-firmware](https://github.com/linux-msm-omnibook5/omnibook5-firmware) if Linux needs them. No other firmware.
 
 ## Sending patches to Linux
 
