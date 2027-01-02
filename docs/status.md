@@ -8,10 +8,12 @@ Details and logs are in the [lab notes](../notes/INDEX.md); the newest are the
 
 ## Waiting for a boot
 
-These changes are made but have not run on the laptop. The [runbook](linux-runbook-41-2027-01-01.md) has the steps.
+These changes are made but have not run on the laptop. The [runbook](linux-runbook-42-2027-01-02.md) has the steps.
 
-- Kernel `-41`: headset recordings that are never empty, a headset bus that really stops, and a USB-A port that takes mice and
-  receivers ([what is in it](../notes/docs/kernel-41-2027-01-01.md)).
+- Kernel `-42` ([what is in it](../notes/docs/kernel-42-2027-01-02.md)): headset recordings that are never empty, a headset bus that really
+  stops, a USB-A port that takes mice and receivers; waking at a set time and for a low battery; pausing the charge; HP's own boot logo; a
+  deep processor state, known for lock-ups, only while asleep.
+- Mesa of January 2, 2027, and Qualcomm's newer video firmware, which needs no workaround.
 - The boot menu's new fallback entry.
 - The upstream device tree without `clk_ignore_unused`, with two clocks protected for HP's secure firmware.
 
@@ -66,16 +68,14 @@ The laptop has no motion, light or presence sensors, and no USB4.
 - The crypto engine for hardware-wrapped keys must be left alone: reading its registers freezes the laptop.
 - Speaker pops were heard on `-37`. The amplifiers start and stop in the same order as on Windows since; whether that ends them is not proven.
 
-## After `-41`
+## After `-42`
 
-- The headset's swapped sides: no cause known. `-41`'s test tries twelve ways of starting the port and listens by itself
+- The headset's swapped sides: no cause known. The test tries twelve ways of starting the port and listens by itself
   ([how](../notes/docs/headset-sides-2027-01-01.md)).
 - The jack while the codec sleeps: switch the listening on for good, if the test passes.
 - Sleep power: a night with Wi-Fi off. Windows does not let Wi-Fi wake the laptop, Linux does.
-- Waking at a set time: a driver change is written, `test-wake-timer.sh` tries it on `-41` ([how](../notes/docs/wake-timer-2027-01-02.md)).
-- Asleep on battery the laptop loses power at 0 % without waking first. Needs the wake timer
-  ([all gaps of the charging firmware](../notes/docs/charger-firmware-audit-2027-01-02.md)).
-- Pausing the charge, and running from the battery while plugged in: written for the next kernel, not tried.
+- Wi-Fi: try the public board data, which has an entry for this laptop since November.
+- What others have found for our open items: [list](../notes/docs/open-items-upstream-2027-01-02.md).
 - Idle power: find what takes 1.9 W with the screen off ([measurements](../notes/docs/power-idle-2027-01-01.md)).
 
 What HP's Windows driver does differently: [answers to the Linux side's questions](../notes/docs/windows-answers-2027-01-01.md).

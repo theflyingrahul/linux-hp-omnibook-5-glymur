@@ -10,6 +10,9 @@ The output directory gets `result/` (the kernel package, its configuration, the 
 build log and the memory use. The patches, the device tree and the scripts come from this checkout, also when they are not
 committed yet. Nothing else is copied to the machine.
 
+`MESA=1 bash scripts/aws/build-kernel.sh build ...` also builds [Mesa](../linux/build-mesa-glymur.sh) there, after the kernel.
+If Mesa fails, the log says `MESA FAILED` and the kernel is still copied back.
+
 The machine accepts SSH from your address only, with keys made for that one run.
 
 It needs the configuration of Ubuntu's `7.0.0-30` kernel. If that is not installed here, give a copy with
@@ -18,6 +21,7 @@ It needs the configuration of Ubuntu's `7.0.0-30` kernel. If that is not install
 ## What it costs, and what limits it
 
 Kernel `-40`, on 2027-01-01: 13 minutes from start to finish, 9 of them compiling, $0.09, and at most 9.8 GB of memory. `-41`, over port 443: the same.
+`-42` with Mesa: 15 minutes, $0.10, 10.4 GB.
 
 - It asks only for Spot machines with 32 cores: first one with 128 GB, then one with 64 GB. It never falls back to the
   normal price.

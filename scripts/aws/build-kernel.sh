@@ -5,6 +5,7 @@ set -euo pipefail
 #   build-kernel.sh build -N <output directory>
 #   build-kernel.sh check      list what is left in the account from this script
 #   build-kernel.sh purge      delete it
+# MESA=1 builds Mesa on the same machine after the kernel.
 
 REGION="${REGION:-ap-south-1}"
 TARGETS="${TARGETS:-m8g.8xlarge:b m8g.8xlarge:c c8g.8xlarge:c c8g.8xlarge:b c8g.8xlarge:a}"
@@ -12,6 +13,7 @@ MAX_PRICE="${MAX_PRICE:-0.60}"
 MAX_MINUTES="${MAX_MINUTES:-90}"
 DISK_GB="${DISK_GB:-100}"
 SSH_PORT="${SSH_PORT:-}"
+MESA="${MESA:-0}"
 UBUNTU_CONFIG="${UBUNTU_CONFIG:-/usr/src/linux-headers-7.0.0-30-generic/.config}"
 TAG=glymur-kernel-build
 IMAGE=/aws/service/canonical/ubuntu/server/26.04/stable/current/arm64/hvm/ebs-gp3/ami-id
@@ -170,7 +172,7 @@ build() {
         while read -r f; do [ -f "$f" ] && echo "$f"; done | tar -czf - -T -) |
         "${SSH[@]}" 'mkdir -p build/repo && tar -xzf - -C build/repo'
     gzip -c "$UBUNTU_CONFIG" | "${SSH[@]}" 'gzip -d >build/ubuntu.config'
-    "${SSH[@]}" "nohup bash build/repo/scripts/aws/build-job.sh '$suffix' >build/job.log 2>&1 </dev/null &"
+    "${SSH[@]}" "nohup bash build/repo/scripts/aws/build-job.sh '$suffix' '$MESA' >build/job.log 2>&1 </dev/null &"
 
     last=''
     while :; do

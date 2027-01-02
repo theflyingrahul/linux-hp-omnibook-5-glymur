@@ -4,10 +4,10 @@ set -euo pipefail
 # Build Mesa for the Adreno X2-85 without root. See README.md.
 #   scripts/linux/build-mesa-glymur.sh <work dir> [jobs]
 
-# Mesa main, pinned: the first Mesa with Mahua's X2-85 (chip 0x44060030,
-# d09fa965). No release has it yet; 26.2.3-2 was the last tarball build.
-VER=26.3.0-devel
-COMMIT=cec59b299704edc442d930ea9e06ab2edcf5ad7b
+# Mesa main, pinned to January 2, 2027. The release 26.3.3 still has the old
+# cache layout for Mahua's X2-85 (chip 0x44060030).
+VER=27.0.0-devel
+COMMIT=0a72b89a4fdcd5b4f70ecc698ba5651e66745d6a
 PKGREL=1
 WORK="${1:?usage: build-mesa-glymur.sh <work dir> [jobs]}"
 JOBS="${2:-4}"

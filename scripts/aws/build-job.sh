@@ -4,6 +4,7 @@ set -uo pipefail
 # Runs on the build machine, started by build-kernel.sh. Writes state, mem.log and result/.
 
 SUFFIX="$1"
+MESA="${2:-0}"
 cd "$HOME/build" || exit 1
 step() { printf '%s %s\n' "$(date +%T)" "$*" | tee state; }
 
@@ -35,6 +36,20 @@ job() {
     cp out/glymur-kernel-*.tar.gz out/.config patches.txt result/
     mv result/.config result/config
     (cd result && sha256sum -- * >SHA256SUMS)
+    if [ "$MESA" = 1 ]; then
+        # The kernel is packed: a failure here must not lose it.
+        step 'building Mesa'
+        if sudo -E apt-get -qq -y -o DPkg::Lock::Timeout=300 install cmake ninja-build pkg-config zlib1g-dev \
+            libzstd-dev libffi-dev libxml2-dev libelf-dev python3-yaml >/dev/null &&
+            bash repo/scripts/linux/build-mesa-glymur.sh mesa "$(nproc)" >mesa.log 2>&1; then
+            cp mesa/mesa-glymur-*.tar.gz result/
+            (cd result && sha256sum -- mesa-glymur-*.tar.gz >>SHA256SUMS)
+        else
+            echo 'MESA FAILED'
+            tail -30 mesa.log
+        fi
+        cp mesa.log result/ 2>/dev/null || true
+    fi
     du -sh clone tree out | tr '\n' ' '
 }
 

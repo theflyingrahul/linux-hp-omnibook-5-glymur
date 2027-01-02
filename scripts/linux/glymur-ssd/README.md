@@ -265,11 +265,11 @@ plugged in (`notes/docs/linux-runbook-39-2026-12-27.md`).
 What changed in `-40`, resumable: the SSD's latency limit and deepest link state, the charger shown as connected, the NPU, and
 one short sleep.
 
-### `test-41.sh`
+### `test-42.sh`
 
-    sudo bash test-41.sh [--status | --again STEP]
+    sudo bash test-42.sh [--status | --again STEP]
 
-What changed in `-41`, resumable: headset recordings, left and right, pops, the jack while the codec sleeps, the USB-A port, and one
+What changed in `-41` and `-42`, resumable: what can be read off, pausing the charge, waking at a set time, video with the newer firmware, headset recordings, left and right, pops, the jack while the codec sleeps, the USB-A port, and one
 short sleep. It changes two controller registers by hand if the headset is still wrong; the next wake of the bus undoes that.
 
 ### `test-wake-timer.sh`
@@ -277,14 +277,21 @@ short sleep. It changes two controller registers by hand if the headset is still
     sudo bash test-wake-timer.sh [MINUTES]
 
 Lets the laptop wake itself through the timer of its charging controller: once awake, once asleep. With a number it sleeps that long and
-prints the average power. On `-41` it loads `rtc-qcom-glink-7.4.0-glymur-41.ko` from the same folder; later kernels have the driver.
+prints the average power. From `-42` on the kernel has the driver.
+
+### `test-wifi-board.sh`
+
+    sudo bash test-wifi-board.sh [FILE]
+
+Compares HP's Wi-Fi board data with the public data of linux-firmware, which has an entry for this laptop (`103c:8ef3`): signal, rates and
+download speed, each twice. Nothing on the disk changes.
 
 ### `check-headset-sides.py`
 
     sudo python3 check-headset-sides.py
 
 Finds out on which side the headset's left channel comes out, and what decides it: hold the left earpiece on the laptop's own
-microphone. Part of `test-41.sh`. It writes audio registers while it plays and puts them back.
+microphone. Part of `test-42.sh`. It writes audio registers while it plays and puts them back.
 
 ### `check-dsp-leak.py`
 

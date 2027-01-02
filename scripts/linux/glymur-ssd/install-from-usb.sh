@@ -7,7 +7,7 @@ set -euo pipefail
 
 SYSTEM_MESA=1
 if [ "${1:-}" = --keep-ubuntu-mesa ]; then SYSTEM_MESA=0; shift; fi
-KREL="${1:-7.4.0-glymur-41}"
+KREL="${1:-7.4.0-glymur-42}"
 K="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 [ "$(id -u)" -ne 0 ] || { echo 'run as your normal user, not with sudo' >&2; exit 1; }
 [ "$(findmnt -n -o LABEL /)" = glymur-root ] || { echo 'not booted from the SSD install (glymur-root); refusing' >&2; exit 1; }
@@ -57,11 +57,22 @@ fi
 echo "== installing the GPU firmware"
 sudo bash "$K/install-gpu-firmware.sh" "$K/gpu-fw"
 
-# HP's video firmware (Iris), from the Windows display driver package.
+# The video firmware (Iris): Qualcomm's of October 2026 if the kit has it, and
+# HP's beside it. Kernels from -42 on work with both, older ones with HP's only.
+V="$G/hp/omnibook-5-16-bf1xxx"
 if [ -f "$K/hp-fw/qcvss8480.mbn" ]; then
-    echo "== installing HP's video firmware"
-    sudo install -D -m 644 "$K/hp-fw/qcvss8480.mbn" \
-        /usr/lib/firmware/updates/qcom/glymur/hp/omnibook-5-16-bf1xxx/qcvss8480.mbn
+    sudo install -D -m 644 "$K/hp-fw/qcvss8480.mbn" "$V/qcvss8480-hp.mbn"
+    if [ -f "$K/qcom-fw/qcvss8480-rel0048.mbn" ]; then
+        echo "== installing Qualcomm's newer video firmware (HP's stays as qcvss8480-hp.mbn)"
+        sudo install -m 644 "$K/qcom-fw/qcvss8480-rel0048.mbn" "$V/qcvss8480.mbn"
+    else
+        echo "== installing HP's video firmware"
+        sudo install -m 644 "$K/hp-fw/qcvss8480.mbn" "$V/qcvss8480.mbn"
+    fi
+fi
+# The public Wi-Fi board data, for test-wifi-board.sh only
+if [ -f "$K/wifi/board-2.bin" ]; then
+    sudo install -D -m 644 "$K/wifi/board-2.bin" /usr/local/share/glymur/board-2-linux-firmware.bin
 fi
 
 # HP's CDSP-side FastRPC files (NPU driver qcnspmcdm8480), from -20.
@@ -310,7 +321,7 @@ for f in check-gpu-test.sh check-mesa.sh charging-watch.sh check-usb.sh check-ec
          check-display.sh check-hotkeys.sh ec-event-capture.sh dump-efivars.sh          check-suspend.sh check-dsp-stall.sh check-power-devices.sh check-cpu-clock.sh check-rtc.sh check-efivars-write.sh check-npu.sh setup-npu.sh npu-caps.c \
          check-chid.sh stubble-hwids.py check-dt-audit.sh check-scmi-raw.sh check-memlat-power.sh check-speaker-cycle.sh \
          check-tpm-read.sh glymur_tpm_read.ko \
-         check-npu-run.sh check-devices.sh check-adrenotop.py test-39.sh test-40.sh test-41.sh test-wake-timer.sh rtc-qcom-glink-7.4.0-glymur-41.ko check-headset-sides.py test-39-follow-up.sh test-usb-a-repeater.sh check-cpu-boost.sh check-dsp-leak.py record-sleeps.py check-pdp-table.py check-idle.sh check-power.sh collect-logs.sh; do
+         check-npu-run.sh check-devices.sh check-adrenotop.py test-42.sh test-wake-timer.sh test-wifi-board.sh check-headset-sides.py test-39-follow-up.sh test-usb-a-repeater.sh check-cpu-boost.sh check-dsp-leak.py record-sleeps.py check-pdp-table.py check-idle.sh check-power.sh collect-logs.sh; do
     if [ -f "$K/$f" ]; then cp "$K/$f" "$HOME/$f"; fi
 done
 # The WirePlumber rule for a boot with Iris on: kept aside, never installed.
@@ -321,9 +332,8 @@ fi
 sync
 echo
 echo "Done. Reboot into \"Ubuntu on SSD\", log in, connect Wi-Fi and run"
-echo "  sudo bash ~/test-41.sh"
-echo "  sudo bash ~/test-wake-timer.sh"
-echo "docs/linux-runbook-41-2027-01-01.md has all steps. If it does not start,"
+echo "  sudo bash ~/test-42.sh"
+echo "docs/linux-runbook-42-2027-01-02.md has all steps. If it does not start,"
 echo "\"Ubuntu on SSD: fallback\" is the kernel and device tree you run now."
 [ ! -x /usr/local/bin/adrenotop ] || echo "The GPU monitor is adrenotop; its check, any time: sudo python3 ~/check-adrenotop.py"
 echo "If the desktop is still corrupted, press Ctrl+Alt+F3, log in, and run"

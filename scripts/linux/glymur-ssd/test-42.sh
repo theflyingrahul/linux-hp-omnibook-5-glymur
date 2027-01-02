@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
 set -u
 
-# What changed in kernel -41, in one command that goes on where it stopped:
-#   sudo bash test-41.sh [--status | --again STEP]
-# record (no empty headset recording), sides (left stays left), clean (no pops in a
+# What changed in kernels -41 and -42, in one command that goes on where it stopped:
+#   sudo bash test-42.sh [--status | --again STEP]
+# new (what can be read off), charge (pausing it), timer (waking at a set time), video (the newer firmware), record (no empty headset recording), sides (left stays left), clean (no pops in a
 # longer playback), jack (a plug is noticed while the codec sleeps), usb (the receiver in the USB-A port), sleep
-# (one short one, and the first things again). docs/linux-runbook-41-2027-01-01.md
+# (one short one, and the first things again). docs/linux-runbook-42-2027-01-02.md
 
-STEPS="record sides clean jack usb sleep"
-KREL=7.4.0-glymur-41
-case "${1:-}" in '' | --status | --again) ;; *) echo 'usage: test-41.sh [--status | --again STEP]'; exit 1 ;; esac
+STEPS="new charge timer video record sides clean jack usb sleep"
+KREL=7.4.0-glymur-42
+case "${1:-}" in '' | --status | --again) ;; *) echo 'usage: test-42.sh [--status | --again STEP]'; exit 1 ;; esac
 [ "$(id -u)" -eq 0 ] && [ -n "${SUDO_USER:-}" ] || { echo 'run with sudo from your desktop user' >&2; exit 1; }
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-S=/var/lib/glymur-test-41; LOG=/var/log/glymur; SUM=$LOG/test-41-summary.txt
+S=/var/lib/glymur-test-42; LOG=/var/log/glymur; SUM=$LOG/test-42-summary.txt
 TX=0x07630000; RX=0x06a80000                      # the headset's two SoundWire controllers
 PTX=/sys/bus/platform/devices/7630000.soundwire/power
 PRX=/sys/bus/platform/devices/6a80000.soundwire/power
@@ -38,6 +38,49 @@ power() { local p; for p in "$PTX" "$PRX" "$CODEC"; do echo "$1" > "$p/control";
 quiet() { echo N > "$WAKE" 2>/dev/null; power auto; }
 trap quiet EXIT
 trap 'exit 130' INT TERM
+
+BAT=/sys/class/power_supply/qcom-battmgr-bat
+DT=/sys/firmware/devicetree/base
+new() { # everything that needs no hands
+    local bad= v f r n
+    say() { if [ "$2" -eq 0 ]; then echo "  ok    $1"; else echo "  FAIL  $1"; bad="$bad $1;"; fi; }
+    v=$(cat /sys/firmware/acpi/bgrt/xoffset 2>/dev/null) ; f=$(cat /sys/firmware/acpi/bgrt/yoffset 2>/dev/null)
+    [ "$v,$f" = 900,492 ]; say "HP's own boot logo (at ${v:-nothing},${f:-nothing})" $?
+    v=$(cat /sys/class/rtc/rtc0/name 2>/dev/null); case "$v" in *pm8xxx*) true ;; *) false ;; esac; say "the clock is rtc0 (${v:-none})" $?
+    r=$(grep -lE 'rtc[-_]glink' /sys/class/rtc/rtc*/name 2>/dev/null | head -1); [ -n "$r" ]; say "the wake timer ($r)" $?
+    v=$(cat $BAT/charge_behaviour 2>/dev/null); case "$v" in *inhibit-charge*) true ;; *) false ;; esac; say "pausing the charge ($v)" $?
+    f=$(grep -l . /sys/bus/auxiliary/devices/pmic_glink.power-supply.*/power/wakeup 2>/dev/null | head -1)
+    [ "$(cat "$f" 2>/dev/null)" = enabled ]; say 'a low battery may wake the laptop' $?
+    n=$(find $DT/cpus/domain-idle-states/cluster-sleep-0 -name system-state 2>/dev/null | wc -l); [ "$n" -eq 1 ]; say 'the deep state of a CPU cluster only while asleep' $?
+    v=$(eglinfo -B 2>/dev/null | grep -m1 -oE 'Mesa [0-9][^ ]*( \([^)]*\))?' || sudo -u "$SUDO_USER" eglinfo -B 2>/dev/null | grep -m1 -oE 'Mesa [0-9][^ ]*( \([^)]*\))?')
+    case "$v" in *27.0*) true ;; *) false ;; esac; say "the new Mesa (${v:-not named})" $?
+    n=$(klog | grep -cE 'Oops|Call trace|Internal error|SMMU may be deadlocked'); [ "$n" -eq 0 ]; say "no crash in the kernel log ($n)" $?
+    echo; echo '  what waits for a driver:'; klog | grep -oE 'sync_state\(\) pending due to [^ ]+' | sort | uniq -c
+    if [ -z "$bad" ]; then echo 'RESULT: PASS'; else echo "RESULT: FAIL:$bad"; fi
+}
+charge() {
+    local p0 p1 p2 cap
+    read -r -p 'Plug the charger in, then Enter. Nothing else to do for a minute. ' _
+    sleep 8; cap=$(cat $BAT/capacity); p0=$(($(cat $BAT/power_now) / 1000)); echo "charging: $(cat $BAT/status), $p0 mW, $cap %"
+    [ "$(cat $BAT/status)" = Charging ] || { echo 'RESULT: not done: it does not charge now (full, or at the limit); again below 75 %'; return; }
+    echo inhibit-charge > $BAT/charge_behaviour || { echo 'RESULT: FAIL: the firmware refuses'; return; }
+    sleep 20; p1=$(($(cat $BAT/power_now) / 1000)); echo "paused: $(cat $BAT/status), $p1 mW, $(cat $BAT/charge_behaviour)"
+    echo auto > $BAT/charge_behaviour; sleep 20; p2=$(($(cat $BAT/power_now) / 1000)); echo "again: $(cat $BAT/status), $p2 mW"
+    if [ "${p1#-}" -lt 1500 ] && [ "$(cat $BAT/status)" = Charging ]; then echo "RESULT: PASS: $p0 mW, paused $p1 mW, then $p2 mW"
+    else echo "RESULT: FAIL: $p0 mW, paused $p1 mW, then $p2 mW ($(cat $BAT/status))"; fi
+}
+timer() { bash "$HERE/test-wake-timer.sh"; }
+video() {
+    local out r v
+    echo 'Close browsers and players. About three minutes.'
+    out=$(mktemp); python3 "$HERE/check-video-formats.py" dec- enc-h264-720p enc-hevc-720p enc-h264-1080p enc-hevc-1080p enc-h264-2160p | tee "$out"
+    r=$(grep -oE '[0-9]+ of [0-9]+ pass' "$out"); rm -f "$out"
+    v=$(strings -n 20 /usr/lib/firmware/updates/qcom/glymur/hp/omnibook-5-16-bf1xxx/qcvss8480.mbn 2>/dev/null | grep -m1 -oE 'vfw-3\.6:rel[0-9]+|video-firmware\.3\.6')
+    echo "firmware installed: ${v:-unknown}"
+    # shellcheck disable=SC2086
+    set -- $r
+    if [ $# -ge 3 ] && [ "$1" -eq "$3" ]; then echo "RESULT: PASS: $r with $v"; else echo "RESULT: FAIL: ${r:-no result} with $v"; fi
+}
 
 # reg ADDRESS [VALUE]: one register of a controller that is awake
 reg() {
@@ -81,10 +124,19 @@ route() { # the microphone's path, as the desktop sets it
         amixer -q -D "hw:$CARD" cset "name=${c%=*}" "${c##*=}" 2>/dev/null || echo "  could not set ${c%=*}"
     done
 }
+banks() { # which register bank the two controllers think they are in, around a recording
+    local a
+    power on; sleep 1; echo "  bank before: $(($(reg $((TX + 0x104c))) & 1)) and $(($(reg $((RX + 0x104c))) & 1))"
+    arecord -q -D "hw:$CARD,5" -f S16_LE -r 48000 -c 2 -d 2 -t raw > /dev/null 2>&1 & a=$!
+    sleep 1; echo "  bank during: $(($(reg $((TX + 0x104c))) & 1)) and $(($(reg $((RX + 0x104c))) & 1)); port 2: $(reg $((TX + 0x1324))) $(reg $((TX + 0x1364)))"
+    wait "$a"; echo "  bank after:  $(($(reg $((TX + 0x104c))) & 1)) and $(($(reg $((RX + 0x104c))) & 1)); port 2: $(reg $((TX + 0x1324))) $(reg $((TX + 0x1364)))"
+    power auto; sleep 2
+}
 record() {
     local n m c
     read -r -p 'Close everything that plays or records, plug the headset in, then Enter. Hands off for 20 seconds. ' _
     route
+    banks
     n=$(full 12); echo "as the kernel does it: $n of 12 full"
     [ "$n" -lt 12 ] || { echo 'RESULT: PASS: no empty recording'; return; }
     for c in bit9 sync; do
@@ -142,7 +194,7 @@ listen() { # label: sets "heard" and "pops"
     case "$pops" in [yY]*) pops=' with pops' ;; *) pops= ;; esac; echo "  $1: ${pops:- clean}"
 }
 sides() {
-    local out=$LOG/test-41-sides-auto.txt
+    local out=$LOG/test-42-sides-auto.txt
     [ -f "$HERE/check-headset-sides.py" ] || { by_ear; return; }
     python3 "$HERE/check-headset-sides.py" | tee "$out"
     if [ "${PIPESTATUS[0]}" -ne 0 ] || ! grep -q '^RESULT' "$out" || grep -q 'RESULT: not done' "$out"; then
@@ -249,6 +301,8 @@ sleep_() {
     if [ -n "$w" ]; then echo "Wi-Fi is back"; else bad="$bad Wi-Fi did not come back;"; fi
     klog | grep -q 'CMD timeout' && bad="$bad the audio DSP stopped answering;"
     [ "$(stuck)" -eq "$s0" ] || bad="$bad the headset's bus did not stop;"
+    klog | grep -q 'no wakeup for a low battery' && bad="$bad the low-battery warning was not set;"
+    klog | grep -q 'failed to announce' && bad="$bad the charger firmware was not told about the sleep;"
     if tuned; then echo "the USB-A chip has HP's values"; else bad="$bad the USB-A chip lost HP's values;"; fi
     route; r=$(full 4); echo "headset recordings: $r of 4 full"
     [ "$r" -eq 4 ] || bad="$bad $((4 - r)) of 4 recordings empty;"
@@ -257,12 +311,16 @@ sleep_() {
 run() {
     local s=$1 r
     title "$2"
-    "$3" 2>&1 | tee "$LOG/test-41-$s.txt"
-    r=$(grep -h '^RESULT' "$LOG/test-41-$s.txt" | tail -1 | sed 's/^RESULT: //')
+    "$3" 2>&1 | tee "$LOG/test-42-$s.txt"
+    r=$(grep -h '^RESULT' "$LOG/test-42-$s.txt" | tail -1 | sed 's/^RESULT: //')
     echo "${r:-no result}" > "$S/$s.done"
     printf '%s  %-8s %s\n' "$(date '+%m-%d %H:%M')" "$s" "${r:-no result}" >> "$SUM"; sync
 }
 
+done_ new || run new 'what can be read off' new
+done_ charge || run charge 'pausing the charge (1 minute)' charge
+done_ timer || run timer 'waking at a set time (3 minutes)' timer
+done_ video || run video 'video in hardware (3 minutes)' video
 done_ record || run record 'headset recordings (1 minute)' record
 done_ sides || run sides 'left and right (3 minutes)' sides
 done_ clean || run clean 'a longer playback (1 minute)' clean
@@ -270,4 +328,4 @@ done_ jack || run jack 'the jack while the codec sleeps (2 minutes)' jack
 done_ usb || run usb 'the USB-A port (3 minutes)' usb
 done_ sleep || run sleep 'one short sleep' sleep_
 echo; status
-echo 'Next step: docs/linux-runbook-41-2027-01-01.md'
+echo 'Next step: docs/linux-runbook-42-2027-01-02.md'
