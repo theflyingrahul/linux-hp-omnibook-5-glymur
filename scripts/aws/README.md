@@ -13,6 +13,16 @@ committed yet. Nothing else is copied to the machine.
 `MESA=1 bash scripts/aws/build-kernel.sh build ...` also builds [Mesa](../linux/build-mesa-glymur.sh) there, after the kernel.
 If Mesa fails, the log says `MESA FAILED` and the kernel is still copied back.
 
+Other builds can share the machine, after the kernel or without one:
+
+    bash scripts/aws/build-kernel.sh build -40 <output directory> <folder> "<arguments>"
+    bash scripts/aws/build-kernel.sh jobs <folder> "<arguments>" [<folder> "<arguments>"]...
+
+Such a folder has `run.sh` and the archives it needs (`*.tar.*`). `run.sh` runs as a normal user with `sudo`. It writes a line on
+where it is to the file `state`, the last one being `... ended with CODE ...`, and packs what it made as `result.tar.*`. That and
+`run.log` come back into the folder, also after a failure. A kernel is copied back before the first of them starts, and one that fails does not
+stop the next. A folder whose files change during the upload is not run. Read a foreign `run.sh` before you run it.
+
 The machine accepts SSH from your address only, with keys made for that one run.
 
 It needs the configuration of Ubuntu's `7.0.0-30` kernel. If that is not installed here, give a copy with
@@ -34,5 +44,7 @@ Kernel `-40`, on 2027-01-01: 13 minutes from start to finish, 9 of them compilin
         bash scripts/aws/build-kernel.sh purge
 
 `REGION` and `TARGETS` choose another place or machine type.
+
+A new account may be limited to 32 Spot cores in a region, which is one such machine. A second one then does not start.
 
 AWS can take a Spot machine back during a build. Then start again.

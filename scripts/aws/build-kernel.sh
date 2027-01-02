@@ -2,10 +2,11 @@
 set -euo pipefail
 
 # Build the kernel on one AWS Spot machine and delete the machine. See README.md.
-#   build-kernel.sh build -N <output directory>
+#   build-kernel.sh build -N <output directory> [<folder> <arguments>]...
+#   build-kernel.sh jobs <folder> <arguments> [<folder> <arguments>]...
 #   build-kernel.sh check      list what is left in the account from this script
 #   build-kernel.sh purge      delete it
-# MESA=1 builds Mesa on the same machine after the kernel.
+# MESA=1 builds Mesa on the same machine after the kernel. The folders are other builds, see README.md.
 
 REGION="${REGION:-ap-south-1}"
 TARGETS="${TARGETS:-m8g.8xlarge:b m8g.8xlarge:c c8g.8xlarge:c c8g.8xlarge:b c8g.8xlarge:a}"
@@ -82,16 +83,61 @@ allow_me() {
     ec2 authorize-security-group-ingress --group-id "$1" --protocol tcp --port "$SSH_PORT" --cidr "$me/32" >/dev/null 2>&1 || true
 }
 
+# Waits until a state file on the machine says "ended with CODE", and says every new line.
+wait_for() {
+    local last=''
+    while :; do
+        sleep 15
+        state="$("${SSH[@]}" "cat $1" 2>/dev/null || echo 'no answer')"
+        [ "$state" = "$last" ] || { say "$state"; last="$state"; }
+        case "$state" in
+            *'ended with '*) return 0 ;;
+            'no answer') allow_me "$group"
+                [ -n "$(instances)" ] || { say 'the machine is gone (taken back or timed out)'; return 1; } ;;
+        esac
+        [ $((SECONDS - t0)) -lt $((MAX_MINUTES * 60)) ] || { say 'out of time'; return 1; }
+    done
+}
+
+check_jobs() {
+    [ $(($# % 2)) -eq 0 ] || { echo 'each folder needs its arguments, in one word or in quotes' >&2; exit 2; }
+    while [ $# -gt 0 ]; do
+        [ -f "$1/run.sh" ] || { echo "no run.sh in $1" >&2; exit 2; }
+        [[ "$2" =~ ^[A-Za-z0-9._\ -]+$ ]] || { echo "odd arguments: $2" >&2; exit 2; }
+        shift 2
+    done
+}
+
+# One other build: run.sh and the archives beside it go to the machine; result.tar.* and run.log come back,
+# also after a failure. A folder that changes meanwhile is not run.
+run_job() {
+    local dir="$1" args="$2" there="$3" sums
+    sums="$(cd "$dir" && find . -maxdepth 1 -type f \( -name run.sh -o -name '*.tar.*' \) ! -name 'result.tar.*' \
+        -exec sha256sum {} + | sed 's/ \*/  /')"
+    cut -c67- <<<"$sums" | tar -C "$dir" -cf - -T - | "${SSH[@]}" "mkdir -p $there && tar -xmf - -C $there" || return 1
+    "${SSH[@]}" "cd $there && sha256sum --quiet -c -" <<<"$sums" || { say 'its files changed on the way'; return 1; }
+    "${SSH[@]}" "cd $there; nohup bash run.sh $args >run.log 2>&1 </dev/null & sleep 1"
+    wait_for "$there/state" || return 1
+    sums="$("${SSH[@]}" "cd $there && find . -maxdepth 1 \( -name run.log -o -name 'result.tar.*' \) -exec sha256sum {} +")"
+    cut -c67- <<<"$sums" | "${SSH[@]}" "cd $there && tar -cf - -T -" 2>/dev/null | tar -xf - -C "$dir" || return 1
+    (cd "$dir" && sha256sum --quiet -c -) <<<"$sums" || return 1
+    case "$state" in *'ended with 0'*) ;; *) return 1 ;; esac
+}
+
 build() {
-    local suffix="$1" out="$2" work id="" ip group image target type zone t0 state last price minutes up
-    case "$suffix" in -[0-9A-Za-z]*) ;; *) echo 'the number must start with -, like -40' >&2; exit 2 ;; esac
-    [ -f "$UBUNTU_CONFIG" ] || { echo "no Ubuntu configuration at $UBUNTU_CONFIG (set UBUNTU_CONFIG)" >&2; exit 1; }
-    [ -d "$REPO/patches/kernel" ] && [ -d "$REPO/dts/qcom" ] ||
-        { echo 'sub-repositories missing; run: git submodule update --init' >&2; exit 1; }
+    local suffix="$1" out="$2" work id="" ip group image target type zone t0 state price minutes up n=0 failed=''
+    shift 2
+    check_jobs "$@"
+    if [ "$suffix" != none ]; then
+        case "$suffix" in -[0-9A-Za-z]*) ;; *) echo 'the number must start with -, like -40' >&2; exit 2 ;; esac
+        [ -f "$UBUNTU_CONFIG" ] || { echo "no Ubuntu configuration at $UBUNTU_CONFIG (set UBUNTU_CONFIG)" >&2; exit 1; }
+        [ -d "$REPO/patches/kernel" ] && [ -d "$REPO/dts/qcom" ] ||
+            { echo 'sub-repositories missing; run: git submodule update --init' >&2; exit 1; }
+    fi
     pick_port || { echo 'this network blocks SSH on ports 22 and 443; use another one' >&2; exit 1; }
     say "SSH on port $SSH_PORT"
     check || { echo 'run "purge" first' >&2; exit 1; }
-    mkdir -p "$out"
+    [ "$suffix" = none ] || mkdir -p "$out"
     work="$(mktemp -d)"
     # shellcheck disable=SC2064
     trap "trap - EXIT; rm -rf '$work'; purge || say 'CHECK THE AWS CONSOLE: something is left'" EXIT
@@ -165,37 +211,35 @@ build() {
         { say 'the self-delete timers are not set'; exit 1; }
     say 'connected; both self-delete timers are set'
 
-    # Only files that git knows or would add, from the three places the build needs.
-    (cd "$REPO" && { git ls-files -co --exclude-standard scripts/linux scripts/aws
-        git -C dts ls-files -co --exclude-standard | sed 's#^#dts/#'
-        git -C patches ls-files -co --exclude-standard kernel | sed 's#^#patches/#'; } |
-        while read -r f; do [ -f "$f" ] && echo "$f"; done | tar -czf - -T -) |
-        "${SSH[@]}" 'mkdir -p build/repo && tar -xzf - -C build/repo'
-    gzip -c "$UBUNTU_CONFIG" | "${SSH[@]}" 'gzip -d >build/ubuntu.config'
-    "${SSH[@]}" "nohup bash build/repo/scripts/aws/build-job.sh '$suffix' '$MESA' >build/job.log 2>&1 </dev/null &"
-
-    last=''
-    while :; do
-        sleep 15
-        state="$("${SSH[@]}" 'cat build/state' 2>/dev/null || echo 'no answer')"
-        [ "$state" = "$last" ] || { say "$state"; last="$state"; }
-        case "$state" in
-            *' ended with '*) break ;;
-            'no answer') allow_me "$group"
-                [ -n "$(instances)" ] || { say 'the machine is gone (taken back or timed out)'; exit 1; } ;;
-        esac
-        [ $((SECONDS - t0)) -lt $((MAX_MINUTES * 60)) ] || { say 'out of time'; exit 1; }
+    if [ "$suffix" != none ]; then
+        # Only files that git knows or would add, from the three places the build needs.
+        (cd "$REPO" && { git ls-files -co --exclude-standard scripts/linux scripts/aws
+            git -C dts ls-files -co --exclude-standard | sed 's#^#dts/#'
+            git -C patches ls-files -co --exclude-standard kernel | sed 's#^#patches/#'; } |
+            while read -r f; do [ -f "$f" ] && echo "$f"; done | tar -czf - -T -) |
+            "${SSH[@]}" 'mkdir -p build/repo && tar -xzf - -C build/repo'
+        gzip -c "$UBUNTU_CONFIG" | "${SSH[@]}" 'gzip -d >build/ubuntu.config'
+        "${SSH[@]}" "nohup bash build/repo/scripts/aws/build-job.sh '$suffix' '$MESA' >build/job.log 2>&1 </dev/null &"
+        wait_for build/state || exit 1
+        "${SSH[@]}" 'cd build && tar -cf - job.log mem.log $(ls -d result 2>/dev/null)' | tar -xf - -C "$out"
+        case "$state" in *' ended with 0 '*) ;; *) tail -25 "$out/job.log"; say 'the build failed'; exit 1 ;; esac
+        (cd "$out/result" && sha256sum -c SHA256SUMS)
+    fi
+    while [ $# -gt 0 ]; do
+        n=$((n + 1))
+        say "job $n: $(basename "$1") $2"
+        if run_job "$1" "$2" "jobs/$n"; then say "job $n: its files are back"; else failed="$failed $(basename "$1")"; say "job $n FAILED"; fi
+        shift 2
     done
-    "${SSH[@]}" 'cd build && tar -cf - job.log mem.log $(ls -d result 2>/dev/null)' | tar -xf - -C "$out"
-    case "$state" in *' ended with 0 '*) ;; *) tail -25 "$out/job.log"; say 'the build failed'; exit 1 ;; esac
-    (cd "$out/result" && sha256sum -c SHA256SUMS)
     minutes=$(((SECONDS - t0 + 59) / 60))
     say "finished: $minutes minutes, about \$$(awk -v m="$minutes" -v p="$price" 'BEGIN{printf "%.2f", m/60*(p+0.02)}')"
+    [ -z "$failed" ] || { say "failed:$failed"; exit 1; }
 }
 
 case "${1:-}" in
-    build) [ $# -eq 3 ] || { sed -n '4,8p' "$0"; exit 2; }; build "$2" "$3" ;;
+    build) [ $# -ge 3 ] || { sed -n '4,9p' "$0"; exit 2; }; shift; build "$@" ;;
+    jobs) [ $# -ge 3 ] || { sed -n '4,9p' "$0"; exit 2; }; shift; build none . "$@" ;;
     check) check ;;
     purge) purge ;;
-    *) sed -n '4,8p' "$0"; exit 2 ;;
+    *) sed -n '4,9p' "$0"; exit 2 ;;
 esac
