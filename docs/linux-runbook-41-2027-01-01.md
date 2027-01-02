@@ -42,7 +42,8 @@ The tones are quiet and only in the headset. It goes on where it stopped if you 
 
 ## 3. A night with Wi-Fi off, optional
 
-Windows does not let Wi-Fi wake the laptop, Linux does. That may be most of the 0.2 W that Linux uses more asleep. On battery, the
+This measures the average power of a sleep. Linux took about 0.42 W with Wi-Fi connected, Windows takes 0.23 W. Later in a sleep Windows
+disconnects Wi-Fi and takes 0.15 W ([measurements](../notes/docs/sleep-power-windows-2027-01-02.md)). On battery, the
 stick and everything else unplugged, Wi-Fi off in the menu:
 
     sudo python3 ~/record-sleeps.py
