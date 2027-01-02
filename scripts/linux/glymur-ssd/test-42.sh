@@ -35,7 +35,12 @@ CODEC=$(ls -d /sys/bus/soundwire/devices/*0217:0110*/power 2>/dev/null | head -1
 klog() { journalctl -k -b --no-pager -o cat; }
 stuck() { klog | grep -cF 'link failed to disconnect'; }
 power() { local p; for p in "$PTX" "$PRX" "$CODEC"; do echo "$1" > "$p/control"; done; }
-quiet() { echo N > "$WAKE" 2>/dev/null; power auto; }
+resume_charge() { # only if it is still paused
+    local f=/sys/class/power_supply/qcom-battmgr-bat/charge_behaviour
+    case "$(cat "$f" 2>/dev/null)" in *'[inhibit-charge]'*) echo auto > "$f" && echo 'charging goes on' ;; esac
+}
+ec_log() { echo "func gpi_process_events $1p" > /sys/kernel/debug/dynamic_debug/control 2>/dev/null; } # + or -
+quiet() { echo N > "$WAKE" 2>/dev/null; power auto; resume_charge; ec_log -; }
 trap quiet EXIT
 trap 'exit 130' INT TERM
 
@@ -55,6 +60,10 @@ new() { # everything that needs no hands
     v=$(eglinfo -B 2>/dev/null | grep -m1 -oE 'Mesa [0-9][^ ]*( \([^)]*\))?' || sudo -u "$SUDO_USER" eglinfo -B 2>/dev/null | grep -m1 -oE 'Mesa [0-9][^ ]*( \([^)]*\))?')
     case "$v" in *27.0*) true ;; *) false ;; esac; say "the new Mesa (${v:-not named})" $?
     n=$(klog | grep -cE 'Oops|Call trace|Internal error|SMMU may be deadlocked'); [ "$n" -eq 0 ]; say "no crash in the kernel log ($n)" $?
+    # for information: the firmware warns below this charge, and what the desktop does then
+    v=$(cat "$BAT/energy_empty" 2>/dev/null); f=$(cat "$BAT/energy_full" 2>/dev/null)
+    [ "${v:-0}" -gt 0 ] && [ "${f:-0}" -gt 0 ] && echo "  the battery's alert level: $((v / 1000)) mWh, $((v / (f / 1000))) per mille of the full charge"
+    echo "  at a very low battery the desktop does: $(busctl --json=short call org.freedesktop.UPower /org/freedesktop/UPower org.freedesktop.UPower GetCriticalAction 2>/dev/null | grep -oE '(PowerOff|HybridSleep|Hibernate|Suspend|Ignore)' || echo unknown)"
     echo; echo '  what waits for a driver:'; klog | grep -oE 'sync_state\(\) pending due to [^ ]+' | sort | uniq -c
     if [ -z "$bad" ]; then echo 'RESULT: PASS'; else echo "RESULT: FAIL:$bad"; fi
 }
@@ -124,20 +133,24 @@ route() { # the microphone's path, as the desktop sets it
         amixer -q -D "hw:$CARD" cset "name=${c%=*}" "${c##*=}" 2>/dev/null || echo "  could not set ${c%=*}"
     done
 }
+bank() { # 0 or 1, or "?" if it cannot be read
+    local v; v=$(reg $(($1 + 0x104c)) 2>/dev/null); case "$v" in 0x*) echo $((v & 1)) ;; *) echo '?' ;; esac
+}
+ports() { echo "port 2: $(reg $((TX + 0x1324))) $(reg $((TX + 0x1364)))"; }
 banks() { # which register bank the two controllers think they are in, around a recording
     local a
-    power on; sleep 1; echo "  bank before: $(($(reg $((TX + 0x104c))) & 1)) and $(($(reg $((RX + 0x104c))) & 1))"
+    power on; sleep 1; echo "  bank before: $(bank $TX) and $(bank $RX)"
     arecord -q -D "hw:$CARD,5" -f S16_LE -r 48000 -c 2 -d 2 -t raw > /dev/null 2>&1 & a=$!
-    sleep 1; echo "  bank during: $(($(reg $((TX + 0x104c))) & 1)) and $(($(reg $((RX + 0x104c))) & 1)); port 2: $(reg $((TX + 0x1324))) $(reg $((TX + 0x1364)))"
-    wait "$a"; echo "  bank after:  $(($(reg $((TX + 0x104c))) & 1)) and $(($(reg $((RX + 0x104c))) & 1)); port 2: $(reg $((TX + 0x1324))) $(reg $((TX + 0x1364)))"
-    power auto; sleep 2
+    sleep 1; echo "  bank during: $(bank $TX) and $(bank $RX); $(ports)"
+    wait "$a"; echo "  bank after:  $(bank $TX) and $(bank $RX); $(ports)"
+    back
 }
 record() {
     local n m c
     read -r -p 'Close everything that plays or records, plug the headset in, then Enter. Hands off for 20 seconds. ' _
     route
-    banks
     n=$(full 12); echo "as the kernel does it: $n of 12 full"
+    banks
     [ "$n" -lt 12 ] || { echo 'RESULT: PASS: no empty recording'; return; }
     for c in bit9 sync; do
         change $c || { echo "  $c: not possible, the controllers slept"; back; continue; }
@@ -289,11 +302,19 @@ tuned() { # HP's values still in the chip?
         [ "$(i2cget -f -y "$bus" 0x6f "0x${p%:*}" 2>/dev/null)" = "0x${p#*:}" ] || return 1
     done
 }
+ec_reason() { # why the first message to HP's controller after a sleep fails; for information only
+    klog | grep -oE 'type:22( [0-9a-f]{8}){4}' | awk '
+        substr($4, 1, 2) == "10" { n[substr($5, 5)]++ }
+        END { for (s in n) printf "  controller chip: %d failed, status 0x%s (%s)\n", n[s], s,
+              s == "0040" ? "no answer: it sleeps" : "not a plain missing answer" }'
+}
 sleep_() {
     local bad= n0 n1 f0 f1 w= s0 r
     [ "$(systemctl is-enabled suspend.target 2>/dev/null)" != masked ] || systemctl unmask sleep.target suspend.target
     n0=$(cat /sys/power/suspend_stats/success); f0=$(cat /sys/power/suspend_stats/fail); s0=$(stuck)
+    ec_log +
     read -r -p 'Save your work, headset in. Close the lid for two minutes, open it, log in, then Enter. ' _
+    ec_log -; ec_reason
     n1=$(cat /sys/power/suspend_stats/success); f1=$(cat /sys/power/suspend_stats/fail)
     echo "sleeps: $((n1 - n0)) worked, $((f1 - f0)) failed"
     [ "$n1" -gt "$n0" ] || bad="$bad it did not sleep;"

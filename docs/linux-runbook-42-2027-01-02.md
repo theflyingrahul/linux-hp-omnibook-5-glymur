@@ -64,10 +64,10 @@ stick and everything else unplugged, Wi-Fi off in the menu:
 Close the lid, open it in the morning, and switch Wi-Fi on again. If `timer` passed, `sudo bash ~/test-wake-timer.sh 30` sleeps half
 an hour by itself and prints the power.
 
-## 5. The low-battery warning, optional, only if it suits you
+## 5. The low-battery warning: not with this kernel
 
-With the battery at 3 or 4 %, your work saved and the charger out, close the lid. At 2 % the laptop should wake by itself and shut down in
-order. Without the change it would lose its power at 0 %. It takes two to four hours.
+`-42` cannot do it yet: the patch had a mistake that was found after the build ([note](../notes/docs/kernel-42-2027-01-02.md)). As before, do not
+leave the laptop asleep on battery until it is empty. Asleep on the charger, `-42` may wake up by itself when charging starts or ends.
 
 ## 6. Logs
 

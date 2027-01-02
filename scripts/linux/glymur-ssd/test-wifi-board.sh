@@ -24,15 +24,21 @@ load() { modprobe -r "$MOD" && { case "$1" in public) mount --bind "$NEW" "$OLD"
 back() { trap - EXIT INT TERM; mountpoint -q "$OLD" && { modprobe -r "$MOD"; umount "$OLD"; modprobe "$MOD"; }; echo "Saved to $OUT"; }
 trap back EXIT; trap 'exit 130' INT TERM
 
+# the mean of five readings; "?" if the driver gives none
+signal() { for _ in 1 2 3 4 5; do iw dev "$IF" link; sleep 1; done | awk '/signal:/ {s += $2; n++} END {if (n) printf "%d", s / n; else printf "?"}'; }
+
+FAILED= FREQS=
 for t in installed public installed public; do
     mountpoint -q "$OLD" && { modprobe -r "$MOD"; umount "$OLD"; }
     load "$t" || die "$t: the driver did not load again; restart the laptop"
-    up || { echo "$t: no connection within 45 s"; continue; }
+    up || { echo "$t: no connection within 45 s"; FAILED="$FAILED $t"; continue; }
     sleep 5
     l=$(iw dev "$IF" link)
-    s=0; for _ in 1 2 3 4 5; do s=$((s + $(iw dev "$IF" link | awk '/signal/ {print $2}'))); sleep 1; done
+    s=$(signal); f=$(echo "$l" | awk '/freq/ {print $2}'); FREQS="$FREQS ${f:-?}"
     r=; for _ in 1 2 3; do r="$r $(curl -s -m 20 -o /dev/null -w '%{speed_download}' "$URL" | awk '{printf "%.0f", $1 * 8 / 1e6}')"; done
-    printf '%-9s %s MHz, signal %d dBm, rx %s, tx %s, download%s Mbit/s\n' "$t" "$(echo "$l" | awk '/freq/ {print $2}')" $((s / 5)) \
+    printf '%-9s %s MHz, signal %s dBm, rx %s, tx %s, download%s Mbit/s\n' "$t" "${f:-?}" "$s" \
         "$(echo "$l" | sed -n 's/.*rx bitrate: \([0-9.]*\).*/\1/p')" "$(echo "$l" | sed -n 's/.*tx bitrate: \([0-9.]*\).*/\1/p')" "$r"
 done
-echo 'RESULT: compare the lines; the public file is good enough if it is not worse in both rounds'
+if [ -n "$FAILED" ]; then echo "RESULT: FAIL: no connection with:$FAILED"
+elif [ "$(printf '%s\n' $FREQS | sort -u | wc -l)" -gt 1 ]; then echo "RESULT: not comparable, the channel changed ($FREQS ): run it again"
+else echo 'RESULT: compare the lines; the public file is good enough if it is not worse in both rounds'; fi

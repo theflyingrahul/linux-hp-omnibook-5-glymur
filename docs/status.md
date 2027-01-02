@@ -11,7 +11,7 @@ Details and logs are in the [lab notes](../notes/INDEX.md); the newest are the
 These changes are made but have not run on the laptop. The [runbook](linux-runbook-42-2027-01-02.md) has the steps.
 
 - Kernel `-42` ([what is in it](../notes/docs/kernel-42-2027-01-02.md)): headset recordings that are never empty, a headset bus that really
-  stops, a USB-A port that takes mice and receivers; waking at a set time and for a low battery; pausing the charge; HP's own boot logo; a
+  stops, a USB-A port that takes mice and receivers; waking at a set time (for a low battery from the next build on); pausing the charge; HP's own boot logo; a
   deep processor state, known for lock-ups, only while asleep.
 - Mesa of January 2, 2027, and Qualcomm's newer video firmware, which needs no workaround.
 - The boot menu's new fallback entry.
@@ -64,7 +64,7 @@ The laptop has no motion, light or presence sensors, and no USB4.
 
 ## Known faults
 
-- One kernel message about a failed transfer to the EC at each wake-up (`GPI transfer failed: -5`). Harmless so far.
+- One kernel message about a failed transfer to the EC at each wake-up (`GPI transfer failed: -5`). Harmless: the EC sleeps, and the driver sends it again.
 - The crypto engine for hardware-wrapped keys must be left alone: reading its registers freezes the laptop.
 - Speaker pops were heard on `-37`. The amplifiers start and stop in the same order as on Windows since; whether that ends them is not proven.
 
