@@ -72,6 +72,10 @@ The laptop has no motion, light or presence sensors, and no USB4.
   ([how](../notes/docs/headset-sides-2027-01-01.md)).
 - The jack while the codec sleeps: switch the listening on for good, if the test passes.
 - Sleep power: a night with Wi-Fi off. Windows does not let Wi-Fi wake the laptop, Linux does.
+- Waking at a set time: a driver change is written, `test-wake-timer.sh` tries it on `-41` ([how](../notes/docs/wake-timer-2027-01-02.md)).
+- Asleep on battery the laptop loses power at 0 % without waking first. Needs the wake timer
+  ([all gaps of the charging firmware](../notes/docs/charger-firmware-audit-2027-01-02.md)).
+- Pausing the charge, and running from the battery while plugged in: written for the next kernel, not tried.
 - Idle power: find what takes 1.9 W with the screen off ([measurements](../notes/docs/power-idle-2027-01-01.md)).
 
 What HP's Windows driver does differently: [answers to the Linux side's questions](../notes/docs/windows-answers-2027-01-01.md).

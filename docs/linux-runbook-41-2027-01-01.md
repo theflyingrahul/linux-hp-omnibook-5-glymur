@@ -40,7 +40,17 @@ The tones are quiet and only in the headset. It goes on where it stopped if you 
 
 `jack` listens on the wire only during the test. If that wire wakes the bus by itself, it says so and switches the listening off.
 
-## 3. A night with Wi-Fi off, optional
+## 3. Waking at a set time, 3 minutes
+
+    sudo bash ~/test-wake-timer.sh
+
+Leave the laptop alone when the screen goes dark: it should come back by itself after a minute. If it does not within two
+minutes, press a key. It loads a small driver into `-41` for this test only ([why](../notes/docs/wake-timer-2027-01-02.md)).
+
+If it fails: on battery, close the lid, wait a minute, plug the charger in and leave the lid closed. Does the laptop wake by itself
+(power light steady, not breathing)? That tells where it goes wrong.
+
+## 4. A night with Wi-Fi off, optional
 
 This measures the average power of a sleep. Linux took about 0.42 W with Wi-Fi connected, Windows takes 0.23 W. Later in a sleep Windows
 disconnects Wi-Fi and takes 0.15 W ([measurements](../notes/docs/sleep-power-windows-2027-01-02.md)). On battery, the
@@ -48,9 +58,10 @@ stick and everything else unplugged, Wi-Fi off in the menu:
 
     sudo python3 ~/record-sleeps.py
 
-Close the lid, open it in the morning, and switch Wi-Fi on again. Half an hour already tells something.
+Close the lid, open it in the morning, and switch Wi-Fi on again. Half an hour already tells something: if step 3 passed,
+`sudo bash ~/test-wake-timer.sh 30` sleeps that long by itself and prints the power.
 
-## 4. Logs
+## 5. Logs
 
 With the stick in:
 

@@ -272,6 +272,13 @@ one short sleep.
 What changed in `-41`, resumable: headset recordings, left and right, pops, the jack while the codec sleeps, the USB-A port, and one
 short sleep. It changes two controller registers by hand if the headset is still wrong; the next wake of the bus undoes that.
 
+### `test-wake-timer.sh`
+
+    sudo bash test-wake-timer.sh [MINUTES]
+
+Lets the laptop wake itself through the timer of its charging controller: once awake, once asleep. With a number it sleeps that long and
+prints the average power. On `-41` it loads `rtc-qcom-glink-7.4.0-glymur-41.ko` from the same folder; later kernels have the driver.
+
 ### `check-headset-sides.py`
 
     sudo python3 check-headset-sides.py

@@ -79,10 +79,10 @@ CONFIG_SND_SOC_WCD9378_SDCA=m
 CONFIG_QCOM_CRYPTO_CORE=m
 # CONFIG_CRYPTO_DEV_QCE is not set
 CONFIG_HW_RANDOM_QCOM=m
-# The RTC is the PMK8850's with its RTCInfo offset (rtc-pm8xxx), from -29.
-# HP's ADSP does not answer rtc-qcom-glink's time requests (-19 to -28).
+# The clock is the PMK8850's with its RTCInfo offset (rtc-pm8xxx), from -29.
+# The charger firmware has no clock for Linux, but a wake timer (0199).
 CONFIG_RTC_DRV_PM8XXX=m
-# CONFIG_RTC_DRV_QCOM_GLINK is not set
+CONFIG_RTC_DRV_QCOM_GLINK=m
 # qcom-next's FROMLIST adaptive NVMe link-rate switching (not in mainline),
 # from -22: it failed every few seconds here and has no suspend hook.
 # CONFIG_NVME_SPEED_SWITCH is not set
@@ -111,6 +111,7 @@ CONFIG_QCOM_ICE_TEE=y
 # service, notes/docs/windows-answers-2026-12-27.md), and ath12k's wake reasons.
 CONFIG_QCOM_PMIC_GIO=m
 CONFIG_QCOM_PMIC_GLINK_GIO=m
+CONFIG_CHARGER_QCOM_GIO=m
 CONFIG_ATH12K_DEBUG=y
 CFG
 
