@@ -21,7 +21,7 @@ It needs the configuration of Ubuntu's `7.0.0-30` kernel. If that is not install
 ## What it costs, and what limits it
 
 Kernel `-40`, on 2027-01-01: 13 minutes from start to finish, 9 of them compiling, $0.09, and at most 9.8 GB of memory. `-41`, over port 443: the same.
-`-42` with Mesa: 15 minutes, $0.10, 10.4 GB.
+`-42` with Mesa: 15 minutes, $0.10, 10.4 GB. `-43`, and after it the kernel of the macOS port: 20 minutes, $0.13.
 
 - It asks only for Spot machines with 32 cores: first one with 128 GB, then one with 64 GB. It never falls back to the
   normal price.

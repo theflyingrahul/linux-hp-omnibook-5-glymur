@@ -1,7 +1,7 @@
-# Linux runbook, January 2, 2027: kernel `-42`
+# Linux runbook, January 2, 2027: kernel `-43`
 
 About 35 minutes, and a night if you like. Needed: the boot stick, the charger, the headset, the mouse with its USB receiver.
-It replaces the runbook of `-41`, which was never started. What is in the kernel: `notes/docs/kernel-42-2027-01-02.md`.
+It replaces `-41` and `-42`, which were never started. What is in the kernel: `notes/docs/kernel-43-2027-01-02.md`.
 
 ## 1. Install, 5 minutes
 
@@ -21,7 +21,7 @@ Restart into **Ubuntu on SSD**. If it does not start, or the screen stays dark f
 
 ## 2. The test, 30 minutes
 
-    sudo bash ~/test-42.sh
+    sudo bash ~/test-43.sh
 
 It goes on where it stopped if you run it again; `--again STEP` repeats one step, `--status` shows them all.
 
@@ -64,10 +64,11 @@ stick and everything else unplugged, Wi-Fi off in the menu:
 Close the lid, open it in the morning, and switch Wi-Fi on again. If `timer` passed, `sudo bash ~/test-wake-timer.sh 30` sleeps half
 an hour by itself and prints the power.
 
-## 5. The low-battery warning: not with this kernel
+## 5. The low-battery warning, optional, only if it suits you
 
-`-42` cannot do it yet: the patch had a mistake that was found after the build ([note](../notes/docs/kernel-42-2027-01-02.md)). As before, do not
-leave the laptop asleep on battery until it is empty. Asleep on the charger, `-42` may wake up by itself when charging starts or ends.
+With the battery at 3 or 4 %, your work saved and the charger out, close the lid. At 2 % the laptop should wake by itself and shut down in
+order. Without the change it would lose its power at 0 %. It takes two to four hours. The step `new` shows two lines about it: the alert
+level should be about 1,178 mWh, and the desktop should answer `PowerOff`. If it says anything else, leave this step out and send me the line.
 
 ## 6. Logs
 

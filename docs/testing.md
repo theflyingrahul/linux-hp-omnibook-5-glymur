@@ -2,7 +2,7 @@
 
 ## The current runbook
 
-[`linux-runbook-42-2027-01-02.md`](linux-runbook-42-2027-01-02.md) is what should be tested next, step by step. Older ones are in the
+[`linux-runbook-43-2027-01-02.md`](linux-runbook-43-2027-01-02.md) is what should be tested next, step by step. Older ones are in the
 [lab notes](../notes/INDEX.md#runbooks).
 
 ## Everyday checks

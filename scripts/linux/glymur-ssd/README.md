@@ -265,11 +265,11 @@ plugged in (`notes/docs/linux-runbook-39-2026-12-27.md`).
 What changed in `-40`, resumable: the SSD's latency limit and deepest link state, the charger shown as connected, the NPU, and
 one short sleep.
 
-### `test-42.sh`
+### `test-43.sh`
 
-    sudo bash test-42.sh [--status | --again STEP]
+    sudo bash test-43.sh [--status | --again STEP]
 
-What changed in `-41` and `-42`, resumable: what can be read off, pausing the charge, waking at a set time, video with the newer firmware, headset recordings, left and right, pops, the jack while the codec sleeps, the USB-A port, and one
+What changed in `-41` to `-43`, resumable: what can be read off, pausing the charge, waking at a set time, video with the newer firmware, headset recordings, left and right, pops, the jack while the codec sleeps, the USB-A port, and one
 short sleep. It changes two controller registers by hand if the headset is still wrong; the next wake of the bus undoes that.
 
 ### `test-wake-timer.sh`
@@ -291,7 +291,7 @@ download speed, each twice. Nothing on the disk changes.
     sudo python3 check-headset-sides.py
 
 Finds out on which side the headset's left channel comes out, and what decides it: hold the left earpiece on the laptop's own
-microphone. Part of `test-42.sh`. It writes audio registers while it plays and puts them back.
+microphone. Part of `test-43.sh`. It writes audio registers while it plays and puts them back.
 
 ### `check-dsp-leak.py`
 

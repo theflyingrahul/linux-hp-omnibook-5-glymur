@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
 set -u
 
-# What changed in kernels -41 and -42, in one command that goes on where it stopped:
-#   sudo bash test-42.sh [--status | --again STEP]
+# What changed in kernels -41 to -43, in one command that goes on where it stopped:
+#   sudo bash test-43.sh [--status | --again STEP]
 # new (what can be read off), charge (pausing it), timer (waking at a set time), video (the newer firmware), record (no empty headset recording), sides (left stays left), clean (no pops in a
 # longer playback), jack (a plug is noticed while the codec sleeps), usb (the receiver in the USB-A port), sleep
-# (one short one, and the first things again). docs/linux-runbook-42-2027-01-02.md
+# (one short one, and the first things again). docs/linux-runbook-43-2027-01-02.md
 
 STEPS="new charge timer video record sides clean jack usb sleep"
-KREL=7.4.0-glymur-42
-case "${1:-}" in '' | --status | --again) ;; *) echo 'usage: test-42.sh [--status | --again STEP]'; exit 1 ;; esac
+KREL=7.4.0-glymur-43
+case "${1:-}" in '' | --status | --again) ;; *) echo 'usage: test-43.sh [--status | --again STEP]'; exit 1 ;; esac
 [ "$(id -u)" -eq 0 ] && [ -n "${SUDO_USER:-}" ] || { echo 'run with sudo from your desktop user' >&2; exit 1; }
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-S=/var/lib/glymur-test-42; LOG=/var/log/glymur; SUM=$LOG/test-42-summary.txt
+S=/var/lib/glymur-test-43; LOG=/var/log/glymur; SUM=$LOG/test-43-summary.txt
 TX=0x07630000; RX=0x06a80000                      # the headset's two SoundWire controllers
 PTX=/sys/bus/platform/devices/7630000.soundwire/power
 PRX=/sys/bus/platform/devices/6a80000.soundwire/power
@@ -207,7 +207,7 @@ listen() { # label: sets "heard" and "pops"
     case "$pops" in [yY]*) pops=' with pops' ;; *) pops= ;; esac; echo "  $1: ${pops:- clean}"
 }
 sides() {
-    local out=$LOG/test-42-sides-auto.txt
+    local out=$LOG/test-43-sides-auto.txt
     [ -f "$HERE/check-headset-sides.py" ] || { by_ear; return; }
     python3 "$HERE/check-headset-sides.py" | tee "$out"
     if [ "${PIPESTATUS[0]}" -ne 0 ] || ! grep -q '^RESULT' "$out" || grep -q 'RESULT: not done' "$out"; then
@@ -332,8 +332,8 @@ sleep_() {
 run() {
     local s=$1 r
     title "$2"
-    "$3" 2>&1 | tee "$LOG/test-42-$s.txt"
-    r=$(grep -h '^RESULT' "$LOG/test-42-$s.txt" | tail -1 | sed 's/^RESULT: //')
+    "$3" 2>&1 | tee "$LOG/test-43-$s.txt"
+    r=$(grep -h '^RESULT' "$LOG/test-43-$s.txt" | tail -1 | sed 's/^RESULT: //')
     echo "${r:-no result}" > "$S/$s.done"
     printf '%s  %-8s %s\n' "$(date '+%m-%d %H:%M')" "$s" "${r:-no result}" >> "$SUM"; sync
 }
@@ -349,4 +349,4 @@ done_ jack || run jack 'the jack while the codec sleeps (2 minutes)' jack
 done_ usb || run usb 'the USB-A port (3 minutes)' usb
 done_ sleep || run sleep 'one short sleep' sleep_
 echo; status
-echo 'Next step: docs/linux-runbook-42-2027-01-02.md'
+echo 'Next step: docs/linux-runbook-43-2027-01-02.md'
