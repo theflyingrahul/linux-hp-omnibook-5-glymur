@@ -68,7 +68,8 @@ The laptop has no motion, light or presence sensors, and no USB4.
 
 ## After `-41`
 
-- The headset's swapped sides: no cause known. `-41`'s test tries two of HP's settings by hand.
+- The headset's swapped sides: no cause known. `-41`'s test tries twelve ways of starting the port and listens by itself
+  ([how](../notes/docs/headset-sides-2027-01-01.md)).
 - The jack while the codec sleeps: switch the listening on for good, if the test passes.
 - Sleep power: a night with Wi-Fi off. Windows does not let Wi-Fi wake the laptop, Linux does.
 - Idle power: find what takes 1.9 W with the screen off ([measurements](../notes/docs/power-idle-2027-01-01.md)).

@@ -272,6 +272,13 @@ one short sleep.
 What changed in `-41`, resumable: headset recordings, left and right, pops, the jack while the codec sleeps, the USB-A port, and one
 short sleep. It changes two controller registers by hand if the headset is still wrong; the next wake of the bus undoes that.
 
+### `check-headset-sides.py`
+
+    sudo python3 check-headset-sides.py
+
+Finds out on which side the headset's left channel comes out, and what decides it: hold the left earpiece on the laptop's own
+microphone. Part of `test-41.sh`. It writes audio registers while it plays and puts them back.
+
 ### `check-dsp-leak.py`
 
     sudo python3 check-dsp-leak.py [ROUNDS]

@@ -310,7 +310,7 @@ for f in check-gpu-test.sh check-mesa.sh charging-watch.sh check-usb.sh check-ec
          check-display.sh check-hotkeys.sh ec-event-capture.sh dump-efivars.sh          check-suspend.sh check-dsp-stall.sh check-power-devices.sh check-cpu-clock.sh check-rtc.sh check-efivars-write.sh check-npu.sh setup-npu.sh npu-caps.c \
          check-chid.sh stubble-hwids.py check-dt-audit.sh check-scmi-raw.sh check-memlat-power.sh check-speaker-cycle.sh \
          check-tpm-read.sh glymur_tpm_read.ko \
-         check-npu-run.sh check-devices.sh check-adrenotop.py test-39.sh test-40.sh test-41.sh test-39-follow-up.sh test-usb-a-repeater.sh check-cpu-boost.sh check-dsp-leak.py record-sleeps.py check-pdp-table.py check-idle.sh check-power.sh collect-logs.sh; do
+         check-npu-run.sh check-devices.sh check-adrenotop.py test-39.sh test-40.sh test-41.sh check-headset-sides.py test-39-follow-up.sh test-usb-a-repeater.sh check-cpu-boost.sh check-dsp-leak.py record-sleeps.py check-pdp-table.py check-idle.sh check-power.sh collect-logs.sh; do
     if [ -f "$K/$f" ]; then cp "$K/$f" "$HOME/$f"; fi
 done
 # The WirePlumber rule for a boot with Iris on: kept aside, never installed.

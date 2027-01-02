@@ -142,6 +142,15 @@ listen() { # label: sets "heard" and "pops"
     case "$pops" in [yY]*) pops=' with pops' ;; *) pops= ;; esac; echo "  $1: ${pops:- clean}"
 }
 sides() {
+    local out=$LOG/test-41-sides-auto.txt
+    [ -f "$HERE/check-headset-sides.py" ] || { by_ear; return; }
+    python3 "$HERE/check-headset-sides.py" | tee "$out"
+    if [ "${PIPESTATUS[0]}" -ne 0 ] || ! grep -q '^RESULT' "$out" || grep -q 'RESULT: not done' "$out"; then
+        echo 'That did not work, so by ear instead.'
+        by_ear
+    fi
+}
+by_ear() {
     local first c
     echo 'Headset on, quiet room. Six quiet tones, 2 seconds each, all meant for the LEFT ear.'
     read -r -p 'Enter to start. ' _
@@ -255,7 +264,7 @@ run() {
 }
 
 done_ record || run record 'headset recordings (1 minute)' record
-done_ sides || run sides 'left and right (1 to 2 minutes)' sides
+done_ sides || run sides 'left and right (3 minutes)' sides
 done_ clean || run clean 'a longer playback (1 minute)' clean
 done_ jack || run jack 'the jack while the codec sleeps (2 minutes)' jack
 done_ usb || run usb 'the USB-A port (3 minutes)' usb
